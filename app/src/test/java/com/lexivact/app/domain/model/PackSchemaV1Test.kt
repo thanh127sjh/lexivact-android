@@ -351,4 +351,78 @@ class PackSchemaV1Test {
         assertTrue(resDup.isFailure)
         assertTrue(resDup.exceptionOrNull()?.message.orEmpty().contains("trùng"))
     }
+
+    @Test
+    fun rejectReadingQuestionWithoutPassageId() {
+        val vactReadingNoPassage = """,
+            {
+              "id": "q_read_no_p",
+              "type": "VACT_READING",
+              "phase": "VACT",
+              "prompt": "What is the main idea?",
+              "options": ["A", "B", "C", "D"],
+              "correctIndex": 0,
+              "optionExplanations": ["Đúng", "Sai", "Sai", "Sai"],
+              "trapTag": "MAIN_IDEA"
+            }
+        """.trimIndent()
+        val resVact = PackValidator.parseAndValidate(validFullPackJson(extraQuestionJson = vactReadingNoPassage))
+        assertTrue(resVact.isFailure)
+        val vactMsg = resVact.exceptionOrNull()?.message.orEmpty()
+        assertTrue("Expected VACT_READING passageId error, got: $vactMsg", vactMsg.contains("VACT_READING") && vactMsg.contains("passageId"))
+
+        val thptReadingBlankPassage = """,
+            {
+              "id": "q_thpt_read_blank_p",
+              "type": "THPT_READING",
+              "phase": "THPTQG",
+              "passageId": "   ",
+              "prompt": "Which of the following is NOT mentioned?",
+              "options": ["A", "B", "C", "D"],
+              "correctIndex": 1,
+              "optionExplanations": ["Sai", "Đúng", "Sai", "Sai"],
+              "trapTag": "NOT_MENTIONED"
+            }
+        """.trimIndent()
+        val resThpt = PackValidator.parseAndValidate(validFullPackJson(extraQuestionJson = thptReadingBlankPassage))
+        assertTrue(resThpt.isFailure)
+        val thptMsg = resThpt.exceptionOrNull()?.message.orEmpty()
+        assertTrue("Expected THPT_READING passageId error, got: $thptMsg", thptMsg.contains("THPT_READING") && thptMsg.contains("passageId"))
+    }
+
+    @Test
+    fun vocabWordPosUniqueness_allowsHomographsAndRejectsDuplicatePair() {
+        val homograph = """,
+            {
+              "id": "v_02",
+              "word": "Measures",
+              "pos": "v",
+              "ipa": "/ˈmeʒ.əz/",
+              "meaningVi": "đo lường",
+              "theme": "Science & Research",
+              "cefrLevel": "B1",
+              "clozeSentence": "This sensor ____ air humidity continuously.",
+              "clozeAnswer": "measures"
+            }
+        """.trimIndent()
+        val okHomograph = PackValidator.parseAndValidate(validFullPackJson(extraVocabJson = homograph))
+        assertTrue("Expected homograph with different POS to pass, got: ${okHomograph.exceptionOrNull()?.message}", okHomograph.isSuccess)
+
+        val dupPair = """,
+            {
+              "id": "v_03",
+              "word": "MEASURES",
+              "pos": "N",
+              "ipa": "/ˈmeʒ.əz/",
+              "meaningVi": "giải pháp",
+              "theme": "Environment & Climate",
+              "cefrLevel": "B2",
+              "clozeSentence": "We need strict ____ today.",
+              "clozeAnswer": "measures"
+            }
+        """.trimIndent()
+        val resDup = PackValidator.parseAndValidate(validFullPackJson(extraVocabJson = dupPair))
+        assertTrue(resDup.isFailure)
+        assertTrue(resDup.exceptionOrNull()?.message.orEmpty().contains("trùng từ vựng"))
+    }
 }

@@ -392,6 +392,7 @@ object PackValidator {
         }
 
         val vocabIds = mutableSetOf<String>()
+        val vocabWordKeys = mutableSetOf<Pair<String, String>>()
         for (v in pack.vocab) {
             if (v.id.isBlank()) return "Có mục từ vựng bị trống id."
             if (!vocabIds.add(v.id)) return "Phát hiện trùng vocab.id: '${v.id}'."
@@ -399,6 +400,10 @@ object PackValidator {
                 v.meaningVi.isBlank() || v.theme.isBlank() || v.cefrLevel.isBlank()
             ) {
                 return "Từ vựng '${v.id}' thiếu trường bắt buộc (word, pos, ipa, meaningVi, theme hoặc cefrLevel)."
+            }
+            val wordKey = v.word.trim().lowercase() to v.pos.trim().lowercase()
+            if (!vocabWordKeys.add(wordKey)) {
+                return "Phát hiện trùng từ vựng '${v.word}' (${v.pos})."
             }
             if (!v.clozeSentence.contains(CLOZE_PLACEHOLDER)) {
                 return "Từ vựng '${v.id}' có clozeSentence thiếu chỗ trống '$CLOZE_PLACEHOLDER'."
@@ -481,6 +486,11 @@ object PackValidator {
             }
             if (q.type == QuestionType.VACT_ERROR_ID && q.segments.isNotEmpty() && q.segments.size != 4) {
                 return "Câu hỏi '${q.id}' dạng VACT_ERROR_ID nếu khai báo segments phải có đúng 4 cụm."
+            }
+
+            val requiresPassage = q.type == QuestionType.VACT_READING || q.type == QuestionType.THPT_READING
+            if (requiresPassage && (q.passageId == null || q.passageId.isBlank())) {
+                return "Câu hỏi '${q.id}' dạng ${q.type.name} bắt buộc phải có passageId hợp lệ."
             }
 
             if (q.passageId != null) {

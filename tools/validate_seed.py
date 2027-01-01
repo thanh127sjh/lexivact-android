@@ -146,8 +146,11 @@ def resolve_sentences(passage: dict[str, Any]) -> list[str]:
     explicit = passage.get("sentences")
     if isinstance(explicit, list) and explicit:
         return [s for s in explicit if isinstance(s, str)]
+    paragraphs = passage.get("paragraphs")
+    if not isinstance(paragraphs, list):
+        return []
     result: list[str] = []
-    for paragraph in passage.get("paragraphs", []):
+    for paragraph in paragraphs:
         if isinstance(paragraph, str):
             parts = [p.strip() for p in SENTENCE_SPLIT_RE.split(paragraph.strip()) if p.strip()]
             result.extend(parts)
@@ -369,7 +372,7 @@ def validate_seed_dir(
 
     seen_pack_ids: set[str] = set()
     vocab_ids: set[str] = set()
-    vocab_words: dict[str, str] = {}
+    vocab_words: dict[tuple[str, str], str] = {}
     grammar_module_ids: set[str] = set()
     passages_by_id: dict[str, dict[str, Any]] = {}
     questions_by_id: dict[str, dict[str, Any]] = {}
@@ -429,12 +432,15 @@ def validate_seed_dir(
                 if not _is_non_blank(v.get(req)):
                     errors.append(f"{vctx} ({vid}): thiếu {req}")
             word = v.get("word")
-            if _is_non_blank(word):
-                norm_word = word.strip().lower()
-                if norm_word in vocab_words:
-                    errors.append(f"{vctx} ({vid}): phát hiện trùng từ '{word}' với '{vocab_words[norm_word]}'")
+            pos = v.get("pos")
+            if _is_non_blank(word) and _is_non_blank(pos):
+                norm_key = (word.strip().lower(), pos.strip().lower())
+                if norm_key in vocab_words:
+                    errors.append(
+                        f"{vctx} ({vid}): phát hiện trùng từ vựng '{word}' ({pos}) với '{vocab_words[norm_key]}'"
+                    )
                 else:
-                    vocab_words[norm_word] = str(vid)
+                    vocab_words[norm_key] = str(vid)
             for list_field in ("wordFamily", "collocations", "synonyms", "antonyms"):
                 if list_field in v:
                     _check_str_list(v[list_field], f"{vctx}.{list_field}", errors, allow_empty=True)
@@ -612,11 +618,13 @@ def validate_seed_dir(
     # Cross-pack referential checks
     mock_question_ids: set[str] = set()
     for fname, mock in mocks_list:
-        for qid in mock.get("questionIds", []):
-            if isinstance(qid, str):
-                mock_question_ids.add(qid)
-                if qid not in questions_by_id:
-                    errors.append(f"{fname}: đề '{mock.get('id')}' tham chiếu questionId '{qid}' không tồn tại")
+        q_ids = mock.get("questionIds")
+        if isinstance(q_ids, list):
+            for qid in q_ids:
+                if isinstance(qid, str):
+                    mock_question_ids.add(qid)
+                    if qid not in questions_by_id:
+                        errors.append(f"{fname}: đề '{mock.get('id')}' tham chiếu questionId '{qid}' không tồn tại")
         validate_mock_blueprint(mock, questions_by_id, fname, errors)
 
     passage_questions: dict[str, list[dict[str, Any]]] = {paid: [] for paid in passages_by_id}
@@ -629,8 +637,11 @@ def validate_seed_dir(
             elif grammar_module_ids and mod_id not in grammar_module_ids:
                 errors.append(f"{fname}: câu hỏi '{qid}' tham chiếu moduleId '{mod_id}' không tồn tại")
 
+        qtype = q.get("type")
         paid = q.get("passageId")
         ev_idx = q.get("evidenceSentenceIdx")
+        if qtype in {"VACT_READING", "THPT_READING"} and not _is_non_blank(paid):
+            errors.append(f"{fname}: câu hỏi '{qid}' dạng {qtype} bắt buộc phải có passageId hợp lệ")
         if paid is not None:
             if not _is_non_blank(paid):
                 errors.append(f"{fname}: câu hỏi '{qid}' có passageId trống")
@@ -640,7 +651,12 @@ def validate_seed_dir(
                 passage_questions[paid].append(q)
                 if ev_idx is not None:
                     scount = len(resolve_sentences(passages_by_id[paid]))
-                    if not _is_int(ev_idx) or not (0 <= ev_idx < scount):
+                    if scount == 0:
+                        errors.append(
+                            f"{fname}: câu hỏi '{qid}' có evidenceSentenceIdx={ev_idx} "
+                            f"nhưng bài '{paid}' không có câu hợp lệ nào"
+                        )
+                    elif not _is_int(ev_idx) or not (0 <= ev_idx < scount):
                         errors.append(
                             f"{fname}: câu hỏi '{qid}' có evidenceSentenceIdx={ev_idx} "
                             f"nằm ngoài phạm vi 0..{scount - 1} của bài '{paid}'"
@@ -936,7 +952,7 @@ def run_self_test() -> int:
     expect_fail("bad_options_len", lambda r: mutate_json(r, "grammar_test.json", lambda d: d["questions"][0].__setitem__("options", ["A", "B"])), "4 phương án")
     expect_fail("bad_explanations_len", lambda r: mutate_json(r, "grammar_test.json", lambda d: d["questions"][0].__setitem__("optionExplanations", ["A"])), "4 giải thích")
     expect_fail("cross_pack_dup_question_id", lambda r: mutate_json(r, "mock_vact_test.json", lambda d: d["questions"].append(_make_sample_question("qd_1", "VACT_WORD_CHOICE", "VACT"))), "trùng question.id")
-    expect_fail("cross_pack_dup_vocab_word", lambda r: mutate_json(r, "grammar_test.json", lambda d: d["vocab"].append({**d["vocab"][0], "id": "v_2", "word": "MEASURES"})), "trùng từ")
+    expect_fail("cross_pack_dup_vocab_word", lambda r: mutate_json(r, "grammar_test.json", lambda d: d["vocab"].append({**d["vocab"][0], "id": "v_2", "word": "MEASURES", "pos": "N"})), "trùng từ vựng")
     expect_fail("missing_cloze_blank", lambda r: mutate_json(r, "grammar_test.json", lambda d: d["vocab"][0].__setitem__("clozeSentence", "No blank here.")), "____")
     expect_fail("evidence_oob", lambda r: mutate_json(r, "grammar_test.json", lambda d: d["questions"][1].__setitem__("evidenceSentenceIdx", 5)), "evidenceSentenceIdx")
     expect_fail("ordering_too_few_segments", lambda r: mutate_json(r, "mock_thpt_test.json", lambda d: d["questions"][12].__setitem__("segments", ["a.", "b."])), "THPT_ORDERING")
@@ -945,6 +961,19 @@ def run_self_test() -> int:
     expect_fail("glossary_dup_entry", lambda r: mutate_json(r, "offline_glossary_v1.json", lambda d: d["entries"].append({**d["entries"][0], "lemma": "MITIGATE"})), "trùng mục từ")
     expect_fail("unknown_json_key", lambda r: mutate_json(r, "grammar_test.json", lambda d: d["vocab"][0].__setitem__("bogusKey", 123)), "unknown keys")
     expect_fail("fenced_seed_file", lambda r: (r / "grammar_test.json").write_text("```json\n{}\n```", encoding="utf-8"), "markdown fence")
+    expect_fail("non_list_question_ids_no_crash", lambda r: mutate_json(r, "mock_vact_test.json", lambda d: d["mockExams"][0].__setitem__("questionIds", 123)), "questionIds: phải là danh sách")
+    expect_fail("non_list_paragraphs_no_crash", lambda r: mutate_json(r, "grammar_test.json", lambda d: d["passages"][0].__setitem__("paragraphs", None)), "paragraphs: phải là danh sách")
+    expect_fail("vact_reading_missing_passage", lambda r: mutate_json(r, "grammar_test.json", lambda d: d["questions"].append(_make_sample_question("qr_nopass", "VACT_READING", "VACT"))), "VACT_READING")
+    expect_fail("thpt_reading_missing_passage", lambda r: mutate_json(r, "mock_thpt_test.json", lambda d: d["questions"].append(_make_sample_question("tr_nopass", "THPT_READING", "THPTQG"))), "THPT_READING")
+
+    # Homograph (same word, different POS) must pass
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _build_valid_fixture(root)
+        mutate_json(root, "grammar_test.json", lambda d: d["vocab"].append({**d["vocab"][0], "id": "v_homograph", "word": "MEASURES", "pos": "v"}))
+        errs, _ = validate_seed_dir(root)
+        if errs:
+            failures.append(f"[FAIL] vocab_homograph_allowed: unexpected errors {errs}")
 
     # Threshold failure check
     with tempfile.TemporaryDirectory() as tmp:
@@ -959,7 +988,7 @@ def run_self_test() -> int:
             print(line, file=sys.stderr)
         return 1
 
-    print("SELF-TEST OK: 16/16 checks passed")
+    print("SELF-TEST OK: 21/21 checks passed")
     return 0
 
 
