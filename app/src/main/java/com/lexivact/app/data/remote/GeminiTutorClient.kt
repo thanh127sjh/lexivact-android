@@ -13,6 +13,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
@@ -108,6 +109,8 @@ class OkHttpGeminiHttpTransport(
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(45, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
+            .followRedirects(false)
+            .followSslRedirects(false)
             .build()
     }
 }
@@ -328,7 +331,13 @@ class GeminiTutorClient(
         ).getOrElse { return Result.failure(it) }
 
         val stripped = PackValidator.stripMarkdownFences(rawText)
-        return PackValidator.parseAndValidate(stripped)
+        val validated = PackValidator.parseAndValidate(stripped).getOrElse { return Result.failure(it) }
+        if (validated.questions.isEmpty()) {
+            return Result.failure(
+                IllegalArgumentException("Gemini không tạo được câu hỏi luyện tập nào (danh sách questions rỗng).")
+            )
+        }
+        return Result.success(validated)
     }
 
     internal fun buildEndpointUrl(): String = "$BASE_URL/$modelName:generateContent"
@@ -435,6 +444,8 @@ class GeminiTutorClient(
             val text = parts
                 .mapNotNull { part ->
                     val partObj = part as? JsonObject ?: return@mapNotNull null
+                    val isThought = (partObj["thought"] as? JsonPrimitive)?.booleanOrNull == true
+                    if (isThought) return@mapNotNull null
                     (partObj["text"] as? JsonPrimitive)
                         ?.takeIf { it.isString }
                         ?.contentOrNull

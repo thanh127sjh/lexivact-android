@@ -29,6 +29,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Backup
@@ -41,6 +43,8 @@ import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Replay
 import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
@@ -59,6 +63,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -104,6 +109,8 @@ import com.lexivact.app.BuildConfig
 import com.lexivact.app.data.local.ContentSources
 import com.lexivact.app.data.local.ErrorLogEntity
 import com.lexivact.app.data.local.FullBackupV1
+import com.lexivact.app.data.local.QuestionEntity
+import com.lexivact.app.data.local.ReadingPassageEntity
 import com.lexivact.app.data.local.UserProfileEntity
 import com.lexivact.app.data.local.VocabItemEntity
 import com.lexivact.app.data.remote.ExternalTextAnalysis
@@ -115,6 +122,7 @@ import com.lexivact.app.domain.model.PackValidator
 import com.lexivact.app.service.ReminderScheduler
 import com.lexivact.app.service.TtsStatus
 import com.lexivact.app.ui.errorlog.computeTopTrapTags
+import com.lexivact.app.ui.grammar.QuestionCardView
 import com.lexivact.app.ui.home.ExamDateEditorDialog
 import com.lexivact.app.ui.home.formatEpochDayShort
 import com.lexivact.app.ui.reading.READING_DEFAULT_FONT_SP
@@ -126,6 +134,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -248,9 +258,30 @@ private fun formatBackupTime(epochMs: Long): String {
         .format(BackupDateFormatter)
 }
 
+internal const val MAX_IMPORT_FILE_BYTES = 10 * 1024 * 1024
+
+internal fun readBoundedUtf8(
+    inputStream: InputStream,
+    maxBytes: Int = MAX_IMPORT_FILE_BYTES
+): String {
+    val buffer = ByteArray(8 * 1024)
+    val output = ByteArrayOutputStream()
+    var totalBytes = 0
+    while (true) {
+        val read = inputStream.read(buffer)
+        if (read == -1) break
+        totalBytes += read
+        if (totalBytes > maxBytes) {
+            throw IllegalArgumentException("File quá lớn (tối đa 10 MB).")
+        }
+        output.write(buffer, 0, read)
+    }
+    return output.toString(Charsets.UTF_8.name())
+}
+
 private suspend fun readTextFromUri(context: Context, uri: Uri): String = withContext(Dispatchers.IO) {
     context.contentResolver.openInputStream(uri)?.use { stream ->
-        stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        readBoundedUtf8(stream, MAX_IMPORT_FILE_BYTES)
     } ?: throw IllegalStateException("Không thể mở tệp đã chọn.")
 }
 
@@ -279,8 +310,11 @@ fun LibraryAndAiScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
-    val profile by container.studyRepository.observeProfile().collectAsState(initial = UserProfileEntity(id = 1))
-    val activeErrors by container.studyRepository.observeActiveErrors().collectAsState(initial = emptyList())
+    val repository = container.studyRepository
+    val profileFlow = remember(repository) { repository.observeProfile() }
+    val activeErrorsFlow = remember(repository) { repository.observeActiveErrors() }
+    val profile by profileFlow.collectAsState(initial = UserProfileEntity(id = 1))
+    val activeErrors by activeErrorsFlow.collectAsState(initial = emptyList())
     val ttsStatus by container.ttsManager.status.collectAsState()
 
     val showMessage: (String) -> Unit = { msg ->
@@ -853,9 +887,11 @@ private fun ImportBackupTabContent(
             lastErrorMessage = null
             try {
                 val raw = readTextFromUri(context, uri)
-                val parsed = CsvVocabParser.parse(raw)
+                val parsed = withContext(Dispatchers.Default) { CsvVocabParser.parse(raw) }
                 pendingCsvRaw = raw
                 pendingCsvResult = parsed
+            } catch (ce: CancellationException) {
+                throw ce
             } catch (e: Exception) {
                 lastErrorMessage = "Không thể đọc tệp CSV: ${e.message}"
             } finally {
@@ -894,7 +930,10 @@ private fun ImportBackupTabContent(
             lastErrorMessage = null
             try {
                 val raw = readTextFromUri(context, uri)
-                PackValidator.parseAndValidate(raw)
+                val validatedResult = withContext(Dispatchers.Default) {
+                    PackValidator.parseAndValidate(raw)
+                }
+                validatedResult
                     .onSuccess { validated ->
                         pendingPackRaw = raw
                         pendingPack = validated
@@ -902,6 +941,8 @@ private fun ImportBackupTabContent(
                     .onFailure { err ->
                         lastErrorMessage = err.message ?: "Gói JSON không hợp lệ."
                     }
+            } catch (ce: CancellationException) {
+                throw ce
             } catch (e: Exception) {
                 lastErrorMessage = "Không thể đọc gói JSON: ${e.message}"
             } finally {
@@ -960,7 +1001,10 @@ private fun ImportBackupTabContent(
             lastErrorMessage = null
             try {
                 val raw = readTextFromUri(context, uri)
-                container.backupManager.deserialize(raw)
+                val backupResult = withContext(Dispatchers.Default) {
+                    container.backupManager.deserialize(raw)
+                }
+                backupResult
                     .onSuccess { backup ->
                         pendingBackupRaw = raw
                         pendingBackup = backup
@@ -968,6 +1012,8 @@ private fun ImportBackupTabContent(
                     .onFailure { err ->
                         lastErrorMessage = err.message ?: "Bản sao lưu không hợp lệ."
                     }
+            } catch (ce: CancellationException) {
+                throw ce
             } catch (e: Exception) {
                 lastErrorMessage = "Không thể đọc tệp sao lưu: ${e.message}"
             } finally {
@@ -1035,10 +1081,14 @@ private fun ImportBackupTabContent(
                         scope.launch {
                             isBusy = true
                             try {
-                                val summary = container.studyRepository.importVocabCsv(csvRaw)
+                                val summary = withContext(Dispatchers.IO) {
+                                    container.studyRepository.importVocabCsv(csvRaw)
+                                }
                                 val msg = "CSV hoàn tất: thêm ${summary.importedCount}, cập nhật ${summary.updatedCount}, bỏ qua ${summary.skippedRows.size} dòng."
                                 lastStatusMessage = msg
                                 onShowMessage(msg)
+                            } catch (ce: CancellationException) {
+                                throw ce
                             } catch (e: Exception) {
                                 lastErrorMessage = "Lỗi lưu CSV: ${e.message}"
                             } finally {
@@ -1103,7 +1153,9 @@ private fun ImportBackupTabContent(
                         scope.launch {
                             isBusy = true
                             try {
-                                container.studyRepository.importPackJson(packRaw)
+                                withContext(Dispatchers.IO) {
+                                    container.studyRepository.importPackJson(packRaw)
+                                }
                                     .onSuccess { summary ->
                                         val msg = "Đã nhập '${summary.title}': ${summary.vocabImported} từ, " +
                                             "${summary.grammarImported} chuyên đề, ${summary.passagesImported} bài đọc, " +
@@ -1115,6 +1167,8 @@ private fun ImportBackupTabContent(
                                     .onFailure { err ->
                                         lastErrorMessage = err.message ?: "Không thể nhập gói JSON."
                                     }
+                            } catch (ce: CancellationException) {
+                                throw ce
                             } finally {
                                 isBusy = false
                             }
@@ -1175,7 +1229,9 @@ private fun ImportBackupTabContent(
                         scope.launch {
                             isBusy = true
                             try {
-                                container.studyRepository.restoreBackupJson(backupRaw)
+                                withContext(Dispatchers.IO) {
+                                    container.studyRepository.restoreBackupJson(backupRaw)
+                                }
                                     .onSuccess { summary ->
                                         if (summary.needsSeedResync) {
                                             withContext(Dispatchers.IO) {
@@ -1192,6 +1248,8 @@ private fun ImportBackupTabContent(
                                     .onFailure { err ->
                                         lastErrorMessage = err.message ?: "Khôi phục thất bại."
                                     }
+                            } catch (ce: CancellationException) {
+                                throw ce
                             } finally {
                                 isBusy = false
                             }
@@ -1437,6 +1495,14 @@ private fun GeminiTutorTabContent(
     var isGeneratingDrill by remember { mutableStateOf(false) }
     var drillError by remember { mutableStateOf<String?>(null) }
     var drillSummaryText by remember { mutableStateOf<String?>(null) }
+    var generatedQuestionIdsEncoded by rememberSaveable { mutableStateOf("") }
+    var generatedDrillTitle by rememberSaveable { mutableStateOf("") }
+    var isRunningInlineDrill by rememberSaveable { mutableStateOf(false) }
+
+    val generatedQuestionIds = remember(generatedQuestionIdsEncoded) {
+        if (generatedQuestionIdsEncoded.isBlank()) emptyList()
+        else generatedQuestionIdsEncoded.split("\u001F").filter { it.isNotBlank() }
+    }
 
     // Load encrypted key lazily off the main thread; zero network calls.
     LaunchedEffect(Unit) {
@@ -1455,6 +1521,17 @@ private fun GeminiTutorTabContent(
     val hasConfiguredKey = !savedApiKey.isNullOrBlank()
     val drillPhase = remember(drillPhaseName) {
         if (drillPhaseName == ExamPhase.THPTQG.name) ExamPhase.THPTQG else ExamPhase.VACT
+    }
+
+    if (isRunningInlineDrill && generatedQuestionIds.isNotEmpty()) {
+        InlineAiDrillRunner(
+            container = container,
+            drillTitle = generatedDrillTitle.ifBlank { "Bài luyện AI (${generatedQuestionIds.size} câu)" },
+            questionIds = generatedQuestionIds,
+            hasApiKey = hasConfiguredKey,
+            onExit = { isRunningInlineDrill = false }
+        )
+        return
     }
 
     Column(
@@ -1868,6 +1945,8 @@ private fun GeminiTutorTabContent(
                                 val summary = container.studyRepository.saveAiGeneratedPack(pack)
                                 val msg = "Đã tạo & lưu '${summary.title}' (${summary.questionsImported} câu hỏi AI)."
                                 drillSummaryText = msg
+                                generatedDrillTitle = summary.title
+                                generatedQuestionIdsEncoded = summary.savedQuestionIds.joinToString("\u001F")
                                 onShowMessage(msg)
                             } catch (ce: CancellationException) {
                                 throw ce
@@ -1917,6 +1996,329 @@ private fun GeminiTutorTabContent(
                     )
                 }
             }
+            if (generatedQuestionIds.isNotEmpty()) {
+                Button(
+                    onClick = { isRunningInlineDrill = true },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.PlayArrow,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Luyện ngay ${generatedQuestionIds.size} câu vừa sinh")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun InlineAiDrillRunner(
+    container: AppContainer,
+    drillTitle: String,
+    questionIds: List<String>,
+    hasApiKey: Boolean,
+    onExit: () -> Unit
+) {
+    val scope = rememberCoroutineScope()
+    val ext = MaterialTheme.extendedColors
+
+    var isLoading by remember(questionIds) { mutableStateOf(true) }
+    var questions by remember(questionIds) { mutableStateOf<List<QuestionEntity>>(emptyList()) }
+    var passagesById by remember(questionIds) { mutableStateOf<Map<String, ReadingPassageEntity>>(emptyMap()) }
+
+    var currentIndex by rememberSaveable(questionIds) { mutableIntStateOf(0) }
+    var selectedOption by rememberSaveable(questionIds) { mutableStateOf<Int?>(null) }
+    var isSubmitted by rememberSaveable(questionIds) { mutableStateOf(false) }
+    var savedToError by rememberSaveable(questionIds) { mutableStateOf(false) }
+    var correctCount by rememberSaveable(questionIds) { mutableIntStateOf(0) }
+    var wrongLoggedCount by rememberSaveable(questionIds) { mutableIntStateOf(0) }
+    var finished by rememberSaveable(questionIds) { mutableStateOf(false) }
+    var isSubmitting by remember { mutableStateOf(false) }
+
+    val aiExplanations = remember(questionIds) { mutableStateMapOf<String, String>() }
+    val aiErrors = remember(questionIds) { mutableStateMapOf<String, String>() }
+    var aiLoadingQuestionId by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(questionIds) {
+        isLoading = true
+        try {
+            val loadedMap = container.studyRepository.getQuestionsByIds(questionIds).associateBy { it.id }
+            val ordered = questionIds.mapNotNull { loadedMap[it] }
+            questions = ordered
+            val passageIds = ordered.mapNotNull { it.passageId }.distinct()
+            val pMap = mutableMapOf<String, ReadingPassageEntity>()
+            for (pid in passageIds) {
+                container.studyRepository.getReadingPassageDetail(pid)?.passage?.let { pMap[pid] = it }
+            }
+            passagesById = pMap
+        } finally {
+            isLoading = false
+        }
+    }
+
+    val currentQuestion = questions.getOrNull(currentIndex)
+
+    fun submitAnswer() {
+        val q = currentQuestion ?: return
+        val chosen = selectedOption ?: return
+        if (isSubmitted || isSubmitting) return
+        isSubmitting = true
+        scope.launch {
+            try {
+                val outcome = container.studyRepository.recordQuestionAnswer(
+                    question = q,
+                    selectedOptionIndex = chosen,
+                    markGrammarBlockDone = false
+                )
+                isSubmitted = true
+                if (outcome.isCorrect) {
+                    correctCount++
+                    savedToError = false
+                } else {
+                    savedToError = outcome.errorLogUpdated != null
+                    if (savedToError) wrongLoggedCount++
+                }
+            } finally {
+                isSubmitting = false
+            }
+        }
+    }
+
+    fun requestAiExplanation(q: QuestionEntity) {
+        val chosen = selectedOption ?: return
+        val options = try {
+            PackValidator.json.decodeFromString<List<String>>(q.optionsJson)
+        } catch (_: Exception) {
+            emptyList()
+        }
+        if (options.size != 4) return
+        aiLoadingQuestionId = q.id
+        aiErrors.remove(q.id)
+        scope.launch {
+            try {
+                val apiKey = try {
+                    withContext(Dispatchers.IO) {
+                        container.secureKeyStore.loadApiKey()?.takeIf { it.isNotBlank() }
+                    }
+                } catch (ce: CancellationException) {
+                    throw ce
+                } catch (_: Exception) {
+                    null
+                }
+                if (apiKey == null) {
+                    aiErrors[q.id] = "Chưa cấu hình Gemini API key trong tab Kho & AI."
+                    return@launch
+                }
+                container.geminiTutorClient.explainMistake(
+                    apiKey = apiKey,
+                    questionPrompt = q.prompt,
+                    options = options,
+                    correctIndex = q.correctIndex,
+                    chosenIndex = chosen,
+                    trapTag = q.trapTag
+                ).onSuccess { text ->
+                    aiExplanations[q.id] = text
+                }.onFailure { err ->
+                    aiErrors[q.id] = err.message ?: "Không thể lấy giải thích từ Gia sư AI."
+                }
+            } catch (ce: CancellationException) {
+                throw ce
+            } finally {
+                aiLoadingQuestionId = null
+            }
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            OutlinedButton(onClick = onExit) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                    contentDescription = "Quay lại",
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Quay lại")
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = drillTitle,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (questions.isNotEmpty() && !finished) {
+                    Text(
+                        text = "Câu ${currentIndex + 1}/${questions.size} • Đúng $correctCount",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+
+        if (questions.isNotEmpty() && !finished) {
+            LinearProgressIndicator(
+                progress = { ((currentIndex + 1).toFloat() / questions.size.toFloat()).coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.surfaceVariant
+            )
+        }
+
+        when {
+            isLoading -> {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 32.dp),
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+
+            questions.isEmpty() -> {
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Không tìm thấy câu hỏi AI đã lưu.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(16.dp)
+                    )
+                }
+            }
+
+            finished -> {
+                val pct = if (questions.isEmpty()) 0 else ((correctCount * 100f) / questions.size).roundToInt()
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = "Hoàn thành bài luyện AI!",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = ext.correct
+                        )
+                        Text(
+                            text = "Kết quả: $correctCount/${questions.size} câu đúng ($pct%).",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        if (wrongLoggedCount > 0) {
+                            Text(
+                                text = "Đã lưu $wrongLoggedCount câu sai vào Sổ lỗi 1–3–7 để ôn lại.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = ext.warning
+                            )
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            OutlinedButton(
+                                onClick = {
+                                    currentIndex = 0
+                                    selectedOption = null
+                                    isSubmitted = false
+                                    savedToError = false
+                                    correctCount = 0
+                                    wrongLoggedCount = 0
+                                    finished = false
+                                },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(Icons.Outlined.Replay, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text("Luyện lại")
+                            }
+                            Button(
+                                onClick = onExit,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text("Xong")
+                            }
+                        }
+                    }
+                }
+            }
+
+            currentQuestion != null -> {
+                QuestionCardView(
+                    question = currentQuestion,
+                    selectedIndex = selectedOption,
+                    isSubmitted = isSubmitted,
+                    onSelectOption = { idx ->
+                        if (!isSubmitted) selectedOption = idx
+                    },
+                    linkedPassage = currentQuestion.passageId?.let { passagesById[it] },
+                    questionNumber = currentIndex + 1,
+                    totalQuestions = questions.size,
+                    showExplanations = isSubmitted,
+                    showSavedToErrorBadge = isSubmitted && savedToError,
+                    showAiTutorButton = isSubmitted && hasApiKey,
+                    aiTutorLoading = aiLoadingQuestionId == currentQuestion.id,
+                    aiTutorExplanation = aiExplanations[currentQuestion.id],
+                    aiTutorError = aiErrors[currentQuestion.id],
+                    onRequestAiExplanation = { requestAiExplanation(currentQuestion) }
+                )
+
+                if (!isSubmitted) {
+                    Button(
+                        onClick = { submitAnswer() },
+                        enabled = selectedOption != null && !isSubmitting,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Kiểm tra đáp án")
+                    }
+                } else {
+                    val isLast = currentIndex >= questions.lastIndex
+                    Button(
+                        onClick = {
+                            if (isLast) {
+                                finished = true
+                            } else {
+                                currentIndex++
+                                selectedOption = null
+                                isSubmitted = false
+                                savedToError = false
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(if (isLast) "Xem tổng kết" else "Câu tiếp theo")
+                        if (!isLast) {
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -1935,8 +2337,11 @@ private fun VocabBrowserTabContent(
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var sourceFilter by rememberSaveable { mutableStateOf("ALL") }
 
-    val rawResults by container.studyRepository.searchVocab(searchQuery.trim())
-        .collectAsState(initial = emptyList())
+    val trimmedQuery = searchQuery.trim()
+    val searchFlow = remember(container.studyRepository, trimmedQuery) {
+        container.studyRepository.searchVocab(trimmedQuery)
+    }
+    val rawResults by searchFlow.collectAsState(initial = emptyList())
     val filtered = remember(rawResults, sourceFilter) {
         if (sourceFilter == "ALL") rawResults
         else rawResults.filter { it.source == sourceFilter }

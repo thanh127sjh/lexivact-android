@@ -20,6 +20,7 @@ import androidx.work.WorkerParameters
 import com.lexivact.app.MainActivity
 import com.lexivact.app.R
 import com.lexivact.app.data.local.LexiVactDatabase
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -138,11 +139,15 @@ class DailyReminderWorker(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        val db = LexiVactDatabase.create(applicationContext)
+        var db: LexiVactDatabase? = null
         val profile = try {
+            db = LexiVactDatabase.create(applicationContext)
             db.userProfileDao().getProfile()
+        } catch (ce: CancellationException) {
+            db?.close()
+            throw ce
         } catch (_: Exception) {
-            db.close()
+            db?.close()
             return Result.retry()
         }
 
@@ -156,6 +161,10 @@ class DailyReminderWorker(
             val vocabCount = db.vocabSrsDao().countDueCards(todayEpochDay)
             val errorCount = db.errorLogDao().countDueErrors(todayEpochDay)
             vocabCount to errorCount
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (_: Exception) {
+            0 to 0
         } finally {
             db.close()
         }
@@ -225,7 +234,7 @@ class DailyReminderWorker(
             applicationContext,
             ReminderScheduler.NOTIFICATION_CHANNEL_ID
         )
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_lexivact)
             .setContentTitle("LexiVACT — Đến giờ ôn tập")
             .setContentText(message)
             .setStyle(NotificationCompat.BigTextStyle().bigText(message))
@@ -253,8 +262,9 @@ class BootReminderReceiver : BroadcastReceiver() {
         val appContext = context.applicationContext
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
-            val db = LexiVactDatabase.create(appContext)
+            var db: LexiVactDatabase? = null
             try {
+                db = LexiVactDatabase.create(appContext)
                 val profile = db.userProfileDao().getProfile()
                 if (profile?.reminderEnabled == true) {
                     ReminderScheduler.scheduleDaily(
@@ -263,8 +273,12 @@ class BootReminderReceiver : BroadcastReceiver() {
                         minute = profile.reminderMinute
                     )
                 }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Exception) {
+                // Avoid boot-time crash if storage or Room is temporarily unavailable.
             } finally {
-                db.close()
+                db?.close()
                 pendingResult.finish()
             }
         }

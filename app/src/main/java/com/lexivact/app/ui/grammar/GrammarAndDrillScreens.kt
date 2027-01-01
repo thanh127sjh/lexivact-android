@@ -103,7 +103,10 @@ import com.lexivact.app.domain.model.PackValidator
 import com.lexivact.app.domain.model.QuestionType
 import com.lexivact.app.domain.model.TrapRowDto
 import com.lexivact.app.ui.theme.extendedColors
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 private val OptionLetters = listOf("A", "B", "C", "D")
@@ -141,6 +144,12 @@ private val ThptDrillCards = listOf(
         title = "Chèn mệnh đề / câu",
         description = "Hoàn thiện liên kết đại từ, mệnh đề quan hệ và mạch ý trong đoạn văn.",
         quotaLabel = "5 câu / đề chuẩn"
+    ),
+    ThptDrillMeta(
+        type = QuestionType.THPT_READING,
+        title = "Đọc hiểu 10 câu (Pha 2)",
+        description = "Luyện bài đọc học thuật 10 câu chuẩn đề THPTQG 2027 với tra từ chạm và bằng chứng câu.",
+        quotaLabel = "10 câu / đề chuẩn"
     )
 )
 
@@ -154,10 +163,14 @@ fun GrammarRoadmapScreen(
     container: AppContainer,
     onOpenGrammarLesson: (moduleId: String) -> Unit,
     onOpenThptDrill: (questionType: String) -> Unit,
+    onOpenReadingStudio: (passageId: String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val profile by container.studyRepository.observeProfile().collectAsState(initial = null)
-    val modules by container.studyRepository.observeGrammarModules().collectAsState(initial = emptyList())
+    val repository = container.studyRepository
+    val profileFlow = remember(repository) { repository.observeProfile() }
+    val modulesFlow = remember(repository) { repository.observeGrammarModules() }
+    val profile by profileFlow.collectAsState(initial = null)
+    val modules by modulesFlow.collectAsState(initial = emptyList())
 
     var selectedViewPhaseName by rememberSaveable { mutableStateOf<String?>(null) }
     val selectedViewPhase = selectedViewPhaseName?.let { name ->
@@ -170,10 +183,12 @@ fun GrammarRoadmapScreen(
     }
 
     var thptCounts by remember { mutableStateOf<Map<QuestionType, Int>>(emptyMap()) }
-    LaunchedEffect(Unit) {
-        val allQuestions = container.database.questionDao().getAll()
-        thptCounts = ThptDrillCards.associate { meta ->
-            meta.type to allQuestions.count { it.type == meta.type.name }
+    var thptReadingPassageId by remember { mutableStateOf("thpt_drill_read_01") }
+    LaunchedEffect(repository) {
+        thptCounts = repository.getStandaloneQuestionCountsByType()
+        val standaloneThptPassage = repository.getStandaloneReadingPassages(ExamPhase.THPTQG).firstOrNull()
+        if (standaloneThptPassage != null) {
+            thptReadingPassageId = standaloneThptPassage.id
         }
     }
 
@@ -313,7 +328,13 @@ fun GrammarRoadmapScreen(
                     ThptDrillLauncherCard(
                         meta = meta,
                         availableCount = count,
-                        onStart = { onOpenThptDrill(meta.type.name) }
+                        onStart = {
+                            if (meta.type == QuestionType.THPT_READING) {
+                                onOpenReadingStudio(thptReadingPassageId)
+                            } else {
+                                onOpenThptDrill(meta.type.name)
+                            }
+                        }
                     )
                 }
 
@@ -559,7 +580,7 @@ private fun ThptPhaseBannerCard() {
                 color = MaterialTheme.colorScheme.onPrimaryContainer
             )
             Text(
-                text = "Luyện riêng 4 dạng đề mới hoàn toàn trắc nghiệm A/B/C/D, không chứa câu hỏi phát âm hay trọng âm cô lập.",
+                text = "Luyện riêng 5 dạng đề mới hoàn toàn trắc nghiệm A/B/C/D, không chứa câu hỏi phát âm hay trọng âm cô lập.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer
             )
@@ -1083,9 +1104,21 @@ fun QuestionDrillScreen(
     modifier: Modifier = Modifier
 ) {
     val scope = rememberCoroutineScope()
-    val hasApiKey = remember { !container.secureKeyStore.loadApiKey().isNullOrBlank() }
+    var hasApiKey by remember { mutableStateOf(false) }
     val matchedTypeDrill = remember(moduleId) {
         QuestionType.entries.firstOrNull { it.name == moduleId }
+    }
+
+    LaunchedEffect(Unit) {
+        hasApiKey = try {
+            withContext(Dispatchers.IO) {
+                !container.secureKeyStore.loadApiKey().isNullOrBlank()
+            }
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (_: Exception) {
+            false
+        }
     }
 
     var isLoading by remember(moduleId, difficulty) { mutableStateOf(true) }
@@ -1114,7 +1147,7 @@ fun QuestionDrillScreen(
             val loadedQuestions = if (matchedTypeDrill != null) {
                 screenTitle = ThptDrillCards.firstOrNull { it.type == matchedTypeDrill }?.title
                     ?: matchedTypeDrill.name
-                container.database.questionDao().getAll().filter { it.type == matchedTypeDrill.name }
+                container.studyRepository.getStandaloneQuestionsByType(matchedTypeDrill)
             } else {
                 val mod = container.database.grammarModuleDao().getById(moduleId)
                 screenTitle = mod?.title ?: "Luyện tập ngữ pháp"
@@ -1190,15 +1223,25 @@ fun QuestionDrillScreen(
 
     fun requestAiExplanation(question: QuestionEntity) {
         val chosen = selectedOption ?: return
-        val apiKey = container.secureKeyStore.loadApiKey()?.takeIf { it.isNotBlank() } ?: run {
-            aiErrors[question.id] = "Chưa cấu hình Gemini API key trong tab Kho & AI."
-            return
-        }
         val options = decodeStringList(question.optionsJson)
         aiLoadingQuestionId = question.id
         aiErrors.remove(question.id)
         scope.launch {
             try {
+                val apiKey = try {
+                    withContext(Dispatchers.IO) {
+                        container.secureKeyStore.loadApiKey()?.takeIf { it.isNotBlank() }
+                    }
+                } catch (ce: CancellationException) {
+                    throw ce
+                } catch (_: Exception) {
+                    null
+                }
+                if (apiKey == null) {
+                    hasApiKey = false
+                    aiErrors[question.id] = "Chưa cấu hình Gemini API key trong tab Kho & AI."
+                    return@launch
+                }
                 val result = container.geminiTutorClient.explainMistake(
                     apiKey = apiKey,
                     questionPrompt = question.prompt,
@@ -1212,6 +1255,8 @@ fun QuestionDrillScreen(
                 }.onFailure { err ->
                     aiErrors[question.id] = err.message ?: "Không thể lấy giải thích từ Gia sư AI."
                 }
+            } catch (ce: CancellationException) {
+                throw ce
             } finally {
                 aiLoadingQuestionId = null
             }

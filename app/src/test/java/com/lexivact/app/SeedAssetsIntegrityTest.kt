@@ -1,5 +1,6 @@
 package com.lexivact.app
 
+import com.lexivact.app.data.local.BackupManager
 import com.lexivact.app.data.local.DailyStudyLogEntity
 import com.lexivact.app.data.local.ErrorLogEntity
 import com.lexivact.app.data.local.GrammarModuleEntity
@@ -13,8 +14,15 @@ import com.lexivact.app.data.local.SeedPersistencePort
 import com.lexivact.app.data.local.UserProfileEntity
 import com.lexivact.app.data.local.VocabItemEntity
 import com.lexivact.app.data.local.VocabSrsStateEntity
+import com.lexivact.app.data.repository.StudyPersistencePort
+import com.lexivact.app.data.repository.StudyRepository
+import com.lexivact.app.domain.model.ExamPhase
 import com.lexivact.app.domain.model.PackValidator
+import com.lexivact.app.domain.model.QuestionType
 import com.lexivact.app.domain.model.SeedManifestDto
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -163,7 +171,81 @@ class SeedAssetsIntegrityTest {
         assertEquals(1, store.transactionCount)
     }
 
-    private class InMemorySeedPersistencePort : SeedPersistencePort {
+    @Test
+    fun realSeedAssets_haveZeroOverlapBetweenMockDiagnosticAndStandaloneDrills() = runTest {
+        val seedDir = resolveSeedDir()
+        val (manifestJson, _) = readManifest(seedDir)
+        val store = InMemorySeedPersistencePort()
+        val loader = SeedLoader(store)
+
+        loader.syncIfNeeded(manifestJson) { fileName ->
+            File(seedDir, fileName).readText(Charsets.UTF_8)
+        }
+
+        val repo = StudyRepository(store, BackupManager())
+        val mockQuestionIds = repo.extractMockQuestionIds(store.mockExams.values.toList())
+        val diagnosticQuestionIds = store.questions.values
+            .filter { it.difficulty.equals("DIAGNOSTIC", ignoreCase = true) }
+            .mapTo(HashSet()) { it.id }
+        val excludedPassageIds = store.questions.values
+            .filter { it.id in mockQuestionIds || it.id in diagnosticQuestionIds }
+            .mapNotNullTo(HashSet()) { it.passageId }
+
+        // 1. Standalone reading passages: exact 30 V-ACT + 1 THPTQG (thpt_drill_read_01), 0 mock/diagnostic overlap
+        val standaloneVact = repo.getStandaloneReadingPassages(ExamPhase.VACT)
+        val standaloneThpt = repo.getStandaloneReadingPassages(ExamPhase.THPTQG)
+        assertEquals(30, standaloneVact.size)
+        assertEquals(listOf("thpt_drill_read_01"), standaloneThpt.map { it.id })
+        val allStandaloneIds = (standaloneVact + standaloneThpt).mapTo(HashSet()) { it.id }
+        assertTrue(
+            "Standalone reading passages must not overlap mock/diagnostic passages",
+            allStandaloneIds.intersect(excludedPassageIds).isEmpty()
+        )
+
+        // 2. Phase 2 THPTQG starter drills: exact 6/6/5/5/10 = 32 items, 0 mock/diagnostic leaks
+        val typeCounts = repo.getStandaloneQuestionCountsByType()
+        assertEquals(6, typeCounts[QuestionType.THPT_AD_CLOZE])
+        assertEquals(6, typeCounts[QuestionType.THPT_LEAFLET_CLOZE])
+        assertEquals(5, typeCounts[QuestionType.THPT_ORDERING])
+        assertEquals(5, typeCounts[QuestionType.THPT_CLAUSE_INSERT])
+        assertEquals(10, typeCounts[QuestionType.THPT_READING])
+
+        val thptDrillTypes = listOf(
+            QuestionType.THPT_AD_CLOZE,
+            QuestionType.THPT_LEAFLET_CLOZE,
+            QuestionType.THPT_ORDERING,
+            QuestionType.THPT_CLAUSE_INSERT,
+            QuestionType.THPT_READING
+        )
+        for (qType in thptDrillTypes) {
+            val drills = repo.getStandaloneQuestionsByType(qType)
+            assertTrue(
+                "Phase 2 drill $qType leaked mock/diagnostic questions",
+                drills.none { it.id in mockQuestionIds || it.id in diagnosticQuestionIds || it.difficulty == "MOCK" }
+            )
+        }
+
+        // 3. Grammar modules: getQuestionsForModule(id, null) returns 20 practice questions (12 STARTER + 8 ADVANCED), 0 leaks
+        for (module in store.grammarModules.values) {
+            val practice = repo.getQuestionsForModule(module.id, null)
+            assertEquals("Expected 20 practice questions for ${module.id}", 20, practice.size)
+            assertTrue(
+                "Module ${module.id} leaked mock/diagnostic questions",
+                practice.none { it.id in mockQuestionIds || it.id in diagnosticQuestionIds || it.difficulty == "MOCK" }
+            )
+        }
+
+        // 4. Synthetic Mini-Mock: 15 unique standalone questions, 0 mock/diagnostic leaks, rotates by day
+        val miniDay1 = repo.buildSyntheticMiniMock(count = 15, todayEpochDay = 20_000L)
+        val miniDay2 = repo.buildSyntheticMiniMock(count = 15, todayEpochDay = 20_001L)
+        assertEquals(15, miniDay1.questionIds.size)
+        assertEquals(15, miniDay1.questionIds.toSet().size)
+        assertTrue(miniDay1.questionIds.none { it in mockQuestionIds || it in diagnosticQuestionIds })
+        assertTrue(miniDay1.questionIds.none { store.questions[it]?.difficulty in setOf("MOCK", "DIAGNOSTIC") })
+        assertFalse("Consecutive days must serve rotated Mini-Mock sets", miniDay1.questionIds == miniDay2.questionIds)
+    }
+
+    private class InMemorySeedPersistencePort : SeedPersistencePort, StudyPersistencePort {
         var userProfile: UserProfileEntity? = null
         val vocabItems = linkedMapOf<String, VocabItemEntity>()
         val srsStates = linkedMapOf<String, VocabSrsStateEntity>()
@@ -246,6 +328,98 @@ class SeedAssetsIntegrityTest {
                 glossaryAttribution = glossaryAttribution,
                 updatedAtEpochMs = updatedAtEpochMs
             )
+        }
+
+        // ---- StudyPersistencePort implementation for real-asset repository verification ----
+
+        override fun observeProfile(): Flow<UserProfileEntity?> = MutableStateFlow(userProfile)
+        override suspend fun getProfile(): UserProfileEntity? = userProfile
+        override suspend fun upsertProfile(profile: UserProfileEntity) { userProfile = profile }
+
+        override fun observeVocab(): Flow<List<VocabItemEntity>> = MutableStateFlow(vocabItems.values.toList())
+        override fun searchVocab(query: String): Flow<List<VocabItemEntity>> =
+            observeVocab().map { list -> list.filter { it.word.contains(query, ignoreCase = true) } }
+        override suspend fun getAllVocab(): List<VocabItemEntity> = vocabItems.values.toList()
+        override suspend fun getVocabByIds(ids: List<String>): List<VocabItemEntity> = ids.mapNotNull { vocabItems[it] }
+
+        override fun observeSrsStates(): Flow<List<VocabSrsStateEntity>> = MutableStateFlow(srsStates.values.toList())
+        override suspend fun getAllSrsStates(): List<VocabSrsStateEntity> = srsStates.values.toList()
+        override suspend fun getDueSrsCards(todayEpochDay: Long): List<VocabSrsStateEntity> =
+            srsStates.values.filter { it.dueEpochDay <= todayEpochDay }
+        override suspend fun getSrsByVocabId(vocabId: String): VocabSrsStateEntity? = srsStates[vocabId]
+        override suspend fun upsertSrsStates(states: List<VocabSrsStateEntity>) {
+            states.forEach { srsStates[it.vocabId] = it }
+        }
+
+        override suspend fun lookupGlossaryByCandidates(candidates: List<String>): List<OfflineGlossaryEntity> =
+            glossary.values.filter { it.lemma in candidates }
+
+        override fun observeGrammarModules(): Flow<List<GrammarModuleEntity>> =
+            MutableStateFlow(grammarModules.values.sortedBy { it.orderIndex })
+        override suspend fun getAllGrammarModules(): List<GrammarModuleEntity> =
+            grammarModules.values.sortedBy { it.orderIndex }
+        override suspend fun getGrammarModuleById(id: String): GrammarModuleEntity? = grammarModules[id]
+        override suspend fun updateGrammarProgress(
+            id: String,
+            masteryTier: String,
+            practiceCorrect: Int,
+            practiceTotal: Int,
+            mastered: Boolean
+        ) {
+            grammarModules[id] = grammarModules[id]?.copy(
+                masteryTier = masteryTier,
+                practiceCorrect = practiceCorrect,
+                practiceTotal = practiceTotal,
+                mastered = mastered
+            ) ?: return
+        }
+
+        override fun observeReadingPassages(): Flow<List<ReadingPassageEntity>> =
+            MutableStateFlow(passages.values.toList())
+        override suspend fun getAllReadingPassages(): List<ReadingPassageEntity> = passages.values.toList()
+        override suspend fun getReadingPassageById(id: String): ReadingPassageEntity? = passages[id]
+        override suspend fun updateReadingState(id: String, completed: Boolean, lastReadEpochDay: Long?) {
+            passages[id] = passages[id]?.copy(completed = completed, lastReadEpochDay = lastReadEpochDay) ?: return
+        }
+
+        override fun observeQuestions(): Flow<List<QuestionEntity>> = MutableStateFlow(questions.values.toList())
+        override suspend fun getAllQuestions(): List<QuestionEntity> = questions.values.toList()
+        override suspend fun getQuestionsByIds(ids: List<String>): List<QuestionEntity> = ids.mapNotNull { questions[it] }
+        override suspend fun getQuestionsByModule(moduleId: String, difficulty: String?): List<QuestionEntity> =
+            questions.values.filter { it.moduleId == moduleId && (difficulty == null || it.difficulty == difficulty) }
+        override suspend fun getQuestionsByPassage(passageId: String): List<QuestionEntity> =
+            questions.values.filter { it.passageId == passageId }
+
+        override fun observeActiveErrors(): Flow<List<ErrorLogEntity>> =
+            MutableStateFlow(errorLogs.values.filter { !it.resolved })
+        override fun observeAllErrors(): Flow<List<ErrorLogEntity>> = MutableStateFlow(errorLogs.values.toList())
+        override suspend fun getAllErrors(): List<ErrorLogEntity> = errorLogs.values.toList()
+        override suspend fun getDueErrors(todayEpochDay: Long): List<ErrorLogEntity> =
+            errorLogs.values.filter { !it.resolved && it.nextReviewEpochDay <= todayEpochDay }
+        override suspend fun getErrorByQuestionId(questionId: String): ErrorLogEntity? = errorLogs[questionId]
+        override suspend fun upsertErrors(errors: List<ErrorLogEntity>) {
+            errors.forEach { errorLogs[it.questionId] = it }
+        }
+
+        override fun observeMockExams(): Flow<List<MockExamEntity>> = MutableStateFlow(mockExams.values.toList())
+        override suspend fun getAllMockExams(): List<MockExamEntity> = mockExams.values.toList()
+        override suspend fun getMockExamById(id: String): MockExamEntity? = mockExams[id]
+
+        override fun observeMockAttempts(): Flow<List<MockAttemptEntity>> =
+            MutableStateFlow(mockAttempts.values.sortedByDescending { it.completedAtEpochMs })
+        override suspend fun getAllMockAttempts(): List<MockAttemptEntity> =
+            mockAttempts.values.sortedByDescending { it.completedAtEpochMs }
+        override suspend fun upsertMockAttempts(attempts: List<MockAttemptEntity>) {
+            attempts.forEach { mockAttempts[it.id] = it }
+        }
+
+        override fun observeDailyLogs(): Flow<List<DailyStudyLogEntity>> =
+            MutableStateFlow(dailyStudyLogs.values.sortedByDescending { it.epochDay })
+        override suspend fun getAllDailyLogs(): List<DailyStudyLogEntity> =
+            dailyStudyLogs.values.sortedByDescending { it.epochDay }
+        override suspend fun getDailyLog(epochDay: Long): DailyStudyLogEntity? = dailyStudyLogs[epochDay]
+        override suspend fun upsertDailyLogs(logs: List<DailyStudyLogEntity>) {
+            logs.forEach { dailyStudyLogs[it.epochDay] = it }
         }
     }
 }

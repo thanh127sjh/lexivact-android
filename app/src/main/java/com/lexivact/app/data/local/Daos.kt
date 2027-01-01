@@ -100,8 +100,9 @@ interface VocabDao {
             WHEN 'B1' THEN 1
             WHEN 'B1+' THEN 2
             WHEN 'B2' THEN 3
-            WHEN 'C1' THEN 4
-            ELSE 5
+            WHEN 'B2+' THEN 4
+            WHEN 'C1' THEN 5
+            ELSE 6
         END, v.id ASC
         """
     )
@@ -262,6 +263,9 @@ interface ReadingPassageDao {
 
 @Dao
 interface QuestionDao {
+    @Query("SELECT * FROM questions")
+    fun observeAll(): Flow<List<QuestionEntity>>
+
     @Query("SELECT * FROM questions")
     suspend fun getAll(): List<QuestionEntity>
 

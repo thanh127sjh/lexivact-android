@@ -14,6 +14,10 @@ import com.lexivact.app.data.local.ReadingPassageEntity
 import com.lexivact.app.data.local.UserProfileEntity
 import com.lexivact.app.data.local.VocabItemEntity
 import com.lexivact.app.data.local.VocabSrsStateEntity
+import com.lexivact.app.domain.diagnostic.CefrStartBand
+import com.lexivact.app.domain.diagnostic.Confidence
+import com.lexivact.app.domain.diagnostic.DiagnosticAnswer
+import com.lexivact.app.domain.diagnostic.DiagnosticSection
 import com.lexivact.app.domain.diagnostic.MasteryTier
 import com.lexivact.app.domain.model.ExamPhase
 import com.lexivact.app.domain.model.GrammarModuleSeedDto
@@ -26,6 +30,7 @@ import com.lexivact.app.domain.model.TrapRowDto
 import com.lexivact.app.domain.model.VocabSeedDto
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -41,6 +46,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
     val srsFlow = MutableStateFlow<List<VocabSrsStateEntity>>(emptyList())
     val grammarFlow = MutableStateFlow<List<GrammarModuleEntity>>(emptyList())
     val passagesFlow = MutableStateFlow<List<ReadingPassageEntity>>(emptyList())
+    val questionsFlow = MutableStateFlow<List<QuestionEntity>>(emptyList())
     val errorsFlow = MutableStateFlow<List<ErrorLogEntity>>(emptyList())
     val mockExamsFlow = MutableStateFlow<List<MockExamEntity>>(emptyList())
     val mockAttemptsFlow = MutableStateFlow<List<MockAttemptEntity>>(emptyList())
@@ -63,6 +69,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
         srsFlow.value = srs.values.toList()
         grammarFlow.value = grammar.values.sortedBy { it.orderIndex }
         passagesFlow.value = passages.values.toList()
+        questionsFlow.value = questions.values.toList()
         errorsFlow.value = errors.values.toList()
         mockExamsFlow.value = mockExams.values.toList()
         mockAttemptsFlow.value = mockAttempts.values.sortedByDescending { it.completedAtEpochMs }
@@ -178,6 +185,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
         passagesFlow.value = passages.values.toList()
     }
 
+    override fun observeQuestions(): Flow<List<QuestionEntity>> = questionsFlow
     override suspend fun getAllQuestions(): List<QuestionEntity> = questions.values.toList()
     override suspend fun getQuestionsByIds(ids: List<String>): List<QuestionEntity> =
         ids.mapNotNull { questions[it] }
@@ -187,6 +195,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
         questions.values.filter { it.passageId == passageId }
     override suspend fun upsertQuestions(questions: List<QuestionEntity>) {
         questions.forEach { this.questions[it.id] = it }
+        questionsFlow.value = this.questions.values.toList()
     }
 
     override fun observeActiveErrors(): Flow<List<ErrorLogEntity>> =
@@ -700,5 +709,318 @@ class StudyRepositoryTest {
         }
         assertEquals(4, allMockQIds.toSet().size)
         assertTrue(allMockQIds.all { it in store.questions.keys })
+
+        // savedQuestionIds exposed directly on PackImportSummary for instant AI drill launching
+        assertEquals(2, sum1.savedQuestionIds.size)
+        assertEquals(2, sum2.savedQuestionIds.size)
+        assertTrue(sum1.savedQuestionIds.all { it in store.questions.keys })
+        assertTrue(sum2.savedQuestionIds.all { it in store.questions.keys })
+        assertTrue(sum1.savedQuestionIds.intersect(sum2.savedQuestionIds.toSet()).isEmpty())
+    }
+
+    @Test
+    fun observeStandaloneReadingPassages_excludesMockDiagnosticAndClozePassages() = runTest {
+        val store = InMemoryStudyStore()
+        store.passages["p_vact_ok"] = ReadingPassageEntity(
+            id = "p_vact_ok", title = "VACT Standalone", phase = ExamPhase.VACT.name, cefrLevel = "B2", textType = "ARTICLE"
+        )
+        store.passages["p_thpt_ok"] = ReadingPassageEntity(
+            id = "p_thpt_ok", title = "THPT Standalone", phase = ExamPhase.THPTQG.name, cefrLevel = "B2", textType = "ARTICLE"
+        )
+        store.passages["p_mock"] = ReadingPassageEntity(
+            id = "p_mock", title = "Mock Passage", phase = ExamPhase.VACT.name, cefrLevel = "B2", textType = "ARTICLE"
+        )
+        store.passages["p_diag"] = ReadingPassageEntity(
+            id = "p_diag", title = "Diagnostic Passage", phase = ExamPhase.VACT.name, cefrLevel = "B2", textType = "ARTICLE"
+        )
+        store.passages["p_ad_cloze"] = ReadingPassageEntity(
+            id = "p_ad_cloze", title = "Ad Cloze", phase = ExamPhase.THPTQG.name, cefrLevel = "B1+", textType = "AD"
+        )
+        store.passages["p_empty_reading"] = ReadingPassageEntity(
+            id = "p_empty_reading", title = "Imported Reading Only", phase = ExamPhase.VACT.name, cefrLevel = "C1", textType = "ESSAY"
+        )
+        store.passages["p_empty_leaflet"] = ReadingPassageEntity(
+            id = "p_empty_leaflet", title = "Empty Leaflet", phase = ExamPhase.THPTQG.name, cefrLevel = "B1+", textType = "LEAFLET"
+        )
+
+        store.questions["q_vact_r"] = makeQuestion("q_vact_r", QuestionType.VACT_READING, ExamPhase.VACT)
+            .copy(passageId = "p_vact_ok", difficulty = "STARTER")
+        store.questions["q_thpt_r"] = makeQuestion("q_thpt_r", QuestionType.THPT_READING, ExamPhase.THPTQG)
+            .copy(passageId = "p_thpt_ok", difficulty = "STARTER")
+        store.questions["q_mock_r"] = makeQuestion("q_mock_r", QuestionType.VACT_READING, ExamPhase.VACT)
+            .copy(passageId = "p_mock", difficulty = "MOCK")
+        store.questions["q_diag_r"] = makeQuestion("q_diag_r", QuestionType.VACT_READING, ExamPhase.VACT)
+            .copy(passageId = "p_diag", difficulty = "DIAGNOSTIC")
+        store.questions["q_ad"] = makeQuestion("q_ad", QuestionType.THPT_AD_CLOZE, ExamPhase.THPTQG)
+            .copy(passageId = "p_ad_cloze", difficulty = "STARTER")
+
+        store.mockExams["mock_1"] = MockExamEntity(
+            id = "mock_1",
+            title = "VACT Mock 1",
+            phase = ExamPhase.VACT.name,
+            durationMinutes = 40,
+            questionIdsJson = """["q_mock_r"]"""
+        )
+        store.emitAll()
+
+        val repo = StudyRepository(store, BackupManager())
+        val standaloneIds = repo.observeStandaloneReadingPassages().first().map { it.id }.toSet()
+
+        assertEquals(setOf("p_vact_ok", "p_thpt_ok", "p_empty_reading"), standaloneIds)
+        assertEquals(listOf("p_thpt_ok"), repo.getStandaloneReadingPassages(ExamPhase.THPTQG).map { it.id })
+    }
+
+    @Test
+    fun observeDashboard_countsActivePhaseStandalonePassagesAndScalesMiniMockScores() = runTest {
+        val store = InMemoryStudyStore()
+        store.upsertProfile(
+            UserProfileEntity(
+                id = 1,
+                currentPhase = ExamPhase.VACT.name,
+                diagnosticBaselineOutOf30 = 18
+            )
+        )
+        store.passages["p_v1"] = ReadingPassageEntity(
+            id = "p_v1", title = "V1", phase = ExamPhase.VACT.name, cefrLevel = "B2", textType = "ARTICLE", completed = true
+        )
+        store.passages["p_v2"] = ReadingPassageEntity(
+            id = "p_v2", title = "V2", phase = ExamPhase.VACT.name, cefrLevel = "B2", textType = "SCIENCE", completed = false
+        )
+        store.passages["p_t1"] = ReadingPassageEntity(
+            id = "p_t1", title = "T1", phase = ExamPhase.THPTQG.name, cefrLevel = "B2", textType = "ARTICLE", completed = false
+        )
+        store.passages["p_mock"] = ReadingPassageEntity(
+            id = "p_mock", title = "M1", phase = ExamPhase.VACT.name, cefrLevel = "B2", textType = "ARTICLE", completed = false
+        )
+        store.questions["q_m1"] = makeQuestion("q_m1", QuestionType.VACT_READING, ExamPhase.VACT)
+            .copy(passageId = "p_mock", difficulty = "MOCK")
+        store.mockExams["m_1"] = MockExamEntity(
+            id = "m_1", title = "Mock 1", phase = ExamPhase.VACT.name, durationMinutes = 40, questionIdsJson = """["q_m1"]"""
+        )
+
+        // 15-Q Mini-Mock with 12/15 correct -> scales to 24/30 (NOT raw 12!)
+        store.mockAttempts["a_mini"] = MockAttemptEntity(
+            id = "a_mini",
+            examId = "synthetic_mini_mock_100",
+            phase = ExamPhase.VACT.name,
+            rawCorrect = 12,
+            totalQuestions = 15,
+            scaledScore = 240.0,
+            maxScaledScore = 300.0,
+            completedAtEpochMs = 2000L
+        )
+        // Corrupt/empty 0-question attempt must be ignored
+        store.mockAttempts["a_zero"] = MockAttemptEntity(
+            id = "a_zero",
+            examId = "bad_attempt",
+            phase = ExamPhase.VACT.name,
+            rawCorrect = 0,
+            totalQuestions = 0,
+            scaledScore = 0.0,
+            maxScaledScore = 300.0,
+            completedAtEpochMs = 3000L
+        )
+        store.emitAll()
+
+        val repo = StudyRepository(store, BackupManager(), todayEpochDayProvider = { 100L })
+        val vactDash = repo.observeDashboard(100L).first()
+        assertEquals(2, vactDash.totalReadingCount)
+        assertEquals(1, vactDash.completedReadingCount)
+        // Scaled 24/30 with baseline 18/30 and no drill history:
+        // (0.70 * 24 + 0.15 * 18) / 0.85 = 22.94 -> 23 (whereas unscaled 12/15 would corrupt to 13!)
+        assertEquals(23, vactDash.predictedVactScore)
+
+        // Switching to THPTQG phase counts ONLY standalone THPTQG passages (1 total, 0 completed)
+        repo.updateProfile { it.copy(currentPhase = ExamPhase.THPTQG.name) }
+        val thptDash = repo.observeDashboard(100L).first()
+        assertEquals(1, thptDash.totalReadingCount)
+        assertEquals(0, thptDash.completedReadingCount)
+    }
+
+    @Test
+    fun standaloneTypeAndModuleQueries_excludeMockAndDiagnosticQuestions() = runTest {
+        val store = InMemoryStudyStore()
+        store.questions["q_ad_drill"] = makeQuestion("q_ad_drill", QuestionType.THPT_AD_CLOZE, ExamPhase.THPTQG)
+            .copy(difficulty = "STARTER")
+        store.questions["q_ad_mock_diff"] = makeQuestion("q_ad_mock_diff", QuestionType.THPT_AD_CLOZE, ExamPhase.THPTQG)
+            .copy(difficulty = "MOCK")
+        store.questions["q_ad_in_exam"] = makeQuestion("q_ad_in_exam", QuestionType.THPT_AD_CLOZE, ExamPhase.THPTQG)
+            .copy(difficulty = "STARTER")
+        store.questions["q_mod_starter"] = makeQuestion("q_mod_starter", QuestionType.VACT_WORD_CHOICE, ExamPhase.VACT)
+            .copy(moduleId = "gm_01", difficulty = "STARTER")
+        store.questions["q_mod_adv"] = makeQuestion("q_mod_adv", QuestionType.VACT_WORD_CHOICE, ExamPhase.VACT)
+            .copy(moduleId = "gm_01", difficulty = "ADVANCED")
+        store.questions["q_mod_diag"] = makeQuestion("q_mod_diag", QuestionType.VACT_WORD_CHOICE, ExamPhase.VACT)
+            .copy(moduleId = "gm_01", difficulty = "DIAGNOSTIC")
+        store.questions["q_mod_mock"] = makeQuestion("q_mod_mock", QuestionType.VACT_WORD_CHOICE, ExamPhase.VACT)
+            .copy(moduleId = "gm_01", difficulty = "MOCK")
+        store.mockExams["mock_thpt"] = MockExamEntity(
+            id = "mock_thpt",
+            title = "THPT Mock",
+            phase = ExamPhase.THPTQG.name,
+            durationMinutes = 50,
+            questionIdsJson = """["q_ad_in_exam","q_mod_mock"]"""
+        )
+        store.emitAll()
+
+        val repo = StudyRepository(store, BackupManager())
+
+        val adDrills = repo.getStandaloneQuestionsByType(QuestionType.THPT_AD_CLOZE)
+        assertEquals(listOf("q_ad_drill"), adDrills.map { it.id })
+
+        val counts = repo.getStandaloneQuestionCountsByType()
+        assertEquals(1, counts[QuestionType.THPT_AD_CLOZE])
+        assertEquals(2, counts[QuestionType.VACT_WORD_CHOICE])
+
+        val modulePractice = repo.getQuestionsForModule("gm_01", null)
+        assertEquals(setOf("q_mod_starter", "q_mod_adv"), modulePractice.map { it.id }.toSet())
+    }
+
+    @Test
+    fun buildSyntheticMiniMock_excludesDiagnosticAndMockAndRotatesAcrossDaysAndAttempts() = runTest {
+        val store = InMemoryStudyStore()
+        (1..25).forEach { i ->
+            val id = "q_drill_${i.toString().padStart(2, '0')}"
+            store.questions[id] = makeQuestion(id, QuestionType.VACT_WORD_CHOICE, ExamPhase.VACT)
+                .copy(difficulty = "STARTER")
+        }
+        store.questions["q_diag_01"] = makeQuestion("q_diag_01", QuestionType.VACT_WORD_CHOICE, ExamPhase.VACT)
+            .copy(difficulty = "DIAGNOSTIC")
+        store.questions["q_mock_01"] = makeQuestion("q_mock_01", QuestionType.VACT_WORD_CHOICE, ExamPhase.VACT)
+            .copy(difficulty = "MOCK")
+        store.questions["q_exam_ref"] = makeQuestion("q_exam_ref", QuestionType.VACT_WORD_CHOICE, ExamPhase.VACT)
+            .copy(difficulty = "STARTER")
+        store.mockExams["vact_m1"] = MockExamEntity(
+            id = "vact_m1",
+            title = "VACT Mock",
+            phase = ExamPhase.VACT.name,
+            durationMinutes = 40,
+            questionIdsJson = """["q_mock_01","q_exam_ref"]"""
+        )
+        // Even an unresolved error pointing at a DIAGNOSTIC question must never leak into Mini-Mock
+        store.errors["q_diag_01"] = ErrorLogEntity(
+            questionId = "q_diag_01",
+            trapTag = "T_DIAG",
+            stage = 0,
+            nextReviewEpochDay = 90L,
+            resolved = false,
+            wrongCount = 5
+        )
+        store.emitAll()
+
+        val repo = StudyRepository(store, BackupManager())
+        val day100 = repo.buildSyntheticMiniMock(count = 15, todayEpochDay = 100L)
+        val day101 = repo.buildSyntheticMiniMock(count = 15, todayEpochDay = 101L)
+
+        assertEquals(15, day100.questionIds.size)
+        assertFalse(day100.questionIds.contains("q_diag_01"))
+        assertFalse(day100.questionIds.contains("q_mock_01"))
+        assertFalse(day100.questionIds.contains("q_exam_ref"))
+        assertFalse("Repeated Mini-Mocks on consecutive days must rotate IDs", day100.questionIds == day101.questionIds)
+
+        // Completing a synthetic mini-mock on the same day also rotates the next one
+        store.upsertMockAttempts(
+            listOf(
+                MockAttemptEntity(
+                    id = "att_mini_1",
+                    examId = day100.id,
+                    phase = ExamPhase.VACT.name,
+                    rawCorrect = 11,
+                    totalQuestions = 15,
+                    scaledScore = 220.0,
+                    maxScaledScore = 300.0,
+                    completedAtEpochMs = 5000L
+                )
+            )
+        )
+        val day100SecondRun = repo.buildSyntheticMiniMock(count = 15, todayEpochDay = 100L)
+        assertFalse(
+            "Repeated Mini-Mocks on the same day after an attempt must rotate IDs",
+            day100.questionIds == day100SecondRun.questionIds
+        )
+    }
+
+    @Test
+    fun grammarMastery_requiresMinSamplesAndDiagnosticSolidDoesNotAutoMaster() = runTest {
+        val store = InMemoryStudyStore()
+        store.grammar["gm_01"] = GrammarModuleEntity(
+            id = "gm_01",
+            orderIndex = 1,
+            title = "Subject-Verb Agreement",
+            coreIdeaVi = "Core",
+            starterQuestionCount = 12,
+            masteryTier = MasteryTier.GAP.name,
+            mastered = false
+        )
+        store.grammar["gm_02"] = GrammarModuleEntity(
+            id = "gm_02",
+            orderIndex = 2,
+            title = "Tenses",
+            coreIdeaVi = "Core",
+            starterQuestionCount = 12,
+            masteryTier = MasteryTier.RUSTY.name,
+            mastered = false
+        )
+        store.emitAll()
+
+        val repo = StudyRepository(store, BackupManager(), todayEpochDayProvider = { 100L })
+
+        // Onboarding diagnostic marks gm_02 as SOLID (fast-skim) but MUST NOT set mastered = true
+        repo.completeDiagnosticOnboarding(
+            answers = listOf(
+                DiagnosticAnswer("d1", "gm_01", DiagnosticSection.GRAMMAR, isCorrect = false, confidence = Confidence.UNSURE, elapsedSeconds = 25),
+                DiagnosticAnswer("d2", "gm_02", DiagnosticSection.GRAMMAR, isCorrect = true, confidence = Confidence.SURE, elapsedSeconds = 18)
+            )
+        )
+        assertEquals(MasteryTier.GAP.name, store.grammar["gm_01"]?.masteryTier)
+        assertFalse(store.grammar["gm_01"]!!.mastered)
+        assertEquals(MasteryTier.SOLID.name, store.grammar["gm_02"]?.masteryTier)
+        assertFalse("Diagnostic SOLID must not auto-master before real drill completion", store.grammar["gm_02"]!!.mastered)
+
+        // Answering 1/1 correct on GAP module gm_01 MUST NOT mark it mastered or SOLID
+        val q = makeQuestion("q_gm1", QuestionType.VACT_WORD_CHOICE, ExamPhase.VACT).copy(moduleId = "gm_01")
+        repo.recordQuestionAnswer(q, selectedOptionIndex = 0)
+        val afterOne = store.grammar["gm_01"]!!
+        assertEquals(1, afterOne.practiceCorrect)
+        assertEquals(1, afterOne.practiceTotal)
+        assertFalse("1/1 must not mark a 12-question module mastered", afterOne.mastered)
+        assertEquals(MasteryTier.GAP.name, afterOne.masteryTier)
+
+        // Reach 10/12 (>= 80% with minSamples = 12) -> unlocks mastered = true & SOLID
+        repeat(9) { repo.recordQuestionAnswer(q, selectedOptionIndex = 0) }
+        repeat(2) { repo.recordQuestionAnswer(q, selectedOptionIndex = 1) }
+        val afterTwelve = store.grammar["gm_01"]!!
+        assertEquals(10, afterTwelve.practiceCorrect)
+        assertEquals(12, afterTwelve.practiceTotal)
+        assertTrue("10/12 must unlock mastery", afterTwelve.mastered)
+        assertEquals(MasteryTier.SOLID.name, afterTwelve.masteryTier)
+    }
+
+    @Test
+    fun buildDailyVocabQueue_ranksB2PlusBetweenB2AndC1() = runTest {
+        val store = InMemoryStudyStore()
+        store.upsertProfile(
+            UserProfileEntity(
+                id = 1,
+                vocabStartBand = CefrStartBand.B2_C1_FASTTRACK.name,
+                dailyNewVocabTarget = 5
+            )
+        )
+        listOf("C1" to "v_c1", "B2+" to "v_b2p", "B2" to "v_b2", "B1" to "v_b1").forEach { (cefr, id) ->
+            store.vocab[id] = VocabItemEntity(
+                id = id,
+                word = id,
+                pos = "n",
+                meaningVi = "nghia",
+                cefrLevel = cefr,
+                clozeSentence = "Test ____.",
+                clozeAnswer = id
+            )
+        }
+        store.emitAll()
+
+        val repo = StudyRepository(store, BackupManager(), todayEpochDayProvider = { 100L })
+        val queue = repo.buildDailyVocabQueue(100L)
+        assertEquals(listOf("v_b2", "v_b2p", "v_c1", "v_b1"), queue.newCards.map { it.item.id })
     }
 }

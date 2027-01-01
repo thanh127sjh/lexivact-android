@@ -43,7 +43,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             val scope = rememberCoroutineScope()
             var isSyncingSeeds by remember { mutableStateOf(true) }
-            val profile by container.studyRepository.observeProfile().collectAsState(initial = null)
+            val profileFlow = remember(container.studyRepository) {
+                container.studyRepository.observeProfile()
+            }
+            val profile by profileFlow.collectAsState(initial = null)
 
             LaunchedEffect(Unit) {
                 try {

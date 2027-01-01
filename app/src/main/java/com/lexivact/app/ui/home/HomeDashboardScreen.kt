@@ -76,11 +76,13 @@ import com.lexivact.app.data.local.ReadingPassageEntity
 import com.lexivact.app.data.repository.DashboardState
 import com.lexivact.app.data.repository.StudyRepository
 import com.lexivact.app.domain.diagnostic.MasteryTier
+import com.lexivact.app.domain.diagnostic.ReadingStartTier
 import com.lexivact.app.domain.model.ExamPhase
 import com.lexivact.app.ui.theme.extendedColors
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlin.math.roundToInt
 
 private val ShortDateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
@@ -107,9 +109,12 @@ fun HomeDashboardScreen(
     modifier: Modifier = Modifier
 ) {
     val scope = rememberCoroutineScope()
-    val dashboard by repository.observeDashboard().collectAsState(initial = null)
-    val grammarModules by repository.observeGrammarModules().collectAsState(initial = emptyList())
-    val readingPassages by repository.observeReadingPassages().collectAsState(initial = emptyList())
+    val dashboardFlow = remember(repository) { repository.observeDashboard() }
+    val grammarModulesFlow = remember(repository) { repository.observeGrammarModules() }
+    val readingPassagesFlow = remember(repository) { repository.observeStandaloneReadingPassages() }
+    val dashboard by dashboardFlow.collectAsState(initial = null)
+    val grammarModules by grammarModulesFlow.collectAsState(initial = emptyList())
+    val readingPassages by readingPassagesFlow.collectAsState(initial = emptyList())
 
     var showPhaseMenu by remember { mutableStateOf(false) }
     var editingVactDate by remember { mutableStateOf(false) }
@@ -137,8 +142,8 @@ fun HomeDashboardScreen(
     }
 
     val priorityGrammar = remember(grammarModules) { pickPriorityGrammarModule(grammarModules) }
-    val nextReading = remember(readingPassages, currentPhase) {
-        pickNextReadingPassage(readingPassages, currentPhase)
+    val nextReading = remember(readingPassages, currentPhase, state.profile.readingStartTier) {
+        pickNextReadingPassage(readingPassages, currentPhase, state.profile.readingStartTier)
     }
     val sparklinePoints = remember(state) { buildSparklinePoints(state) }
 
@@ -958,13 +963,37 @@ private fun pickPriorityGrammarModule(modules: List<GrammarModuleEntity>): Gramm
         ?: sorted.firstOrNull()
 }
 
-private fun pickNextReadingPassage(
+internal fun pickNextReadingPassage(
     passages: List<ReadingPassageEntity>,
-    phase: ExamPhase
+    phase: ExamPhase,
+    readingStartTier: String = ReadingStartTier.STANDARD_VACT_B2.name
 ): ReadingPassageEntity? {
     if (passages.isEmpty()) return null
-    return passages.firstOrNull { !it.completed && it.phase == phase.name }
-        ?: passages.firstOrNull { !it.completed }
+    val phasePassages = passages.filter {
+        it.phase == phase.name || it.phase == ExamPhase.SHARED.name
+    }
+    val candidates = if (phasePassages.isNotEmpty()) {
+        phasePassages.filter { !it.completed }
+    } else {
+        passages.filter { !it.completed }
+    }
+    if (candidates.isEmpty()) return null
+
+    val isWarmup = readingStartTier == ReadingStartTier.WARMUP_B1.name
+    fun cefrRank(cefr: String): Int = when (cefr.trim().uppercase(Locale.ROOT)) {
+        "B1" -> if (isWarmup) 1 else 4
+        "B1+" -> if (isWarmup) 2 else 5
+        "B2" -> if (isWarmup) 3 else 1
+        "B2+" -> if (isWarmup) 4 else 2
+        "C1" -> if (isWarmup) 5 else 3
+        else -> 6
+    }
+
+    return candidates.minWithOrNull(
+        compareBy<ReadingPassageEntity> { cefrRank(it.cefrLevel) }
+            .thenBy { it.title }
+            .thenBy { it.id }
+    )
 }
 
 private fun buildSparklinePoints(state: DashboardState): List<SparklinePoint> {

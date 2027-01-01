@@ -70,7 +70,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.lexivact.app.AppContainer
-import com.lexivact.app.data.local.ContentSources
 import com.lexivact.app.data.local.ErrorLogEntity
 import com.lexivact.app.data.local.QuestionEntity
 import com.lexivact.app.data.local.ReadingPassageEntity
@@ -215,7 +214,8 @@ fun ErrorNotebookScreen(
 ) {
     val repository = container.studyRepository
     val coroutineScope = rememberCoroutineScope()
-    val allErrors by repository.observeAllErrors().collectAsState(initial = emptyList())
+    val allErrorsFlow = remember(repository) { repository.observeAllErrors() }
+    val allErrors by allErrorsFlow.collectAsState(initial = emptyList())
     val todayEpochDay = remember { LocalDate.now(ZoneId.systemDefault()).toEpochDay() }
 
     var hasApiKey by remember { mutableStateOf(false) }
@@ -411,20 +411,18 @@ fun ErrorNotebookScreen(
                     phase = currentPhase,
                     count = 6
                 ).onSuccess { pack ->
-                    val beforeIds = withContext(Dispatchers.IO) {
-                        container.database.questionDao().getAllIdSources().mapTo(HashSet()) { it.id }
-                    }
                     val summary = repository.saveAiGeneratedPack(pack)
-                    val newlySaved = withContext(Dispatchers.IO) {
-                        container.database.questionDao().getNonSeedQuestions()
-                            .filter { it.id !in beforeIds && it.source == ContentSources.AI }
+                    val newlySaved = if (summary.savedQuestionIds.isNotEmpty()) {
+                        repository.getQuestionsByIds(summary.savedQuestionIds)
+                    } else {
+                        emptyList()
                     }
                     aiGeneratedSuccessCount = summary.questionsImported
                     if (newlySaved.isNotEmpty()) {
                         val merged = questionsById.toMutableMap()
                         newlySaved.forEach { merged[it.id] = it }
                         questionsById = merged
-                        aiGeneratedQuestionIdsEncoded = newlySaved.joinToString("\u001F") { it.id }
+                        aiGeneratedQuestionIdsEncoded = summary.savedQuestionIds.joinToString("\u001F")
                     } else {
                         aiGeneratedQuestionIdsEncoded = ""
                     }

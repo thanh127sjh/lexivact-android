@@ -29,6 +29,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import androidx.compose.material.icons.automirrored.outlined.List
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -358,11 +359,15 @@ fun ReadingStudioScreen(
     val repository = container.studyRepository
     val ttsManager = container.ttsManager
     val ttsStatus by ttsManager.status.collectAsState()
-    val allPassages by repository.observeReadingPassages().collectAsState(initial = emptyList())
+    val standalonePassagesFlow = remember(repository) {
+        repository.observeStandaloneReadingPassages()
+    }
+    val allPassages by standalonePassagesFlow.collectAsState(initial = emptyList())
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
 
     var activePassageId by rememberSaveable(passageId) { mutableStateOf(passageId) }
+    var showPassagePicker by rememberSaveable { mutableStateOf(false) }
     var isLoading by remember(activePassageId) { mutableStateOf(activePassageId.isNotBlank()) }
     var detail by remember(activePassageId) { mutableStateOf<ReadingPassageDetail?>(null) }
     var hasApiKey by remember { mutableStateOf(false) }
@@ -454,9 +459,12 @@ fun ReadingStudioScreen(
         buildReadingParagraphBlocks(paragraphs, explicitSentences)
     }
 
-    val nextPassage = remember(allPassages, passage?.id) {
+    val nextPassage = remember(allPassages, passage?.id, passage?.phase) {
         val currentId = passage?.id
-        allPassages.firstOrNull { it.id != currentId && !it.completed }
+        val currentPhase = passage?.phase
+        allPassages.firstOrNull { it.id != currentId && !it.completed && it.phase == currentPhase }
+            ?: allPassages.firstOrNull { it.id != currentId && !it.completed }
+            ?: allPassages.firstOrNull { it.id != currentId && it.phase == currentPhase }
             ?: allPassages.firstOrNull { it.id != currentId }
     }
 
@@ -610,12 +618,24 @@ fun ReadingStudioScreen(
                 title = {
                     Column {
                         Text(
-                            text = passage?.title ?: "Phòng đọc hiểu",
+                            text = if (showPassagePicker) {
+                                "Danh sách bài đọc (${allPassages.size})"
+                            } else {
+                                passage?.title ?: "Phòng đọc hiểu"
+                            },
                             style = MaterialTheme.typography.titleMedium,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
-                        if (passage != null) {
+                        if (showPassagePicker) {
+                            Text(
+                                text = "Bài đọc luyện tập độc lập (V-ACT & THPTQG)",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        } else if (passage != null) {
                             Text(
                                 text = "${passage.cefrLevel} • ${passage.textType} • ${passage.wordCount} từ • Chạm từ để tra",
                                 style = MaterialTheme.typography.bodySmall,
@@ -627,7 +647,15 @@ fun ReadingStudioScreen(
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(
+                        onClick = {
+                            if (showPassagePicker && passage != null) {
+                                showPassagePicker = false
+                            } else {
+                                onBack()
+                            }
+                        }
+                    ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
                             contentDescription = "Quay lại"
@@ -635,7 +663,20 @@ fun ReadingStudioScreen(
                     }
                 },
                 actions = {
-                    if (passage != null) {
+                    if (allPassages.isNotEmpty()) {
+                        IconButton(onClick = { showPassagePicker = !showPassagePicker }) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.List,
+                                contentDescription = "Danh sách bài đọc",
+                                tint = if (showPassagePicker) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onBackground
+                                }
+                            )
+                        }
+                    }
+                    if (passage != null && !showPassagePicker) {
                         IconButton(
                             onClick = { updateFontSize(-READING_FONT_STEP_SP) },
                             enabled = fontSizeSp > READING_MIN_FONT_SP
@@ -673,7 +714,7 @@ fun ReadingStudioScreen(
             )
         },
         bottomBar = {
-            if (!isLoading && passage != null && questions.isNotEmpty() && !showSummary && currentQuestion != null) {
+            if (!isLoading && !showPassagePicker && passage != null && questions.isNotEmpty() && !showSummary && currentQuestion != null) {
                 val isSubmitted = currentQuestion.id in submittedIds
                 val hasSelection = selectedOptionsMap[currentQuestionIdx] != null
                 val allSubmitted = submittedIds.size >= questions.size
@@ -765,15 +806,25 @@ fun ReadingStudioScreen(
                 }
             }
 
-            passage == null -> {
+            showPassagePicker || passage == null -> {
                 ReadingPassagePickerBody(
                     passages = allPassages,
-                    missingId = activePassageId,
+                    missingId = if (showPassagePicker) "" else activePassageId,
+                    currentPassageId = passage?.id,
                     onSelectPassage = { pickedId ->
-                        activePassageId = pickedId
-                        onOpenPassage(pickedId)
+                        showPassagePicker = false
+                        if (pickedId != passage?.id) {
+                            activePassageId = pickedId
+                            onOpenPassage(pickedId)
+                        }
                     },
-                    onBack = onBack,
+                    onBack = {
+                        if (showPassagePicker && passage != null) {
+                            showPassagePicker = false
+                        } else {
+                            onBack()
+                        }
+                    },
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
@@ -1869,6 +1920,7 @@ private fun WordLookupSheetContent(
 private fun ReadingPassagePickerBody(
     passages: List<ReadingPassageEntity>,
     missingId: String,
+    currentPassageId: String? = null,
     onSelectPassage: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
@@ -1931,13 +1983,21 @@ private fun ReadingPassagePickerBody(
                 }
             }
             items(passages, key = { it.id }) { item ->
+                val isCurrent = item.id == currentPassageId
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { onSelectPassage(item.id) },
                     shape = MaterialTheme.shapes.large,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    border = BorderStroke(
+                        width = if (isCurrent) 2.dp else 1.dp,
+                        color = if (isCurrent) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.outlineVariant
+                        }
+                    )
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp),

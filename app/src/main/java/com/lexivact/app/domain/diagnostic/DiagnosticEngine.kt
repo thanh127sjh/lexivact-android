@@ -120,8 +120,9 @@ object DiagnosticEngine {
         )
     }
 
-    fun isModuleMastered(drillCorrect: Int, drillTotal: Int): Boolean {
-        if (drillTotal <= 0 || drillCorrect < 0) return false
+    fun isModuleMastered(drillCorrect: Int, drillTotal: Int, minSamples: Int = 1): Boolean {
+        val requiredSamples = minSamples.coerceAtLeast(1)
+        if (drillTotal < requiredSamples || drillCorrect < 0) return false
         return drillCorrect * 100 >= drillTotal * MASTERY_THRESHOLD_PERCENT
     }
 

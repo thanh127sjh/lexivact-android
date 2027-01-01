@@ -9,6 +9,7 @@ import com.lexivact.app.domain.model.ExamPhase
 import com.lexivact.app.domain.model.PackValidator
 import com.lexivact.app.domain.model.QuestionType
 import com.lexivact.app.domain.model.VocabSeedDto
+import com.lexivact.app.ui.library.MAX_IMPORT_FILE_BYTES
 import com.lexivact.app.ui.library.buildAiPackPromptTemplate
 import com.lexivact.app.ui.library.buildOpenSourceLibraries
 import com.lexivact.app.ui.library.buildTopTrapTagsForDrill
@@ -16,6 +17,7 @@ import com.lexivact.app.ui.library.formatCsvPreviewSummary
 import com.lexivact.app.ui.library.formatPackPreviewSummary
 import com.lexivact.app.ui.library.formatReminderTime
 import com.lexivact.app.ui.library.maskApiKey
+import com.lexivact.app.ui.library.readBoundedUtf8
 import com.lexivact.app.ui.library.readingFontSizeToScale
 import com.lexivact.app.ui.library.resolveGlossaryAttribution
 import com.lexivact.app.ui.library.sanitizeExportFileName
@@ -25,6 +27,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.ByteArrayInputStream
 import java.time.LocalDate
 
 class MockAndLibraryHelpersTest {
@@ -210,5 +213,20 @@ class MockAndLibraryHelpersTest {
             ErrorLogEntity("q4", trapTag = "OLD_TAG", resolved = true, wrongCount = 10)
         )
         assertEquals(listOf("LOGIC_FLIP", "WORD_FORM", "COLLOCATION"), buildTopTrapTagsForDrill(errors))
+    }
+
+    @Test
+    fun readBoundedUtf8_readsWithinLimitAndRejectsOversizedStream() {
+        assertEquals(10 * 1024 * 1024, MAX_IMPORT_FILE_BYTES)
+        val okBytes = "Xin chào LexiVACT!".toByteArray(Charsets.UTF_8)
+        assertEquals("Xin chào LexiVACT!", readBoundedUtf8(ByteArrayInputStream(okBytes), maxBytes = 64))
+
+        val exactBytes = ByteArray(32) { 'a'.code.toByte() }
+        assertEquals(32, readBoundedUtf8(ByteArrayInputStream(exactBytes), maxBytes = 32).length)
+
+        val oversized = ByteArray(33) { 'b'.code.toByte() }
+        val thrown = runCatching { readBoundedUtf8(ByteArrayInputStream(oversized), maxBytes = 32) }.exceptionOrNull()
+        assertTrue("Expected IllegalArgumentException for oversized file", thrown is IllegalArgumentException)
+        assertTrue(thrown?.message.orEmpty().contains("10 MB"))
     }
 }

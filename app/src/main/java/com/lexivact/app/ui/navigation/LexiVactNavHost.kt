@@ -254,6 +254,9 @@ fun LexiVactNavHost(
                     },
                     onOpenThptDrill = { questionType ->
                         navController.navigate(LexiVactRoutes.grammarDrill(questionType, "ALL"))
+                    },
+                    onOpenReadingStudio = { passageId ->
+                        navController.navigate(LexiVactRoutes.readingStudio(passageId))
                     }
                 )
             }

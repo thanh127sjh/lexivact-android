@@ -374,4 +374,95 @@ class GeminiTutorClientTest {
         assertFalse("String API error leaked key: $stringApiMsg", stringApiMsg.contains(secretKey))
         assertTrue("Expected [REDACTED] in string API error: $stringApiMsg", stringApiMsg.contains("[REDACTED]"))
     }
+
+    @Test
+    fun okHttpDefaultClient_disablesHttpAndSslRedirects() {
+        val client = OkHttpGeminiHttpTransport.defaultClient()
+        assertFalse("HTTP redirects must be disabled when sending API key headers", client.followRedirects)
+        assertFalse("HTTPS redirects must be disabled when sending API key headers", client.followSslRedirects)
+    }
+
+    @Test
+    fun extractCandidateText_skipsGemini25ThoughtPartsForTextAndJson() = runTest {
+        val validPackJson = PackValidator.generateSamplePackJson()
+        val escapedPack = PackValidator.json.encodeToString(
+            kotlinx.serialization.serializer<String>(),
+            validPackJson
+        )
+        val envelopeWithThought = """
+            {
+              "candidates": [
+                {
+                  "content": {
+                    "parts": [
+                      { "text": "Internal chain-of-thought reasoning that would break JSON parsing.", "thought": true },
+                      { "text": $escapedPack, "thought": false }
+                    ]
+                  }
+                }
+              ]
+            }
+        """.trimIndent()
+
+        val client = GeminiTutorClient(FakeGeminiHttpTransport { Result.success(envelopeWithThought) })
+        val drillResult = client.generateMistakeDrill(
+            apiKey = "test-key",
+            topTrapTags = listOf("SUBJECT_VERB_AGREEMENT"),
+            phase = ExamPhase.VACT,
+            count = 3
+        )
+        assertTrue("Expected thought part to be ignored cleanly: ${drillResult.exceptionOrNull()}", drillResult.isSuccess)
+        assertEquals(3, drillResult.getOrThrow().questions.size)
+
+        val thoughtOnlyEnvelope = """
+            {
+              "candidates": [
+                {
+                  "content": {
+                    "parts": [
+                      { "text": "Only thinking tokens", "thought": true }
+                    ]
+                  }
+                }
+              ]
+            }
+        """.trimIndent()
+        val thoughtOnlyClient = GeminiTutorClient(FakeGeminiHttpTransport { Result.success(thoughtOnlyEnvelope) })
+        val thoughtOnlyResult = thoughtOnlyClient.explainMistake(
+            apiKey = "test-key",
+            questionPrompt = "Prompt",
+            options = listOf("a", "b", "c", "d"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "TAG"
+        )
+        assertTrue(thoughtOnlyResult.isFailure)
+    }
+
+    @Test
+    fun generateMistakeDrill_rejectsEmptyQuestionsArray() = runTest {
+        val emptyQuestionsPack = """
+            {
+              "schemaVersion": 1,
+              "packId": "ai_empty_drill",
+              "title": "Empty Drill",
+              "phase": "VACT",
+              "vocab": [],
+              "grammarModules": [],
+              "passages": [],
+              "questions": [],
+              "mockExams": []
+            }
+        """.trimIndent()
+        val client = GeminiTutorClient(FakeGeminiHttpTransport { Result.success(wrapCandidateText(emptyQuestionsPack)) })
+        val result = client.generateMistakeDrill(
+            apiKey = "test-key",
+            topTrapTags = listOf("TENSE"),
+            phase = ExamPhase.VACT,
+            count = 6
+        )
+        assertTrue("Empty questions pack must be rejected", result.isFailure)
+        val msg = result.exceptionOrNull()?.message.orEmpty()
+        assertTrue("Expected Vietnamese empty-questions error, got: $msg", msg.contains("rỗng"))
+    }
 }

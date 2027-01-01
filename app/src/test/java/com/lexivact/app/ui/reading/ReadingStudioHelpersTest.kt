@@ -1,6 +1,9 @@
 package com.lexivact.app.ui.reading
 
 import com.lexivact.app.data.local.ErrorLogEntity
+import com.lexivact.app.data.local.ReadingPassageEntity
+import com.lexivact.app.domain.diagnostic.ReadingStartTier
+import com.lexivact.app.domain.model.ExamPhase
 import com.lexivact.app.ui.errorlog.ErrorNotebookTab
 import com.lexivact.app.ui.errorlog.computeTopTrapTags
 import com.lexivact.app.ui.errorlog.describeDueStatus
@@ -8,6 +11,7 @@ import com.lexivact.app.ui.errorlog.describeErrorStage
 import com.lexivact.app.ui.errorlog.filterErrorItems
 import com.lexivact.app.ui.errorlog.formatReviewOutcomeMessage
 import com.lexivact.app.ui.errorlog.resolveEffectiveTrapFilter
+import com.lexivact.app.ui.home.pickNextReadingPassage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -161,5 +165,47 @@ class ReadingStudioHelpersTest {
         assertEquals("Lên mức 2/3 • Hẹn +7 ngày", formatReviewOutcomeMessage(stage = 2, resolved = false, isCorrect = true))
         assertEquals("Đã khắc phục hoàn toàn (3/3)! Câu hỏi sẽ rời khỏi hàng đợi đến hạn.", formatReviewOutcomeMessage(stage = 3, resolved = true, isCorrect = true))
         assertEquals("Quay về mức 0/3 • Hẹn ôn lại sau 1 ngày.", formatReviewOutcomeMessage(stage = 0, resolved = false, isCorrect = false))
+    }
+
+    @Test
+    fun pickNextReadingPassage_honorsPhaseAndReadingStartTier() {
+        val passages = listOf(
+            ReadingPassageEntity(id = "v_b1", title = "A Warmup B1", phase = ExamPhase.VACT.name, cefrLevel = "B1"),
+            ReadingPassageEntity(id = "v_b1p", title = "B Warmup B1+", phase = ExamPhase.VACT.name, cefrLevel = "B1+"),
+            ReadingPassageEntity(id = "v_b2", title = "C Standard B2", phase = ExamPhase.VACT.name, cefrLevel = "B2"),
+            ReadingPassageEntity(id = "v_b2p", title = "D Upper B2+", phase = ExamPhase.VACT.name, cefrLevel = "B2+"),
+            ReadingPassageEntity(id = "v_c1", title = "E Academic C1", phase = ExamPhase.VACT.name, cefrLevel = "C1"),
+            ReadingPassageEntity(id = "thpt_drill_read_01", title = "THPT Passage", phase = ExamPhase.THPTQG.name, cefrLevel = "B2")
+        )
+
+        // STANDARD_VACT_B2 prioritizes B2 -> B2+ -> C1 before B1 / B1+
+        assertEquals(
+            "v_b2",
+            pickNextReadingPassage(passages, ExamPhase.VACT, ReadingStartTier.STANDARD_VACT_B2.name)?.id
+        )
+        val afterB2 = passages.map { if (it.id == "v_b2") it.copy(completed = true) else it }
+        assertEquals(
+            "v_b2p",
+            pickNextReadingPassage(afterB2, ExamPhase.VACT, ReadingStartTier.STANDARD_VACT_B2.name)?.id
+        )
+
+        // WARMUP_B1 prioritizes B1 -> B1+ before B2 / B2+ / C1
+        assertEquals(
+            "v_b1",
+            pickNextReadingPassage(passages, ExamPhase.VACT, ReadingStartTier.WARMUP_B1.name)?.id
+        )
+        val afterB1 = passages.map { if (it.id == "v_b1") it.copy(completed = true) else it }
+        assertEquals(
+            "v_b1p",
+            pickNextReadingPassage(afterB1, ExamPhase.VACT, ReadingStartTier.WARMUP_B1.name)?.id
+        )
+
+        // Active THPTQG phase selects thpt_drill_read_01 and returns null once all THPTQG passages are done
+        assertEquals(
+            "thpt_drill_read_01",
+            pickNextReadingPassage(passages, ExamPhase.THPTQG, ReadingStartTier.WARMUP_B1.name)?.id
+        )
+        val afterThptDone = passages.map { if (it.id == "thpt_drill_read_01") it.copy(completed = true) else it }
+        assertNull(pickNextReadingPassage(afterThptDone, ExamPhase.THPTQG, ReadingStartTier.STANDARD_VACT_B2.name))
     }
 }

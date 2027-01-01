@@ -309,9 +309,13 @@ fun MockExamHubScreen(
     onStartSyntheticMini: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val exams by container.studyRepository.observeMockExams().collectAsState(initial = emptyList())
-    val attempts by container.studyRepository.observeMockAttempts().collectAsState(initial = emptyList())
-    val activeErrors by container.studyRepository.observeActiveErrors().collectAsState(initial = emptyList())
+    val repository = container.studyRepository
+    val examsFlow = remember(repository) { repository.observeMockExams() }
+    val attemptsFlow = remember(repository) { repository.observeMockAttempts() }
+    val activeErrorsFlow = remember(repository) { repository.observeActiveErrors() }
+    val exams by examsFlow.collectAsState(initial = emptyList())
+    val attempts by attemptsFlow.collectAsState(initial = emptyList())
+    val activeErrors by activeErrorsFlow.collectAsState(initial = emptyList())
 
     var selectedVactMinutes by rememberSaveable { mutableIntStateOf(40) }
     var expandedAttemptId by rememberSaveable { mutableStateOf<String?>(null) }

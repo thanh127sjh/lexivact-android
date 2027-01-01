@@ -50,6 +50,7 @@ import java.util.Locale
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.max
 import kotlin.math.roundToInt
+import kotlin.random.Random
 
 enum class DailyBlock {
     VOCAB,
@@ -157,7 +158,8 @@ data class PackImportSummary(
     val passagesImported: Int,
     val questionsImported: Int,
     val mockExamsImported: Int,
-    val skippedSeedCollisions: Int
+    val skippedSeedCollisions: Int,
+    val savedQuestionIds: List<String> = emptyList()
 )
 
 data class CsvImportSummary(
@@ -228,6 +230,7 @@ interface StudyPersistencePort {
     suspend fun upsertReadingPassages(passages: List<ReadingPassageEntity>)
     suspend fun updateReadingState(id: String, completed: Boolean, lastReadEpochDay: Long?)
 
+    fun observeQuestions(): Flow<List<QuestionEntity>>
     suspend fun getAllQuestions(): List<QuestionEntity>
     suspend fun getQuestionsByIds(ids: List<String>): List<QuestionEntity>
     suspend fun getQuestionsByModule(moduleId: String, difficulty: String?): List<QuestionEntity>
@@ -347,6 +350,9 @@ class RoomStudyPersistenceAdapter(
 
     override suspend fun updateReadingState(id: String, completed: Boolean, lastReadEpochDay: Long?) =
         db.readingPassageDao().updateReadState(id, completed, lastReadEpochDay)
+
+    override fun observeQuestions(): Flow<List<QuestionEntity>> =
+        db.questionDao().observeAll()
 
     override suspend fun getAllQuestions(): List<QuestionEntity> =
         db.questionDao().getAll()
@@ -479,7 +485,7 @@ class StudyRepository(
             CoreSnapshot(profile, vocab, srs, grammar)
         }
         val activityFlow = combine(
-            store.observeReadingPassages(),
+            observeStandaloneReadingPassages(),
             store.observeAllErrors(),
             store.observeMockAttempts(),
             store.observeDailyLogs()
@@ -501,10 +507,25 @@ class StudyRepository(
             }
 
             val recentVactRaws = activity.attempts
-                .filter { it.phase == ExamPhase.VACT.name }
+                .filter { it.phase == ExamPhase.VACT.name && it.totalQuestions > 0 }
                 .take(5)
                 .reversed()
-                .map { it.rawCorrect }
+                .map { attempt ->
+                    if (attempt.totalQuestions == 30) {
+                        attempt.rawCorrect.coerceIn(0, 30)
+                    } else {
+                        (attempt.rawCorrect * 30f / attempt.totalQuestions).roundToInt().coerceIn(0, 30)
+                    }
+                }
+
+            val activePhaseName = if (core.profile.currentPhase == ExamPhase.THPTQG.name) {
+                ExamPhase.THPTQG.name
+            } else {
+                ExamPhase.VACT.name
+            }
+            val activePhasePassages = activity.passages.filter {
+                it.phase == activePhaseName || it.phase == ExamPhase.SHARED.name
+            }
 
             val masteredVocabCount = core.srs.count { it.intervalDays >= MASTERED_VOCAB_INTERVAL_DAYS }
             val dueVocabCount = core.srs.count { it.dueEpochDay <= todayEpochDay }
@@ -528,8 +549,8 @@ class StudyRepository(
                 activeErrorCount = activity.errors.count { !it.resolved },
                 masteredGrammarCount = core.grammar.count { it.mastered },
                 totalGrammarCount = core.grammar.size,
-                completedReadingCount = activity.passages.count { it.completed },
-                totalReadingCount = activity.passages.size,
+                completedReadingCount = activePhasePassages.count { it.completed },
+                totalReadingCount = activePhasePassages.size,
                 recentAttempts = activity.attempts.take(10),
                 daysUntilVact = core.profile.vactExamEpochDay?.let { (it - todayEpochDay).coerceAtLeast(0L) },
                 daysUntilThpt = core.profile.thptExamEpochDay?.let { (it - todayEpochDay).coerceAtLeast(0L) }
@@ -542,6 +563,55 @@ class StudyRepository(
     fun observeSrsStates(): Flow<List<VocabSrsStateEntity>> = store.observeSrsStates()
     fun observeGrammarModules(): Flow<List<GrammarModuleEntity>> = store.observeGrammarModules()
     fun observeReadingPassages(): Flow<List<ReadingPassageEntity>> = store.observeReadingPassages()
+
+    /**
+     * Authoritative standalone reading passages stream: excludes any passage tied to a mock exam
+     * or diagnostic question, as well as non-reading cloze texts (AD / LEAFLET / CLOZE).
+     */
+    fun observeStandaloneReadingPassages(): Flow<List<ReadingPassageEntity>> = combine(
+        store.observeReadingPassages(),
+        store.observeQuestions(),
+        store.observeMockExams()
+    ) { passages, questions, mockExams ->
+        filterStandaloneReadingPassages(passages, questions, mockExams)
+    }
+
+    suspend fun getStandaloneReadingPassages(phase: ExamPhase? = null): List<ReadingPassageEntity> {
+        val standalone = filterStandaloneReadingPassages(
+            passages = store.getAllReadingPassages(),
+            questions = store.getAllQuestions(),
+            mockExams = store.getAllMockExams()
+        )
+        return if (phase == null) {
+            standalone
+        } else {
+            standalone.filter { it.phase == phase.name || it.phase == ExamPhase.SHARED.name }
+        }
+    }
+
+    suspend fun getStandaloneQuestionsByType(type: QuestionType): List<QuestionEntity> {
+        val mockQuestionIds = extractMockQuestionIds(store.getAllMockExams())
+        return store.getAllQuestions()
+            .asSequence()
+            .filter { q ->
+                q.type == type.name &&
+                    !isNonPracticeDifficulty(q.difficulty) &&
+                    q.id !in mockQuestionIds
+            }
+            .sortedBy { it.id }
+            .toList()
+    }
+
+    suspend fun getStandaloneQuestionCountsByType(): Map<QuestionType, Int> {
+        val mockQuestionIds = extractMockQuestionIds(store.getAllMockExams())
+        val counts = mutableMapOf<QuestionType, Int>()
+        for (q in store.getAllQuestions()) {
+            if (isNonPracticeDifficulty(q.difficulty) || q.id in mockQuestionIds) continue
+            val type = QuestionType.entries.firstOrNull { it.name == q.type } ?: continue
+            counts[type] = (counts[type] ?: 0) + 1
+        }
+        return counts
+    }
     fun observeActiveErrors(): Flow<List<ErrorLogEntity>> = store.observeActiveErrors()
     fun observeAllErrors(): Flow<List<ErrorLogEntity>> = store.observeAllErrors()
     fun observeMockExams(): Flow<List<MockExamEntity>> = store.observeMockExams()
@@ -579,7 +649,7 @@ class StudyRepository(
                 masteryTier = tier.name,
                 practiceCorrect = module.practiceCorrect,
                 practiceTotal = module.practiceTotal,
-                mastered = (tier == MasteryTier.SOLID) || module.mastered
+                mastered = module.mastered
             )
         }
 
@@ -746,7 +816,14 @@ class StudyRepository(
     suspend fun getQuestionsForModule(
         moduleId: String,
         difficulty: String? = null
-    ): List<QuestionEntity> = store.getQuestionsByModule(moduleId, difficulty)
+    ): List<QuestionEntity> {
+        val raw = store.getQuestionsByModule(moduleId, difficulty)
+        if (difficulty != null) return raw
+        val mockQuestionIds = extractMockQuestionIds(store.getAllMockExams())
+        return raw.filter { q ->
+            !isNonPracticeDifficulty(q.difficulty) && q.id !in mockQuestionIds
+        }
+    }
 
     suspend fun recordQuestionAnswer(
         question: QuestionEntity,
@@ -785,7 +862,10 @@ class StudyRepository(
             if (module != null) {
                 val nextTotal = module.practiceTotal + 1
                 val nextCorrect = module.practiceCorrect + if (isCorrect) 1 else 0
-                val mastered = module.mastered || DiagnosticEngine.isModuleMastered(nextCorrect, nextTotal)
+                val minSamples = module.starterQuestionCount.coerceAtLeast(1)
+                val qualifiesMastery = nextTotal >= minSamples &&
+                    DiagnosticEngine.isModuleMastered(nextCorrect, nextTotal, minSamples)
+                val mastered = module.mastered || qualifiesMastery
                 val nextTier = if (mastered) MasteryTier.SOLID.name else module.masteryTier
                 store.updateGrammarProgress(
                     id = module.id,
@@ -992,13 +1072,21 @@ class StudyRepository(
         val allQuestions = store.getAllQuestions()
         val questionsById = allQuestions.associateBy { it.id }
         val allErrors = store.getAllErrors()
+        val mockQuestionIds = extractMockQuestionIds(store.getAllMockExams())
+        val priorMiniCount = store.getAllMockAttempts()
+            .count { it.examId.startsWith(SYNTHETIC_MINI_PREFIX) }
 
         val selected = LinkedHashSet<String>()
 
-        // 1. Prioritize unresolved error_logs items (due earliest, then highest wrongCount).
+        // 1. Prioritize unresolved error_logs items (excluding DIAGNOSTIC items),
+        // ordered by due earliest then highest wrongCount.
         allErrors
             .asSequence()
-            .filter { !it.resolved && it.questionId in questionsById }
+            .filter { err ->
+                if (err.resolved) return@filter false
+                val q = questionsById[err.questionId] ?: return@filter false
+                !q.difficulty.equals(DIFFICULTY_DIAGNOSTIC, ignoreCase = true)
+            }
             .sortedWith(
                 compareBy<ErrorLogEntity> { it.nextReviewEpochDay }
                     .thenByDescending { it.wrongCount }
@@ -1010,21 +1098,31 @@ class StudyRepository(
                 }
             }
 
-        // 2. Top up to targetCount with unique drill questions (standalone non-reading & phase match first).
+        // 2. Top up to targetCount from standalone non-mock, non-diagnostic drill questions,
+        // rotating deterministically by day and prior synthetic mini-mock count within each priority tier.
         if (selected.size < targetCount) {
-            allQuestions
+            val rotationSeed = todayEpochDay * 1009L + priorMiniCount * 97L + targetPhase.ordinal
+            val rng = Random(rotationSeed)
+            val buckets = allQuestions
                 .asSequence()
-                .filter { it.id !in selected }
-                .sortedWith(
-                    compareBy<QuestionEntity> { phasePriority(it.phase, targetPhase) }
-                        .thenBy { if (isReadingType(it.type)) 1 else 0 }
-                        .thenBy { it.id }
-                )
-                .forEach { q ->
-                    if (selected.size < targetCount) {
-                        selected.add(q.id)
-                    }
+                .filter { q ->
+                    q.id !in selected &&
+                        !isNonPracticeDifficulty(q.difficulty) &&
+                        q.id !in mockQuestionIds
                 }
+                .groupBy { q ->
+                    phasePriority(q.phase, targetPhase) * 2 + if (isReadingType(q.type)) 1 else 0
+                }
+                .toSortedMap()
+
+            for ((_, bucket) in buckets) {
+                val rotated = bucket.sortedBy { it.id }.shuffled(rng)
+                for (q in rotated) {
+                    if (selected.size >= targetCount) break
+                    selected.add(q.id)
+                }
+                if (selected.size >= targetCount) break
+            }
         }
 
         val finalCount = selected.size
@@ -1503,7 +1601,8 @@ class StudyRepository(
                 passagesImported = passagesToUpsert.size,
                 questionsImported = questionsToUpsert.size,
                 mockExamsImported = mocksToUpsert.size,
-                skippedSeedCollisions = skippedCollisions
+                skippedSeedCollisions = skippedCollisions,
+                savedQuestionIds = questionsToUpsert.map { it.id }
             )
         }
 
@@ -1578,9 +1677,47 @@ class StudyRepository(
         word.trim().lowercase(Locale.ROOT) to pos.trim().lowercase(Locale.ROOT)
 
     private fun cefrPriorityOrder(startBand: String): Map<String, Int> = when (startBand) {
-        CefrStartBand.B2_C1_FASTTRACK.name -> mapOf("B2" to 1, "C1" to 2, "B1+" to 3, "B1" to 4)
-        CefrStartBand.B1_PLUS_MIXED.name -> mapOf("B1+" to 1, "B2" to 2, "B1" to 3, "C1" to 4)
-        else -> mapOf("B1" to 1, "B1+" to 2, "B2" to 3, "C1" to 4)
+        CefrStartBand.B2_C1_FASTTRACK.name -> mapOf("B2" to 1, "B2+" to 2, "C1" to 3, "B1+" to 4, "B1" to 5)
+        CefrStartBand.B1_PLUS_MIXED.name -> mapOf("B1+" to 1, "B2" to 2, "B2+" to 3, "B1" to 4, "C1" to 5)
+        else -> mapOf("B1" to 1, "B1+" to 2, "B2" to 3, "B2+" to 4, "C1" to 5)
+    }
+
+    internal fun extractMockQuestionIds(mockExams: List<MockExamEntity>): Set<String> {
+        val ids = HashSet<String>()
+        for (exam in mockExams) {
+            decodeStringList(exam.questionIdsJson).forEach { ids.add(it) }
+        }
+        return ids
+    }
+
+    private fun isNonPracticeDifficulty(difficulty: String): Boolean {
+        val upper = difficulty.trim().uppercase(Locale.ROOT)
+        return upper == DIFFICULTY_MOCK || upper == DIFFICULTY_DIAGNOSTIC
+    }
+
+    internal fun filterStandaloneReadingPassages(
+        passages: List<ReadingPassageEntity>,
+        questions: List<QuestionEntity>,
+        mockExams: List<MockExamEntity>
+    ): List<ReadingPassageEntity> {
+        val mockQuestionIds = extractMockQuestionIds(mockExams)
+        val questionsByPassage = questions
+            .filter { !it.passageId.isNullOrBlank() }
+            .groupBy { it.passageId!! }
+
+        return passages.filter { passage ->
+            val linked = questionsByPassage[passage.id].orEmpty()
+            val hasExcludedQuestion = linked.any { q ->
+                q.id in mockQuestionIds || isNonPracticeDifficulty(q.difficulty)
+            }
+            if (hasExcludedQuestion) return@filter false
+
+            if (linked.isNotEmpty()) {
+                linked.any { isReadingType(it.type) }
+            } else {
+                passage.textType.trim().uppercase(Locale.ROOT) !in NON_READING_TEXT_TYPES
+            }
+        }
     }
 
     private fun phasePriority(questionPhase: String, targetPhase: ExamPhase): Int = when (questionPhase) {
@@ -1717,6 +1854,10 @@ class StudyRepository(
 
     private companion object {
         const val MASTERED_VOCAB_INTERVAL_DAYS = 6
+        const val DIFFICULTY_MOCK = "MOCK"
+        const val DIFFICULTY_DIAGNOSTIC = "DIAGNOSTIC"
+        const val SYNTHETIC_MINI_PREFIX = "synthetic_mini_mock"
+        val NON_READING_TEXT_TYPES = setOf("AD", "LEAFLET", "CLOZE")
         val NON_ALNUM_REGEX = Regex("[^a-z0-9]+")
         val aiPackSequence = AtomicLong(0L)
     }

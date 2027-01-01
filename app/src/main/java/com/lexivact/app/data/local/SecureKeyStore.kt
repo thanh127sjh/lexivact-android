@@ -55,7 +55,7 @@ class SecureKeyStore(context: Context) {
         } catch (_: GeneralSecurityException) {
             clearApiKey()
             null
-        } catch (_: IllegalArgumentException) {
+        } catch (_: RuntimeException) {
             clearApiKey()
             null
         }
