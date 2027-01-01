@@ -2283,7 +2283,7 @@ internal fun findSequentialSegmentRanges(
 }
 
 private fun contrastingInkOn(background: Color): Color =
-    if (background.luminance() > 0.42f) Color(0xFF0F172A) else Color.White
+    if (background.luminance() > 0.20f) Color(0xFF0F172A) else Color.White
 
 private fun difficultyDisplayLabel(difficulty: String): String = when (difficulty.uppercase()) {
     "ALL" -> "Tất cả"

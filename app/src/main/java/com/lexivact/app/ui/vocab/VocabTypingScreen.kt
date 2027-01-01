@@ -1623,4 +1623,4 @@ private fun decodeJsonStringList(rawJson: String): List<String> = try {
 }
 
 private fun contrastingInkOn(background: Color): Color =
-    if (background.luminance() > 0.42f) Color(0xFF0F172A) else Color.White
+    if (background.luminance() > 0.20f) Color(0xFF0F172A) else Color.White
