@@ -151,4 +151,32 @@ class ExamScoringEngineTest {
         )
         assertEquals(0, lowerClamped)
     }
+
+    @Test
+    fun predictVactScore_missingDrillHistoryOrEarlyLowVocab_doesNotDragDownScore() {
+        val afterDiagnosticLowVocab = ExamScoringEngine.predictVactScore(
+            diagnosticBaseline = 20,
+            recentMockRaws = emptyList(),
+            recentDrillAccuracy = 0f,
+            masteredVocabCount = 10
+        )
+        assertTrue(
+            "Early low vocab & no drills should not drag down baseline 20, got $afterDiagnosticLowVocab",
+            afterDiagnosticLowVocab >= 20
+        )
+
+        val afterMockNoDrills = ExamScoringEngine.predictVactScore(
+            diagnosticBaseline = null,
+            recentMockRaws = listOf(22),
+            recentDrillAccuracy = 0f,
+            masteredVocabCount = 0
+        )
+        assertEquals(22, afterMockNoDrills)
+
+        val at0 = ExamScoringEngine.predictVactScore(20, emptyList(), 0f, 0)
+        val at750 = ExamScoringEngine.predictVactScore(20, emptyList(), 0f, 750)
+        val at1500 = ExamScoringEngine.predictVactScore(20, emptyList(), 0f, 1500)
+        assertTrue("Expected monotonic non-decreasing vocab lift: $at0 <= $at750 <= $at1500", at0 <= at750 && at750 <= at1500)
+        assertTrue("All predicted scores must remain in 0..30", at0 in 0..30 && at750 in 0..30 && at1500 in 0..30)
+    }
 }

@@ -27,6 +27,7 @@ data class MockScoreReport(
 object ExamScoringEngine {
 
     private const val TARGET_PHASE1_VOCAB = 1500.0
+    private const val MAX_VOCAB_LIFT_POINTS = 3.0
 
     fun scoreMock(
         phase: ExamPhase,
@@ -71,45 +72,55 @@ object ExamScoringEngine {
         )
     }
 
+    @JvmOverloads
     fun predictVactScore(
         diagnosticBaseline: Int?,
         recentMockRaws: List<Int>,
         recentDrillAccuracy: Float,
-        masteredVocabCount: Int
+        masteredVocabCount: Int,
+        hasDrillHistory: Boolean = recentDrillAccuracy > 0f
     ): Int {
-        val drillEstimate = recentDrillAccuracy.coerceIn(0f, 1f) * 30.0
-        val vocabEstimate = (masteredVocabCount.coerceAtLeast(0) / TARGET_PHASE1_VOCAB)
-            .coerceIn(0.0, 1.0) * 30.0
-
         val recentMocks = recentMockRaws.takeLast(5).map { it.coerceIn(0, 30).toDouble() }
-        val prediction = when {
-            recentMocks.isNotEmpty() -> {
-                var weightedSum = 0.0
-                var weightTotal = 0.0
-                recentMocks.forEachIndexed { index, score ->
-                    val weight = (index + 1).toDouble()
-                    weightedSum += weight * score
-                    weightTotal += weight
-                }
-                val mockAvg = weightedSum / weightTotal
-                0.60 * mockAvg + 0.25 * drillEstimate + 0.15 * vocabEstimate
-            }
 
-            diagnosticBaseline != null -> {
-                val baseline = diagnosticBaseline.coerceIn(0, 30).toDouble()
-                if (recentDrillAccuracy <= 0f && masteredVocabCount <= 0) {
-                    baseline
-                } else {
-                    0.60 * baseline + 0.25 * drillEstimate + 0.15 * vocabEstimate
-                }
-            }
+        var activeWeightedSum = 0.0
+        var activeWeightTotal = 0.0
 
-            else -> {
-                0.65 * drillEstimate + 0.35 * vocabEstimate
+        if (recentMocks.isNotEmpty()) {
+            var mockWeightedSum = 0.0
+            var mockWeightTotal = 0.0
+            recentMocks.forEachIndexed { index, score ->
+                val weight = (index + 1).toDouble()
+                mockWeightedSum += weight * score
+                mockWeightTotal += weight
             }
+            val mockAvg = mockWeightedSum / mockWeightTotal
+            activeWeightedSum += 0.70 * mockAvg
+            activeWeightTotal += 0.70
         }
 
-        return prediction.roundToInt().coerceIn(0, 30)
+        if (diagnosticBaseline != null) {
+            val baseline = diagnosticBaseline.coerceIn(0, 30).toDouble()
+            val baselineWeight = if (recentMocks.isEmpty()) 0.70 else 0.15
+            activeWeightedSum += baselineWeight * baseline
+            activeWeightTotal += baselineWeight
+        }
+
+        if (hasDrillHistory) {
+            val drillEstimate = recentDrillAccuracy.coerceIn(0f, 1f) * 30.0
+            activeWeightedSum += 0.30 * drillEstimate
+            activeWeightTotal += 0.30
+        }
+
+        val basePrediction = if (activeWeightTotal > 0.0) {
+            activeWeightedSum / activeWeightTotal
+        } else {
+            0.0
+        }
+
+        val vocabLift = (masteredVocabCount.coerceAtLeast(0) / TARGET_PHASE1_VOCAB)
+            .coerceIn(0.0, 1.0) * MAX_VOCAB_LIFT_POINTS
+
+        return (basePrediction + vocabLift).roundToInt().coerceIn(0, 30)
     }
 
     private fun questionWeight(type: QuestionType): Double = when (type) {
