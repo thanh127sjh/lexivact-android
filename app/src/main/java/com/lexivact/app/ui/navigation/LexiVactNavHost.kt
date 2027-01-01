@@ -49,8 +49,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.lexivact.app.AppContainer
+import com.lexivact.app.ui.grammar.GrammarMicroLessonScreen
+import com.lexivact.app.ui.grammar.GrammarRoadmapScreen
+import com.lexivact.app.ui.grammar.QuestionDrillScreen
 import com.lexivact.app.ui.home.HomeDashboardScreen
 import com.lexivact.app.ui.onboarding.OnboardingAndDiagnosticScreen
+import com.lexivact.app.ui.vocab.VocabTypingScreen
 
 /**
  * Canonical navigation routes shared across onboarding, bottom tabs, and modal study flows.
@@ -246,13 +250,15 @@ fun LexiVactNavHost(
                 )
             }
 
-            // Task 11 replacement slot: GrammarRoadmapScreen
             composable(LexiVactRoutes.ROADMAP) {
-                FeaturePlaceholderScreen(
-                    title = "Lộ trình 12 tuần",
-                    description = "Màn hình bản đồ 16 chuyên đề ngữ pháp và ma trận bẫy 6 cột sẽ được gắn vào đây (Task 11).",
-                    badgeText = "Tab Lộ trình",
-                    onBack = null
+                GrammarRoadmapScreen(
+                    container = container,
+                    onOpenGrammarLesson = { moduleId ->
+                        navController.navigate(LexiVactRoutes.grammarLesson(moduleId))
+                    },
+                    onOpenThptDrill = { questionType ->
+                        navController.navigate(LexiVactRoutes.grammarDrill(questionType, "ALL"))
+                    }
                 )
             }
 
@@ -280,35 +286,28 @@ fun LexiVactNavHost(
                 )
             }
 
-            // Task 11 replacement slot: VocabTypingScreen
             composable(LexiVactRoutes.VOCAB_TYPING) {
-                FeaturePlaceholderScreen(
-                    title = "Từ vựng gõ sâu SRS",
-                    description = "Màn hình Block 1 luyện gõ chính tả theo ngữ cảnh, diff ký tự và TTS offline sẽ được gắn vào đây (Task 11).",
-                    badgeText = LexiVactRoutes.VOCAB_TYPING,
+                VocabTypingScreen(
+                    container = container,
                     onBack = { navController.popBackStack() }
                 )
             }
 
-            // Task 11 replacement slot: GrammarLessonScreen
             composable(
                 route = LexiVactRoutes.GRAMMAR_LESSON,
                 arguments = listOf(navArgument(LexiVactRoutes.ARG_MODULE_ID) { type = NavType.StringType })
             ) { entry ->
                 val moduleId = entry.arguments?.getString(LexiVactRoutes.ARG_MODULE_ID).orEmpty()
-                FeaturePlaceholderScreen(
-                    title = "Bài học ngữ pháp 5 phút",
-                    description = "Chuyên đề đang mở: $moduleId. Tóm tắt trọng tâm và ma trận bẫy 6 cột sẽ được gắn vào đây (Task 11).",
-                    badgeText = "moduleId = $moduleId",
+                GrammarMicroLessonScreen(
+                    container = container,
+                    moduleId = moduleId,
                     onBack = { navController.popBackStack() },
-                    primaryActionLabel = "Mở bộ luyện Starter",
-                    onPrimaryAction = {
-                        navController.navigate(LexiVactRoutes.grammarDrill(moduleId, "STARTER"))
+                    onStartDrill = { modId, diff ->
+                        navController.navigate(LexiVactRoutes.grammarDrill(modId, diff))
                     }
                 )
             }
 
-            // Task 11 replacement slot: GrammarDrillScreen
             composable(
                 route = LexiVactRoutes.GRAMMAR_DRILL,
                 arguments = listOf(
@@ -318,10 +317,10 @@ fun LexiVactNavHost(
             ) { entry ->
                 val moduleId = entry.arguments?.getString(LexiVactRoutes.ARG_MODULE_ID).orEmpty()
                 val difficulty = entry.arguments?.getString(LexiVactRoutes.ARG_DIFFICULTY).orEmpty()
-                FeaturePlaceholderScreen(
-                    title = "Luyện tập ngữ pháp",
-                    description = "Bộ câu hỏi $difficulty cho chuyên đề $moduleId sẽ được gắn vào đây (Task 11).",
-                    badgeText = "$moduleId • $difficulty",
+                QuestionDrillScreen(
+                    container = container,
+                    moduleId = moduleId,
+                    difficulty = difficulty,
                     onBack = { navController.popBackStack() }
                 )
             }
