@@ -1,0 +1,28 @@
+# Android & Gradle build outputs
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Signing keys
+*.keystore
+*.jks
+keystore.properties
+
+# Local agent / planning scratch
+.superpowers/
+
+# Temporary Python cache
+__pycache__/
+*.pyc

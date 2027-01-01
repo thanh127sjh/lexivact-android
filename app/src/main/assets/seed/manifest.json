@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "seedVersion": 1,
+  "glossaryFile": "offline_glossary_v1.json",
+  "packs": [
+    {
+      "packId": "diagnostic_v1",
+      "fileName": "diagnostic_v1.json",
+      "phase": "VACT",
+      "sha256": "8911e3c17cc42967b48791760ef1e295c7249d37ac9c3efc34283eb429aa7076"
+    },
+    {
+      "packId": "grammar_v1",
+      "fileName": "grammar_v1.json",
+      "phase": "VACT",
+      "sha256": "ab6ee34d19af45db436e439bab3d6856da337b5df40c456abd530cad3f7c17e9"
+    },
+    {
+      "packId": "vocab_core_01",
+      "fileName": "vocab_core_01.json",
+      "phase": "SHARED",
+      "sha256": "ffaab44febedacc0a6cf0709d6b80dc492950dfabb75997eb5446914a5c90489"
+    },
+    {
+      "packId": "vocab_core_02",
+      "fileName": "vocab_core_02.json",
+      "phase": "SHARED",
+      "sha256": "84415aabd8ae4a9a81cd1869f4d96eb2bcbb9865bc5e9e64b6c90b9130498c2d"
+    },
+    {
+      "packId": "vocab_core_03",
+      "fileName": "vocab_core_03.json",
+      "phase": "SHARED",
+      "sha256": "cc38eddd19d069c5ca8334ab77f7eef9fa6993553466ed4b863b5b9e146dfc85"
+    },
+    {
+      "packId": "vocab_core_04",
+      "fileName": "vocab_core_04.json",
+      "phase": "SHARED",
+      "sha256": "92960179c39874a772dc80ce9bb2147315b405d8718d319d96c76456f112d9ad"
+    },
+    {
+      "packId": "reading_vact_01",
+      "fileName": "reading_vact_01.json",
+      "phase": "VACT",
+      "sha256": "df4297877eee7e9b00a0fb1db3ac5fae64e38e462a76dab8fdc1372897bce469"
+    },
+    {
+      "packId": "reading_vact_02",
+      "fileName": "reading_vact_02.json",
+      "phase": "VACT",
+      "sha256": "3e0e5886f755b586bcc2b4355620e0399de0830c84d03bb0555e33fff2e7df80"
+    },
+    {
+      "packId": "reading_vact_03",
+      "fileName": "reading_vact_03.json",
+      "phase": "VACT",
+      "sha256": "ce6cc94751d3bd878ae26796220e476086dc0cf992ccb82d10f2e3d3ace2a5f1"
+    },
+    {
+      "packId": "mocks_vact_01",
+      "fileName": "mocks_vact_01.json",
+      "phase": "VACT",
+      "sha256": "252f342e751a23c8b54a4e80be9f919db6bdb2ed567c9904abd525b19a93356b"
+    },
+    {
+      "packId": "mocks_vact_02",
+      "fileName": "mocks_vact_02.json",
+      "phase": "VACT",
+      "sha256": "0630ec104bed2830c963963bad8f2df987dc717105af33babd5b95468eb7a292"
+    },
+    {
+      "packId": "thptqg_starter_v1",
+      "fileName": "thptqg_starter_v1.json",
+      "phase": "THPTQG",
+      "sha256": "cd294aa9e9007a0ba733dcfebdc4d7ed534f97fa30294134416223b4b5d3fbd0"
+    }
+  ]
+}

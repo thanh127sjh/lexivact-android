@@ -1,0 +1,791 @@
+{
+  "schemaVersion": 1,
+  "packId": "diagnostic_v1",
+  "title": "Bài kiểm tra chẩn đoán đầu vào LexiVACT (28 câu)",
+  "phase": "VACT",
+  "vocab": [],
+  "grammarModules": [],
+  "passages": [
+    {
+      "id": "diag_passage_01",
+      "title": "Learning Science Above the Rooftops",
+      "phase": "VACT",
+      "cefrLevel": "B1+",
+      "textType": "ARTICLE",
+      "paragraphs": [
+        "In recent years, several public secondary schools in southern Vietnam have introduced rooftop herb gardens as a practical part of their science curriculum. Rather than memorizing textbook diagrams alone, students monitor soil moisture, record weekly plant growth, and test how afternoon shade affects leaf temperature. Teachers report that the project has made biology lessons noticeably more engaging, especially for teenagers who previously hesitated to participate during class discussions.",
+        "Maintaining these rooftop gardens, however, requires steady planning and teamwork long after the excitement of the initial launch fades. During the prolonged dry season, young volunteers must coordinate morning watering shifts carefully so that delicate seedlings do not wilt over long holiday weekends. Because school budgets are often tight, many eco clubs collect rainwater from classroom roofs and turn canteen vegetable scraps into rich organic compost. They say these practical daily habits lower routine maintenance expenses while teaching students genuine responsibility.",
+        "Education researchers note that hands-on environmental programs rarely produce dramatic standardized test-score jumps overnight. Nevertheless, participants gradually develop sharper observation skills, stronger teamwork, and deeper awareness of urban heat inside dense neighborhoods. When students connect abstract classroom theory with a living green space they helped build, scientific concepts tend to stay with them long after final exams end."
+      ],
+      "sentences": [
+        "In recent years, several public secondary schools in southern Vietnam have introduced rooftop herb gardens as a practical part of their science curriculum.",
+        "Rather than memorizing textbook diagrams alone, students monitor soil moisture, record weekly plant growth, and test how afternoon shade affects leaf temperature.",
+        "Teachers report that the project has made biology lessons noticeably more engaging, especially for teenagers who previously hesitated to participate during class discussions.",
+        "Maintaining these rooftop gardens, however, requires steady planning and teamwork long after the excitement of the initial launch fades.",
+        "During the prolonged dry season, young volunteers must coordinate morning watering shifts carefully so that delicate seedlings do not wilt over long holiday weekends.",
+        "Because school budgets are often tight, many eco clubs collect rainwater from classroom roofs and turn canteen vegetable scraps into rich organic compost.",
+        "They say these practical daily habits lower routine maintenance expenses while teaching students genuine responsibility.",
+        "Education researchers note that hands-on environmental programs rarely produce dramatic standardized test-score jumps overnight.",
+        "Nevertheless, participants gradually develop sharper observation skills, stronger teamwork, and deeper awareness of urban heat inside dense neighborhoods.",
+        "When students connect abstract classroom theory with a living green space they helped build, scientific concepts tend to stay with them long after final exams end."
+      ],
+      "wordCount": 207
+    }
+  ],
+  "questions": [
+    {
+      "id": "diag_g_01",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_01",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "By the time the technician arrived at the lab, the students ____ all the sensor data onto the backup drive.",
+      "segments": [],
+      "options": [
+        "had copied",
+        "copied",
+        "have copied",
+        "were copying"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'By the time + V2' yêu cầu mệnh đề chính chia quá khứ hoàn thành 'had V3'.",
+        "Sai: quá khứ đơn không làm rõ hành động xảy ra trước 'arrived'.",
+        "Sai: hiện tại hoàn thành không phối hợp với mốc quá khứ 'arrived'.",
+        "Sai: quá khứ tiếp diễn chỉ hành động đang diễn ra, không phải đã hoàn tất trước."
+      ],
+      "trapTag": "PAST_PERFECT_SEQUENCE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Thì"
+    },
+    {
+      "id": "diag_g_02",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_02",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "The number of high school students joining weekend robotics workshops have doubled over the past two years.",
+      "segments": [
+        "The number of",
+        "joining",
+        "have doubled",
+        "over the past two years"
+      ],
+      "options": [
+        "The number of",
+        "joining",
+        "have doubled",
+        "over the past two years"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Đúng ngữ pháp: cụm danh từ mở đầu chủ ngữ số ít.",
+        "Đúng ngữ pháp: phân từ hiện tại rút gọn mệnh đề quan hệ chủ động.",
+        "Sai: chủ ngữ chính là 'The number' (số ít) nên phải sửa thành 'has doubled'.",
+        "Đúng ngữ pháp: trạng ngữ thời gian phù hợp thì hiện tại hoàn thành."
+      ],
+      "trapTag": "SUBJECT_VERB_AGREEMENT",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Hòa hợp S-V"
+    },
+    {
+      "id": "diag_g_03",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_03",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "The ground is completely soaked this morning; it ____ heavily while we were asleep last night.",
+      "segments": [],
+      "options": [
+        "must rain",
+        "should have rained",
+        "must have rained",
+        "can't have rained"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'must + V' dùng cho suy đoán ở hiện tại, không khớp 'last night'.",
+        "Sai: 'should have V3' mang nghĩa đáng lẽ nên mưa (tiếc nuối/trách móc).",
+        "Đúng: 'must have V3' diễn tả suy đoán chắc chắn về một việc đã xảy ra trong quá khứ.",
+        "Sai: nghĩa trái ngược với bằng chứng 'ground is completely soaked'."
+      ],
+      "trapTag": "MODAL_PERFECT_DEDUCTION",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Động từ khuyết thiếu"
+    },
+    {
+      "id": "diag_g_04",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_04",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "The school council decided to ____ the outdoor book fair until next Sunday because of the sudden storm.",
+      "segments": [],
+      "options": [
+        "break down",
+        "carry out",
+        "put off",
+        "look up"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'break down' = hỏng máy hoặc suy sụp.",
+        "Sai: 'carry out' = tiến hành/thực hiện (thí nghiệm, kế hoạch).",
+        "Đúng: 'put off' = trì hoãn, khớp ngữ cảnh dời lịch đến Chủ nhật tuần sau.",
+        "Sai: 'look up' = tra cứu thông tin."
+      ],
+      "trapTag": "PHRASAL_VERB_MEANING",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Cụm động từ"
+    },
+    {
+      "id": "diag_g_05",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_05",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Lan hopes to become a engineer who designs affordable solar lanterns for remote mountain villages.",
+      "segments": [
+        "to become",
+        "a engineer",
+        "who designs",
+        "for remote mountain villages"
+      ],
+      "options": [
+        "to become",
+        "a engineer",
+        "who designs",
+        "for remote mountain villages"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Đúng ngữ pháp: 'hope + to V'.",
+        "Sai: 'engineer' bắt đầu bằng nguyên âm /ɛ/ nên phải dùng 'an engineer'.",
+        "Đúng ngữ pháp: mệnh đề quan hệ chủ ngữ 'who' thay cho người, động từ số ít khớp 'an engineer'.",
+        "Đúng ngữ pháp: cụm giới từ chỉ đối tượng hưởng lợi."
+      ],
+      "trapTag": "ARTICLE_A_AN_SOUND",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Mạo từ"
+    },
+    {
+      "id": "diag_g_06",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_06",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Very ____ volunteers turned up during the heavy downpour, so the cleanup team had to shorten the route.",
+      "segments": [],
+      "options": [
+        "a few",
+        "little",
+        "few",
+        "a little"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'a few' mang nghĩa tích cực (một vài, đủ dùng), mâu thuẫn vế sau phải rút ngắn.",
+        "Sai: 'little' chỉ dùng cho danh từ không đếm được.",
+        "Đúng: 'few' đi với danh từ đếm được số nhiều 'volunteers' mang nghĩa hầu như không có.",
+        "Sai: 'a little' dùng cho danh từ không đếm được và mang nghĩa tích cực."
+      ],
+      "trapTag": "FEW_VS_A_FEW",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Lượng từ"
+    },
+    {
+      "id": "diag_g_07",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_07",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Every participant in the coding contest must upload their project file before the deadline ends.",
+      "segments": [
+        "Every participant",
+        "their",
+        "before",
+        "ends"
+      ],
+      "options": [
+        "Every participant",
+        "their",
+        "before",
+        "ends"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Đúng ngữ pháp: 'Every + N số ít'.",
+        "Sai theo chuẩn thi học thuật truyền thống: đại từ quy chiếu cho 'Every participant' phải dùng 'his or her' (thay vì 'their').",
+        "Đúng ngữ pháp: liên từ thời gian chuẩn.",
+        "Đúng ngữ pháp: chia hiện tại đơn trong mệnh đề thời gian chỉ tương lai."
+      ],
+      "trapTag": "PRONOUN_ANTECEDENT_AGREEMENT",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Đại từ"
+    },
+    {
+      "id": "diag_g_08",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_08",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Regular physical activity plays an importance role in improving memory and reducing exam stress.",
+      "segments": [
+        "Regular",
+        "importance",
+        "in improving",
+        "reducing"
+      ],
+      "options": [
+        "Regular",
+        "importance",
+        "in improving",
+        "reducing"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Đúng ngữ pháp: tính từ bổ nghĩa cho 'physical activity'.",
+        "Sai: trước danh từ 'role' cần tính từ 'important', không dùng danh từ 'importance'.",
+        "Đúng ngữ pháp: sau giới từ 'in' dùng V-ing.",
+        "Đúng ngữ pháp: song song với 'improving' sau liên từ 'and'."
+      ],
+      "trapTag": "WORD_FORM_ADJ_VS_NOUN",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Từ loại"
+    },
+    {
+      "id": "diag_g_09",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_09",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "The longer students delay reviewing their notes, the harder it becomes to recall key concepts.",
+      "segments": [],
+      "options": [
+        "Students who review their notes immediately find it harder to recall key concepts.",
+        "Recalling key concepts gets harder when students wait longer to review their notes.",
+        "The harder students review their notes, the longer they remember key concepts.",
+        "Waiting longer to review notes has no effect on recalling key concepts."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đảo ngược hoàn toàn logic (ôn ngay lại thành khó nhớ hơn).",
+        "Đúng: giữ nguyên quan hệ so sánh kép (càng trì hoãn lâu -> càng khó nhớ).",
+        "Sai: đổi chủ thể của 'harder' từ việc nhớ sang việc ôn tập.",
+        "Sai: phủ định tác động ('no effect'), trái nghĩa câu gốc."
+      ],
+      "trapTag": "DOUBLE_COMPARATIVE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • So sánh kép"
+    },
+    {
+      "id": "diag_g_10",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_10",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Minh forgot to back up his slides, so he had to rebuild the presentation at midnight.",
+      "segments": [],
+      "options": [
+        "If Minh had backed up his slides, he wouldn't have had to rebuild the presentation at midnight.",
+        "If Minh backed up his slides, he wouldn't have to rebuild the presentation now.",
+        "Unless Minh forgot to back up his slides, he had to rebuild the presentation.",
+        "Had Minh forgotten to back up his slides, he would have avoided rebuilding them."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: câu điều kiện loại 3 giả định trái ngược quá khứ ('had V3 -> wouldn't have V3').",
+        "Sai: dùng điều kiện loại 2 cho sự việc đã hoàn tất trong quá khứ.",
+        "Sai: 'Unless' làm đảo ngược quan hệ điều kiện - kết quả.",
+        "Sai: đảo ngữ loại 3 nhưng giữ sai nghĩa khẳng định của vế đầu và vế kết quả."
+      ],
+      "trapTag": "CONDITIONAL_TYPE_3",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Điều kiện & Đảo ngữ"
+    },
+    {
+      "id": "diag_g_11",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_11",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Although the solar panel kit was expensive, the community center bought it to lower monthly bills.",
+      "segments": [],
+      "options": [
+        "The community center bought the solar panel kit because it was expensive.",
+        "The community center avoided buying the solar panel kit due to its high price.",
+        "So expensive was the solar panel kit that the community center refused to buy it.",
+        "Despite the high cost of the solar panel kit, the community center bought it to cut monthly bills."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: biến quan hệ nhượng bộ 'Although' thành nguyên nhân 'because'.",
+        "Sai: trái ngược sự thật gốc là trung tâm đã mua bộ pin mặt trời.",
+        "Sai: đảo kết quả thành từ chối mua.",
+        "Đúng: 'Despite + N phrase' tương đương 'Although + clause' và giữ nguyên mục đích giảm hóa đơn."
+      ],
+      "trapTag": "CONCESSION_LOGIC_FLIP",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Nhượng bộ"
+    },
+    {
+      "id": "diag_g_12",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_12",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "The library extended its opening hours until 9 p.m., ____ allowed working students to study comfortably.",
+      "segments": [],
+      "options": [
+        "that",
+        "who",
+        "where",
+        "which"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: không được dùng 'that' sau dấu phẩy trong mệnh đề quan hệ không xác định.",
+        "Sai: 'who' chỉ người.",
+        "Sai: 'where' là trạng từ quan hệ chỉ nơi chốn, không làm chủ ngữ cho động từ 'allowed'.",
+        "Đúng: ', which' thay thế cho cả mệnh đề đứng trước và làm chủ ngữ của 'allowed'."
+      ],
+      "trapTag": "NON_DEFINING_WHICH_VS_THAT",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Mệnh đề quan hệ"
+    },
+    {
+      "id": "diag_g_13",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_13",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "\"Don't leave the microscope uncovered after class,\" the lab assistant told us.",
+      "segments": [],
+      "options": [
+        "The lab assistant told us not leaving the microscope uncovered after class.",
+        "The lab assistant reminded us to leave the microscope uncovered after class.",
+        "The lab assistant warned us not to leave the microscope uncovered after class.",
+        "The lab assistant asked whether we had left the microscope uncovered."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai cấu trúc: 'tell sb not to V', không dùng 'not V-ing'.",
+        "Sai nghĩa: mất từ phủ định 'not', biến lời cấm thành lời nhắc để trần kính hiển vi.",
+        "Đúng: 'warn sb not to V' chuyển đúng câu mệnh lệnh phủ định sang tường thuật.",
+        "Sai dạng câu: biến mệnh lệnh thành câu hỏi Yes/No."
+      ],
+      "trapTag": "REPORTED_COMMAND_NEGATION",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Tường thuật"
+    },
+    {
+      "id": "diag_g_14",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_14",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "A local architect redesigned our school's courtyard with shaded benches last summer.",
+      "segments": [],
+      "options": [
+        "Our school's courtyard had redesigned a local architect last summer.",
+        "Our school's courtyard is being redesigned by a local architect every summer.",
+        "A local architect was redesigned in our school's courtyard last summer.",
+        "Our school's courtyard was redesigned with shaded benches by a local architect last summer."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: chia chủ động quá khứ hoàn thành khiến sân trường trở thành chủ thể thực hiện.",
+        "Sai thì: đổi quá khứ đơn 'last summer' thành hiện tại tiếp diễn.",
+        "Sai: đổi nhầm tân ngữ thành 'a local architect'.",
+        "Đúng: bị động quá khứ đơn 'was redesigned by...' giữ nguyên thì và tân ngữ."
+      ],
+      "trapTag": "PASSIVE_VOICE_TENSE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Bị động"
+    },
+    {
+      "id": "diag_g_15",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_15",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "____ all the background articles carefully, Tuan felt much more confident before the debate.",
+      "segments": [],
+      "options": [
+        "Read",
+        "Being read",
+        "To be read",
+        "Having read"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'Read' nguyên mẫu/V3 mang nghĩa bị động, không khớp chủ thể chủ động 'Tuan'.",
+        "Sai: dạng V-ing bị động không hợp nghĩa với người đọc là 'Tuan'.",
+        "Sai: dạng nguyên mẫu bị động không hợp nghĩa.",
+        "Đúng: 'Having read' (phân từ hoàn thành chủ động) nhấn mạnh việc đọc xong trước khi cảm thấy tự tin."
+      ],
+      "trapTag": "PERFECT_PARTICIPLE_ACTIVE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Phân từ"
+    },
+    {
+      "id": "diag_g_16",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_16",
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "An effective summary should be clear, concise, and organized logical for busy readers.",
+      "segments": [
+        "effective",
+        "clear",
+        "concise",
+        "organized logical"
+      ],
+      "options": [
+        "effective",
+        "clear",
+        "concise",
+        "organized logical"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Đúng ngữ pháp: tính từ bổ nghĩa 'summary'.",
+        "Đúng ngữ pháp: tính từ thứ nhất trong chuỗi song song.",
+        "Đúng ngữ pháp: tính từ thứ hai trong chuỗi song song.",
+        "Sai: trước/sau phân từ 'organized' phải dùng trạng từ 'logically' (organized logically), không dùng tính từ 'logical'."
+      ],
+      "trapTag": "PARALLELISM_ADV_VS_ADJ",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Chẩn đoán • Song song & Liên từ"
+    },
+    {
+      "id": "diag_v_01",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Taking short breaks every hour helps learners ____ their concentration during long study sessions.",
+      "segments": [],
+      "options": [
+        "damage",
+        "cancel",
+        "ignore",
+        "maintain"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'damage' = làm hỏng, trái nghĩa ngữ cảnh tích cực.",
+        "Sai: 'cancel' = hủy bỏ.",
+        "Sai: 'ignore' = phớt lờ.",
+        "Đúng: 'maintain concentration' = duy trì sự tập trung."
+      ],
+      "trapTag": "COLLOCATION_B1",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Từ vựng • B1"
+    },
+    {
+      "id": "diag_v_02",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "The city council promised to ____ urgent steps to fix the flooded roads before the rainy season.",
+      "segments": [],
+      "options": [
+        "do",
+        "take",
+        "make",
+        "give"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: không nói 'do steps' trong tiếng Anh tự nhiên.",
+        "Đúng: collocation cố định là 'take steps / take measures' (thực hiện biện pháp).",
+        "Sai: 'make steps' không phải cụm cố định chuẩn.",
+        "Sai: 'give steps' sai kết hợp từ."
+      ],
+      "trapTag": "COLLOCATION_B1",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Từ vựng • B1"
+    },
+    {
+      "id": "diag_v_03",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Switching to LED lighting is a ____ way for public schools to lower electricity expenses.",
+      "segments": [],
+      "options": [
+        "practical",
+        "reliable",
+        "costly",
+        "temporary"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'practical way' = cách thiết thực, hiệu quả thực tế.",
+        "Sai: 'reliable' = đáng tin cậy, không nhấn mạnh tính khả thi tiết kiệm bằng 'practical'.",
+        "Sai: 'costly' = tốn kém, trái ý giảm chi phí điện.",
+        "Sai: 'temporary' = tạm thời, không hợp ngữ cảnh giải pháp lâu dài."
+      ],
+      "trapTag": "VOCAB_CONTEXT_B1PLUS",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Từ vựng • B1+"
+    },
+    {
+      "id": "diag_v_04",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Even though the experiment produced ____ results at first, the team adjusted the temperature and tried again.",
+      "segments": [],
+      "options": [
+        "disappointing",
+        "promising",
+        "accurate",
+        "abundant"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'disappointing results' khớp với việc đội phải điều chỉnh và làm lại.",
+        "Sai: 'promising' = đầy hứa hẹn, không khớp mệnh đề nhượng bộ 'Even though'.",
+        "Sai: nếu kết quả đã chính xác thì không cần phải chỉnh và thử lại.",
+        "Sai: 'abundant' = dồi dào, không mô tả chất lượng thí nghiệm."
+      ],
+      "trapTag": "VOCAB_CONTEXT_B1PLUS",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Từ vựng • B1+"
+    },
+    {
+      "id": "diag_v_05",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Planting native trees along busy avenues can help ____ the heat island effect in crowded cities.",
+      "segments": [],
+      "options": [
+        "exacerbate",
+        "mitigate",
+        "generate",
+        "occupy"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'exacerbate' = làm trầm trọng thêm (trái nghĩa mục đích trồng cây).",
+        "Đúng: 'mitigate the effect' = giảm nhẹ tác động (collocation học thuật B2 rất hay gặp).",
+        "Sai: 'generate' = tạo ra.",
+        "Sai: 'occupy' = chiếm giữ."
+      ],
+      "trapTag": "ACADEMIC_COLLOCATION_B2",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Từ vựng • B2"
+    },
+    {
+      "id": "diag_v_06",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Public trust in science depends heavily on ____ evidence rather than unverified online rumors.",
+      "segments": [],
+      "options": [
+        "arbitrary",
+        "fragile",
+        "credible",
+        "redundant"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'arbitrary' = tùy tiện, võ đoán.",
+        "Sai: 'fragile' = mong manh, dễ vỡ.",
+        "Đúng: 'credible evidence' = bằng chứng đáng tin cậy, đối lập với 'unverified rumors'.",
+        "Sai: 'redundant' = dư thừa."
+      ],
+      "trapTag": "ACADEMIC_COLLOCATION_B2",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Từ vựng • B2"
+    },
+    {
+      "id": "diag_r_01",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "diag_passage_01",
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "What is the main purpose of the passage?",
+      "segments": [],
+      "options": [
+        "To compare rooftop farming profits across Asian capitals",
+        "To explain how to construct waterproof classroom roofs",
+        "To argue that biology textbooks should be completely banned",
+        "To describe the benefits and practical challenges of school rooftop gardens"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: bài không bàn lợi nhuận nông nghiệp ở các thủ đô châu Á.",
+        "Sai: bài không hướng dẫn kỹ thuật chống thấm mái nhà.",
+        "Sai: bài chỉ nói học sinh không học chay 'diagrams alone', không kêu gọi cấm SGK.",
+        "Đúng: đoạn 1 nêu lợi ích học tập, đoạn 2 nêu thách thức duy trì, đoạn 3 nêu tác động dài hạn."
+      ],
+      "trapTag": "MAIN_IDEA",
+      "evidenceSentenceIdx": 0,
+      "sourceLabel": "Đoạn 1–3 • Ý chính"
+    },
+    {
+      "id": "diag_r_02",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "diag_passage_01",
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "According to paragraph 1, what do students do weekly in the rooftop gardens?",
+      "segments": [],
+      "options": [
+        "Sell fresh herbs to neighborhood supermarkets",
+        "Write national curriculum policies for science teachers",
+        "Check soil moisture, track growth, and test leaf temperature under shade",
+        "Paint textbook diagrams on classroom walls"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: bài không nhắc đến việc bán rau cho siêu thị.",
+        "Sai: học sinh không viết chương trình quốc gia.",
+        "Đúng: trích trực tiếp câu 2 đoạn 1 ('monitor soil moisture, record plant growth, and test how shade affects leaf temperature').",
+        "Sai: chi tiết bịa đặt, không có trong bài."
+      ],
+      "trapTag": "DETAIL_LOOKUP",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "Đoạn 1 • Chi tiết"
+    },
+    {
+      "id": "diag_r_03",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "diag_passage_01",
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "The word \"They\" in paragraph 2 refers to ____.",
+      "segments": [],
+      "options": [
+        "many school eco clubs",
+        "classroom roofs",
+        "delicate seedlings",
+        "tight school budgets"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: câu liền trước có chủ thể người là 'many eco clubs' thực hiện hành động thu nước mưa và ủ phân.",
+        "Sai: mái lớp học là vật vô tri.",
+        "Sai: cây giống không thể nói.",
+        "Sai: ngân sách không thể phát biểu ('say')."
+      ],
+      "trapTag": "PRONOUN_REFERENCE",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Đoạn 2 • Quy chiếu"
+    },
+    {
+      "id": "diag_r_04",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "diag_passage_01",
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "The word \"wilt\" in paragraph 2 is closest in meaning to ____.",
+      "segments": [],
+      "options": [
+        "dry out and droop",
+        "grow rapidly",
+        "absorb rainwater",
+        "attract insects"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'wilt' = héo rũ (vì thiếu nước trong mùa khô và kỳ nghỉ dài).",
+        "Sai: nghĩa trái ngược với bối cảnh thiếu nước mùa khô.",
+        "Sai: không phù hợp với việc cần phân công tưới nước.",
+        "Sai: bài không nhắc côn trùng."
+      ],
+      "trapTag": "VOCAB_IN_CONTEXT",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Đoạn 2 • Nghĩa từ"
+    },
+    {
+      "id": "diag_r_05",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "diag_passage_01",
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "Which of the following is NOT mentioned as a way schools handle limited budgets?",
+      "segments": [],
+      "options": [
+        "Charging local families an annual garden fee",
+        "Converting canteen vegetable scraps into compost",
+        "Gathering rainwater from classroom roofs",
+        "Coordinating student volunteers to water plants"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: bài KHÔNG hề nhắc đến việc thu phí hàng năm từ phụ huynh.",
+        "Sai: có nêu trực tiếp ở câu 6 ('turn canteen vegetable scraps into organic compost').",
+        "Sai: có nêu trực tiếp ở câu 6 ('collect rainwater from classroom roofs').",
+        "Sai: có nêu trực tiếp ở câu 5 ('young volunteers must coordinate watering shifts')."
+      ],
+      "trapTag": "NOT_EXCEPT_DETAIL",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Đoạn 2 • Điều không nói"
+    },
+    {
+      "id": "diag_r_06",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "diag_passage_01",
+      "difficulty": "DIAGNOSTIC",
+      "prompt": "What can be inferred from paragraph 3 about hands-on environmental programs?",
+      "segments": [],
+      "options": [
+        "They are guaranteed to double every student's final exam score within a week.",
+        "Their deepest value often appears in lasting skills and memory rather than instant exam spikes.",
+        "They work only for students who plan to become professional farmers.",
+        "Researchers discourage schools from continuing them after the first month."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: trái ngược trực tiếp với 'rarely produce dramatic test-score jumps overnight'.",
+        "Đúng: câu 8–10 chỉ rõ dù không tăng điểm đột biến ngay lập tức, học sinh vẫn nhớ kiến thức lâu và rèn kỹ năng quan sát.",
+        "Sai: từ tuyệt đối 'only' và chi tiết 'farmers' không có cơ sở trong bài.",
+        "Sai: các nhà nghiên cứu đánh giá tích cực giá trị bền vững, không khuyên dừng."
+      ],
+      "trapTag": "INFERENCE_ABSOLUTE_TRAP",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Đoạn 3 • Suy luận"
+    }
+  ],
+  "mockExams": []
+}
