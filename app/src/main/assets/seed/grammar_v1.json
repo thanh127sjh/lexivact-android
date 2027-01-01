@@ -1447,10 +1447,10 @@
       ],
       "correctIndex": 0,
       "optionExplanations": [
-        "Đúng: 'Each' -> động từ số ít 'is'.",
-        "Sai: số nhiều.",
-        "Sai: 'Each of + N(pl)' luôn có trung tâm số ít 'Each'.",
-        "Sai: số nhiều."
+        "Đúng: 'Each of + N(pl)' luôn chia động từ số ít -> 'is'.",
+        "Sai: 'were' là động từ số nhiều quá khứ, lệch cả số lẫn ngữ cảnh quy trình hiện tại.",
+        "Sai: 'are' là động từ số nhiều hiện tại, không khớp trung tâm số ít 'Each'.",
+        "Sai: 'have been' là trợ động từ số nhiều thì HTHT, không hợp với 'Each'."
       ],
       "trapTag": "EACH_OF_SINGULAR",
       "evidenceSentenceIdx": null,
@@ -1473,10 +1473,10 @@
       ],
       "correctIndex": 0,
       "optionExplanations": [
-        "Đúng: cụm danh động từ (gerund) làm chủ ngữ -> V số ít 'builds'.",
-        "Sai: chủ ngữ là danh động từ 'Reading ...', không phải 'articles'.",
-        "Sai: số nhiều.",
-        "Sai: số nhiều."
+        "Đúng: cụm danh động từ (gerund) 'Reading ...' làm chủ ngữ luôn đi với V số ít -> 'builds'.",
+        "Sai: 'build' là dạng số nhiều (nhầm chủ ngữ là danh từ số nhiều 'articles' thay vì danh động từ 'Reading').",
+        "Sai: 'are building' vừa chia số nhiều vừa sai thì tiếp diễn cho thói quen 'every morning'.",
+        "Sai: 'have built' chia số nhiều và dùng HTHT không khớp thói quen hiện tại."
       ],
       "trapTag": "GERUND_SUBJECT_SINGULAR",
       "evidenceSentenceIdx": null,
@@ -3507,20 +3507,20 @@
       "moduleId": "mod_05",
       "passageId": null,
       "difficulty": "ADVANCED",
-      "prompt": "My grandfather goes to hospital every Friday to visit his retired colleague.",
+      "prompt": "My grandfather goes to the hospital every Friday afternoon to visit his retired colleague.",
       "segments": [],
       "options": [
-        "My grandfather is admitted to hospital as a patient every Friday.",
-        "My grandfather never visits his retired colleague on Fridays.",
-        "My grandfather retired from hospital work last Friday.",
-        "My grandfather regularly travels to the hospital building to see a retired coworker."
+        "My grandfather is admitted to hospital as a patient every Friday afternoon.",
+        "My grandfather never visits his retired colleague on Friday afternoons.",
+        "My grandfather retired from hospital work last Friday afternoon.",
+        "My grandfather regularly visits the hospital building to see a retired coworker."
       ],
       "correctIndex": 3,
       "optionExplanations": [
-        "Sai: bị nhầm mục đích ('go to hospital' không 'the' thường chỉ bệnh nhân nhập viện, nhưng câu gốc nêu rõ 'to visit his retired colleague').",
-        "Sai: phủ định hoàn toàn tần suất gốc.",
-        "Sai: bóp méo thành việc ông đã nghỉ hưu khỏi nghề y.",
-        "Đúng: giữ chính xác mục đích tới thăm đồng nghiệp nghỉ hưu hàng tuần."
+        "Sai: 'go to hospital' (không có 'the') mang nghĩa nhập viện điều trị như bệnh nhân, trái với câu gốc dùng 'the hospital' để tới thăm người khác.",
+        "Sai: phủ định hoàn toàn tần suất 'every Friday afternoon' trong câu gốc.",
+        "Sai: bóp méo thành việc ông đã nghỉ hưu khỏi nghề y vào thứ Sáu tuần trước.",
+        "Đúng: 'go to the hospital' (có 'the') nhấn mạnh tới tòa nhà bệnh viện với mục đích phụ (thăm đồng nghiệp nghỉ hưu)."
       ],
       "trapTag": "INSTITUTION_PURPOSE_NUANCE",
       "evidenceSentenceIdx": null,
@@ -4342,10 +4342,10 @@
       ],
       "correctIndex": 1,
       "optionExplanations": [
-        "Đúng ngữ pháp: quá khứ đơn.",
-        "Sai chính tả đại từ: phải dùng tính từ sở hữu 'their' (của chúng), không phải 'there' (ở đó).",
-        "Đúng ngữ pháp: quá khứ đơn.",
-        "Đúng ngữ pháp: cụm danh từ chuẩn."
+        "Đúng ngữ pháp: động từ 'checked' chia quá khứ đơn phù hợp mạch kể ở mệnh đề thời gian.",
+        "Sai chính tả đại từ: trước danh từ 'backpacks' phải dùng tính từ sở hữu 'their' (của chúng), không phải 'there' (ở đó).",
+        "Đúng ngữ pháp: động từ 'noticed' chia quá khứ đơn song song với 'checked'.",
+        "Đúng ngữ pháp: phân từ 'missing' bổ nghĩa chuẩn cho danh từ 'calculator'."
       ],
       "trapTag": "THEIR_VS_THERE",
       "evidenceSentenceIdx": null,
@@ -7808,10 +7808,10 @@
       ],
       "correctIndex": 2,
       "optionExplanations": [
-        "Sai: sai giới từ.",
-        "Sai: sai giới từ.",
+        "Sai: 'insist in' không tồn tại trong tiếng Anh (không dùng giới từ 'in' sau 'insist').",
+        "Sai: 'insist at' sai kết hợp giới từ cố định.",
         "Đúng: 'insist on + V-ing' = khăng khăng đòi làm gì.",
-        "Sai: không viết 'insist to checking'."
+        "Sai: không viết 'insist to checking' (sau 'insist' không dùng 'to' trước V-ing)."
       ],
       "trapTag": "INSIST_ON_VING",
       "evidenceSentenceIdx": null,
@@ -7896,10 +7896,10 @@
       ],
       "correctIndex": 1,
       "optionExplanations": [
-        "Đúng ngữ pháp: quá khứ đơn.",
+        "Đúng ngữ pháp: động từ tường thuật 'claimed' chia quá khứ đơn chuẩn.",
         "Sai cấu trúc: 'claim + to V / to have V3', không đi trực tiếp với V-ing; sửa thành 'never to have seen' (hoặc 'that he had never seen').",
-        "Đúng ngữ pháp: cụm danh từ chuẩn.",
-        "Đúng ngữ pháp: cụm danh từ chuẩn."
+        "Đúng ngữ pháp: tính từ 'confidential' (bảo mật) bổ nghĩa chuẩn cho 'draft'.",
+        "Đúng ngữ pháp: cụm danh từ ghép 'editorial meeting' làm tân ngữ chuẩn của 'before'."
       ],
       "trapTag": "CLAIM_TO_HAVE_V3",
       "evidenceSentenceIdx": null,
@@ -9422,7 +9422,7 @@
       "moduleId": "mod_16",
       "passageId": null,
       "difficulty": "ADVANCED",
-      "prompt": "Coastal communities rely heavily on fishing; ____, rising sea temperatures threaten household incomes.",
+      "prompt": "Rising sea temperatures have shrunk fish stocks; ____, coastal household incomes are under threat.",
       "segments": [],
       "options": [
         "meanwhile",
@@ -9432,10 +9432,10 @@
       ],
       "correctIndex": 2,
       "optionExplanations": [
-        "Sai: không phải hai việc đồng thời độc lập.",
-        "Sai: không phải nêu ví dụ minh họa.",
-        "Đúng: 'consequently' (= do đó/hệ quả là) nối sự phụ thuộc với mối đe dọa thu nhập.",
-        "Sai: không phải so sánh tương đồng."
+        "Sai: 'meanwhile' chỉ hai việc xảy ra đồng thời độc lập, làm mất quan hệ nhân quả rõ ràng.",
+        "Sai: vế sau là hệ quả thực tế, không phải một ví dụ minh họa cho việc nhiệt độ biển tăng.",
+        "Đúng: 'consequently' (= do đó/hệ quả là) nối trực tiếp nguyên nhân suy giảm nguồn cá với hậu quả đe dọa thu nhập hộ dân ven biển.",
+        "Sai: 'similarly' dùng để so sánh tương đồng, không phù hợp mối liên hệ nguyên nhân – hệ quả."
       ],
       "trapTag": "CONNECTOR_CONSEQUENTLY",
       "evidenceSentenceIdx": null,
