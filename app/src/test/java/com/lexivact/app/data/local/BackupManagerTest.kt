@@ -195,6 +195,7 @@ class BackupManagerTest {
             """
             {
               "backupSchemaVersion": 1,
+              "userProfile": null,
               "vocabSrsStates": [
                 {"vocabId": "v1", "easeFactor": 2.5},
                 {"vocabId": "v1", "easeFactor": 2.2}
@@ -204,5 +205,28 @@ class BackupManagerTest {
         )
         assertTrue(duplicateIds.isFailure)
         assertTrue(duplicateIds.exceptionOrNull()!!.message!!.contains("v1"))
+    }
+
+    @Test
+    fun deserializeRejectsEmptyAndPartialJsonObjects() {
+        val emptyObject = manager.deserialize("{}")
+        assertTrue(emptyObject.isFailure)
+        assertTrue(emptyObject.exceptionOrNull()!!.message!!.contains("backupSchemaVersion"))
+
+        val partialMetadata = manager.deserialize("""{"exportedAtEpochMs": 123}""")
+        assertTrue(partialMetadata.isFailure)
+        assertTrue(partialMetadata.exceptionOrNull()!!.message!!.contains("backupSchemaVersion"))
+
+        val missingUserProfile = manager.deserialize("""{"backupSchemaVersion": 1, "exportedAtEpochMs": 123}""")
+        assertTrue(missingUserProfile.isFailure)
+        assertTrue(missingUserProfile.exceptionOrNull()!!.message!!.contains("userProfile"))
+
+        val nonObject = manager.deserialize("[]")
+        assertTrue(nonObject.isFailure)
+        assertTrue(nonObject.exceptionOrNull()!!.message!!.contains("đối tượng"))
+
+        val nonIntVersion = manager.deserialize("""{"backupSchemaVersion": "1", "userProfile": null}""")
+        assertTrue(nonIntVersion.isFailure)
+        assertTrue(nonIntVersion.exceptionOrNull()!!.message!!.contains("backupSchemaVersion"))
     }
 }

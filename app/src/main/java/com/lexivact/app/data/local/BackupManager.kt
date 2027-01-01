@@ -4,6 +4,10 @@ import com.lexivact.app.domain.model.PackValidator
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.intOrNull
 
 @Serializable
 data class FullBackupV1(
@@ -37,8 +41,51 @@ class BackupManager {
         if (cleaned.isBlank()) {
             return Result.failure(IllegalArgumentException("Nội dung bản sao lưu JSON trống."))
         }
+        val element = try {
+            PackValidator.json.parseToJsonElement(cleaned)
+        } catch (e: SerializationException) {
+            return Result.failure(
+                IllegalArgumentException("Bản sao lưu JSON không hợp lệ hoặc bị hỏng: ${e.message}")
+            )
+        } catch (e: IllegalArgumentException) {
+            return Result.failure(
+                IllegalArgumentException("Bản sao lưu JSON không hợp lệ: ${e.message}")
+            )
+        }
+
+        val jsonObject = element as? JsonObject
+            ?: return Result.failure(
+                IllegalArgumentException("Bản sao lưu JSON phải là một đối tượng (JSON object).")
+            )
+
+        val versionElement = jsonObject["backupSchemaVersion"]
+            ?: return Result.failure(
+                IllegalArgumentException("Bản sao lưu JSON thiếu trường bắt buộc 'backupSchemaVersion'.")
+            )
+        val versionPrimitive = versionElement as? JsonPrimitive
+        val parsedVersion = if (versionPrimitive != null && !versionPrimitive.isString) {
+            versionPrimitive.intOrNull
+        } else {
+            null
+        } ?: return Result.failure(
+            IllegalArgumentException("Trường 'backupSchemaVersion' trong bản sao lưu không hợp lệ.")
+        )
+        if (parsedVersion != SUPPORTED_BACKUP_SCHEMA_VERSION) {
+            return Result.failure(
+                IllegalArgumentException(
+                    "Phiên bản sao lưu không được hỗ trợ: $parsedVersion (chỉ hỗ trợ phiên bản $SUPPORTED_BACKUP_SCHEMA_VERSION)."
+                )
+            )
+        }
+
+        if (!jsonObject.containsKey("userProfile")) {
+            return Result.failure(
+                IllegalArgumentException("Bản sao lưu JSON thiếu trường bắt buộc 'userProfile'.")
+            )
+        }
+
         val backup = try {
-            PackValidator.json.decodeFromString<FullBackupV1>(cleaned)
+            PackValidator.json.decodeFromJsonElement<FullBackupV1>(jsonObject)
         } catch (e: SerializationException) {
             return Result.failure(
                 IllegalArgumentException("Bản sao lưu JSON không hợp lệ hoặc bị hỏng: ${e.message}")
