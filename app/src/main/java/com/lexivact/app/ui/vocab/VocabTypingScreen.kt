@@ -63,10 +63,12 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.AnnotatedString
@@ -112,31 +114,52 @@ fun VocabTypingScreen(
     var isLoading by remember { mutableStateOf(true) }
     var loadError by remember { mutableStateOf<String?>(null) }
     val sessionQueue = remember { mutableStateListOf<VocabStudyCard>() }
-    var initialTotalCount by remember { mutableIntStateOf(0) }
-    var deferredOverdueCount by remember { mutableIntStateOf(0) }
-    var completedUniqueCount by remember { mutableIntStateOf(0) }
-    var totalReviewsSubmitted by remember { mutableIntStateOf(0) }
-    var exactMatchesCount by remember { mutableIntStateOf(0) }
-    var totalRequeues by remember { mutableIntStateOf(0) }
-    var sessionFinished by remember { mutableStateOf(false) }
+
+    // Saveable mirrors survive rotation & dark-mode recreation
+    var queueInitialized by rememberSaveable { mutableStateOf(false) }
+    var savedQueueIds by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var savedQueueIsNew by rememberSaveable { mutableStateOf(booleanArrayOf()) }
+    var savedIntroducedIds by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var savedResolvedIds by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var savedRequeueKeys by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var savedRequeueVals by rememberSaveable { mutableStateOf(intArrayOf()) }
+
+    var initialTotalCount by rememberSaveable { mutableIntStateOf(0) }
+    var deferredOverdueCount by rememberSaveable { mutableIntStateOf(0) }
+    var completedUniqueCount by rememberSaveable { mutableIntStateOf(0) }
+    var totalReviewsSubmitted by rememberSaveable { mutableIntStateOf(0) }
+    var exactMatchesCount by rememberSaveable { mutableIntStateOf(0) }
+    var totalRequeues by rememberSaveable { mutableIntStateOf(0) }
+    var sessionFinished by rememberSaveable { mutableStateOf(false) }
 
     val introducedIds = remember { mutableStateListOf<String>() }
     val requeueCounts = remember { mutableMapOf<String, Int>() }
     val resolvedIds = remember { mutableStateListOf<String>() }
 
     // Per-card interactive state
-    var typedInput by remember { mutableStateOf("") }
-    var hintLevel by remember { mutableIntStateOf(0) }
-    var priorWrongAttempts by remember { mutableIntStateOf(0) }
+    var typedInput by rememberSaveable { mutableStateOf("") }
+    var hintLevel by rememberSaveable { mutableIntStateOf(0) }
+    var priorWrongAttempts by rememberSaveable { mutableIntStateOf(0) }
+    var isGraded by rememberSaveable { mutableStateOf(false) }
     var gradeResult by remember { mutableStateOf<TypingGradeResult?>(null) }
-    var inputError by remember { mutableStateOf<String?>(null) }
-    var showWordFamilyHint by remember { mutableStateOf(false) }
+    var inputError by rememberSaveable { mutableStateOf<String?>(null) }
+    var showWordFamilyHint by rememberSaveable { mutableStateOf(false) }
     var isSavingReview by remember { mutableStateOf(false) }
+
+    fun persistQueueState() {
+        savedQueueIds = ArrayList(sessionQueue.map { it.item.id })
+        savedQueueIsNew = sessionQueue.map { it.isNew }.toBooleanArray()
+        savedIntroducedIds = ArrayList(introducedIds)
+        savedResolvedIds = ArrayList(resolvedIds)
+        savedRequeueKeys = ArrayList(requeueCounts.keys)
+        savedRequeueVals = requeueCounts.values.toIntArray()
+    }
 
     fun resetCardState() {
         typedInput = ""
         hintLevel = 0
         priorWrongAttempts = 0
+        isGraded = false
         gradeResult = null
         inputError = null
         showWordFamilyHint = false
@@ -144,12 +167,55 @@ fun VocabTypingScreen(
 
     LaunchedEffect(Unit) {
         try {
-            val plan = container.studyRepository.buildDailyVocabQueue()
-            sessionQueue.clear()
-            sessionQueue.addAll(plan.allCards)
-            initialTotalCount = plan.allCards.size
-            deferredOverdueCount = plan.deferredOverdueCount
-            sessionFinished = false
+            if (!queueInitialized) {
+                val plan = container.studyRepository.buildDailyVocabQueue()
+                sessionQueue.clear()
+                sessionQueue.addAll(plan.allCards)
+                initialTotalCount = plan.allCards.size
+                deferredOverdueCount = plan.deferredOverdueCount
+                sessionFinished = false
+                queueInitialized = true
+                persistQueueState()
+            } else {
+                introducedIds.clear()
+                introducedIds.addAll(savedIntroducedIds)
+                resolvedIds.clear()
+                resolvedIds.addAll(savedResolvedIds)
+                requeueCounts.clear()
+                savedRequeueKeys.forEachIndexed { idx, key ->
+                    if (idx < savedRequeueVals.size) {
+                        requeueCounts[key] = savedRequeueVals[idx]
+                    }
+                }
+                if (!sessionFinished && sessionQueue.isEmpty() && savedQueueIds.isNotEmpty()) {
+                    val itemsById = container.database.vocabDao()
+                        .getByIds(savedQueueIds.distinct())
+                        .associateBy { it.id }
+                    val srsById = container.database.vocabSrsDao()
+                        .getAll()
+                        .associateBy { it.vocabId }
+                    savedQueueIds.forEachIndexed { idx, id ->
+                        val item = itemsById[id] ?: return@forEachIndexed
+                        val isNewFlag = savedQueueIsNew.getOrElse(idx) { false }
+                        sessionQueue.add(
+                            VocabStudyCard(
+                                item = item,
+                                srsState = srsById[id],
+                                isNew = isNewFlag
+                            )
+                        )
+                    }
+                }
+                val activeCard = sessionQueue.firstOrNull()
+                if (isGraded && activeCard != null && gradeResult == null) {
+                    gradeResult = TypingDiffGrader.grade(
+                        userInput = typedInput,
+                        expected = activeCard.item.clozeAnswer,
+                        hintLevelUsed = hintLevel,
+                        priorWrongAttempts = priorWrongAttempts
+                    )
+                }
+            }
         } catch (e: Exception) {
             loadError = e.message ?: "Không thể tải hàng đợi từ vựng."
         } finally {
@@ -177,6 +243,7 @@ fun VocabTypingScreen(
             hintLevelUsed = hintLevel,
             priorWrongAttempts = priorWrongAttempts
         )
+        isGraded = true
     }
 
     fun confirmRating(card: VocabStudyCard, selectedGrade: SrsGrade) {
@@ -227,6 +294,7 @@ fun VocabTypingScreen(
                 if (sessionQueue.isEmpty()) {
                     sessionFinished = true
                 }
+                persistQueueState()
             } finally {
                 isSavingReview = false
             }
@@ -373,6 +441,7 @@ fun VocabTypingScreen(
                                     onStartTyping = {
                                         if (currentCard.item.id !in introducedIds) {
                                             introducedIds.add(currentCard.item.id)
+                                            persistQueueState()
                                         }
                                         resetCardState()
                                     }
@@ -381,6 +450,7 @@ fun VocabTypingScreen(
                                 ClozeTypingContent(
                                     card = currentCard,
                                     isRequeued = isRequeuedCard,
+                                    willRequeueOnAgain = (requeueCounts[currentCard.item.id] ?: 0) < MAX_REQUEUES_PER_CARD,
                                     typedInput = typedInput,
                                     onTypedInputChange = {
                                         typedInput = it
@@ -413,6 +483,7 @@ fun VocabTypingScreen(
                                     },
                                     onSubmit = { submitTypedAnswer(currentCard) },
                                     onRetryTyping = {
+                                        isGraded = false
                                         gradeResult = null
                                         priorWrongAttempts++
                                         typedInput = ""
@@ -575,6 +646,7 @@ private fun NewWordIntroCard(
 private fun ClozeTypingContent(
     card: VocabStudyCard,
     isRequeued: Boolean,
+    willRequeueOnAgain: Boolean,
     typedInput: String,
     onTypedInputChange: (String) -> Unit,
     inputError: String?,
@@ -812,7 +884,7 @@ private fun ClozeTypingContent(
 
         SrsRatingBar(
             suggestedGrade = gradeResult.suggestedGrade,
-            willRequeueOnAgain = true,
+            willRequeueOnAgain = willRequeueOnAgain,
             hintLevel = hintLevel,
             enabled = !isSaving,
             onSelectGrade = onConfirmGrade
@@ -1064,7 +1136,7 @@ private fun SrsRatingBar(
                             enabled = enabled,
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = accentColor,
-                                contentColor = Color.White
+                                contentColor = contrastingInkOn(accentColor)
                             ),
                             contentPadding = PaddingValues(horizontal = 4.dp, vertical = 10.dp),
                             shape = MaterialTheme.shapes.medium,
@@ -1549,3 +1621,6 @@ private fun decodeJsonStringList(rawJson: String): List<String> = try {
 } catch (_: Exception) {
     emptyList()
 }
+
+private fun contrastingInkOn(background: Color): Color =
+    if (background.luminance() > 0.42f) Color(0xFF0F172A) else Color.White

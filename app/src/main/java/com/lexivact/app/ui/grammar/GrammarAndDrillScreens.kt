@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -70,11 +71,13 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -156,7 +159,10 @@ fun GrammarRoadmapScreen(
     val profile by container.studyRepository.observeProfile().collectAsState(initial = null)
     val modules by container.studyRepository.observeGrammarModules().collectAsState(initial = emptyList())
 
-    var selectedViewPhase by remember { mutableStateOf<ExamPhase?>(null) }
+    var selectedViewPhaseName by rememberSaveable { mutableStateOf<String?>(null) }
+    val selectedViewPhase = selectedViewPhaseName?.let { name ->
+        ExamPhase.entries.firstOrNull { it.name == name }
+    }
     val activePhase = selectedViewPhase ?: if (profile?.currentPhase == ExamPhase.THPTQG.name) {
         ExamPhase.THPTQG
     } else {
@@ -227,12 +233,12 @@ fun GrammarRoadmapScreen(
                 ) {
                     FilterChip(
                         selected = activePhase == ExamPhase.VACT,
-                        onClick = { selectedViewPhase = ExamPhase.VACT },
+                        onClick = { selectedViewPhaseName = ExamPhase.VACT.name },
                         label = { Text("Pha 1: V-ACT (12 tuần)") }
                     )
                     FilterChip(
                         selected = activePhase == ExamPhase.THPTQG,
-                        onClick = { selectedViewPhase = ExamPhase.THPTQG },
+                        onClick = { selectedViewPhaseName = ExamPhase.THPTQG.name },
                         label = { Text("Pha 2: THPTQG QĐ 764") }
                     )
                 }
@@ -650,7 +656,7 @@ fun GrammarMicroLessonScreen(
     var starterCount by remember(moduleId) { mutableIntStateOf(0) }
     var advancedCount by remember(moduleId) { mutableIntStateOf(0) }
     var isLoading by remember(moduleId) { mutableStateOf(true) }
-    var swipeMode by remember { mutableStateOf(true) }
+    var swipeMode by rememberSaveable { mutableStateOf(true) }
 
     LaunchedEffect(moduleId) {
         isLoading = true
@@ -700,6 +706,7 @@ fun GrammarMicroLessonScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .navigationBarsPadding()
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -1086,13 +1093,15 @@ fun QuestionDrillScreen(
     var questions by remember(moduleId, difficulty) { mutableStateOf<List<QuestionEntity>>(emptyList()) }
     var passagesById by remember(moduleId, difficulty) { mutableStateOf<Map<String, ReadingPassageEntity>>(emptyMap()) }
 
-    var currentIndex by remember(moduleId, difficulty) { mutableIntStateOf(0) }
-    var selectedOption by remember { mutableStateOf<Int?>(null) }
-    var isSubmitted by remember { mutableStateOf(false) }
-    var savedToError by remember { mutableStateOf(false) }
-    var correctCount by remember { mutableIntStateOf(0) }
-    var wrongLoggedCount by remember { mutableIntStateOf(0) }
-    var sessionFinished by remember { mutableStateOf(false) }
+    val drillKey = "$moduleId|$difficulty"
+    var lastLoadedKey by rememberSaveable { mutableStateOf("") }
+    var currentIndex by rememberSaveable { mutableIntStateOf(0) }
+    var selectedOption by rememberSaveable { mutableStateOf<Int?>(null) }
+    var isSubmitted by rememberSaveable { mutableStateOf(false) }
+    var savedToError by rememberSaveable { mutableStateOf(false) }
+    var correctCount by rememberSaveable { mutableIntStateOf(0) }
+    var wrongLoggedCount by rememberSaveable { mutableIntStateOf(0) }
+    var sessionFinished by rememberSaveable { mutableStateOf(false) }
     var isSubmitting by remember { mutableStateOf(false) }
 
     val aiExplanations = remember { mutableStateMapOf<String, String>() }
@@ -1132,13 +1141,18 @@ fun QuestionDrillScreen(
                 passagesById = emptyMap()
             }
 
-            currentIndex = 0
-            selectedOption = null
-            isSubmitted = false
-            savedToError = false
-            correctCount = 0
-            wrongLoggedCount = 0
-            sessionFinished = false
+            if (lastLoadedKey != drillKey) {
+                currentIndex = 0
+                selectedOption = null
+                isSubmitted = false
+                savedToError = false
+                correctCount = 0
+                wrongLoggedCount = 0
+                sessionFinished = false
+                lastLoadedKey = drillKey
+            } else if (loadedQuestions.isNotEmpty()) {
+                currentIndex = currentIndex.coerceIn(0, loadedQuestions.lastIndex)
+            }
         } finally {
             isLoading = false
         }
@@ -1219,7 +1233,7 @@ fun QuestionDrillScreen(
                         )
                         if (questions.isNotEmpty() && !sessionFinished) {
                             Text(
-                                text = "Câu ${currentIndex + 1}/${questions.size} • $difficulty",
+                                text = "Câu ${currentIndex + 1}/${questions.size} • ${difficultyDisplayLabel(difficulty)}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1249,6 +1263,7 @@ fun QuestionDrillScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .navigationBarsPadding()
                             .padding(horizontal = 16.dp, vertical = 12.dp)
                     ) {
                         if (!isSubmitted) {
@@ -1749,8 +1764,11 @@ fun QuestionCardView(
                             Text(
                                 text = OptionLetters.getOrElse(idx) { "${idx + 1}" },
                                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                color = if (isSelected || (isSubmitted && isRightOption)) Color.White
-                                else MaterialTheme.colorScheme.onSurfaceVariant
+                                color = if (isSelected || (isSubmitted && isRightOption)) {
+                                    contrastingInkOn(borderColor)
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                }
                             )
                         }
                         Text(
@@ -2236,7 +2254,7 @@ private fun EmptyInfoCard(
     }
 }
 
-private fun findSequentialSegmentRanges(
+internal fun findSequentialSegmentRanges(
     prompt: String,
     segments: List<String>
 ): List<Pair<Int, IntRange>>? {
@@ -2246,13 +2264,32 @@ private fun findSequentialSegmentRanges(
     for ((idx, seg) in segments.withIndex()) {
         val needle = seg.trim()
         if (needle.isEmpty()) return null
-        val start = prompt.indexOf(needle, startIndex = searchFrom, ignoreCase = true)
-        if (start == -1) return null
-        val end = start + needle.length - 1
-        results.add(idx to (start..end))
-        searchFrom = end + 1
+        val startsWithWordChar = needle.first().isLetterOrDigit() || needle.first() == '\''
+        val endsWithWordChar = needle.last().isLetterOrDigit() || needle.last() == '\''
+        val matchedRange = if (startsWithWordChar || endsWithWordChar) {
+            val prefix = if (startsWithWordChar) "(?<![A-Za-z0-9'])" else ""
+            val suffix = if (endsWithWordChar) "(?![A-Za-z0-9'])" else ""
+            val regex = Regex(prefix + Regex.escape(needle) + suffix, RegexOption.IGNORE_CASE)
+            regex.find(prompt, startIndex = searchFrom)?.range
+        } else {
+            val start = prompt.indexOf(needle, startIndex = searchFrom, ignoreCase = true)
+            if (start == -1) null else start until (start + needle.length)
+        }
+        if (matchedRange == null) return null
+        results.add(idx to matchedRange)
+        searchFrom = matchedRange.last + 1
     }
     return results
+}
+
+private fun contrastingInkOn(background: Color): Color =
+    if (background.luminance() > 0.42f) Color(0xFF0F172A) else Color.White
+
+private fun difficultyDisplayLabel(difficulty: String): String = when (difficulty.uppercase()) {
+    "ALL" -> "Tất cả"
+    "STARTER" -> "Khởi động"
+    "ADVANCED" -> "Nâng cao"
+    else -> difficulty
 }
 
 private fun buildStyledPromptWithBlanks(prompt: String, blankColor: Color): AnnotatedString {
