@@ -137,13 +137,6 @@
       "cefrLevel": "B2"
     },
     {
-      "lemma": "accessibility",
-      "pos": "n",
-      "ipa": "/ˌæksɛsəˈbɪlɪti/",
-      "meaningVi": "tính có thể tới được, tính có thể đến gần được",
-      "cefrLevel": "B2"
-    },
-    {
       "lemma": "accessible",
       "pos": "adj",
       "ipa": "/ækˈsɛsəbəl/",
@@ -966,7 +959,7 @@
       "lemma": "application",
       "pos": "n",
       "ipa": "/ˌæpləˈkeɪʃən/",
-      "meaningVi": "vật gắn, vật áp, vật ghép, vật đính, vật đắp, vật tra",
+      "meaningVi": "đơn ứng tuyển, hồ sơ xin việc; sự áp dụng; ứng dụng",
       "cefrLevel": "B1"
     },
     {
@@ -1041,6 +1034,13 @@
     },
     {
       "lemma": "arm",
+      "pos": "n",
+      "ipa": "/ˈɑrm/",
+      "meaningVi": "cánh tay; năng lượng",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "arm",
       "pos": "v",
       "ipa": "/ˈɑrm/",
       "meaningVi": "vũ trang",
@@ -1050,7 +1050,7 @@
       "lemma": "army",
       "pos": "n",
       "ipa": "/ˈɑrmi/",
-      "meaningVi": "đoàn, đám đông, nhiều vô số",
+      "meaningVi": "quân đội, lực lượng lục quân",
       "cefrLevel": "B1"
     },
     {
@@ -1085,7 +1085,7 @@
       "lemma": "artifact",
       "pos": "n",
       "ipa": "/ˈɑrtəˌfækt/",
-      "meaningVi": "sự giả tạo, giả tượng; sản phẩm đầu ra của quá trình dựng phần mềm",
+      "meaningVi": "hiện vật lịch sử, di vật",
       "cefrLevel": "C2"
     },
     {
@@ -1148,7 +1148,7 @@
       "lemma": "assignment",
       "pos": "n",
       "ipa": "/əˈsaɪnmənt/",
-      "meaningVi": "sự giao việc, sự phân công; sự chia phần",
+      "meaningVi": "bài tập được giao; nhiệm vụ, sự phân công",
       "cefrLevel": "B1"
     },
     {
@@ -1257,6 +1257,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "attend",
+      "pos": "v",
+      "ipa": "/əˈtɛnd/",
+      "meaningVi": "dự, có mặt; chăm sóc, phục vụ, phục dịch",
+      "cefrLevel": "B1"
+    },
+    {
       "lemma": "attention",
       "pos": "n",
       "ipa": "/əˈtɛnʃən/",
@@ -1358,7 +1365,7 @@
       "lemma": "award",
       "pos": "n",
       "ipa": "/əˈwɔrd/",
-      "meaningVi": "sự quyết định của quan toà, của hội đồng giám khảo",
+      "meaningVi": "giải thưởng, phần thưởng",
       "cefrLevel": "A2"
     },
     {
@@ -1670,6 +1677,13 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "bedroom",
+      "pos": "n",
+      "ipa": "/ˈbɛˌdrum/",
+      "meaningVi": "buồng ngủ",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "been",
       "pos": "v",
       "ipa": "/ˈbɪn/",
@@ -1744,6 +1758,13 @@
       "pos": "v",
       "ipa": "/bɪˈliv/",
       "meaningVi": "tin, tin tưởng; cho rằng, nghĩ rằng",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "bell",
+      "pos": "n",
+      "ipa": "/ˈbɛl/",
+      "meaningVi": "cái chuông; nhạc (ở cổ ngựa...); tiếng chuông",
       "cefrLevel": "A1"
     },
     {
@@ -1827,8 +1848,8 @@
       "lemma": "bias",
       "pos": "n",
       "ipa": "/ˈbaɪəs/",
-      "meaningVi": "độ xiên, dốc, nghiêng; đường chéo",
-      "cefrLevel": "B2"
+      "meaningVi": "thiên kiến, sự thiên vị; độ chệch",
+      "cefrLevel": "B1"
     },
     {
       "lemma": "bid",
@@ -2154,6 +2175,13 @@
     },
     {
       "lemma": "bowl",
+      "pos": "n",
+      "ipa": "/ˈboʊl/",
+      "meaningVi": "cái bát; bát (đầy)",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "bowl",
       "pos": "v",
       "ipa": "/ˈboʊl/",
       "meaningVi": "chơi ném bóng gỗ; lăn (quả bóng)",
@@ -2440,6 +2468,13 @@
       "cefrLevel": "B2"
     },
     {
+      "lemma": "calculator",
+      "pos": "n",
+      "ipa": "/ˈkælkjəˌleɪtɝ/",
+      "meaningVi": "người tính; máy tính",
+      "cefrLevel": "B1"
+    },
+    {
       "lemma": "calendar",
       "pos": "n",
       "ipa": "/ˈkæləndɝ/",
@@ -2543,6 +2578,13 @@
       "ipa": "/ˈkænən/",
       "meaningVi": "tiêu chuẩn; luật lệ, quy tắc, phép tắc",
       "cefrLevel": "B2"
+    },
+    {
+      "lemma": "cap",
+      "pos": "n",
+      "ipa": "/ˈkæp/",
+      "meaningVi": "mũ lưỡi trai, mũ vải (y tá cấp dưỡng...)",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "capable",
@@ -2930,6 +2972,13 @@
       "cefrLevel": "B2"
     },
     {
+      "lemma": "chocolate",
+      "pos": "n",
+      "ipa": "/ˈtʃɔklət/",
+      "meaningVi": "sôcôla",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "choice",
       "pos": "n",
       "ipa": "/ˈtʃɔɪs/",
@@ -2955,6 +3004,13 @@
       "pos": "n",
       "ipa": "/ˈtʃɝtʃ/",
       "meaningVi": "nhà thờ; church giáo hội",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "circle",
+      "pos": "n",
+      "ipa": "/ˈsɝkəl/",
+      "meaningVi": "đường tròn; hình tròn; sự tuần hoàn",
       "cefrLevel": "A1"
     },
     {
@@ -3133,6 +3189,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "clock",
+      "pos": "n",
+      "ipa": "/ˈklɑk/",
+      "meaningVi": "đường chỉ viền ở cạnh bít tất; đồng hồ",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "close",
       "pos": "adj",
       "ipa": "/ˈkloʊs/",
@@ -3154,6 +3217,13 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "clothes",
+      "pos": "n",
+      "ipa": "/ˈkloʊðz/",
+      "meaningVi": "quần áo",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "clothing",
       "pos": "n",
       "ipa": "/ˈkloʊðɪŋ/",
@@ -3165,6 +3235,13 @@
       "pos": "n",
       "ipa": "/ˈkləb/",
       "meaningVi": "câu lạc bộ, hội nhóm",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "coach",
+      "pos": "n",
+      "ipa": "/ˈkoʊtʃ/",
+      "meaningVi": "toa hành khách; xe buýt chạy đường dài",
       "cefrLevel": "A1"
     },
     {
@@ -3348,6 +3425,13 @@
       "ipa": "/kəˈmɪʃən/",
       "meaningVi": "uỷ nhiệm, uỷ thác; bổ nhiệm (một sĩ quan) chỉ huy tàu chiến",
       "cefrLevel": "C1"
+    },
+    {
+      "lemma": "commitment",
+      "pos": "n",
+      "ipa": "/kəˈmɪtmənt/",
+      "meaningVi": "sự tận tụy, sự tận tâm, sự cam kết; sự ràng buộc",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "committee",
@@ -3567,18 +3651,18 @@
       "cefrLevel": "B2"
     },
     {
+      "lemma": "concert",
+      "pos": "n",
+      "ipa": "/ˈkɑnsɝt/",
+      "meaningVi": "sự phối hợp, sự hoà hợp; buổi hoà nhạc",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "conclude",
       "pos": "v",
       "ipa": "/kənˈklud/",
       "meaningVi": "kết thúc, chấm dứt (công việc...); bế mạc (phiên họp)",
       "cefrLevel": "B1"
-    },
-    {
-      "lemma": "concrete",
-      "pos": "adj",
-      "ipa": "/ˈkɑnkrit/",
-      "meaningVi": "cụ thể; bằng bê tông",
-      "cefrLevel": "B2"
     },
     {
       "lemma": "condition",
@@ -3726,6 +3810,13 @@
       "ipa": "/ˈkɑnstənt/",
       "meaningVi": "bền lòng, kiên trì; kiên định, trung kiên",
       "cefrLevel": "B2"
+    },
+    {
+      "lemma": "constitution",
+      "pos": "n",
+      "ipa": "/ˌkɑnstəˈtuʃən/",
+      "meaningVi": "hiến pháp; thể tạng, thể chất",
+      "cefrLevel": "B1"
     },
     {
       "lemma": "constraint",
@@ -3901,6 +3992,20 @@
       "ipa": "/kənˈvɪns/",
       "meaningVi": "làm cho tin, làm cho nghe theo, thuyết phục",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "cook",
+      "pos": "n",
+      "ipa": "/ˈkʊk/",
+      "meaningVi": "đầu bếp, cấp dưỡng, anh nuôi",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "cook",
+      "pos": "v",
+      "ipa": "/ˈkʊk/",
+      "meaningVi": "nấu, nấu chín; giả mạo, gian lận, khai gian (những khoản chi tiêu...)",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "cooking",
@@ -4134,6 +4239,20 @@
       "cefrLevel": "C1"
     },
     {
+      "lemma": "crazy",
+      "pos": "adj",
+      "ipa": "/ˈkreɪzi/",
+      "meaningVi": "quá say mê; mất trí, điên dại",
+      "cefrLevel": "A2"
+    },
+    {
+      "lemma": "cream",
+      "pos": "n",
+      "ipa": "/ˈkrim/",
+      "meaningVi": "kem (lấy từ sữa); kem (que, cốc)",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "create",
       "pos": "v",
       "ipa": "/kriˈeɪt/",
@@ -4284,7 +4403,7 @@
       "lemma": "culture",
       "pos": "n",
       "ipa": "/ˈkəltʃɝ/",
-      "meaningVi": "sự mở mang, sự tu dưỡng, sự trao đổi; sự giáo dục, sự giáo hoá",
+      "meaningVi": "văn hóa; sự nuôi cấy (vi sinh)",
       "cefrLevel": "A1"
     },
     {
@@ -4470,6 +4589,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "daughter",
+      "pos": "n",
+      "ipa": "/ˈdɔtɝ/",
+      "meaningVi": "con gái",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "day",
       "pos": "n",
       "ipa": "/ˈdeɪ/",
@@ -4523,6 +4649,13 @@
       "pos": "n",
       "ipa": "/ˈdɛθ/",
       "meaningVi": "sự chết; cái chết; sự tiêu tan, sự tan vỡ, sự kết liễu, sự chấm dứt",
+      "cefrLevel": "A2"
+    },
+    {
+      "lemma": "debate",
+      "pos": "n",
+      "ipa": "/dəˈbeɪt/",
+      "meaningVi": "cuộc tranh luận; cuộc tranh biện",
       "cefrLevel": "A2"
     },
     {
@@ -4597,6 +4730,13 @@
     },
     {
       "lemma": "delay",
+      "pos": "n",
+      "ipa": "/dɪˈleɪ/",
+      "meaningVi": "sự chậm trễ; sự trì hoãn; điều làm trở ngại",
+      "cefrLevel": "A2"
+    },
+    {
+      "lemma": "delay",
       "pos": "v",
       "ipa": "/dɪˈleɪ/",
       "meaningVi": "làm chậm trễ; hoãn lại (cuộc họp, chuyến đi...)",
@@ -4635,6 +4775,13 @@
       "pos": "v",
       "ipa": "/dɪˈmænd/",
       "meaningVi": "đòi hỏi, yêu cầu; cần, cần phải",
+      "cefrLevel": "B1"
+    },
+    {
+      "lemma": "democracy",
+      "pos": "n",
+      "ipa": "/dɪˈmɑkrəsi/",
+      "meaningVi": "nền dân chủ, chế độ dân chủ; nước (theo chế độ) dân chủ",
       "cefrLevel": "B1"
     },
     {
@@ -4694,18 +4841,18 @@
       "cefrLevel": "B2"
     },
     {
-      "lemma": "deposit",
-      "pos": "v",
-      "ipa": "/dəˈpɑzɪt/",
-      "meaningVi": "gửi (tiền, đồ vật...), gửi (tiền) ở ngân hàng",
-      "cefrLevel": "B2"
-    },
-    {
       "lemma": "depth",
       "pos": "n",
       "ipa": "/ˈdɛpθ/",
       "meaningVi": "chiều sâu, bề sâu, độ sâu; độ dày",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "describe",
+      "pos": "v",
+      "ipa": "/dɪsˈkraɪb/",
+      "meaningVi": "tả, diễn tả, mô tả, miêu tả; vạch, vẽ",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "description",
@@ -4888,6 +5035,13 @@
       "ipa": "/ˈdɪdʒətəl/",
       "meaningVi": "(thuộc) Ngón chân, (thuộc) ngón tay",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "dinner",
+      "pos": "n",
+      "ipa": "/ˈdɪnɝ/",
+      "meaningVi": "bữa cơm (trưa, chiều); tiệc, tiệc chiêu đãi",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "dioxide",
@@ -5262,10 +5416,31 @@
     },
     {
       "lemma": "dress",
+      "pos": "n",
+      "ipa": "/ˈdrɛs/",
+      "meaningVi": "quần áo; trang phục, cách ăn mặc; vỏ ngoài, cái bọc ngoài, vẻ ngoài",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "dress",
       "pos": "v",
       "ipa": "/ˈdrɛs/",
       "meaningVi": "mặc (quần áo...), ăn mặc; băng bó, đắp thuốc (người bị thương, vết thương)",
       "cefrLevel": "A2"
+    },
+    {
+      "lemma": "drink",
+      "pos": "n",
+      "ipa": "/ˈdrɪŋk/",
+      "meaningVi": "đồ uống, thức uống; hớp, ngụm",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "drink",
+      "pos": "v",
+      "ipa": "/ˈdrɪŋk/",
+      "meaningVi": "uống (rượu, nước...); uống cạn",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "drive",
@@ -5426,6 +5601,13 @@
       "pos": "adj",
       "ipa": "/ˈizi/",
       "meaningVi": "thoải mái, thanh thản, không lo lắng; thanh thoát, ung dung",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "eat",
+      "pos": "v",
+      "ipa": "/ˈit/",
+      "meaningVi": "ăn",
       "cefrLevel": "A1"
     },
     {
@@ -5814,6 +5996,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "engineer",
+      "pos": "n",
+      "ipa": "/ˈɛndʒəˈnɪr/",
+      "meaningVi": "kỹ sư, công trình sư; công binh",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "engineering",
       "pos": "n",
       "ipa": "/ˈɛndʒəˈnɪrɪŋ/",
@@ -5931,6 +6120,13 @@
       "ipa": "/ˌɛpəˈdɛmɪk/",
       "meaningVi": "dịch bệnh; bệnh dịch",
       "cefrLevel": "B2"
+    },
+    {
+      "lemma": "episode",
+      "pos": "n",
+      "ipa": "/ˈɛpəˌsoʊd/",
+      "meaningVi": "phần giữa (hai bài đồng ca trong bi kịch Hy-lạp)",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "equal",
@@ -6514,6 +6710,13 @@
       "cefrLevel": "B2"
     },
     {
+      "lemma": "factory",
+      "pos": "n",
+      "ipa": "/ˈfæktɝi/",
+      "meaningVi": "nhà máy, xí nghiệp, xưởng; đại lý ở nước ngoài (của một số hãng buôn)",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "faculty",
       "pos": "n",
       "ipa": "/ˈfækəlti/",
@@ -6777,6 +6980,13 @@
       "pos": "v",
       "ipa": "/ˈfil/",
       "meaningVi": "sờ mó; thấy, cảm thấy, có cảm giác, có cảm tưởng",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "feeling",
+      "pos": "n",
+      "ipa": "/ˈfilɪŋ/",
+      "meaningVi": "sự sờ mó, sự bắt mạch; sự cảm thấy",
       "cefrLevel": "A1"
     },
     {
@@ -7112,7 +7322,7 @@
       "lemma": "flag",
       "pos": "n",
       "ipa": "/ˈflæɡ/",
-      "meaningVi": "cây irit; mặt đường lát bằng đá phiến",
+      "meaningVi": "lá cờ, quốc kỳ; dấu hiệu đánh dấu",
       "cefrLevel": "A1"
     },
     {
@@ -7212,6 +7422,20 @@
       "ipa": "/ˈfluənsi/",
       "meaningVi": "sự lưu loát, sự trôi chảy; sự nói lưu loát, sự viết trôi chảy",
       "cefrLevel": "B2"
+    },
+    {
+      "lemma": "fly",
+      "pos": "n",
+      "ipa": "/ˈflaɪ/",
+      "meaningVi": "con ruồi; ruồi (làm mồi câu)",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "fly",
+      "pos": "v",
+      "ipa": "/ˈflaɪ/",
+      "meaningVi": "bay; đi máy bay; thả (diều)",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "focus",
@@ -7319,6 +7543,13 @@
       "cefrLevel": "A2"
     },
     {
+      "lemma": "forget",
+      "pos": "v",
+      "ipa": "/fɝˈɡɛt/",
+      "meaningVi": "quên, không nhớ đến; coi thường, coi nhẹ",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "form",
       "pos": "n",
       "ipa": "/ˈfɔrm/",
@@ -7358,6 +7589,13 @@
       "pos": "adj",
       "ipa": "/ˈfɔrmɝ/",
       "meaningVi": "cũ, trước, xưa, nguyên",
+      "cefrLevel": "B1"
+    },
+    {
+      "lemma": "formula",
+      "pos": "n",
+      "ipa": "/ˈfɔrmjələ/",
+      "meaningVi": "thể thức, cách thức; công thức",
       "cefrLevel": "B1"
     },
     {
@@ -7513,6 +7751,13 @@
       "ipa": "/ˈfrənt/",
       "meaningVi": "cái trán; cái mặt",
       "cefrLevel": "A2"
+    },
+    {
+      "lemma": "fruit",
+      "pos": "n",
+      "ipa": "/ˈfrut/",
+      "meaningVi": "quả, trái cây; thu hoạch, lợi tức",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "fuel",
@@ -7886,6 +8131,13 @@
       "cefrLevel": "A2"
     },
     {
+      "lemma": "governor",
+      "pos": "n",
+      "ipa": "/ˈɡəvɝnɝ/",
+      "meaningVi": "kẻ thống trị; thống đốc",
+      "cefrLevel": "B1"
+    },
+    {
       "lemma": "grade",
       "pos": "n",
       "ipa": "/ˈɡreɪd/",
@@ -8012,6 +8264,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "grow",
+      "pos": "v",
+      "ipa": "/ˈɡroʊ/",
+      "meaningVi": "mọc, mọc lên (cây cối); mọc mầm, đâm chồi nẩy nở",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "growing",
       "pos": "adj",
       "ipa": "/ˈɡroʊɪŋ/",
@@ -8041,6 +8300,13 @@
     },
     {
       "lemma": "guard",
+      "pos": "n",
+      "ipa": "/ˈɡɑrd/",
+      "meaningVi": "sự thủ thế, sự giữ miếng (đấu gươm, quyền Anh...)",
+      "cefrLevel": "A2"
+    },
+    {
+      "lemma": "guard",
       "pos": "v",
       "ipa": "/ˈɡɑrd/",
       "meaningVi": "bảo vệ; gác, canh giữ; đề phòng, phòng, giữ gìn",
@@ -8052,6 +8318,13 @@
       "ipa": "/ˈɡɛs/",
       "meaningVi": "sự đoán, sự ước chừng",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "guess",
+      "pos": "v",
+      "ipa": "/ˈɡɛs/",
+      "meaningVi": "đoán, phỏng đoán, ước chừng",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "guest",
@@ -8087,6 +8360,13 @@
       "ipa": "/ɡɪˈtɑr/",
       "meaningVi": "đàn ghita",
       "cefrLevel": "A1"
+    },
+    {
+      "lemma": "gun",
+      "pos": "n",
+      "ipa": "/ˈɡən/",
+      "meaningVi": "súng; phát đại bác",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "guy",
@@ -8173,6 +8453,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "happen",
+      "pos": "v",
+      "ipa": "/ˈhæpən/",
+      "meaningVi": "xảy đến, xảy ra; ngẫu nhiên xảy ra, tình cờ xảy ra",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "happy",
       "pos": "adj",
       "ipa": "/ˈhæpi/",
@@ -8229,11 +8516,25 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "hat",
+      "pos": "n",
+      "ipa": "/ˈhæt/",
+      "meaningVi": "dấu mũ (trên ký hiệu); cái mũ (có vành)",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "hate",
       "pos": "n",
       "ipa": "/ˈheɪt/",
       "meaningVi": "lòng căm thù; sự căm hờn, sự căm ghét",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "hate",
+      "pos": "v",
+      "ipa": "/ˈheɪt/",
+      "meaningVi": "căm thù, căm hờn, căm ghét, thù hận; không muốn, không thích",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "have",
@@ -8397,6 +8698,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "hide",
+      "pos": "v",
+      "ipa": "/ˈhaɪd/",
+      "meaningVi": "lột da; đánh đòn",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "high",
       "pos": "adj",
       "ipa": "/ˈhaɪ/",
@@ -8416,6 +8724,13 @@
       "ipa": "/ˈhaɪli/",
       "meaningVi": "rất, lắm, hết sức, ở mức độ cao; tốt, cao",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "highway",
+      "pos": "n",
+      "ipa": "/ˈhaɪˌweɪ/",
+      "meaningVi": "đường cái, quốc lộ; con đường chính (bộ hoặc thuỷ)",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "hill",
@@ -8495,6 +8810,13 @@
       "cefrLevel": "A2"
     },
     {
+      "lemma": "hockey",
+      "pos": "n",
+      "ipa": "/ˈhɑki/",
+      "meaningVi": "môn bóng gậy cong, khúc côn cầu",
+      "cefrLevel": "A2"
+    },
+    {
       "lemma": "hold",
       "pos": "n",
       "ipa": "/ˈhoʊld/",
@@ -8507,6 +8829,13 @@
       "ipa": "/ˈhoʊld/",
       "meaningVi": "giữ, cầm; tổ chức; chứa được",
       "cefrLevel": "A2"
+    },
+    {
+      "lemma": "hole",
+      "pos": "n",
+      "ipa": "/ˈhoʊl/",
+      "meaningVi": "lỗ, lỗ thủng; lỗ trống; lỗ khoan; chỗ sâu, chỗ trũng (ở dòng suối)",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "holiday",
@@ -8677,6 +9006,13 @@
       "cefrLevel": "B2"
     },
     {
+      "lemma": "husband",
+      "pos": "n",
+      "ipa": "/ˈhəzbənd/",
+      "meaningVi": "người chồng; người quản lý, người trông nom (việc chi tiêu...)",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "hypothesis",
       "pos": "n",
       "ipa": "/haɪˈpɑθəsəs/",
@@ -8712,6 +9048,13 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "ideal",
+      "pos": "adj",
+      "ipa": "/aɪˈdil/",
+      "meaningVi": "quan niệm, (thuộc) tư tưởng; lý tưởng",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "identification",
       "pos": "n",
       "ipa": "/aɪˌdɛntəfəˈkeɪʃən/",
@@ -8738,6 +9081,13 @@
       "ipa": "/ˈɪf/",
       "meaningVi": "nếu, nếu như; có... không, có... chăng, không biết... có không",
       "cefrLevel": "A1"
+    },
+    {
+      "lemma": "illegal",
+      "pos": "adj",
+      "ipa": "/ˌɪˈliɡəl/",
+      "meaningVi": "không hợp pháp, bất hợp pháp, trái luật",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "illustrate",
@@ -9560,6 +9910,13 @@
     },
     {
       "lemma": "kid",
+      "pos": "n",
+      "ipa": "/ˈkɪd/",
+      "meaningVi": "con dê non; da dê non (làm găng tay, đóng giày...)",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "kid",
       "pos": "v",
       "ipa": "/ˈkɪd/",
       "meaningVi": "đẻ (dê); lừa phỉnh, chơi khăm",
@@ -9930,6 +10287,13 @@
       "cefrLevel": "B2"
     },
     {
+      "lemma": "leisure",
+      "pos": "n",
+      "ipa": "/ˈlɛʒɝ/",
+      "meaningVi": "thì giờ rỗi rãi, lúc thư nhàn",
+      "cefrLevel": "A2"
+    },
+    {
       "lemma": "length",
       "pos": "n",
       "ipa": "/ˈlɛŋkθ/",
@@ -10012,6 +10376,13 @@
       "ipa": "/ˈlaɪfˌspæn/",
       "meaningVi": "tuổi thọ",
       "cefrLevel": "B2"
+    },
+    {
+      "lemma": "lifestyle",
+      "pos": "n",
+      "ipa": "/ˈlaɪfˌstaɪl/",
+      "meaningVi": "lối sống",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "light",
@@ -10115,14 +10486,14 @@
       "lemma": "link",
       "pos": "n",
       "ipa": "/ˈlɪŋk/",
-      "meaningVi": "trong đời sống. Liên kết, mối liên hệ giữa các vật thể, hiện tượng",
+      "meaningVi": "mối liên hệ, liên kết; đường dẫn",
       "cefrLevel": "B1"
     },
     {
       "lemma": "link",
       "pos": "v",
       "ipa": "/ˈlɪŋk/",
-      "meaningVi": "trong đời sống. Hành động kết nối các vật thể, hiện tượng",
+      "meaningVi": "kết nối, liên kết",
       "cefrLevel": "B1"
     },
     {
@@ -10257,6 +10628,13 @@
       "ipa": "/loʊˈkeɪʃən/",
       "meaningVi": "vị trí; khu đất được cắm để chuẩn bị xây dựng",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "lock",
+      "pos": "n",
+      "ipa": "/ˈlɑk/",
+      "meaningVi": "khóa, ổ khóa; chốt (để giữ bánh xe, ghi...)",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "lock",
@@ -10693,6 +11071,13 @@
       "cefrLevel": "A2"
     },
     {
+      "lemma": "math",
+      "pos": "n",
+      "ipa": "/ˈmæθ/",
+      "meaningVi": "môn toán, toán học",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "mathematics",
       "pos": "n",
       "ipa": "/ˌmæθəˈmætɪks/",
@@ -10809,6 +11194,13 @@
       "pos": "v",
       "ipa": "/ˈmɛʒɝ/",
       "meaningVi": "đo, đo lường; so với, đọ với",
+      "cefrLevel": "B1"
+    },
+    {
+      "lemma": "measurement",
+      "pos": "n",
+      "ipa": "/ˈmɛʒɝmənt/",
+      "meaningVi": "sự đo lường; phép đo; việc xác định giá trị khoản mục kế toán",
       "cefrLevel": "B1"
     },
     {
@@ -10952,6 +11344,13 @@
       "cefrLevel": "A2"
     },
     {
+      "lemma": "meter",
+      "pos": "n",
+      "ipa": "/ˈmitɝ/",
+      "meaningVi": "mét; cái đo",
+      "cefrLevel": "A2"
+    },
+    {
       "lemma": "method",
       "pos": "n",
       "ipa": "/ˈmɛθəd/",
@@ -11076,6 +11475,13 @@
       "ipa": "/ˈmɪnət/",
       "meaningVi": "phút; một lúc, một lát, một thời gian ngắn",
       "cefrLevel": "A1"
+    },
+    {
+      "lemma": "mirror",
+      "pos": "n",
+      "ipa": "/ˈmɪrɝ/",
+      "meaningVi": "gương; hình ảnh trung thực (của cái gì)",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "misinformation",
@@ -11246,6 +11652,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "moon",
+      "pos": "n",
+      "ipa": "/ˈmun/",
+      "meaningVi": "mặt trăng; ánh trăng",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "more",
       "pos": "adv",
       "ipa": "/ˈmɔr/",
@@ -11358,6 +11771,13 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "mouth",
+      "pos": "n",
+      "ipa": "/ˈmaʊθ/",
+      "meaningVi": "mồm, miệng, mõm; miệng ăn",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "move",
       "pos": "n",
       "ipa": "/ˈmuv/",
@@ -11412,6 +11832,13 @@
       "ipa": "/ˈməltəpəl/",
       "meaningVi": "nhiều, nhiều mối, phức tạp",
       "cefrLevel": "B2"
+    },
+    {
+      "lemma": "muscle",
+      "pos": "n",
+      "ipa": "/ˈməsəl/",
+      "meaningVi": "bắp thịt, cơ; sức lực",
+      "cefrLevel": "B1"
     },
     {
       "lemma": "museum",
@@ -11680,6 +12107,13 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "newspaper",
+      "pos": "n",
+      "ipa": "/ˈnuzˌpeɪpɝ/",
+      "meaningVi": "báo, báo chí",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "next",
       "pos": "adv",
       "ipa": "/ˈnɛks/",
@@ -11705,6 +12139,20 @@
       "pos": "n",
       "ipa": "/ˈnaɪt/",
       "meaningVi": "đêm, tối, cảnh tối tăm",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "nine",
+      "pos": "det",
+      "ipa": "/ˈnaɪn/",
+      "meaningVi": "chín",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "noise",
+      "pos": "n",
+      "ipa": "/ˈnɔɪz/",
+      "meaningVi": "tiếng; tiếng ồn, tiếng om sòm, tiếng huyên náo",
       "cefrLevel": "A1"
     },
     {
@@ -11750,6 +12198,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "northwest",
+      "pos": "n",
+      "ipa": "/ˌnɔrθˈwɛst/",
+      "meaningVi": "miền tây bắc; phía tây bắc",
+      "cefrLevel": "B1"
+    },
+    {
       "lemma": "not",
       "pos": "adv",
       "ipa": "/ˈnɑt/",
@@ -11771,6 +12226,13 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "notebook",
+      "pos": "n",
+      "ipa": "/ˈnoʊtˌbʊk/",
+      "meaningVi": "sổ tay, sổ ghi chép",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "notice",
       "pos": "n",
       "ipa": "/ˈnoʊtəs/",
@@ -11783,6 +12245,13 @@
       "ipa": "/ˈnoʊtəs/",
       "meaningVi": "chú ý, để ý, nhận biết; báo trước (đuổi khỏi nhà, cho nghỉ việc...)",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "novel",
+      "pos": "n",
+      "ipa": "/ˈnɑvəl/",
+      "meaningVi": "tiểu thuyết, truyện",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "now",
@@ -11921,7 +12390,7 @@
       "lemma": "office",
       "pos": "n",
       "ipa": "/ˈɔfɪs/",
-      "meaningVi": "sự giúp đỡ; nhiệm vụ",
+      "meaningVi": "văn phòng, phòng làm việc; cơ quan",
       "cefrLevel": "A1"
     },
     {
@@ -12366,11 +12835,39 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "paint",
+      "pos": "n",
+      "ipa": "/ˈpeɪnt/",
+      "meaningVi": "sơn; thuốc màu",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "paint",
+      "pos": "v",
+      "ipa": "/ˈpeɪnt/",
+      "meaningVi": "sơn, quét sơn; vẽ, tô vẽ, mô tả",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "pair",
+      "pos": "n",
+      "ipa": "/ˈpɛr/",
+      "meaningVi": "đôi, cặp; cặp vợ chồng",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "palm",
       "pos": "n",
       "ipa": "/ˈpɑlm/",
       "meaningVi": "cây cọ, cây họ cau dừa; cành cọ (tượng trưng cho chiến thắng)",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "pan",
+      "pos": "n",
+      "ipa": "/ˈpæn/",
+      "meaningVi": "khay, khuôn (nướng bánh, chứa bánh); chảo rán",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "panel",
@@ -12898,6 +13395,13 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "pilot",
+      "pos": "n",
+      "ipa": "/ˈpaɪlət/",
+      "meaningVi": "hoa tiêu; người lái (máy bay), phi công",
+      "cefrLevel": "A2"
+    },
+    {
       "lemma": "pin",
       "pos": "n",
       "ipa": "/ˈpɪn/",
@@ -13325,6 +13829,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "prepare",
+      "pos": "v",
+      "ipa": "/priˈpɛr/",
+      "meaningVi": "soạn (bài); chuẩn bị cho, rèn cặp cho (ai đi thi...)",
+      "cefrLevel": "A2"
+    },
+    {
       "lemma": "prescription",
       "pos": "n",
       "ipa": "/prəsˈkrɪpʃən/",
@@ -13470,6 +13981,13 @@
       "ipa": "/ˈpraɪm/",
       "meaningVi": "đầu tiên; chủ yếu, quan trọng nhất, hàng đầu",
       "cefrLevel": "B2"
+    },
+    {
+      "lemma": "prince",
+      "pos": "n",
+      "ipa": "/ˈprɪns/",
+      "meaningVi": "hoàng tử; hoàng thân; ông hoàng; tay cự phách, chúa trùm",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "principal",
@@ -13878,6 +14396,13 @@
       "cefrLevel": "A2"
     },
     {
+      "lemma": "push",
+      "pos": "n",
+      "ipa": "/ˈpʊʃ/",
+      "meaningVi": "sự xô, sự đẩy; cú đẩy; sự thúc đẩy, sự giúp sức (ai tiến lên)",
+      "cefrLevel": "B1"
+    },
+    {
       "lemma": "put",
       "pos": "v",
       "ipa": "/ˈpʊt/",
@@ -14001,6 +14526,20 @@
       "pos": "n",
       "ipa": "/ˈreɪdiˌoʊ/",
       "meaningVi": "radio, ra-đi-ô, truyền thanh, truyền thanh vô tuyến",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "rain",
+      "pos": "n",
+      "ipa": "/ˈreɪn/",
+      "meaningVi": "mưa",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "rain",
+      "pos": "v",
+      "ipa": "/ˈreɪn/",
+      "meaningVi": "mưa, trút xuống như mưa",
       "cefrLevel": "A1"
     },
     {
@@ -14153,7 +14692,7 @@
     {
       "lemma": "reading",
       "pos": "n",
-      "ipa": "/ˈrɛdɪŋ/",
+      "ipa": "/ˈridɪŋ/",
       "meaningVi": "sự đọc, sự xem (sách, báo...); sự hiểu biết nhiều, sự uyên bác",
       "cefrLevel": "A1"
     },
@@ -14345,6 +14884,13 @@
       "ipa": "/ˈrɛfɝəns/",
       "meaningVi": "thẩm quyền giải quyết; sự hỏi ý kiến",
       "cefrLevel": "B2"
+    },
+    {
+      "lemma": "reflect",
+      "pos": "v",
+      "ipa": "/rɪˈflɛkt/",
+      "meaningVi": "phản chiếu, phản xạ, dội lại; phản ánh",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "reform",
@@ -14921,13 +15467,6 @@
       "cefrLevel": "B2"
     },
     {
-      "lemma": "reverse",
-      "pos": "v",
-      "ipa": "/riˈvɝs/",
-      "meaningVi": "đảo ngược, lộn ngược, lộn (cái áo) lại",
-      "cefrLevel": "B2"
-    },
-    {
       "lemma": "review",
       "pos": "n",
       "ipa": "/ˌrivˈju/",
@@ -14960,6 +15499,20 @@
       "pos": "adj",
       "ipa": "/ˈrɪtʃ/",
       "meaningVi": "giàu, giàu có; tốt, dồi dào, phong phú, sum sê",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "ride",
+      "pos": "n",
+      "ipa": "/ˈraɪd/",
+      "meaningVi": "sự đi chơi, cuộc đi chơi (bằng ngựa, xe đạp, xe ô tô, xe buýt, xe lửa...)",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "ride",
+      "pos": "v",
+      "ipa": "/ˈraɪd/",
+      "meaningVi": "đi ngựa, cưỡi ngựa; cưỡi lên",
       "cefrLevel": "A1"
     },
     {
@@ -15474,6 +16027,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "seat",
+      "pos": "n",
+      "ipa": "/ˈsit/",
+      "meaningVi": "ghế; vé chỗ ngồi, chỗ ngồi; mặt ghế",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "second",
       "pos": "adj",
       "ipa": "/ˈsɛkənd/",
@@ -15653,13 +16213,6 @@
       "pos": "v",
       "ipa": "/ˈsɛns/",
       "meaningVi": "cảm nhận thấy, nhận ra",
-      "cefrLevel": "B2"
-    },
-    {
-      "lemma": "sensitive",
-      "pos": "adj",
-      "ipa": "/ˈsɛnsətɪv/",
-      "meaningVi": "có cảm giác; (thuộc) cảm giác; dễ cảm, dễ cảm động, dễ cảm xúc",
       "cefrLevel": "B2"
     },
     {
@@ -16153,6 +16706,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "sister",
+      "pos": "n",
+      "ipa": "/ˈsɪstɝ/",
+      "meaningVi": "chị, em gái; nữ tu sĩ, ni cô",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "site",
       "pos": "n",
       "ipa": "/ˈsaɪt/",
@@ -16223,6 +16783,13 @@
       "cefrLevel": "B2"
     },
     {
+      "lemma": "sky",
+      "pos": "n",
+      "ipa": "/ˈskaɪ/",
+      "meaningVi": "bầu trời",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "sleep",
       "pos": "n",
       "ipa": "/ˈslip/",
@@ -16235,6 +16802,13 @@
       "ipa": "/ˈslip/",
       "meaningVi": "ngủ",
       "cefrLevel": "A1"
+    },
+    {
+      "lemma": "slide",
+      "pos": "n",
+      "ipa": "/ˈslaɪd/",
+      "meaningVi": "sự trượt; đường trượt trên tuyết",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "slide",
@@ -16307,6 +16881,13 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "smoking",
+      "pos": "n",
+      "ipa": "/ˈsmoʊkɪŋ/",
+      "meaningVi": "sự hút thuốc; hành động hút thuốc, thói quen hút thuốc",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "snow",
       "pos": "n",
       "ipa": "/ˈsnoʊ/",
@@ -16332,6 +16913,13 @@
       "pos": "conj",
       "ipa": "/ˈsoʊ/",
       "meaningVi": "vì thế, vì vậy, vì thế cho nên, vì lẽ đó",
+      "cefrLevel": "A1"
+    },
+    {
+      "lemma": "soccer",
+      "pos": "n",
+      "ipa": "/ˈsɑkɝ/",
+      "meaningVi": "môn bóng đá",
       "cefrLevel": "A1"
     },
     {
@@ -16615,13 +17203,6 @@
       "cefrLevel": "B2"
     },
     {
-      "lemma": "specify",
-      "pos": "v",
-      "ipa": "/ˈspɛsəˌfaɪ/",
-      "meaningVi": "chỉ rõ, ghi rõ, định rõ, ghi chú vào phần chi tiết kỹ thuật",
-      "cefrLevel": "B2"
-    },
-    {
       "lemma": "speech",
       "pos": "n",
       "ipa": "/ˈspitʃ/",
@@ -16641,6 +17222,13 @@
       "ipa": "/ˈspid/",
       "meaningVi": "làm cho đi mau, tăng tốc độ; xúc tiến, đẩy mạnh",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "spend",
+      "pos": "v",
+      "ipa": "/ˈspɛnd/",
+      "meaningVi": "tiêu, tiêu pha; dùng (thì giờ...), tốn",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "spirit",
@@ -16993,6 +17581,13 @@
       "cefrLevel": "B2"
     },
     {
+      "lemma": "storm",
+      "pos": "n",
+      "ipa": "/ˈstɔrm/",
+      "meaningVi": "dông tố, cơn bão; thời kỳ sóng gió (trong đời người)",
+      "cefrLevel": "A2"
+    },
+    {
       "lemma": "story",
       "pos": "n",
       "ipa": "/ˈstɔri/",
@@ -17252,6 +17847,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "sugar",
+      "pos": "n",
+      "ipa": "/ˈʃʊɡɝ/",
+      "meaningVi": "đường",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "suggest",
       "pos": "v",
       "ipa": "/səˈdʒɛst/",
@@ -17434,6 +18036,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "symbol",
+      "pos": "n",
+      "ipa": "/ˈsɪmbəl/",
+      "meaningVi": "biểu tượng; vật tượng trưng; ký hiệu",
+      "cefrLevel": "A2"
+    },
+    {
       "lemma": "symptom",
       "pos": "n",
       "ipa": "/ˈsɪmptəm/",
@@ -17560,6 +18169,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "tea",
+      "pos": "n",
+      "ipa": "/ˈti/",
+      "meaningVi": "cây chè; tiệc trà, bữa trà",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "teacher",
       "pos": "n",
       "ipa": "/ˈtitʃɝ/",
@@ -17649,6 +18265,13 @@
       "ipa": "/ˈtɛmpɝˌɛri/",
       "meaningVi": "tạm thời, nhất thời, lâm thời",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "tennis",
+      "pos": "n",
+      "ipa": "/ˈtɛnəs/",
+      "meaningVi": "quần vợt",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "term",
@@ -17924,6 +18547,13 @@
       "cefrLevel": "B1"
     },
     {
+      "lemma": "ticket",
+      "pos": "n",
+      "ipa": "/ˈtɪkət/",
+      "meaningVi": "vé; giấy (giấy phép, giấy mời...)",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "tie",
       "pos": "n",
       "ipa": "/ˈtaɪ/",
@@ -18155,6 +18785,13 @@
       "cefrLevel": "B2"
     },
     {
+      "lemma": "toy",
+      "pos": "n",
+      "ipa": "/ˈtɔɪ/",
+      "meaningVi": "đồ chơi (của trẻ con); để chơi, như đồ chơi, nhỏ xinh",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "track",
       "pos": "n",
       "ipa": "/ˈtræk/",
@@ -18375,7 +19012,7 @@
       "lemma": "trigger",
       "pos": "n",
       "ipa": "/ˈtrɪɡɝ/",
-      "meaningVi": "cò súng; nút bấm (máy ảnh...)",
+      "meaningVi": "tác nhân kích hoạt; cò súng",
       "cefrLevel": "B1"
     },
     {
@@ -18419,6 +19056,13 @@
       "ipa": "/ˈtru/",
       "meaningVi": "thật, thực, đúng, xác thực; chân chính",
       "cefrLevel": "A1"
+    },
+    {
+      "lemma": "truly",
+      "pos": "adv",
+      "ipa": "/ˈtruli/",
+      "meaningVi": "thật, sự thật, đúng; trung thành",
+      "cefrLevel": "A2"
     },
     {
       "lemma": "trust",
@@ -18470,6 +19114,13 @@
       "cefrLevel": "B2"
     },
     {
+      "lemma": "turkey",
+      "pos": "n",
+      "ipa": "/ˈtɝki/",
+      "meaningVi": "gà tây",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "turn",
       "pos": "n",
       "ipa": "/ˈtɝn/",
@@ -18482,6 +19133,13 @@
       "ipa": "/ˈtɝn/",
       "meaningVi": "quay, rẽ; trở nên; đến lượt",
       "cefrLevel": "A1"
+    },
+    {
+      "lemma": "twin",
+      "pos": "n",
+      "ipa": "/ˈtwɪn/",
+      "meaningVi": "trẻ sinh đôi",
+      "cefrLevel": "B1"
     },
     {
       "lemma": "two",
@@ -18524,6 +19182,13 @@
       "ipa": "/ˈəltəmətli/",
       "meaningVi": "cuối cùng; rốt cuộc; chỉ hành động tối quan trọng",
       "cefrLevel": "B2"
+    },
+    {
+      "lemma": "unable",
+      "pos": "adj",
+      "ipa": "/əˈneɪbəl/",
+      "meaningVi": "không có năng lực, không có khả năng, bất tài",
+      "cefrLevel": "B1"
     },
     {
       "lemma": "under",
@@ -19135,6 +19800,13 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "warm",
+      "pos": "adj",
+      "ipa": "/ˈwɔrm/",
+      "meaningVi": "nóng: có nhiệt độ cao; ấm: làm người nóng",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "warming",
       "pos": "n",
       "ipa": "/ˈwɔrmɪŋ/",
@@ -19415,6 +20087,13 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "wheel",
+      "pos": "n",
+      "ipa": "/ˈhwil/",
+      "meaningVi": "hệ thống bánh xe (của máy...); bánh (xe)",
+      "cefrLevel": "A1"
+    },
+    {
       "lemma": "when",
       "pos": "adv",
       "ipa": "/ˈhwɛn/",
@@ -19653,6 +20332,13 @@
       "cefrLevel": "A1"
     },
     {
+      "lemma": "winner",
+      "pos": "n",
+      "ipa": "/ˈwɪnɝ/",
+      "meaningVi": "người được cuộc, người thắng; con vật thắng trong cuộc đua (ngựa...)",
+      "cefrLevel": "A2"
+    },
+    {
       "lemma": "winter",
       "pos": "n",
       "ipa": "/ˈwɪntɝ/",
@@ -19721,6 +20407,20 @@
       "ipa": "/ˈwəndɝ/",
       "meaningVi": "vật kỳ diệu, kỳ quan, vật phi thường; điều kỳ lạ, điều kỳ diệu; kỳ công",
       "cefrLevel": "B1"
+    },
+    {
+      "lemma": "wonder",
+      "pos": "v",
+      "ipa": "/ˈwəndɝ/",
+      "meaningVi": "ngạc nhiên, lấy làm lạ, kinh ngạc; muốn biết, tự hỏi, phân vân",
+      "cefrLevel": "A2"
+    },
+    {
+      "lemma": "wonderful",
+      "pos": "adj",
+      "ipa": "/ˈwəndɝfəl/",
+      "meaningVi": "tuyệt vời, kỳ diệu",
+      "cefrLevel": "A1"
     },
     {
       "lemma": "wood",

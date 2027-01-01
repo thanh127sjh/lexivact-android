@@ -489,6 +489,21 @@ CORE_LEARNER_OVERRIDES: dict[tuple[str, str], str] = {
     ("affect", "v"): "ảnh hưởng đến, tác động đến",
     ("effect", "n"): "tác động, ảnh hưởng, hiệu quả, kết quả",
     ("environment", "n"): "môi trường, môi trường sống",
+    ("application", "n"): "đơn ứng tuyển, hồ sơ xin việc; sự áp dụng; ứng dụng",
+    ("army", "n"): "quân đội, lực lượng lục quân",
+    ("flag", "n"): "lá cờ, quốc kỳ; dấu hiệu đánh dấu",
+    ("office", "n"): "văn phòng, phòng làm việc; cơ quan",
+    ("bias", "n"): "thiên kiến, sự thiên vị; độ chệch",
+    ("culture", "n"): "văn hóa; sự nuôi cấy (vi sinh)",
+    ("award", "n"): "giải thưởng, phần thưởng",
+    ("artifact", "n"): "hiện vật lịch sử, di vật",
+    ("assignment", "n"): "bài tập được giao; nhiệm vụ, sự phân công",
+    ("link", "v"): "kết nối, liên kết",
+    ("link", "n"): "mối liên hệ, liên kết; đường dẫn",
+    ("math", "n"): "môn toán, toán học",
+    ("wonderful", "adj"): "tuyệt vời, kỳ diệu",
+    ("fly", "v"): "bay; đi máy bay; thả (diều)",
+    ("trigger", "n"): "tác nhân kích hoạt; cò súng",
     ("list", "n"): "danh sách, bảng liệt kê",
     ("list", "v"): "liệt kê, lập danh sách",
     ("buy", "v"): "mua, mua sắm",
@@ -647,7 +662,7 @@ SPECIALTY_PENALTY_RE = re.compile(
     r"\b(?:sql|gis|truy\s*vấn|chuyền\s*hai|bóng\s*chuyền|thời\s*tiết\s*nguy\s*hiểm|"
     r"quần\s*thể\s*cây|đối\s*tượng\s*dạng\s*điểm|đóng\s*hộp|lọc\s*bia|dòng\s*tu|"
     r"mưng\s*mủ|trò\s*chơi\s*trẻ\s*con|trinh\s*nữ|sớm\s*pha|buộc\s*chì|công\s*cụ\s*đá|"
-    r"nguyên\s*mẫu\s*đúc|pháo\s*vào\s*bãi|quân\s*đội|tuyên\s*án|bịt\s*lỗ|điều\s*lệ\s*đóng|"
+    r"nguyên\s*mẫu\s*đúc|pháo\s*vào\s*bãi|tuyên\s*án|bịt\s*lỗ|điều\s*lệ\s*đóng|"
     r"bộ\s*phận\s*sinh\s*dục|dương\s*vật|âm\s*đạo|tinh\s*hoàn|kinh\s*nguyệt)\b)",
     re.IGNORECASE,
 )
@@ -953,8 +968,9 @@ def build_glossary(cache_dir: Path, output_path: Path, target_count: int) -> dic
         ("close", "adj"): "/ˈkloʊs/",
         ("live", "v"): "/ˈlɪv/",
         ("live", "adj"): "/ˈlaɪv/",
+        ("reading", "n"): "/ˈridɪŋ/",
     }
-    level_bonus = {"B2": 0, "B1": 250, "A2": 600, "C1": 750, "A1": 1100, "C2": 3000}
+    level_bonus = {"B2": 0, "B1": 150, "A2": 250, "A1": 350, "C1": 700, "C2": 3000}
 
     def priority_key(item: tuple[tuple[str, str], str]) -> tuple[int, int, str, str]:
         (lemma, pos), level = item
@@ -1125,7 +1141,7 @@ def main() -> int:
         type=Path,
         default=Path(tempfile.gettempdir()) / "lexivact_open_glossary_cache",
     )
-    parser.add_argument("--target-count", type=int, default=2850)
+    parser.add_argument("--target-count", type=int, default=2950)
     args = parser.parse_args()
 
     payload = build_glossary(args.cache_dir, args.output, args.target_count)
