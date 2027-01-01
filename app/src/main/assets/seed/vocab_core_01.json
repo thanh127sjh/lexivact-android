@@ -7308,9 +7308,9 @@
         "consume",
         "destroy"
       ],
-      "clozeSentence": "Generative models ____ plausible summaries quickly, yet humans must verify every citation.",
+      "clozeSentence": "Modern language models ____ plausible summaries quickly, yet humans must verify every citation.",
       "clozeAnswer": "generate",
-      "exampleVi": "Mô hình tạo sinh sinh ra bản tóm tắt trôi chảy nhanh, nhưng con người phải kiểm chứng từng trích dẫn.",
+      "exampleVi": "Các mô hình ngôn ngữ hiện đại tạo ra bản tóm tắt trôi chảy nhanh, nhưng con người phải kiểm chứng từng trích dẫn.",
       "spellingTrapNote": "Âm đầu /dʒ/; khác generic (chung chung)."
     },
     {

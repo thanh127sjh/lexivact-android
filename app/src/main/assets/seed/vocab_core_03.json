@@ -4374,9 +4374,9 @@
         "empower",
         "enfranchise"
       ],
-      "clozeSentence": "Complex online-only forms risk trying to ____ elderly citizens lacking smartphones.",
+      "clozeSentence": "Complex online-only forms can quietly ____ elderly citizens lacking smartphones.",
       "clozeAnswer": "disenfranchise",
-      "exampleVi": "Biểu mẫu chỉ làm trực tuyến có nguy cơ gạt người lớn tuổi thiếu smartphone khỏi quyền lợi.",
+      "exampleVi": "Biểu mẫu chỉ làm trực tuyến có thể âm thầm tước quyền tham gia của người lớn tuổi thiếu smartphone.",
       "spellingTrapNote": "Chú ý -fran-CH-ise (ch đọc /tʃ/)."
     },
     {
@@ -7169,17 +7169,17 @@
     },
     {
       "id": "vc03_work_069",
-      "word": "job-security",
+      "word": "job security",
       "pos": "n",
-      "ipa": "/ˈdʒɑbsɪˌkjʊrəti/",
+      "ipa": "/ˈdʒɑb sɪˌkjʊrəti/",
       "meaningVi": "sự ổn định việc làm",
       "theme": "Work & Economy",
       "cefrLevel": "B1+",
       "wordFamily": [],
       "collocations": [
-        "strong job-security",
-        "value job-security",
-        "low job-security"
+        "strong job security",
+        "value job security",
+        "low job security"
       ],
       "synonyms": [
         "stability"
@@ -7188,9 +7188,9 @@
         "precarity"
       ],
       "clozeSentence": "Surveys show young graduates weigh ____ beside salary when choosing first roles.",
-      "clozeAnswer": "job-security",
+      "clozeAnswer": "job security",
       "exampleVi": "Khảo sát cho thấy sinh viên mới cân nhắc sự ổn định việc làm bên cạnh lương.",
-      "spellingTrapNote": "Viết rời job security hoặc gạch nối khi làm cụm cố định."
+      "spellingTrapNote": "Viết rời hai từ job security (tính ổn định việc làm)."
     },
     {
       "id": "vc03_work_070",
@@ -9081,26 +9081,26 @@
     },
     {
       "id": "vc03_work_141",
-      "word": "supply-chain",
+      "word": "supply chain",
       "pos": "n",
-      "ipa": "/səˈplaɪˌtʃeɪn/",
+      "ipa": "/səˈplaɪ tʃeɪn/",
       "meaningVi": "chuỗi cung ứng",
       "theme": "Work & Economy",
       "cefrLevel": "B2",
       "wordFamily": [],
       "collocations": [
-        "global supply-chain",
-        "fragile supply-chain",
-        "resilient supply-chain"
+        "global supply chain",
+        "fragile supply chain",
+        "resilient supply chain"
       ],
       "synonyms": [
         "distribution network"
       ],
       "antonyms": [],
       "clozeSentence": "Typhoon delays exposed how tightly one port anchors the regional ____.",
-      "clozeAnswer": "supply-chain",
+      "clozeAnswer": "supply chain",
       "exampleVi": "Chậm trễ do bão bộc lộ một cảng neo chặt chuỗi cung ứng vùng đến mức nào.",
-      "spellingTrapNote": "Viết rời supply chain hoặc gạch nối khi làm tính từ ghép."
+      "spellingTrapNote": "Viết rời supply chain khi là danh từ; chỉ gạch nối khi đứng trước danh từ khác (supply-chain risk)."
     },
     {
       "id": "vc03_work_142",
@@ -9583,25 +9583,25 @@
     },
     {
       "id": "vc03_work_160",
-      "word": "economies-of-scale",
+      "word": "economies of scale",
       "pos": "phr",
-      "ipa": "/ɪˈkɑnəmizəvˈskeɪl/",
+      "ipa": "/ɪˈkɑnəmiz əv ˈskeɪl/",
       "meaningVi": "lợi thế kinh tế theo quy mô",
       "theme": "Work & Economy",
       "cefrLevel": "C1",
       "wordFamily": [],
       "collocations": [
-        "achieve economies-of-scale",
-        "unlock economies-of-scale"
+        "achieve economies of scale",
+        "unlock economies of scale"
       ],
       "synonyms": [
         "bulk savings"
       ],
       "antonyms": [],
       "clozeSentence": "Regional purchasing pools unlock ____ that slash solar panel prices sharply.",
-      "clozeAnswer": "economies-of-scale",
+      "clozeAnswer": "economies of scale",
       "exampleVi": "Nhóm mua chung cấp vùng mở khóa lợi thế quy mô kéo giảm mạnh giá tấm pin mặt trời.",
-      "spellingTrapNote": "Thường viết rời: economies of scale."
+      "spellingTrapNote": "Viết rời ba từ economies of scale (giữ dạng số nhiều economies)."
     },
     {
       "id": "vc03_work_161",

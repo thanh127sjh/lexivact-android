@@ -19,25 +19,25 @@
       "packId": "vocab_core_01",
       "fileName": "vocab_core_01.json",
       "phase": "SHARED",
-      "sha256": "b3fe72b7365165132623c1ecd622139db03968d6023cd8be4cb5affdd8c0b886"
+      "sha256": "ffaab44febedacc0a6cf0709d6b80dc492950dfabb75997eb5446914a5c90489"
     },
     {
       "packId": "vocab_core_02",
       "fileName": "vocab_core_02.json",
       "phase": "SHARED",
-      "sha256": "b9d57b86973003133d6d05dc6ac2e3c3f6ae73f9bff143f21b0916db40e8feeb"
+      "sha256": "84415aabd8ae4a9a81cd1869f4d96eb2bcbb9865bc5e9e64b6c90b9130498c2d"
     },
     {
       "packId": "vocab_core_03",
       "fileName": "vocab_core_03.json",
       "phase": "SHARED",
-      "sha256": "f3c75dca22b15df988de00f0a12dcbf021e069c3e0c0d161a46670d7efe764fe"
+      "sha256": "cc38eddd19d069c5ca8334ab77f7eef9fa6993553466ed4b863b5b9e146dfc85"
     },
     {
       "packId": "vocab_core_04",
       "fileName": "vocab_core_04.json",
       "phase": "SHARED",
-      "sha256": "fb92669e58a569d46e5db7263cc5fb96c73aafa1ee99548a9091f8006f737e48"
+      "sha256": "92960179c39874a772dc80ce9bb2147315b405d8718d319d96c76456f112d9ad"
     }
   ]
 }

@@ -24,9 +24,9 @@
         "particle"
       ],
       "antonyms": [],
-      "clozeSentence": "Every drop of rainwater holds countless hydrogen and oxygen ____ bonds.",
+      "clozeSentence": "Each oxygen ____ bonds tightly with two hydrogen particles inside a water molecule.",
       "clozeAnswer": "atom",
-      "exampleVi": "Mỗi giọt nước mưa chứa vô số liên kết nguyên tử hydro và oxy.",
+      "exampleVi": "Mỗi nguyên tử oxy liên kết chặt với hai hạt hydro bên trong một phân tử nước.",
       "spellingTrapNote": "Tính từ atomic (nhấn âm hai /əˈtɑmɪk/)."
     },
     {
@@ -387,9 +387,9 @@
       ],
       "synonyms": [],
       "antonyms": [],
-      "clozeSentence": "A floating bar ____ spins gently until its painted pole points toward magnetic north.",
+      "clozeSentence": "A floating bar ____ spins gently until its painted pole points toward geographic north.",
       "clozeAnswer": "magnet",
-      "exampleVi": "Thanh nam châm nổi xoay nhẹ tới khi cực sơn màu chỉ về hướng bắc từ.",
+      "exampleVi": "Thanh nam châm nổi xoay nhẹ tới khi cực sơn màu chỉ về hướng bắc địa lý.",
       "spellingTrapNote": "Chữ g phát âm rõ /ɡn/."
     },
     {
@@ -4835,25 +4835,25 @@
     },
     {
       "id": "vc04_med_070",
-      "word": "echo-chamber",
+      "word": "echo chamber",
       "pos": "n",
-      "ipa": "/ˈɛkoʊˌtʃeɪmbɝ/",
+      "ipa": "/ˈɛkoʊ ˌtʃeɪmbɝ/",
       "meaningVi": "buồng vang thông tin (chỉ nghe ý hợp mình)",
       "theme": "Communication & Media",
       "cefrLevel": "B2",
       "wordFamily": [],
       "collocations": [
-        "online echo-chamber",
-        "break an echo-chamber"
+        "online echo chamber",
+        "break an echo chamber"
       ],
       "synonyms": [
         "filter bubble"
       ],
       "antonyms": [],
       "clozeSentence": "Following rival viewpoints bursts a comfortable ____ inside algorithmic social feeds.",
-      "clozeAnswer": "echo-chamber",
+      "clozeAnswer": "echo chamber",
       "exampleVi": "Theo dõi quan điểm trái chiều phá vỡ buồng vang thông tin êm ái trên bảng tin.",
-      "spellingTrapNote": "Viết rời echo chamber hoặc gạch nối."
+      "spellingTrapNote": "Viết rời hai từ echo chamber (nghĩa bóng: không gian chỉ vang lại ý kiến giống mình)."
     },
     {
       "id": "vc04_med_071",
@@ -5148,9 +5148,9 @@
         "persuasion"
       ],
       "antonyms": [],
-      "clozeSentence": "Rhetorical questions invite reflection, while empty ____ dodges hard budget math.",
+      "clozeSentence": "Dramatic speeches stir quick applause, while empty ____ dodges hard budget math.",
       "clozeAnswer": "rhetoric",
-      "exampleVi": "Câu hỏi tu từ khơi suy ngẫm, còn lời lẽ hoa mỹ rỗng né tránh bài toán ngân sách.",
+      "exampleVi": "Bài diễn văn đầy kịch tính dễ gây tràng pháo tay nhanh, còn lời lẽ hoa mỹ rỗng né tránh bài toán ngân sách.",
       "spellingTrapNote": "Âm h CÂM sau r: r-H-etoric!"
     },
     {
@@ -6151,9 +6151,9 @@
         "fall ill"
       ],
       "antonyms": [],
-      "clozeSentence": "Drying wet hair promptly helps cyclists avoid trying to ____ during monsoon rains.",
+      "clozeSentence": "Drying wet hair promptly makes cyclists far less likely to ____ during monsoon rains.",
       "clozeAnswer": "catch a cold",
-      "exampleVi": "Lau khô tóc ướt kịp thời giúp người đạp xe tránh bị cảm lạnh mùa mưa.",
+      "exampleVi": "Lau khô tóc ướt kịp thời giúp người đạp xe ít bị cảm lạnh hơn nhiều trong mùa mưa.",
       "spellingTrapNote": "Dùng CATCH a cold (không dùng take a cold)."
     },
     {
@@ -6959,9 +6959,9 @@
     },
     {
       "id": "vc04_col_039",
-      "word": "err on the side",
+      "word": "err on the side of caution",
       "pos": "phr",
-      "ipa": "/ɝ ɑn ðə saɪd/",
+      "ipa": "/ɝ ɑn ðə saɪd əv ˈkɔʃən/",
       "meaningVi": "nghiêng về hướng thận trọng an toàn",
       "theme": "Collocations",
       "cefrLevel": "C1",
@@ -6969,8 +6969,8 @@
         "err (v)"
       ],
       "collocations": [
-        "err on the side of",
-        "err on the side of caution"
+        "err on the side of caution",
+        "always err on the side of caution"
       ],
       "synonyms": [
         "play safe"
@@ -6978,10 +6978,10 @@
       "antonyms": [
         "gamble"
       ],
-      "clozeSentence": "When storm tracks look fuzzy, mayors ____ of caution and pause morning ferries.",
-      "clozeAnswer": "err on the side",
+      "clozeSentence": "When storm tracks look fuzzy, mayors ____ and pause morning ferries.",
+      "clozeAnswer": "err on the side of caution",
       "exampleVi": "Khi hướng bão còn mơ hồ, thị trưởng chọn an toàn tạm dừng phà buổi sáng.",
-      "spellingTrapNote": "Đọc /ɝ/ (hoặc /ɛr/); hai chữ r."
+      "spellingTrapNote": "Cụm đầy đủ 6 từ err on the side of caution; err có hai chữ r, đọc /ɝ/ (hoặc /ɛr/)."
     },
     {
       "id": "vc04_col_040",

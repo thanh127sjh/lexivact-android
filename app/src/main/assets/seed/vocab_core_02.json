@@ -8809,26 +8809,26 @@
     },
     {
       "id": "vc02_hlth_138",
-      "word": "side-effect",
+      "word": "side effect",
       "pos": "n",
-      "ipa": "/ˈsaɪdɪˌfɛkt/",
+      "ipa": "/ˈsaɪd ɪˌfɛkt/",
       "meaningVi": "tác dụng phụ (thuốc)",
       "theme": "Health & Lifestyle",
       "cefrLevel": "B2",
       "wordFamily": [],
       "collocations": [
-        "mild side-effect",
-        "rare side-effect",
-        "possible side-effect"
+        "mild side effect",
+        "rare side effect",
+        "possible side effect"
       ],
       "synonyms": [
         "adverse effect"
       ],
       "antonyms": [],
       "clozeSentence": "Drowsiness is a common ____ of allergy pills taken right before morning tests.",
-      "clozeAnswer": "side-effect",
+      "clozeAnswer": "side effect",
       "exampleVi": "Buồn ngủ là tác dụng phụ thường gặp của thuốc dị ứng uống trước giờ kiểm tra sáng.",
-      "spellingTrapNote": "Thường viết rời side effect hoặc gạch nối khi dùng làm danh từ/tính từ ghép."
+      "spellingTrapNote": "Viết rời hai từ side effect (không bắt buộc gạch nối khi là danh từ)."
     },
     {
       "id": "vc02_hlth_139",
