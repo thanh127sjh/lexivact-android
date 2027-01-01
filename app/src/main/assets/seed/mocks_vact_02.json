@@ -1841,7 +1841,7 @@
       "moduleId": null,
       "passageId": "vm6_p2",
       "difficulty": "MOCK",
-      "prompt": "What is the rhetorical effect of the closing sentence?",
+      "prompt": "What is the rhetorical effect of the contrast 'Speed sparks the first thought; deliberate revision turns speech into lasting prose' in paragraph 4?",
       "segments": [],
       "options": [
         "It summarizes both tools' distinct strengths in a concise contrast",
@@ -3451,7 +3451,7 @@
       "moduleId": null,
       "passageId": "vm8_p2",
       "difficulty": "MOCK",
-      "prompt": "What does 'Making the cloud visible again' signify in the final sentence?",
+      "prompt": "What does 'Making the cloud visible again' in paragraph 4 signify?",
       "segments": [],
       "options": [
         "Painting windowless concrete walls bright blue to match sky clouds",

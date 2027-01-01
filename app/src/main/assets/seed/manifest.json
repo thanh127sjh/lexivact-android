@@ -43,37 +43,37 @@
       "packId": "reading_vact_01",
       "fileName": "reading_vact_01.json",
       "phase": "VACT",
-      "sha256": "f70f2d0a44743427fca961122ae301e887dd3b2e93ca35192ec54997fab9e69d"
+      "sha256": "df4297877eee7e9b00a0fb1db3ac5fae64e38e462a76dab8fdc1372897bce469"
     },
     {
       "packId": "reading_vact_02",
       "fileName": "reading_vact_02.json",
       "phase": "VACT",
-      "sha256": "5c8ab8476b07d8e10c0cad15019f444b3009883c07265a7a3435a3dfad39b9ab"
+      "sha256": "3e0e5886f755b586bcc2b4355620e0399de0830c84d03bb0555e33fff2e7df80"
     },
     {
       "packId": "reading_vact_03",
       "fileName": "reading_vact_03.json",
       "phase": "VACT",
-      "sha256": "f61531edc87f7efaa3a83f367c2a3b2f2aa91e0910f07e2e9a477516ef80fa2b"
+      "sha256": "ce6cc94751d3bd878ae26796220e476086dc0cf992ccb82d10f2e3d3ace2a5f1"
     },
     {
       "packId": "mocks_vact_01",
       "fileName": "mocks_vact_01.json",
       "phase": "VACT",
-      "sha256": "c787bce7c848e6ea07ae3eede82ff1215c39a17e39d7630bae6aee42946b5282"
+      "sha256": "252f342e751a23c8b54a4e80be9f919db6bdb2ed567c9904abd525b19a93356b"
     },
     {
       "packId": "mocks_vact_02",
       "fileName": "mocks_vact_02.json",
       "phase": "VACT",
-      "sha256": "71dfbabbc6bc430798ce545751aa976b86bd4f84d110665f029440a548473248"
+      "sha256": "0630ec104bed2830c963963bad8f2df987dc717105af33babd5b95468eb7a292"
     },
     {
       "packId": "thptqg_starter_v1",
       "fileName": "thptqg_starter_v1.json",
       "phase": "THPTQG",
-      "sha256": "a70554f16f7494fb8f3ef9a79bd8c02634e18068aab62a323ee2d061a0877f8d"
+      "sha256": "cd294aa9e9007a0ba733dcfebdc4d7ed534f97fa30294134416223b4b5d3fbd0"
     }
   ]
 }

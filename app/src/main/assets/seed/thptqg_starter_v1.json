@@ -360,6 +360,38 @@
         "Protecting vibrant local stalls alongside clean walking rules ensures towns keep spaces (22) ____."
       ],
       "wordCount": 145
+    },
+    {
+      "id": "thpt_drill_read_01",
+      "title": "Starter Reading (10 Qs): How Urban Sound-Walks Shape Public Squares",
+      "phase": "THPTQG",
+      "cefrLevel": "B2",
+      "textType": "ARTICLE",
+      "paragraphs": [
+        "[I] When municipalities redesign neighborhood squares, planners traditionally rely on overhead maps, traffic counts, and bright architectural sketches. [II] Yet printed drawings stay eerily silent, hiding how harsh bus brakes, screeching metal gates, or rattling air-conditioning vents actually feel to people resting on a shaded bench. [III] To capture those lived details before pouring concrete, several city teams now invite teenagers, cyclists, and older residents to join guided listening walks known as sound-walks. [IV]",
+        "During a typical forty-minute sound-walk, participants pause silently at six street corners and jot down every sound they notice on simple folded cards. Rather than chasing absolute silence—an unrealistic goal inside lively commercial districts—organizers ask walkers to distinguish soothing sounds from jarring ones. Trickling fountain water, rustling tamarind leaves, and gentle cafe chatter frequently score high for comfort, whereas idling delivery trucks and high-pitched crosswalk buzzers dominate lists of everyday stress triggers. Comparing notes across age groups often exposes sharp blind spots that routine daytime inspections easily miss.",
+        "Translating those field notes into urban blueprints often inspires remarkably modest yet effective fixes. After one coastal town discovered that metal drainage grates clanged violently beneath morning scooters, maintenance crews added inexpensive rubber gaskets that softened street noise overnight. Elsewhere, shifting a noisy bus idling zone merely twenty meters away from a clinic courtyard restored calm for waiting patients without spending millions on heavy glass sound walls. Even planting dense bamboo screens along exposed plaza corners can soften sharp scooter echoes noticeably.",
+        "Admittedly, listening walks cannot resolve every acoustic dispute inside fast-growing cities competing for late-night markets, emergency sirens, and transit corridors. Still, pairing technical decibel meters with candid human ears bridges an old gap between professional drawings and daily comfort. Designing kinder public squares begins not solely with asking how a street looks from above, but with slowing down long enough to hear how it greets residents walking through it. Cities that listen early build shared outdoor rooms where people linger happily instead of hurrying past."
+      ],
+      "sentences": [
+        "[I] When municipalities redesign neighborhood squares, planners traditionally rely on overhead maps, traffic counts, and bright architectural sketches.",
+        "[II] Yet printed drawings stay eerily silent, hiding how harsh bus brakes, screeching metal gates, or rattling air-conditioning vents actually feel to people resting on a shaded bench.",
+        "[III] To capture those lived details before pouring concrete, several city teams now invite teenagers, cyclists, and older residents to join guided listening walks known as sound-walks.",
+        "[IV]",
+        "During a typical forty-minute sound-walk, participants pause silently at six street corners and jot down every sound they notice on simple folded cards.",
+        "Rather than chasing absolute silence—an unrealistic goal inside lively commercial districts—organizers ask walkers to distinguish soothing sounds from jarring ones.",
+        "Trickling fountain water, rustling tamarind leaves, and gentle cafe chatter frequently score high for comfort, whereas idling delivery trucks and high-pitched crosswalk buzzers dominate lists of everyday stress triggers.",
+        "Comparing notes across age groups often exposes sharp blind spots that routine daytime inspections easily miss.",
+        "Translating those field notes into urban blueprints often inspires remarkably modest yet effective fixes.",
+        "After one coastal town discovered that metal drainage grates clanged violently beneath morning scooters, maintenance crews added inexpensive rubber gaskets that softened street noise overnight.",
+        "Elsewhere, shifting a noisy bus idling zone merely twenty meters away from a clinic courtyard restored calm for waiting patients without spending millions on heavy glass sound walls.",
+        "Even planting dense bamboo screens along exposed plaza corners can soften sharp scooter echoes noticeably.",
+        "Admittedly, listening walks cannot resolve every acoustic dispute inside fast-growing cities competing for late-night markets, emergency sirens, and transit corridors.",
+        "Still, pairing technical decibel meters with candid human ears bridges an old gap between professional drawings and daily comfort.",
+        "Designing kinder public squares begins not solely with asking how a street looks from above, but with slowing down long enough to hear how it greets residents walking through it.",
+        "Cities that listen early build shared outdoor rooms where people linger happily instead of hurrying past."
+      ],
+      "wordCount": 329
     }
   ],
   "questions": [
@@ -3098,6 +3130,266 @@
       "trapTag": "THPT_CLS_REL",
       "evidenceSentenceIdx": 10,
       "sourceLabel": "Drill THPT • Chèn mệnh đề (22)"
+    },
+    {
+      "id": "td_rd_01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "thpt_drill_read_01",
+      "difficulty": "STARTER",
+      "prompt": "Where in paragraph 1 does the following sentence best fit? 'As a result, newly built plazas sometimes look inviting in brochures yet feel exhausting at street level.'",
+      "segments": [],
+      "options": [
+        "[I]",
+        "[II]",
+        "[III]",
+        "[IV]"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: [I] đứng trước câu giới thiệu bản đồ trên cao và bản vẽ kiến trúc.",
+        "Sai: [II] đứng trước câu giải thích vì sao bản vẽ in ra lại im lặng bất thường.",
+        "Đúng: đặt tại [III] nối nhân – quả ('As a result...') ngay sau ý bản vẽ che giấu tiếng phanh xe/cổng sắt và mở mượt sang giải pháp 'guided listening walks'.",
+        "Sai: [IV] nằm sau khi đã giới thiệu giải pháp sound-walks."
+      ],
+      "trapTag": "THPT_INSERT_SENT",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "Drill THPT • Đọc 10 câu (1)"
+    },
+    {
+      "id": "td_rd_02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "thpt_drill_read_01",
+      "difficulty": "STARTER",
+      "prompt": "The word 'jarring' in paragraph 2 is closest in meaning to which of the following?",
+      "segments": [],
+      "options": [
+        "harsh and disturbing",
+        "warm and musical",
+        "quiet and distant",
+        "brief and playful"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'distinguish soothing sounds from jarring ones' đặt đối lập giữa âm thanh dễ chịu và âm thanh chói tai, khó chịu.",
+        "Sai: 'warm and musical' trái nghĩa hoàn toàn.",
+        "Sai: không mô tả âm thanh nhỏ hay xa.",
+        "Sai: không mang sắc thái vui nhộn."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Drill THPT • Đọc 10 câu (2)"
+    },
+    {
+      "id": "td_rd_03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "thpt_drill_read_01",
+      "difficulty": "STARTER",
+      "prompt": "The phrase 'those lived details' in paragraph 1 refers to what?",
+      "segments": [],
+      "options": [
+        "bright architectural sketches printed in brochures",
+        "folded cards carried by cyclists during morning walks",
+        "official decibel meters purchased by municipal clinics",
+        "how street noises like bus brakes, gates, and vents actually feel on site"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: bản vẽ kiến trúc là thứ bị phê phán vì che khuất trải nghiệm thực.",
+        "Sai: thẻ gấp xuất hiện ở đoạn 2.",
+        "Sai: máy đo decibel xuất hiện ở đoạn 4.",
+        "Đúng: quy chiếu trực tiếp tiếng phanh xe buýt, cổng sắt kẽo kẹt và quạt thông gió mà người ngồi ghế cảm nhận ở câu trước."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "Drill THPT • Đọc 10 câu (3)"
+    },
+    {
+      "id": "td_rd_04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "thpt_drill_read_01",
+      "difficulty": "STARTER",
+      "prompt": "Which sound is NOT listed in paragraph 2 as scoring high for comfort?",
+      "segments": [],
+      "options": [
+        "Trickling fountain water",
+        "High-pitched crosswalk buzzers",
+        "Gentle cafe chatter",
+        "Rustling tamarind leaves"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: tiếng nước đài phun róc rách được nêu là dễ chịu.",
+        "Đúng: chuông vạch sang đường chói tai nằm trong nhóm gây căng thẳng hằng ngày.",
+        "Sai: tiếng trò chuyện nhẹ ở quán cà phê được nêu là dễ chịu.",
+        "Sai: tiếng lá me xào xạc được nêu là dễ chịu."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Drill THPT • Đọc 10 câu (4)"
+    },
+    {
+      "id": "td_rd_05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "thpt_drill_read_01",
+      "difficulty": "STARTER",
+      "prompt": "Which of the following best summarizes paragraph 2 about the sound-walk activity?",
+      "segments": [],
+      "options": [
+        "Sound-walk participants stay indoors recording absolute silence for an entire day.",
+        "Crosswalk buzzers are usually ranked more soothing than rustling tamarind leaves.",
+        "Commercial districts must shut down fountains and cafes to lower street volume.",
+        "During brief stops, walkers note everyday sounds to separate comforting noises from common urban stress triggers."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: hoạt động diễn ra ngoài đường trong 40 phút và không tìm kiếm sự im lặng tuyệt đối.",
+        "Sai: trái ngược hoàn toàn với xếp hạng trong bài.",
+        "Sai: đài phun và quán cà phê lại mang điểm thoải mái cao.",
+        "Đúng: tóm gọn trọn vẹn cách dừng tại 6 góc phố, ghi thẻ và phân biệt âm dễ chịu với âm gây căng thẳng."
+      ],
+      "trapTag": "THPT_SUMMARY_P2",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Drill THPT • Đọc 10 câu (5)"
+    },
+    {
+      "id": "td_rd_06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "thpt_drill_read_01",
+      "difficulty": "STARTER",
+      "prompt": "The word 'modest' in paragraph 3 is OPPOSITE in meaning to which of the following?",
+      "segments": [],
+      "options": [
+        "simple",
+        "massive",
+        "affordable",
+        "practical"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'simple' gần nghĩa.",
+        "Đúng: 'remarkably modest yet effective fixes' là những chỉnh sửa nhỏ gọn/khiêm tốn; trái nghĩa là 'massive' (khổng lồ/đồ sộ).",
+        "Sai: 'affordable' gần sắc thái tiết kiệm chi phí.",
+        "Sai: 'practical' không phải trái nghĩa."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "Drill THPT • Đọc 10 câu (6)"
+    },
+    {
+      "id": "td_rd_07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "thpt_drill_read_01",
+      "difficulty": "STARTER",
+      "prompt": "According to the passage, which statement is TRUE?",
+      "segments": [],
+      "options": [
+        "Sound-walk organizers expect busy commercial districts to become completely silent.",
+        "Cities solved noisy clinic courtyards strictly by erecting costly glass sound walls.",
+        "Adding inexpensive rubber gaskets reduced clanging noise from metal drainage grates.",
+        "Teenagers are excluded from participating in municipal listening walks."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: đoạn 2 nêu im lặng tuyệt đối là mục tiêu phi thực tế.",
+        "Sai: họ chỉ dời chỗ đỗ xe buýt nổ máy đi 20 mét thay vì chi hàng triệu đô làm tường kính.",
+        "Đúng: đoạn 3 xác nhận đệm cao su rẻ tiền giúp giảm hẳn tiếng cống sắt va đập dưới bánh xe máy buổi sáng.",
+        "Sai: đoạn 1 khẳng định chính quyền mời thiếu niên, người đi xe đạp và người lớn tuổi."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "Drill THPT • Đọc 10 câu (7)"
+    },
+    {
+      "id": "td_rd_08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "thpt_drill_read_01",
+      "difficulty": "STARTER",
+      "prompt": "Which sentence best paraphrases 'pairing technical decibel meters with candid human ears bridges an old gap between professional drawings and daily comfort'?",
+      "segments": [],
+      "options": [
+        "Combining acoustic measurements with honest resident listening connects design plans to real-world comfort.",
+        "Replacing human observers with decibel meters guarantees comfortable city plazas.",
+        "Professional architects should stop using maps and drawings altogether.",
+        "Residents usually disagree with technical sound measurements in every survey."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: giữ nguyên ý phối hợp máy đo decibel với cảm nhận trung thực của cư dân để thu hẹp khoảng cách giữa bản vẽ và sự thoải mái thực tế.",
+        "Sai: bài đề cao kết hợp cả hai chứ không thay tai người bằng máy.",
+        "Sai: bài không kêu gọi bỏ hoàn toàn bản đồ/bản vẽ.",
+        "Sai: không có ý cư dân luôn bất đồng với máy đo."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "Drill THPT • Đọc 10 câu (8)"
+    },
+    {
+      "id": "td_rd_09",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "thpt_drill_read_01",
+      "difficulty": "STARTER",
+      "prompt": "What can be inferred about moving the idling bus zone twenty meters away from the clinic courtyard?",
+      "segments": [],
+      "options": [
+        "Buses produce zero engine noise after moving twenty meters away.",
+        "Clinic patients prefer hearing bus brakes directly beside waiting benches.",
+        "Glass sound walls stop emergency sirens from entering hospital rooms.",
+        "Small spatial adjustments informed by observation can outperform expensive construction."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: xe vẫn có tiếng động cơ, chỉ cách xa hơn khoảng sân chờ.",
+        "Sai: ngược logic bài viết.",
+        "Sai: bài không nói tường kính chặn còi cấp cứu.",
+        "Đúng: dịch chuyển 20 mét mang lại sự yên tĩnh cho bệnh nhân mà không tốn hàng triệu đô xây tường kính cách âm."
+      ],
+      "trapTag": "THPT_INFERENCE",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "Drill THPT • Đọc 10 câu (9)"
+    },
+    {
+      "id": "td_rd_10",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "thpt_drill_read_01",
+      "difficulty": "STARTER",
+      "prompt": "What is the best title for the passage?",
+      "segments": [],
+      "options": [
+        "Why Glass Sound Walls Should Surround Every Urban Plaza",
+        "Banning Scooters and Late-Night Markets from Coastal Towns",
+        "Listening Before Building: How Sound-Walks Guide Kinder Streets",
+        "The History of Architectural Drawings in Commercial Districts"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: bài cho thấy giải pháp nhỏ như đệm cao su và dời chỗ đỗ xe buýt rẻ hơn tường kính đắt đỏ.",
+        "Sai: bài không kêu gọi cấm xe máy hay chợ đêm.",
+        "Đúng: bao quát toàn bài về việc đi bộ lắng nghe trước khi thi công để tạo quảng trường đô thị dễ chịu hơn.",
+        "Sai: không phải bài lịch sử bản vẽ kiến trúc."
+      ],
+      "trapTag": "THPT_MAIN_IDEA",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "Drill THPT • Đọc 10 câu (10)"
     }
   ],
   "mockExams": [

@@ -905,7 +905,7 @@
       "moduleId": null,
       "passageId": "r_vact_23",
       "difficulty": "ADVANCED",
-      "prompt": "How does the closing sentence contrast with the 'intuitive remedy' in paragraph 1?",
+      "prompt": "How does paragraph 4's remark that adding lanes only postpones frustration contrast with the 'intuitive remedy' in paragraph 1?",
       "segments": [],
       "options": [
         "It agrees that adding two extra lanes solves congestion forever",
@@ -1113,7 +1113,7 @@
       "moduleId": null,
       "passageId": "r_vact_24",
       "difficulty": "ADVANCED",
-      "prompt": "What democratic role do public libraries play according to the closing sentence?",
+      "prompt": "What democratic role do public libraries play according to paragraph 4?",
       "segments": [],
       "options": [
         "Training citizens to write faster search queries for shopping apps",
@@ -1529,7 +1529,7 @@
       "moduleId": null,
       "passageId": "r_vact_26",
       "difficulty": "ADVANCED",
-      "prompt": "How does the closing metaphor ('planes that never returned home') unify the essay?",
+      "prompt": "How does the metaphor of 'planes that never returned home' in paragraph 4 unify the essay?",
       "segments": [],
       "options": [
         "It predicts that modern technology companies will buy aircraft fleets",
@@ -1945,7 +1945,7 @@
       "moduleId": null,
       "passageId": "r_vact_28",
       "difficulty": "ADVANCED",
-      "prompt": "What tone does the author adopt in the closing sentence?",
+      "prompt": "What tone does the author adopt in paragraph 4 when describing citizen science?",
       "segments": [],
       "options": [
         "Indifferent to biodiversity funding decisions",
@@ -2075,7 +2075,7 @@
       "moduleId": null,
       "passageId": "r_vact_29",
       "difficulty": "ADVANCED",
-      "prompt": "The pronoun 'it' in the final clause ('it quietly turns anonymous asphalt into a place...') refers to what?",
+      "prompt": "The pronoun 'it' in 'it quietly turns anonymous asphalt into a place that feels truly inhabited' refers to what?",
       "segments": [],
       "options": [
         "driving in torrential rain",
@@ -2283,7 +2283,7 @@
       "moduleId": null,
       "passageId": "r_vact_30",
       "difficulty": "ADVANCED",
-      "prompt": "The pronoun 'they' in the final sentence refers to what?",
+      "prompt": "The pronoun 'they' in 'Still, they ensure that tomorrow's losses finally carry an audible voice' refers to what?",
       "segments": [],
       "options": [
         "tomorrow's coastal losses in 2075",

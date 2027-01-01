@@ -13,13 +13,13 @@
       "cefrLevel": "B1",
       "textType": "ARTICLE",
       "paragraphs": [
-        "On the first Saturday of every month, the quiet reading room at Hoa Sen Public Library turns into a lively repair cafe. Instead of throwing away torn backpacks, quiet radios, or loose wooden chair legs, local residents bring broken household items to long tables lined with simple hand tools and spare screws. Retired mechanics, college engineering majors, and patient seamstresses volunteer their afternoons to guide visitors through each practical fix step by step.",
+        "On the first Saturday of every month, the quiet reading room at Hoa Sen Public Library turns into a lively repair cafe. Instead of throwing away torn backpacks, silent radios, or loose wooden chair legs, local residents bring broken household items to long tables lined with simple hand tools and spare screws. Retired mechanics, college engineering majors, and patient seamstresses volunteer their afternoons to guide visitors through each practical fix step by step.",
         "The organizers insist that the cafe is not a free drop-off shop where staff quietly fix everything behind a counter. Visitors sit beside the volunteers, hold the screwdriver, and learn how a worn switch or frayed zipper can be replaced safely. Most items leave the room working again, and even failed repairs teach owners which replacement parts are expensive or nearly impossible to find in ordinary neighborhood stores.",
         "Library directors noticed an unexpected benefit after the first six months of the program. Many newcomers who entered the building only to mend a toaster later signed up for library cards and borrowed magazines or children's books. While the cafe prevents only a small fraction of municipal waste, it builds practical confidence and strengthens friendships across age groups. City officials are now studying whether similar monthly workshops could open inside community centers before the end of the year. Organizers keep a simple notebook beside the door to record every item saved from local landfills."
       ],
       "sentences": [
         "On the first Saturday of every month, the quiet reading room at Hoa Sen Public Library turns into a lively repair cafe.",
-        "Instead of throwing away torn backpacks, quiet radios, or loose wooden chair legs, local residents bring broken household items to long tables lined with simple hand tools and spare screws.",
+        "Instead of throwing away torn backpacks, silent radios, or loose wooden chair legs, local residents bring broken household items to long tables lined with simple hand tools and spare screws.",
         "Retired mechanics, college engineering majors, and patient seamstresses volunteer their afternoons to guide visitors through each practical fix step by step.",
         "The organizers insist that the cafe is not a free drop-off shop where staff quietly fix everything behind a counter.",
         "Visitors sit beside the volunteers, hold the screwdriver, and learn how a worn switch or frayed zipper can be replaced safely.",
@@ -145,7 +145,7 @@
       "paragraphs": [
         "Every time digital storefronts introduce faster next-day delivery and smarter recommendation feeds, observers predict that cramped second-hand bookshops will disappear for good. Yet along quiet shady alleys behind university gates, narrow wooden shelves still draw steady streams of curious students and retired teachers. Unlike algorithmic suggestions that predict exactly what a shopper already enjoys, dusty stacks invite happy accidents that no search bar can easily replicate.",
         "Part of the lasting appeal lies in the quiet physical history carried inside used paper volumes. A worn pocket novel might hold penciled margin notes from a former owner, a faded bus ticket used as a bookmark, or a short birthday dedication dated thirty years earlier. Those modest traces remind readers that ideas travel between real people rather than appearing magically on a glowing tablet screen.",
-        "To be sure, used bookshops rarely satisfy urgent exam shopping when a student urgently needs ten identical textbooks before Monday morning. Online warehouses handle bulk orders and exact titles far more efficiently than any small family shop ever could. Even so, browsing narrow aisles teaches a slower patience that rapid clicking often crowds out. People who wander in for a cheap dictionary frequently leave with an unfamiliar history memoir they would never have searched for online, proving that convenience does not exhaust everything readers seek. That quiet reward keeps small alley shops humming cheerfully from early morning until dusk."
+        "To be sure, used bookshops rarely satisfy urgent exam shopping when a student needs ten identical textbooks before Monday morning. Online warehouses handle bulk orders and exact titles far more efficiently than any small family shop ever could. Even so, browsing narrow aisles teaches a slower patience that rapid clicking often crowds out. People who wander in for a cheap dictionary frequently leave with an unfamiliar history memoir they would never have searched for online, proving that convenience does not exhaust everything readers seek. That quiet reward keeps small alley shops humming cheerfully from early morning until dusk."
       ],
       "sentences": [
         "Every time digital storefronts introduce faster next-day delivery and smarter recommendation feeds, observers predict that cramped second-hand bookshops will disappear for good.",
@@ -154,13 +154,13 @@
         "Part of the lasting appeal lies in the quiet physical history carried inside used paper volumes.",
         "A worn pocket novel might hold penciled margin notes from a former owner, a faded bus ticket used as a bookmark, or a short birthday dedication dated thirty years earlier.",
         "Those modest traces remind readers that ideas travel between real people rather than appearing magically on a glowing tablet screen.",
-        "To be sure, used bookshops rarely satisfy urgent exam shopping when a student urgently needs ten identical textbooks before Monday morning.",
+        "To be sure, used bookshops rarely satisfy urgent exam shopping when a student needs ten identical textbooks before Monday morning.",
         "Online warehouses handle bulk orders and exact titles far more efficiently than any small family shop ever could.",
         "Even so, browsing narrow aisles teaches a slower patience that rapid clicking often crowds out.",
         "People who wander in for a cheap dictionary frequently leave with an unfamiliar history memoir they would never have searched for online, proving that convenience does not exhaust everything readers seek.",
         "That quiet reward keeps small alley shops humming cheerfully from early morning until dusk."
       ],
-      "wordCount": 231
+      "wordCount": 230
     },
     {
       "id": "r_vact_07",
@@ -570,7 +570,7 @@
       "moduleId": null,
       "passageId": "r_vact_02",
       "difficulty": "STARTER",
-      "prompt": "How does the final sentence of paragraph 3 connect to paragraph 1?",
+      "prompt": "How does the sentence about a pressure drop and chill in the breeze in paragraph 3 connect to paragraph 1?",
       "segments": [],
       "options": [
         "It explains why seabirds no longer feed near the coastline",
@@ -580,8 +580,8 @@
       ],
       "correctIndex": 3,
       "optionExplanations": [
-        "Sai: câu cuối không nhắc đến chim biển.",
-        "Sai: câu cuối không phủ nhận bão buổi chiều ở đoạn 1.",
+        "Sai: câu này không nhắc đến chim biển.",
+        "Sai: câu này không phủ nhận bão buổi chiều ở đoạn 1.",
         "Sai: không có lệnh cấm tàu gỗ nào được đề cập.",
         "Đúng: kết hợp sụt áp (dữ liệu phao) với làn gió lạnh đột ngột (cảm nhận thực tế như đoạn 1) nối trực tiếp ý hai đoạn."
       ],
@@ -752,7 +752,7 @@
       "moduleId": null,
       "passageId": "r_vact_03",
       "difficulty": "STARTER",
-      "prompt": "What is the author's main message in the final sentence?",
+      "prompt": "What is the author's main message in paragraph 3 about solving teenage sleep loss?",
       "segments": [],
       "options": [
         "Students must buy bicycles to eliminate buses completely",
@@ -1194,7 +1194,7 @@
       "moduleId": null,
       "passageId": "r_vact_06",
       "difficulty": "STARTER",
-      "prompt": "The word 'exhaust' in the final sentence is closest in meaning to what?",
+      "prompt": "The word 'exhaust' in paragraph 3 is closest in meaning to what?",
       "segments": [],
       "options": [
         "cancel a contract",
@@ -2078,7 +2078,7 @@
       "moduleId": null,
       "passageId": "r_vact_10",
       "difficulty": "STANDARD",
-      "prompt": "What is the author's tone in the closing sentence of the essay?",
+      "prompt": "What is the author's tone in paragraph 4 regarding future urban growth and waterways?",
       "segments": [],
       "options": [
         "Hopeless and sarcastic about every Asian metropolis",

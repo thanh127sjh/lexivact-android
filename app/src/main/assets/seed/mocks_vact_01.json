@@ -1633,7 +1633,7 @@
       "moduleId": null,
       "passageId": "vm2_p1",
       "difficulty": "MOCK",
-      "prompt": "What does the final sentence imply about conventional land-based solar expansion?",
+      "prompt": "What does paragraph 4 imply about conventional land-based solar expansion?",
       "segments": [],
       "options": [
         "It requires zero anchoring cables or panel inspections",
