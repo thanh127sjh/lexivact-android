@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "seedVersion": 1,
+  "glossaryFile": "offline_glossary_v1.json",
+  "packs": [
+    {
+      "packId": "diagnostic_v1",
+      "fileName": "diagnostic_v1.json",
+      "phase": "VACT",
+      "sha256": "8911e3c17cc42967b48791760ef1e295c7249d37ac9c3efc34283eb429aa7076"
+    },
+    {
+      "packId": "grammar_v1",
+      "fileName": "grammar_v1.json",
+      "phase": "VACT",
+      "sha256": "e763262711ab92c8730a4e985cd544e4165239ebee77bb72ea56f3c0bf8a92f3"
+    }
+  ]
+}
