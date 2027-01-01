@@ -14,7 +14,7 @@ Core study features work 100% offline with zero unsolicited network calls: diagn
 - **Persistence:** Room SQLite `2.6.1` with KSP (`2.1.0-1.0.29`), versioned idempotent seed sync (`SeedLoader`), and full user-data JSON backup (`BackupManager`). Seed updates never overwrite `user_profile`, SRS states, error logs, mock attempts, daily logs, or non-`SEED` user entries.
 - **Pure Kotlin Domain Engines:** Decoupled from Android for fast JVM unit tests (`Sm2Scheduler`, `TypingDiffGrader`, `DiagnosticEngine`, `ErrorLogScheduler`, `ExamScoringEngine`, `SimpleLemmatizer`, `CsvVocabParser`, `PackValidator`).
 - **Shared Content Contract:** `@Serializable` `LexiVactPackV1` powers bundled `app/src/main/assets/seed/` packs, SAF JSON imports, and BYOK Gemini structured outputs.
-- **Services:** Android `TextToSpeech` (`OfflineTtsManager`), `WorkManager 2.10.0` daily reminders (`DailyReminderWorker`, `BootReminderReceiver`), `OkHttp 4.12.0` (`GeminiTutorClient`), `kotlinx-serialization-json 1.7.3`.
+- **Services:** Android `TextToSpeech` (`OfflineTtsManager`), `WorkManager 2.10.0` daily reminders (`DailyReminderWorker`, `BootReminderReceiver`), `OkHttp 4.12.0` (`GeminiTutorClient`, default model `gemini-3.5-flash-lite`, configurable in the **Gia sư AI** tab), `kotlinx-serialization-json 1.7.3`.
 
 ## Bundled Seed Dataset
 
@@ -66,8 +66,8 @@ Release builds enable `isMinifyEnabled = true` and `isShrinkResources = true` wi
 The verified signed APK is exported to:
 
 ```text
-/storage/emulated/0/Download/LexiVACT-v1.0.apk
+/storage/emulated/0/Download/LexiVACT-v1.0.1.apk
 ```
 
-- **On-device:** Open the Android **Files / Downloads** app, tap `LexiVACT-v1.0.apk`, allow installs from unknown sources if prompted, and tap **Install**.
-- **Via ADB:** `adb install -r /storage/emulated/0/Download/LexiVACT-v1.0.apk`
+- **On-device:** Open the Android **Files / Downloads** app, tap `LexiVACT-v1.0.1.apk`, allow installs from unknown sources if prompted, and tap **Install**.
+- **Via ADB:** `adb install -r /storage/emulated/0/Download/LexiVACT-v1.0.1.apk`

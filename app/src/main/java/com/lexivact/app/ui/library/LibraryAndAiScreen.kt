@@ -114,6 +114,7 @@ import com.lexivact.app.data.local.ReadingPassageEntity
 import com.lexivact.app.data.local.UserProfileEntity
 import com.lexivact.app.data.local.VocabItemEntity
 import com.lexivact.app.data.remote.ExternalTextAnalysis
+import com.lexivact.app.data.remote.GeminiTutorClient
 import com.lexivact.app.domain.io.CsvImportResult
 import com.lexivact.app.domain.io.CsvVocabParser
 import com.lexivact.app.domain.model.ExamPhase
@@ -1475,6 +1476,8 @@ private fun GeminiTutorTabContent(
 
     var savedApiKey by remember { mutableStateOf<String?>(null) }
     var keyInput by remember { mutableStateOf("") }
+    var savedModel by remember { mutableStateOf(GeminiTutorClient.DEFAULT_MODEL) }
+    var modelInput by remember { mutableStateOf(GeminiTutorClient.DEFAULT_MODEL) }
     var showApiKey by rememberSaveable { mutableStateOf(false) }
     var isTestingKey by remember { mutableStateOf(false) }
     var keyStatusNote by remember { mutableStateOf<String?>(null) }
@@ -1504,13 +1507,15 @@ private fun GeminiTutorTabContent(
         else generatedQuestionIdsEncoded.split("\u001F").filter { it.isNotBlank() }
     }
 
-    // Load encrypted key lazily off the main thread; zero network calls.
+    // Load encrypted key and model preference lazily off the main thread; zero network calls.
     LaunchedEffect(Unit) {
         try {
-            val loaded = withContext(Dispatchers.IO) {
-                container.secureKeyStore.loadApiKey()
+            val (loaded, loadedModel) = withContext(Dispatchers.IO) {
+                container.secureKeyStore.loadApiKey() to container.secureKeyStore.loadGeminiModel()
             }
             savedApiKey = loaded
+            savedModel = loadedModel
+            modelInput = loadedModel
         } catch (ce: CancellationException) {
             throw ce
         } catch (e: Exception) {
@@ -1640,6 +1645,78 @@ private fun GeminiTutorTabContent(
                 }
             }
 
+            OutlinedTextField(
+                value = modelInput,
+                onValueChange = { modelInput = it },
+                label = { Text("Model Gemini (mặc định: ${GeminiTutorClient.DEFAULT_MODEL})") },
+                supportingText = {
+                    Text("Đang dùng: $savedModel — hỗ trợ dán dạng models/...")
+                },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        scope.launch {
+                            try {
+                                val normalized = withContext(Dispatchers.IO) {
+                                    container.secureKeyStore.saveGeminiModel(modelInput)
+                                }
+                                savedModel = normalized
+                                modelInput = normalized
+                                keyErrorNote = null
+                                keyStatusNote = "Đã chuyển model Gemini sang: $normalized"
+                                onShowMessage(keyStatusNote.orEmpty())
+                            } catch (ce: CancellationException) {
+                                throw ce
+                            } catch (e: IllegalArgumentException) {
+                                keyStatusNote = null
+                                keyErrorNote = e.message ?: "Tên model Gemini không hợp lệ."
+                            } catch (e: Exception) {
+                                keyStatusNote = null
+                                keyErrorNote = "Không thể lưu model Gemini: ${e.message ?: "lỗi lưu trữ"}"
+                            }
+                        }
+                    },
+                    enabled = modelInput.trim() != savedModel,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Lưu model")
+                }
+
+                TextButton(
+                    onClick = {
+                        scope.launch {
+                            try {
+                                val resetModel = withContext(Dispatchers.IO) {
+                                    container.secureKeyStore.saveGeminiModel("")
+                                }
+                                savedModel = resetModel
+                                modelInput = resetModel
+                                keyErrorNote = null
+                                keyStatusNote = "Đã đặt lại model mặc định: $resetModel"
+                                onShowMessage(keyStatusNote.orEmpty())
+                            } catch (ce: CancellationException) {
+                                throw ce
+                            } catch (e: Exception) {
+                                keyStatusNote = null
+                                keyErrorNote = "Không thể đặt lại model: ${e.message ?: "lỗi lưu trữ"}"
+                            }
+                        }
+                    },
+                    enabled = savedModel != GeminiTutorClient.DEFAULT_MODEL ||
+                        modelInput.trim() != GeminiTutorClient.DEFAULT_MODEL
+                ) {
+                    Text("Mặc định")
+                }
+            }
+
             OutlinedButton(
                 onClick = {
                     val activeKey = savedApiKey.orEmpty()
@@ -1656,7 +1733,7 @@ private fun GeminiTutorTabContent(
                             chosenIndex = 1,
                             trapTag = "SUBJECT_VERB_AGREEMENT"
                         ).onSuccess {
-                            keyStatusNote = "Kết nối Gemini API thành công!"
+                            keyStatusNote = "Kết nối Gemini API thành công! (model: $savedModel)"
                         }.onFailure { err ->
                             keyErrorNote = err.message ?: "Kiểm tra kết nối thất bại."
                         }

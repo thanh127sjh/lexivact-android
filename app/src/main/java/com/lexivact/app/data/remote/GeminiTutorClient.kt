@@ -136,13 +136,11 @@ data class ExternalTextAnalysis(
  */
 class GeminiTutorClient(
     private val httpTransport: GeminiHttpTransport = OkHttpGeminiHttpTransport(),
-    private val modelName: String = DEFAULT_MODEL
+    private val modelName: String = DEFAULT_MODEL,
+    private val modelNameProvider: (() -> String)? = null
 ) {
-    init {
-        require(modelName.isNotBlank() && MODEL_NAME_REGEX.matches(modelName)) {
-            "Tên model Gemini không hợp lệ: '$modelName'."
-        }
-    }
+    private val normalizedFallbackModel: String = normalizeModelName(modelName)
+        ?: throw IllegalArgumentException("Tên model Gemini không hợp lệ: '$modelName'.")
 
     private val envelopeJson = Json {
         ignoreUnknownKeys = true
@@ -340,7 +338,17 @@ class GeminiTutorClient(
         return Result.success(validated)
     }
 
-    internal fun buildEndpointUrl(): String = "$BASE_URL/$modelName:generateContent"
+    internal fun resolveModelName(): String {
+        val raw = modelNameProvider?.invoke()
+        if (raw.isNullOrBlank()) {
+            return normalizedFallbackModel
+        }
+        return normalizeModelName(raw)
+            ?: throw IllegalArgumentException("Tên model Gemini không hợp lệ: '$raw'.")
+    }
+
+    internal fun buildEndpointUrl(resolvedModel: String = resolveModelName()): String =
+        "$BASE_URL/$resolvedModel:generateContent"
 
     private suspend fun invokeGenerateContent(
         apiKey: String,
@@ -348,6 +356,12 @@ class GeminiTutorClient(
         responseMimeType: String?,
         temperature: Double
     ): Result<String> {
+        val endpointUrl = try {
+            buildEndpointUrl()
+        } catch (e: IllegalArgumentException) {
+            return Result.failure(e)
+        }
+
         val bodyJson = buildJsonObject {
             put(
                 "contents",
@@ -377,7 +391,7 @@ class GeminiTutorClient(
 
         val headers = mapOf(API_KEY_HEADER to apiKey)
         val rawResponse = httpTransport.postJson(
-            url = buildEndpointUrl(),
+            url = endpointUrl,
             bodyJson = bodyJson,
             headers = headers
         ).getOrElse { error ->
@@ -507,11 +521,16 @@ class GeminiTutorClient(
     }
 
     companion object {
-        const val DEFAULT_MODEL = "gemini-2.5-flash"
+        const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
         const val BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
         const val MISSING_API_KEY_ERROR = "Chưa nhập Gemini API key"
         private const val API_KEY_HEADER = "x-goog-api-key"
         private const val JSON_MIME_TYPE = "application/json"
         private val MODEL_NAME_REGEX = Regex("^[a-zA-Z0-9._-]+$")
+
+        fun normalizeModelName(raw: String): String? {
+            val cleaned = raw.trim().removePrefix("models/").trim()
+            return cleaned.takeIf { it.isNotEmpty() && MODEL_NAME_REGEX.matches(it) }
+        }
     }
 }

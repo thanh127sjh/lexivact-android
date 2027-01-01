@@ -4,6 +4,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import com.lexivact.app.data.remote.GeminiTutorClient
 import java.security.GeneralSecurityException
 import java.security.KeyStore
 import javax.crypto.Cipher
@@ -68,6 +69,28 @@ class SecureKeyStore(context: Context) {
             .apply()
     }
 
+    fun loadGeminiModel(): String {
+        val stored = prefs.getString(KEY_GEMINI_MODEL, null)
+        if (stored.isNullOrBlank()) return GeminiTutorClient.DEFAULT_MODEL
+        return GeminiTutorClient.normalizeModelName(stored) ?: GeminiTutorClient.DEFAULT_MODEL
+    }
+
+    fun saveGeminiModel(rawModel: String): String {
+        val trimmed = rawModel.trim()
+        if (trimmed.isEmpty()) {
+            prefs.edit().remove(KEY_GEMINI_MODEL).apply()
+            return GeminiTutorClient.DEFAULT_MODEL
+        }
+        val normalized = GeminiTutorClient.normalizeModelName(trimmed)
+            ?: throw IllegalArgumentException(
+                "Tên model Gemini không hợp lệ. Ví dụ: ${GeminiTutorClient.DEFAULT_MODEL}"
+            )
+        prefs.edit()
+            .putString(KEY_GEMINI_MODEL, normalized)
+            .apply()
+        return normalized
+    }
+
     private fun getExistingSecretKey(): SecretKey? {
         val keyStore = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
         return (keyStore.getEntry(KEY_ALIAS, null) as? KeyStore.SecretKeyEntry)?.secretKey
@@ -100,5 +123,6 @@ class SecureKeyStore(context: Context) {
         const val PREFS_NAME = "lexivact_secure_prefs"
         const val KEY_IV = "gemini_api_key_iv"
         const val KEY_CIPHERTEXT = "gemini_api_key_ct"
+        const val KEY_GEMINI_MODEL = "gemini_model_name"
     }
 }

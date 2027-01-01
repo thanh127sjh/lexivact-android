@@ -115,7 +115,7 @@ class GeminiTutorClientTest {
         assertEquals(1, transport.requests.size)
         val req = transport.requests.single()
         assertEquals(
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
             req.url
         )
         assertFalse("API key must not be embedded in URL", req.url.contains("test-secret-key-123"))
@@ -464,5 +464,73 @@ class GeminiTutorClientTest {
         assertTrue("Empty questions pack must be rejected", result.isFailure)
         val msg = result.exceptionOrNull()?.message.orEmpty()
         assertTrue("Expected Vietnamese empty-questions error, got: $msg", msg.contains("rỗng"))
+    }
+
+    @Test
+    fun normalizeModelName_stripsModelsPrefixAndRejectsInvalidNames() {
+        assertEquals("gemini-3.5-flash-lite", GeminiTutorClient.normalizeModelName("gemini-3.5-flash-lite"))
+        assertEquals("gemini-3.5-flash-lite", GeminiTutorClient.normalizeModelName("  models/gemini-3.5-flash-lite  "))
+        assertEquals("gemini-2.5-pro.1_test", GeminiTutorClient.normalizeModelName("models/gemini-2.5-pro.1_test"))
+        assertEquals(null, GeminiTutorClient.normalizeModelName(""))
+        assertEquals(null, GeminiTutorClient.normalizeModelName("   "))
+        assertEquals(null, GeminiTutorClient.normalizeModelName("models/"))
+        assertEquals(null, GeminiTutorClient.normalizeModelName("../other-endpoint"))
+        assertEquals(null, GeminiTutorClient.normalizeModelName("gemini?key=abc"))
+        assertEquals(null, GeminiTutorClient.normalizeModelName("gemini flash"))
+    }
+
+    @Test
+    fun modelNameProvider_routesDynamicallyFallsBackOnBlankAndRejectsInvalidWithoutHttpCall() = runTest {
+        var currentModel = "  models/gemini-3.5-flash-preview  "
+        val transport = FakeGeminiHttpTransport {
+            Result.success(wrapCandidateText("Giải thích ngắn gọn."))
+        }
+        val client = GeminiTutorClient(
+            httpTransport = transport,
+            modelNameProvider = { currentModel }
+        )
+
+        val customResult = client.explainMistake(
+            apiKey = "test-key",
+            questionPrompt = "Q",
+            options = listOf("a", "b", "c", "d"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "TENSE"
+        )
+        assertTrue(customResult.isSuccess)
+        assertEquals(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-preview:generateContent",
+            transport.requests.last().url
+        )
+
+        currentModel = "   "
+        val fallbackResult = client.explainMistake(
+            apiKey = "test-key",
+            questionPrompt = "Q",
+            options = listOf("a", "b", "c", "d"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "TENSE"
+        )
+        assertTrue(fallbackResult.isSuccess)
+        assertEquals(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+            transport.requests.last().url
+        )
+
+        val requestCountBeforeInvalid = transport.requests.size
+        currentModel = "../evil"
+        val invalidResult = client.explainMistake(
+            apiKey = "test-key",
+            questionPrompt = "Q",
+            options = listOf("a", "b", "c", "d"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "TENSE"
+        )
+        assertTrue(invalidResult.isFailure)
+        assertTrue(invalidResult.exceptionOrNull()?.message.orEmpty().contains("không hợp lệ"))
+        assertEquals(requestCountBeforeInvalid, transport.requests.size)
     }
 }
