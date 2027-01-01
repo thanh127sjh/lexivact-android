@@ -1,0 +1,295 @@
+package com.lexivact.app.data.remote
+
+import com.lexivact.app.domain.model.ExamPhase
+import com.lexivact.app.domain.model.PackValidator
+import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.IOException
+
+private data class RecordedRequest(
+    val url: String,
+    val bodyJson: String,
+    val headers: Map<String, String>
+)
+
+private class FakeGeminiHttpTransport(
+    private val responder: (RecordedRequest) -> Result<String>
+) : GeminiHttpTransport {
+    val requests = mutableListOf<RecordedRequest>()
+
+    override suspend fun postJson(
+        url: String,
+        bodyJson: String,
+        headers: Map<String, String>
+    ): Result<String> {
+        val request = RecordedRequest(url = url, bodyJson = bodyJson, headers = headers)
+        requests.add(request)
+        return responder(request)
+    }
+}
+
+class GeminiTutorClientTest {
+
+    private fun wrapCandidateText(text: String): String {
+        val escaped = PackValidator.json.encodeToString(
+            kotlinx.serialization.serializer<String>(),
+            text
+        )
+        return """
+            {
+              "candidates": [
+                {
+                  "content": {
+                    "parts": [
+                      { "text": $escaped }
+                    ]
+                  }
+                }
+              ]
+            }
+        """.trimIndent()
+    }
+
+    @Test
+    fun blankApiKey_failsFastWithoutCallingTransport() = runTest {
+        val transport = FakeGeminiHttpTransport {
+            Result.success(wrapCandidateText("should not run"))
+        }
+        val client = GeminiTutorClient(transport)
+
+        val explainResult = client.explainMistake(
+            apiKey = "   ",
+            questionPrompt = "The number of students ____ increased.",
+            options = listOf("has", "have", "are", "were"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "SUBJECT_VERB_AGREEMENT"
+        )
+        val analyzeResult = client.analyzeExternalText(
+            apiKey = "",
+            pastedText = "Cities expand green corridors to mitigate heat."
+        )
+        val drillResult = client.generateMistakeDrill(
+            apiKey = "\t\n",
+            topTrapTags = listOf("SUBJECT_VERB_AGREEMENT"),
+            phase = ExamPhase.VACT,
+            count = 1
+        )
+
+        assertTrue(explainResult.isFailure)
+        assertTrue(explainResult.exceptionOrNull()?.message.orEmpty().contains("Chưa nhập Gemini API key"))
+        assertTrue(analyzeResult.isFailure)
+        assertTrue(analyzeResult.exceptionOrNull()?.message.orEmpty().contains("Chưa nhập Gemini API key"))
+        assertTrue(drillResult.isFailure)
+        assertTrue(drillResult.exceptionOrNull()?.message.orEmpty().contains("Chưa nhập Gemini API key"))
+        assertEquals(0, transport.requests.size)
+    }
+
+    @Test
+    fun generateMistakeDrill_sendsJsonMimeTypeAndParsesMarkdownFencedPack() = runTest {
+        val validPackJson = PackValidator.generateSamplePackJson()
+        val fencedResponse = "```json\n$validPackJson\n```"
+        val transport = FakeGeminiHttpTransport {
+            Result.success(wrapCandidateText(fencedResponse))
+        }
+        val client = GeminiTutorClient(transport)
+
+        val result = client.generateMistakeDrill(
+            apiKey = "test-secret-key-123",
+            topTrapTags = listOf("SUBJECT_VERB_AGREEMENT"),
+            phase = ExamPhase.VACT,
+            count = 3
+        )
+
+        assertTrue(result.isSuccess)
+        val pack = result.getOrThrow()
+        assertEquals("sample_lexivact_v1", pack.packId)
+        assertEquals(3, pack.questions.size)
+
+        assertEquals(1, transport.requests.size)
+        val req = transport.requests.single()
+        assertEquals(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+            req.url
+        )
+        assertFalse("API key must not be embedded in URL", req.url.contains("test-secret-key-123"))
+        assertEquals("test-secret-key-123", req.headers["x-goog-api-key"])
+
+        val body = PackValidator.json.parseToJsonElement(req.bodyJson).jsonObject
+        val generationConfig = body["generationConfig"]?.jsonObject
+        assertEquals(
+            "application/json",
+            generationConfig?.get("responseMimeType")?.jsonPrimitive?.content
+        )
+    }
+
+    @Test
+    fun generateMistakeDrill_rejectsMalformedJsonFromGemini() = runTest {
+        val transport = FakeGeminiHttpTransport {
+            Result.success(wrapCandidateText("```json\n{ not valid json \n```"))
+        }
+        val client = GeminiTutorClient(transport)
+
+        val result = client.generateMistakeDrill(
+            apiKey = "test-key",
+            topTrapTags = listOf("TENSE"),
+            phase = ExamPhase.VACT,
+            count = 2
+        )
+
+        assertTrue(result.isFailure)
+        val msg = result.exceptionOrNull()?.message.orEmpty()
+        assertTrue("Expected Vietnamese validation error, got: $msg", msg.contains("JSON không hợp lệ"))
+    }
+
+    @Test
+    fun generateMistakeDrill_rejectsOutOfBoundsCorrectIndex() = runTest {
+        val badPack = PackValidator.generateSamplePackJson().replace(
+            "\"correctIndex\": 2",
+            "\"correctIndex\": 4"
+        )
+        val transport = FakeGeminiHttpTransport {
+            Result.success(wrapCandidateText("```json\n$badPack\n```"))
+        }
+        val client = GeminiTutorClient(transport)
+
+        val result = client.generateMistakeDrill(
+            apiKey = "test-key",
+            topTrapTags = listOf("SUBJECT_VERB_AGREEMENT"),
+            phase = ExamPhase.VACT,
+            count = 3
+        )
+
+        assertTrue(result.isFailure)
+        val msg = result.exceptionOrNull()?.message.orEmpty()
+        assertTrue("Expected correctIndex validation error, got: $msg", msg.contains("correctIndex"))
+    }
+
+    @Test
+    fun analyzeExternalText_extractsExplanationAndStructuredVocab() = runTest {
+        val analysisPayload = """
+            ```json
+            {
+              "summaryVi": "Đoạn văn nói về việc mở rộng mảng xanh đô thị để giảm hiệu ứng đảo nhiệt.",
+              "sentenceBreakdowns": [
+                {
+                  "sentence": "Cities expand shaded corridors to mitigate extreme heat.",
+                  "structureVi": "S (Cities) + V (expand) + O (shaded corridors) + to-V chỉ mục đích.",
+                  "keyVocabularyNoteVi": "mitigate (v): làm giảm nhẹ."
+                }
+              ],
+              "extractedVocab": [
+                {
+                  "id": "ai_mitigate_001",
+                  "word": "mitigate",
+                  "pos": "v",
+                  "ipa": "/ˈmɪt.ɪ.ɡeɪt/",
+                  "meaningVi": "làm giảm nhẹ",
+                  "theme": "Environment",
+                  "cefrLevel": "C1",
+                  "clozeSentence": "Green roofs help ____ urban heat islands.",
+                  "clozeAnswer": "mitigate"
+                }
+              ]
+            }
+            ```
+        """.trimIndent()
+        val transport = FakeGeminiHttpTransport {
+            Result.success(wrapCandidateText(analysisPayload))
+        }
+        val client = GeminiTutorClient(transport)
+
+        val result = client.analyzeExternalText(
+            apiKey = "test-key",
+            pastedText = "Cities expand shaded corridors to mitigate extreme heat."
+        )
+
+        assertTrue(result.isSuccess)
+        val analysis = result.getOrThrow()
+        assertTrue(analysis.summaryVi.contains("mảng xanh đô thị"))
+        assertEquals(1, analysis.sentenceBreakdowns.size)
+        assertEquals(1, analysis.extractedVocab.size)
+        assertEquals("mitigate", analysis.extractedVocab.single().word)
+        assertTrue(analysis.extractedVocab.single().clozeSentence.contains(PackValidator.CLOZE_PLACEHOLDER))
+
+        val reqBody = PackValidator.json.parseToJsonElement(transport.requests.single().bodyJson).jsonObject
+        val responseMime = reqBody["generationConfig"]?.jsonObject?.get("responseMimeType")?.jsonPrimitive?.content
+        assertEquals("application/json", responseMime)
+    }
+
+    @Test
+    fun analyzeExternalText_rejectsVocabMissingClozePlaceholder() = runTest {
+        val badAnalysis = """
+            {
+              "summaryVi": "Tóm tắt hợp lệ.",
+              "sentenceBreakdowns": [],
+              "extractedVocab": [
+                {
+                  "id": "ai_bad_1",
+                  "word": "mitigate",
+                  "pos": "v",
+                  "meaningVi": "làm giảm nhẹ",
+                  "clozeSentence": "No blank here.",
+                  "clozeAnswer": "mitigate"
+                }
+              ]
+            }
+        """.trimIndent()
+        val transport = FakeGeminiHttpTransport {
+            Result.success(wrapCandidateText(badAnalysis))
+        }
+        val client = GeminiTutorClient(transport)
+
+        val result = client.analyzeExternalText(
+            apiKey = "test-key",
+            pastedText = "Sample paragraph."
+        )
+
+        assertTrue(result.isFailure)
+        assertTrue(result.exceptionOrNull()?.message.orEmpty().contains("____"))
+    }
+
+    @Test
+    fun explainMistake_returnsParsedTextAndDoesNotLeakKeyOnError() = runTest {
+        val successTransport = FakeGeminiHttpTransport {
+            Result.success(wrapCandidateText("Đáp án đúng là A vì 'The number of' là chủ ngữ số ít."))
+        }
+        val successClient = GeminiTutorClient(successTransport)
+        val ok = successClient.explainMistake(
+            apiKey = "secret-xyz",
+            questionPrompt = "The number of buses ____ doubled.",
+            options = listOf("has", "have", "are", "were"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "SUBJECT_VERB_AGREEMENT"
+        )
+        assertTrue(ok.isSuccess)
+        assertTrue(ok.getOrThrow().contains("The number of"))
+        val sentBody = PackValidator.json.parseToJsonElement(successTransport.requests.single().bodyJson).jsonObject
+        val promptText = sentBody["contents"]?.jsonArray?.get(0)?.jsonObject
+            ?.get("parts")?.jsonArray?.get(0)?.jsonObject
+            ?.get("text")?.jsonPrimitive?.content.orEmpty()
+        assertTrue(promptText.contains("SUBJECT_VERB_AGREEMENT"))
+
+        val errorTransport = FakeGeminiHttpTransport {
+            Result.failure(IOException("HTTP 403 Forbidden"))
+        }
+        val failClient = GeminiTutorClient(errorTransport)
+        val fail = failClient.explainMistake(
+            apiKey = "secret-xyz",
+            questionPrompt = "Prompt",
+            options = listOf("a", "b", "c", "d"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "TAG"
+        )
+        assertTrue(fail.isFailure)
+        assertFalse(fail.exceptionOrNull()?.message.orEmpty().contains("secret-xyz"))
+    }
+}
