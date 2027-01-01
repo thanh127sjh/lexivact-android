@@ -14,6 +14,30 @@
       "fileName": "grammar_v1.json",
       "phase": "VACT",
       "sha256": "ab6ee34d19af45db436e439bab3d6856da337b5df40c456abd530cad3f7c17e9"
+    },
+    {
+      "packId": "vocab_core_01",
+      "fileName": "vocab_core_01.json",
+      "phase": "SHARED",
+      "sha256": "b3fe72b7365165132623c1ecd622139db03968d6023cd8be4cb5affdd8c0b886"
+    },
+    {
+      "packId": "vocab_core_02",
+      "fileName": "vocab_core_02.json",
+      "phase": "SHARED",
+      "sha256": "b9d57b86973003133d6d05dc6ac2e3c3f6ae73f9bff143f21b0916db40e8feeb"
+    },
+    {
+      "packId": "vocab_core_03",
+      "fileName": "vocab_core_03.json",
+      "phase": "SHARED",
+      "sha256": "f3c75dca22b15df988de00f0a12dcbf021e069c3e0c0d161a46670d7efe764fe"
+    },
+    {
+      "packId": "vocab_core_04",
+      "fileName": "vocab_core_04.json",
+      "phase": "SHARED",
+      "sha256": "fb92669e58a569d46e5db7263cc5fb96c73aafa1ee99548a9091f8006f737e48"
     }
   ]
 }
