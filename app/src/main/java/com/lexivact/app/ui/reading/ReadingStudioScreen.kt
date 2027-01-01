@@ -99,6 +99,7 @@ import com.lexivact.app.ui.grammar.QuestionCardView
 import com.lexivact.app.ui.theme.extendedColors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
@@ -411,6 +412,9 @@ fun ReadingStudioScreen(
     var aiLookupLoading by remember { mutableStateOf(false) }
     var aiLookupAnalysis by remember { mutableStateOf<ExternalTextAnalysis?>(null) }
     var aiLookupError by remember { mutableStateOf<String?>(null) }
+    var wordLookupJob by remember { mutableStateOf<Job?>(null) }
+    var aiLookupJob by remember { mutableStateOf<Job?>(null) }
+    var lookupSeq by remember { mutableIntStateOf(0) }
 
     val passageListState = rememberLazyListState()
     val questionScrollState = rememberScrollState()
@@ -466,7 +470,24 @@ fun ReadingStudioScreen(
         }
     }
 
+    fun dismissLookupSheet() {
+        lookupSeq++
+        wordLookupJob?.cancel()
+        wordLookupJob = null
+        aiLookupJob?.cancel()
+        aiLookupJob = null
+        lookupLoading = false
+        aiLookupLoading = false
+        savingWord = false
+        showLookupSheet = false
+    }
+
     fun triggerWordLookup(token: String, enclosingSentence: String) {
+        val reqToken = ++lookupSeq
+        wordLookupJob?.cancel()
+        aiLookupJob?.cancel()
+        aiLookupJob = null
+
         tappedToken = token
         tappedSentence = enclosingSentence
         selectedGlossaryIndex = 0
@@ -474,16 +495,26 @@ fun ReadingStudioScreen(
         manualMeaningVi = ""
         manualIpa = ""
         saveFeedbackMessage = null
+        savingWord = false
+        aiLookupLoading = false
         aiLookupAnalysis = null
         aiLookupError = null
         lookupResult = null
         lookupLoading = true
         showLookupSheet = true
 
-        coroutineScope.launch {
-            val result = repository.lookupReadingWord(token)
-            lookupResult = result
-            lookupLoading = false
+        wordLookupJob = coroutineScope.launch {
+            try {
+                val result = repository.lookupReadingWord(token)
+                if (reqToken != lookupSeq) return@launch
+                lookupResult = result
+            } catch (e: CancellationException) {
+                throw e
+            } finally {
+                if (reqToken == lookupSeq) {
+                    lookupLoading = false
+                }
+            }
         }
     }
 
@@ -520,9 +551,8 @@ fun ReadingStudioScreen(
             if (!outcome.isCorrect) {
                 savedToErrorIdsEncoded = encodeStringSet(savedToErrorIds + q.id)
             }
-            if (q.evidenceSentenceIdx != null && q.evidenceSentenceIdx >= 0) {
-                highlightedEvidenceIdx = q.evidenceSentenceIdx
-            }
+            // Leave highlightedEvidenceIdx untouched (-1) so the first tap on
+            // "Xem bằng chứng trong bài đọc" reliably highlights, expands, and scrolls.
 
             if (passage != null && updatedSubmitted.size >= questions.size && !passageCompletedRecorded) {
                 val elapsedMinutes = max(1, ((System.currentTimeMillis() - sessionStartMs) / 60_000L).toInt())
@@ -1085,7 +1115,7 @@ fun ReadingStudioScreen(
     if (showLookupSheet) {
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         ModalBottomSheet(
-            onDismissRequest = { showLookupSheet = false },
+            onDismissRequest = { dismissLookupSheet() },
             sheetState = sheetState,
             containerColor = MaterialTheme.colorScheme.surface
         ) {
@@ -1109,6 +1139,8 @@ fun ReadingStudioScreen(
                 saveFeedbackMessage = saveFeedbackMessage,
                 onSaveWord = { word, pos, ipa, meaningVi, cefr ->
                     if (savingWord || meaningVi.isBlank()) return@WordLookupSheetContent
+                    val reqToken = lookupSeq
+                    val sentenceSnapshot = tappedSentence
                     savingWord = true
                     saveFeedbackMessage = null
                     coroutineScope.launch {
@@ -1117,10 +1149,11 @@ fun ReadingStudioScreen(
                             pos = pos,
                             ipa = ipa,
                             meaningVi = meaningVi,
-                            contextSentence = tappedSentence,
+                            contextSentence = sentenceSnapshot,
                             cefrLevel = cefr
                         )
                         savedWordsSessionCount++
+                        if (reqToken != lookupSeq) return@launch
                         lookupResult = lookupResult?.copy(alreadySavedInVocab = true)
                         saveFeedbackMessage = "Đã lưu \"$word\" vào hàng đợi gõ SRS!"
                         savingWord = false
@@ -1132,28 +1165,34 @@ fun ReadingStudioScreen(
                 aiLookupError = aiLookupError,
                 onRequestAiLookup = {
                     if (aiLookupLoading) return@WordLookupSheetContent
+                    val reqToken = lookupSeq
+                    val requestedWord = tappedToken
+                    val requestedSentence = tappedSentence
+                    val candidateSnapshot = lookupResult?.matchedCandidate
+                    aiLookupJob?.cancel()
                     aiLookupLoading = true
                     aiLookupError = null
-                    coroutineScope.launch {
-                        val apiKey = withContext(Dispatchers.IO) {
-                            container.secureKeyStore.loadApiKey()
-                        }
-                        if (apiKey.isNullOrBlank()) {
-                            hasApiKey = false
-                            aiLookupError = "Chưa cấu hình Gemini API key."
-                            aiLookupLoading = false
-                            return@launch
-                        }
+                    aiLookupJob = coroutineScope.launch {
                         try {
-                            val promptText = "Target word: $tappedToken\nSentence: $tappedSentence"
+                            val apiKey = withContext(Dispatchers.IO) {
+                                container.secureKeyStore.loadApiKey()
+                            }
+                            if (reqToken != lookupSeq) return@launch
+                            if (apiKey.isNullOrBlank()) {
+                                hasApiKey = false
+                                aiLookupError = "Chưa cấu hình Gemini API key."
+                                return@launch
+                            }
+                            val promptText = "Target word: $requestedWord\nSentence: $requestedSentence"
                             container.geminiTutorClient.analyzeExternalText(
                                 apiKey = apiKey,
                                 pastedText = promptText
                             ).onSuccess { analysis ->
+                                if (reqToken != lookupSeq) return@onSuccess
                                 aiLookupAnalysis = analysis
                                 val matched = analysis.extractedVocab.firstOrNull {
-                                    it.word.equals(tappedToken, ignoreCase = true) ||
-                                        it.word.equals(lookupResult?.matchedCandidate, ignoreCase = true)
+                                    it.word.equals(requestedWord, ignoreCase = true) ||
+                                        it.word.equals(candidateSnapshot, ignoreCase = true)
                                 } ?: analysis.extractedVocab.firstOrNull()
                                 if (matched != null && manualMeaningVi.isBlank()) {
                                     manualPos = matched.pos
@@ -1161,12 +1200,15 @@ fun ReadingStudioScreen(
                                     manualIpa = matched.ipa
                                 }
                             }.onFailure { err ->
+                                if (reqToken != lookupSeq) return@onFailure
                                 aiLookupError = err.message ?: "Không thể tra cứu bằng Gia sư AI."
                             }
                         } catch (e: CancellationException) {
                             throw e
                         } finally {
-                            aiLookupLoading = false
+                            if (reqToken == lookupSeq) {
+                                aiLookupLoading = false
+                            }
                         }
                     }
                 }

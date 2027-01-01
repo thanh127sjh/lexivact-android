@@ -149,6 +149,27 @@ internal fun describeErrorStage(stage: Int, resolved: Boolean): String {
     }
 }
 
+internal fun resolveEffectiveTrapFilter(
+    tab: ErrorNotebookTab,
+    selectedTrapTag: String,
+    activeTrapTags: Set<String>
+): String? {
+    if (tab == ErrorNotebookTab.RESOLVED) return null
+    val trimmed = selectedTrapTag.trim()
+    if (trimmed.isEmpty() || trimmed !in activeTrapTags) return null
+    return trimmed
+}
+
+internal fun formatReviewOutcomeMessage(
+    stage: Int,
+    resolved: Boolean,
+    isCorrect: Boolean
+): String = when {
+    resolved -> "Đã khắc phục hoàn toàn (3/3)! Câu hỏi sẽ rời khỏi hàng đợi đến hạn."
+    isCorrect -> "Lên mức ${describeErrorStage(stage, false)}"
+    else -> "Quay về mức 0/3 • Hẹn ôn lại sau 1 ngày."
+}
+
 internal fun describeDueStatus(error: ErrorLogEntity, todayEpochDay: Long): String {
     if (error.resolved) return "Đã khắc phục"
     val diff = error.nextReviewEpochDay - todayEpochDay
@@ -285,11 +306,18 @@ fun ErrorNotebookScreen(
             .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
     }
 
-    val filteredErrors = remember(allErrors, selectedTab, selectedTrapTag, todayEpochDay) {
+    LaunchedEffect(trapCounts, selectedTrapTag) {
+        if (selectedTrapTag.isNotEmpty() && trapCounts.none { it.key == selectedTrapTag }) {
+            selectedTrapTag = ""
+        }
+    }
+
+    val filteredErrors = remember(allErrors, selectedTab, selectedTrapTag, trapCounts, todayEpochDay) {
+        val activeTagSet = trapCounts.mapTo(HashSet()) { it.key }
         filterErrorItems(
             errors = allErrors,
             tab = selectedTab,
-            selectedTrapTag = selectedTrapTag.takeIf { it.isNotBlank() },
+            selectedTrapTag = resolveEffectiveTrapFilter(selectedTab, selectedTrapTag, activeTagSet),
             todayEpochDay = todayEpochDay
         )
     }
@@ -351,11 +379,11 @@ fun ErrorNotebookScreen(
                     if (updated.resolved) {
                         sessionResolved++
                     }
-                    lastOutcomeMessage = when {
-                        updated.resolved -> "Đã khắc phục hoàn toàn (3/3)! Câu hỏi sẽ rời khỏi hàng đợi đến hạn."
-                        isCorrect -> "Lên mức ${updated.stage}/3 • ${describeErrorStage(updated.stage, false)}"
-                        else -> "Quay về mức 0/3 • Hẹn ôn lại sau 1 ngày."
-                    }
+                    lastOutcomeMessage = formatReviewOutcomeMessage(
+                        stage = updated.stage,
+                        resolved = updated.resolved,
+                        isCorrect = isCorrect
+                    )
                 }
             }
             if (isCorrect) sessionCorrect++ else sessionWrong++

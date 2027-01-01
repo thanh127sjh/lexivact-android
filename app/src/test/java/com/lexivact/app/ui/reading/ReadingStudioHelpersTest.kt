@@ -6,6 +6,8 @@ import com.lexivact.app.ui.errorlog.computeTopTrapTags
 import com.lexivact.app.ui.errorlog.describeDueStatus
 import com.lexivact.app.ui.errorlog.describeErrorStage
 import com.lexivact.app.ui.errorlog.filterErrorItems
+import com.lexivact.app.ui.errorlog.formatReviewOutcomeMessage
+import com.lexivact.app.ui.errorlog.resolveEffectiveTrapFilter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -146,5 +148,18 @@ class ReadingStudioHelpersTest {
         assertEquals("Đến hạn hôm nay", describeDueStatus(errors[0], todayEpochDay = 10))
         assertEquals("Còn 2 ngày", describeDueStatus(errors[2], todayEpochDay = 10))
         assertEquals("Đã khắc phục", describeDueStatus(errors[4], todayEpochDay = 10))
+
+        // Effective trap filter clears on RESOLVED tab and when tag leaves active set
+        val activeTags = setOf("LOGIC_FLIP", "VOCAB_IN_CONTEXT", "WORD_FORM")
+        assertEquals("VOCAB_IN_CONTEXT", resolveEffectiveTrapFilter(ErrorNotebookTab.DUE, "VOCAB_IN_CONTEXT", activeTags))
+        assertNull(resolveEffectiveTrapFilter(ErrorNotebookTab.RESOLVED, "VOCAB_IN_CONTEXT", activeTags))
+        assertNull(resolveEffectiveTrapFilter(ErrorNotebookTab.ACTIVE, "COLLOCATION", activeTags))
+        assertNull(resolveEffectiveTrapFilter(ErrorNotebookTab.ACTIVE, "", activeTags))
+
+        // Outcome message avoids duplicate stage prefix
+        assertEquals("Lên mức 1/3 • Hẹn +3 ngày", formatReviewOutcomeMessage(stage = 1, resolved = false, isCorrect = true))
+        assertEquals("Lên mức 2/3 • Hẹn +7 ngày", formatReviewOutcomeMessage(stage = 2, resolved = false, isCorrect = true))
+        assertEquals("Đã khắc phục hoàn toàn (3/3)! Câu hỏi sẽ rời khỏi hàng đợi đến hạn.", formatReviewOutcomeMessage(stage = 3, resolved = true, isCorrect = true))
+        assertEquals("Quay về mức 0/3 • Hẹn ôn lại sau 1 ngày.", formatReviewOutcomeMessage(stage = 0, resolved = false, isCorrect = false))
     }
 }
