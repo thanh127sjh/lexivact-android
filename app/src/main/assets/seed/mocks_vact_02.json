@@ -1,0 +1,3632 @@
+{
+  "schemaVersion": 1,
+  "packId": "mocks_vact_02",
+  "title": "Bộ đề thi thử V-ACT #05–#08 (120 câu chuẩn cấu trúc)",
+  "phase": "VACT",
+  "vocab": [],
+  "grammarModules": [],
+  "passages": [
+    {
+      "id": "vm5_p1",
+      "title": "Borrowing Tools Instead of Owning Them",
+      "phase": "VACT",
+      "cefrLevel": "B2",
+      "textType": "ARTICLE",
+      "paragraphs": [
+        "Survey the average apartment closet or suburban garage and a surprising statistic quickly stands out: ordinary power drills, tile saws, and pressure washers spend more than ninety-nine percent of their lifespans gathering silent dust. Most homeowners buy an expensive heavy machine to assemble a single bookshelf or repair one cracked fence board, only to leave it idle for the next five years. To tackle that quiet waste of both household cash and mined raw metals, a growing network of civic tool libraries now operates across cities using the exact same borrowing logic as public book branches.",
+        "Members pay a modest annual fee—often waived for low-income families or neighborhood volunteers—and check out everything from torque wrenches to sewing machines and camping lanterns for a week at a time. Experienced stewards inspect blades, recharge batteries, and verify safety guards whenever items return, ensuring tools stay far sharper and safer than neglected gadgets rusting on damp balconies. First-time borrowers can even inspect laminated safety cards showing basic operation steps before leaving the desk.",
+        "Beyond saving money and closet space, shared tool inventories subtly unlock projects that cautious beginners might otherwise postpone indefinitely. A teenager eager to patch a wooden stool or a tenant wanting to test weekend gardening avoids spending hundreds of dollars upfront just to discover whether a new hobby suits them. Tool librarians observe that borrowing encourages unexpected local reciprocity too: patrons who check out ladders frequently trade advice on plaster patching, bicycle brakes, or solar balcony lights with neighbors standing in the same queue.",
+        "Tool libraries admittedly work poorly for urgent daily needs, which explains why professional carpenters and full-time mechanics still keep personalized toolboxes inside their vans. Even so, for occasional home repairs that every household faces twice a year, sharing durable industrial-grade gear beats filling landfills with fragile single-use bargains. Owning less does not mean fixing less; frequently, it enables neighborhoods to build far more together."
+      ],
+      "sentences": [
+        "Survey the average apartment closet or suburban garage and a surprising statistic quickly stands out: ordinary power drills, tile saws, and pressure washers spend more than ninety-nine percent of their lifespans gathering silent dust.",
+        "Most homeowners buy an expensive heavy machine to assemble a single bookshelf or repair one cracked fence board, only to leave it idle for the next five years.",
+        "To tackle that quiet waste of both household cash and mined raw metals, a growing network of civic tool libraries now operates across cities using the exact same borrowing logic as public book branches.",
+        "Members pay a modest annual fee—often waived for low-income families or neighborhood volunteers—and check out everything from torque wrenches to sewing machines and camping lanterns for a week at a time.",
+        "Experienced stewards inspect blades, recharge batteries, and verify safety guards whenever items return, ensuring tools stay far sharper and safer than neglected gadgets rusting on damp balconies.",
+        "First-time borrowers can even inspect laminated safety cards showing basic operation steps before leaving the desk.",
+        "Beyond saving money and closet space, shared tool inventories subtly unlock projects that cautious beginners might otherwise postpone indefinitely.",
+        "A teenager eager to patch a wooden stool or a tenant wanting to test weekend gardening avoids spending hundreds of dollars upfront just to discover whether a new hobby suits them.",
+        "Tool librarians observe that borrowing encourages unexpected local reciprocity too: patrons who check out ladders frequently trade advice on plaster patching, bicycle brakes, or solar balcony lights with neighbors standing in the same queue.",
+        "Tool libraries admittedly work poorly for urgent daily needs, which explains why professional carpenters and full-time mechanics still keep personalized toolboxes inside their vans.",
+        "Even so, for occasional home repairs that every household faces twice a year, sharing durable industrial-grade gear beats filling landfills with fragile single-use bargains.",
+        "Owning less does not mean fixing less; frequently, it enables neighborhoods to build far more together."
+      ],
+      "wordCount": 318
+    },
+    {
+      "id": "vm5_p2",
+      "title": "How Honeybees Map Flowers Inside Dark Hives",
+      "phase": "VACT",
+      "cefrLevel": "B2",
+      "textType": "SCIENCE",
+      "paragraphs": [
+        "When a foraging honeybee discovers an abundant patch of nectar-rich blossoms two kilometers away, she does not rely on leaving scent trails through turbulent air or leading teammates single-file back out across meadows. Instead, upon returning to the pitch-black vertical honeycomb inside the hive, she performs a remarkably precise rhythmic movement known as the waggle dance. Decoded decades ago through patient glass-hive observations, this miniature choreography operates as one of the rare symbolic languages documented outside human speech, translating outdoor landscape geometry into indoor darkness.",
+        "During the straight central run of the figure-eight pattern, the dancer shakes her abdomen rapidly while vibrating her wings in brief buzzing pulses. Astonishingly, two physical details encode the entire flight vector. First, the angle of the straight run relative to straight upward matches the exact compass direction from the hive toward the flowers relative to the sun's current position. Second, the duration of the waggling pulse scales predictably with distance, meaning longer buzzing stretches send recruits flying farther across open fields before stopping to inspect floral scents.",
+        "Even more astonishingly, the system accounts automatically for Earth's slow rotation during prolonged foraging shifts. If a scout dances inside the dark comb forty minutes after returning from a morning meadow, she subtly rotates her straight-run angle to track the sun's apparent drift across the sky. Meanwhile, neighboring bees watching the pitch-dark choreography cannot see the steps visually; instead, they press sensitive antennae lightly against the trembling wax and vibrating dancer to read both direction and energy quality directly through touch and air movement.",
+        "Modern roboticists studying decentralized navigation draw direct inspiration from this compact biological code. Because real hives share vital environmental updates without any central queen issuing turn-by-turn map orders, small teams of autonomous search drones can imitate similar local signaling rules to coordinate rescue surveys across dense forests or collapsed buildings even when satellite connections drop out completely. Decades after glass-hive experiments unlocked the dance code, bees continue teaching engineers how simple local rules solve complex coordination."
+      ],
+      "sentences": [
+        "When a foraging honeybee discovers an abundant patch of nectar-rich blossoms two kilometers away, she does not rely on leaving scent trails through turbulent air or leading teammates single-file back out across meadows.",
+        "Instead, upon returning to the pitch-black vertical honeycomb inside the hive, she performs a remarkably precise rhythmic movement known as the waggle dance.",
+        "Decoded decades ago through patient glass-hive observations, this miniature choreography operates as one of the rare symbolic languages documented outside human speech, translating outdoor landscape geometry into indoor darkness.",
+        "During the straight central run of the figure-eight pattern, the dancer shakes her abdomen rapidly while vibrating her wings in brief buzzing pulses.",
+        "Astonishingly, two physical details encode the entire flight vector.",
+        "First, the angle of the straight run relative to straight upward matches the exact compass direction from the hive toward the flowers relative to the sun's current position.",
+        "Second, the duration of the waggling pulse scales predictably with distance, meaning longer buzzing stretches send recruits flying farther across open fields before stopping to inspect floral scents.",
+        "Even more astonishingly, the system accounts automatically for Earth's slow rotation during prolonged foraging shifts.",
+        "If a scout dances inside the dark comb forty minutes after returning from a morning meadow, she subtly rotates her straight-run angle to track the sun's apparent drift across the sky.",
+        "Meanwhile, neighboring bees watching the pitch-dark choreography cannot see the steps visually; instead, they press sensitive antennae lightly against the trembling wax and vibrating dancer to read both direction and energy quality directly through touch and air movement.",
+        "Modern roboticists studying decentralized navigation draw direct inspiration from this compact biological code.",
+        "Because real hives share vital environmental updates without any central queen issuing turn-by-turn map orders, small teams of autonomous search drones can imitate similar local signaling rules to coordinate rescue surveys across dense forests or collapsed buildings even when satellite connections drop out completely.",
+        "Decades after glass-hive experiments unlocked the dance code, bees continue teaching engineers how simple local rules solve complex coordination."
+      ],
+      "wordCount": 333
+    },
+    {
+      "id": "vm6_p1",
+      "title": "Cool Pavements and Their Surprising Tradeoffs",
+      "phase": "VACT",
+      "cefrLevel": "B2",
+      "textType": "REPORT",
+      "paragraphs": [
+        "As urban heatwaves intensify across dense metropolitan areas, dark asphalt streets routinely absorb solar radiation all afternoon and radiate trapped warmth back toward bedrooms long after sunset. In response, several warm-climate municipalities have piloted pale reflective pavement coatings designed to bounce more sunlight back skyward instead of storing heat underfoot. Early thermal-camera flyovers deliver encouraging surface readings, documenting street temperatures noticeably cooler than neighboring conventional roads during peak midday glare.",
+        "Yet street-level pedestrians sometimes tell a subtler story than rooftop satellites capture. When bright pale roads reflect substantial downward sunlight straight back upward, walkers standing above that light-colored surface can briefly absorb extra bounced rays across faces and torsos unless tall shade trees line the sidewalks. In other words, cooling the asphalt skin does not automatically guarantee lower bodily heat stress for someone waiting beside an unshaded bus stop at two in the afternoon.",
+        "City planners also watch practical durability carefully before painting wide expressways pale gray. Rubber tire marks, leaked motor oil, and monsoon silt darken fresh reflective coatings steadily over two or three rainy seasons, narrowing their cooling edge unless crews scrub surfaces periodically or reformulate tougher pigments. Furthermore, high-glare pale lanes can confuse drivers slightly when wet street paint disappears under sharp afternoon sun angles.",
+        "Researchers therefore treat cool pavements as a targeted complement rather than a miracle substitute for living shade canopies. Pairing light-colored coatings selectively with broad leafy boulevards, shaded bus shelters, and permeable sidewalk pavers attacks urban heat from above and below simultaneously—lowering surface absorption without forcing pedestrians to squint through bright reflected heat. Combining pale pavements carefully with dense shade canopies offers cooler streets without sacrificing pedestrian comfort. Cities testing both tools together report cooler evening breezes, clearer visibility for drivers, and markedly longer comfort windows for bus riders waiting along busy avenues. Careful periodic cleaning further keeps reflective coatings performing steadily throughout prolonged tropical rainy seasons."
+      ],
+      "sentences": [
+        "As urban heatwaves intensify across dense metropolitan areas, dark asphalt streets routinely absorb solar radiation all afternoon and radiate trapped warmth back toward bedrooms long after sunset.",
+        "In response, several warm-climate municipalities have piloted pale reflective pavement coatings designed to bounce more sunlight back skyward instead of storing heat underfoot.",
+        "Early thermal-camera flyovers deliver encouraging surface readings, documenting street temperatures noticeably cooler than neighboring conventional roads during peak midday glare.",
+        "Yet street-level pedestrians sometimes tell a subtler story than rooftop satellites capture.",
+        "When bright pale roads reflect substantial downward sunlight straight back upward, walkers standing above that light-colored surface can briefly absorb extra bounced rays across faces and torsos unless tall shade trees line the sidewalks.",
+        "In other words, cooling the asphalt skin does not automatically guarantee lower bodily heat stress for someone waiting beside an unshaded bus stop at two in the afternoon.",
+        "City planners also watch practical durability carefully before painting wide expressways pale gray.",
+        "Rubber tire marks, leaked motor oil, and monsoon silt darken fresh reflective coatings steadily over two or three rainy seasons, narrowing their cooling edge unless crews scrub surfaces periodically or reformulate tougher pigments.",
+        "Furthermore, high-glare pale lanes can confuse drivers slightly when wet street paint disappears under sharp afternoon sun angles.",
+        "Researchers therefore treat cool pavements as a targeted complement rather than a miracle substitute for living shade canopies.",
+        "Pairing light-colored coatings selectively with broad leafy boulevards, shaded bus shelters, and permeable sidewalk pavers attacks urban heat from above and below simultaneously—lowering surface absorption without forcing pedestrians to squint through bright reflected heat.",
+        "Combining pale pavements carefully with dense shade canopies offers cooler streets without sacrificing pedestrian comfort.",
+        "Cities testing both tools together report cooler evening breezes, clearer visibility for drivers, and markedly longer comfort windows for bus riders waiting along busy avenues.",
+        "Careful periodic cleaning further keeps reflective coatings performing steadily throughout prolonged tropical rainy seasons."
+      ],
+      "wordCount": 314
+    },
+    {
+      "id": "vm6_p2",
+      "title": "Voice Dictation Versus Deliberate Writing",
+      "phase": "VACT",
+      "cefrLevel": "B2",
+      "textType": "ESSAY",
+      "paragraphs": [
+        "Modern smartphones transcribe spoken paragraphs with startling speed and accuracy, tempting students and office workers to draft essays, emails, and meeting summaries simply by talking aloud while pacing around a quiet room. Voice dictation undeniably saves sore wrists and captures fleeting late-night sparks before they slip away. Yet composition instructors observing student drafts increasingly note an intriguing stylistic gap: essays spoken briskly into microphones often read differently—looser, more repetitive, and thinner in logical architecture—than arguments shaped slowly across a keyboard or paper pad.",
+        "The divergence reflects how speech and formal writing impose opposite rhythms on human thought. Spoken conversation flows linearly in real time, forcing speakers to stitch clauses together with familiar fillers like 'so' and 'also' while keeping momentum alive before listeners drift away. Typing or handwriting, by contrast, builds built-in micro-pauses into every phrase. During those tiny half-second silences, writers constantly glance backward three lines, tighten bloated modifiers, test sharper transitions, and prune redundant detours before finalizing a sentence.",
+        "Neurocognitive studies reinforce this structural distinction. Speaking excels at associative brainstorming because verbal momentum lowers self-criticism and helps shy thinkers unearth fresh examples rapidly. Analytical persuasion, however, demands hierarchical revision—deciding which claim anchors the thesis, which counterargument belongs in paragraph three, and which evidence merits cutting altogether. Dictation streams words effortlessly forward, whereas careful essays frequently advance sideways and backward during slow self-editing.",
+        "Consequently, experienced writers increasingly divide drafting into two complementary phases instead of swearing loyalty to one tool. Talking freely into a recorder breaks the blank-page freeze during messy early ideation, capturing raw stories and candid phrasing at natural speed. Moving those rough transcripts onto a calm screen for silent structural tightening then restores precision, compression, and persuasive force. Speed sparks the first thought; deliberate revision turns speech into lasting prose. Treating voice capture and careful revision as partners empowers writers to draft faster without surrendering clarity. Learners who separate brainstorming from tightening frequently finish stronger essays in less total time than classmates forcing perfection on the very first line."
+      ],
+      "sentences": [
+        "Modern smartphones transcribe spoken paragraphs with startling speed and accuracy, tempting students and office workers to draft essays, emails, and meeting summaries simply by talking aloud while pacing around a quiet room.",
+        "Voice dictation undeniably saves sore wrists and captures fleeting late-night sparks before they slip away.",
+        "Yet composition instructors observing student drafts increasingly note an intriguing stylistic gap: essays spoken briskly into microphones often read differently—looser, more repetitive, and thinner in logical architecture—than arguments shaped slowly across a keyboard or paper pad.",
+        "The divergence reflects how speech and formal writing impose opposite rhythms on human thought.",
+        "Spoken conversation flows linearly in real time, forcing speakers to stitch clauses together with familiar fillers like 'so' and 'also' while keeping momentum alive before listeners drift away.",
+        "Typing or handwriting, by contrast, builds built-in micro-pauses into every phrase.",
+        "During those tiny half-second silences, writers constantly glance backward three lines, tighten bloated modifiers, test sharper transitions, and prune redundant detours before finalizing a sentence.",
+        "Neurocognitive studies reinforce this structural distinction.",
+        "Speaking excels at associative brainstorming because verbal momentum lowers self-criticism and helps shy thinkers unearth fresh examples rapidly.",
+        "Analytical persuasion, however, demands hierarchical revision—deciding which claim anchors the thesis, which counterargument belongs in paragraph three, and which evidence merits cutting altogether.",
+        "Dictation streams words effortlessly forward, whereas careful essays frequently advance sideways and backward during slow self-editing.",
+        "Consequently, experienced writers increasingly divide drafting into two complementary phases instead of swearing loyalty to one tool.",
+        "Talking freely into a recorder breaks the blank-page freeze during messy early ideation, capturing raw stories and candid phrasing at natural speed.",
+        "Moving those rough transcripts onto a calm screen for silent structural tightening then restores precision, compression, and persuasive force.",
+        "Speed sparks the first thought; deliberate revision turns speech into lasting prose.",
+        "Treating voice capture and careful revision as partners empowers writers to draft faster without surrendering clarity.",
+        "Learners who separate brainstorming from tightening frequently finish stronger essays in less total time than classmates forcing perfection on the very first line."
+      ],
+      "wordCount": 333
+    },
+    {
+      "id": "vm7_p1",
+      "title": "Sunlight-Free Life Beside Deep-Sea Vents",
+      "phase": "VACT",
+      "cefrLevel": "B2+",
+      "textType": "SCIENCE",
+      "paragraphs": [
+        "Until late in the twentieth century, biology textbooks taught a comforting rule: nearly every living ecosystem on Earth ultimately depends on sunlight captured through photosynthesis. Oceans appeared to obey that hierarchy strictly, growing progressively barer as sunlight vanished beneath two hundred meters. When deep-sea submersibles descended two kilometers down along volcanic seafloor ridges in 1977, however, stunned researchers illuminated thriving clusters of giant crimson tubeworms, pale crabs, and clustered mussels crowding tightly around mineral chimneys blasting superheated dark fluid.",
+        "Those hydrothermal vents release seawater superheated beneath oceanic crust and saturated with hydrogen sulfide, methane, and dissolved metals—chemicals violently toxic to ordinary surface wildlife. Far from fleeing that caustic plume, microscopic bacteria harness chemical energy directly by oxidizing sulfide compounds, forging organic sugars inside absolute blackness without a single photon of daylight. That process, termed chemosynthesis, flips textbook assumptions upside down by proving geochemical heat alone can anchor an entire biological web.",
+        "Equally extraordinary is how larger vent creatures collaborate with those invisible producers. Adult giant tubeworms possess neither mouths nor digestive tracts; instead, specialized internal organs house billions of symbiotic bacteria supplied directly with oxygen and sulfide harvested through crimson feather-like plumes. In exchange, the microbes export steady nourishment to their animal hosts, allowing dense colonies to grow rapidly in pitch darkness just inches from scalding mineral vents surrounded by near-freezing abyssal water.",
+        "Discovering sunlight-free oases across Earth's deepest trenches has transformed astrobiology as well as marine conservation. Because icy moons orbiting distant outer planets may harbor concealed saltwater oceans warmed internally by tidal friction, scientists no longer restrict the search for potential life strictly to sun-baked surfaces. Meanwhile, renewed commercial interest in mining vent minerals raises urgent ethical questions about destroying fragile ecosystems barely understood half a century after humanity first witnessed them. Protecting fragile volcanic vent habitats ensures scientists can keep decoding Earth's earliest metabolic blueprints before industrial extraction arrives. Careful international baselines mapped today may preserve irreplaceable biological lessons for future oceanographers and astrobiologists alike."
+      ],
+      "sentences": [
+        "Until late in the twentieth century, biology textbooks taught a comforting rule: nearly every living ecosystem on Earth ultimately depends on sunlight captured through photosynthesis.",
+        "Oceans appeared to obey that hierarchy strictly, growing progressively barer as sunlight vanished beneath two hundred meters.",
+        "When deep-sea submersibles descended two kilometers down along volcanic seafloor ridges in 1977, however, stunned researchers illuminated thriving clusters of giant crimson tubeworms, pale crabs, and clustered mussels crowding tightly around mineral chimneys blasting superheated dark fluid.",
+        "Those hydrothermal vents release seawater superheated beneath oceanic crust and saturated with hydrogen sulfide, methane, and dissolved metals—chemicals violently toxic to ordinary surface wildlife.",
+        "Far from fleeing that caustic plume, microscopic bacteria harness chemical energy directly by oxidizing sulfide compounds, forging organic sugars inside absolute blackness without a single photon of daylight.",
+        "That process, termed chemosynthesis, flips textbook assumptions upside down by proving geochemical heat alone can anchor an entire biological web.",
+        "Equally extraordinary is how larger vent creatures collaborate with those invisible producers.",
+        "Adult giant tubeworms possess neither mouths nor digestive tracts; instead, specialized internal organs house billions of symbiotic bacteria supplied directly with oxygen and sulfide harvested through crimson feather-like plumes.",
+        "In exchange, the microbes export steady nourishment to their animal hosts, allowing dense colonies to grow rapidly in pitch darkness just inches from scalding mineral vents surrounded by near-freezing abyssal water.",
+        "Discovering sunlight-free oases across Earth's deepest trenches has transformed astrobiology as well as marine conservation.",
+        "Because icy moons orbiting distant outer planets may harbor concealed saltwater oceans warmed internally by tidal friction, scientists no longer restrict the search for potential life strictly to sun-baked surfaces.",
+        "Meanwhile, renewed commercial interest in mining vent minerals raises urgent ethical questions about destroying fragile ecosystems barely understood half a century after humanity first witnessed them.",
+        "Protecting fragile volcanic vent habitats ensures scientists can keep decoding Earth's earliest metabolic blueprints before industrial extraction arrives.",
+        "Careful international baselines mapped today may preserve irreplaceable biological lessons for future oceanographers and astrobiologists alike."
+      ],
+      "wordCount": 328
+    },
+    {
+      "id": "vm7_p2",
+      "title": "The Hidden Fragility of Just-in-Time Efficiency",
+      "phase": "VACT",
+      "cefrLevel": "C1",
+      "textType": "ESSAY",
+      "paragraphs": [
+        "For decades, business schools glorified lean just-in-time logistics as the pinnacle of modern industrial elegance. By minimizing warehouse storage, trimming redundant suppliers, and timing component deliveries precisely to factory assembly clocks, corporations liberated immense pools of tied-up cash and pushed retail prices lower worldwide. During tranquil years of predictable maritime freight and stable geopolitics, stripping away safety buffers looked unmistakably intelligent—an unalloyed triumph of algorithmic precision over dusty storerooms.",
+        "Yet whenever abrupt disruptions ripple across global corridors—a grounded cargo vessel blocking a narrow canal, a severe regional drought idling river barges, or sudden factory shutdowns—hyper-lean systems expose an unsettling asymmetry. Removing slack multiplies efficiency during calm weather while erasing shock absorbers precisely when turbulence arrives. A missing dollar-priced sensor chip fabricated inside a single specialized plant can paralyze an entire multi-billion-dollar vehicle line for weeks, turning modest inventory savings into catastrophic revenue losses.",
+        "Resilient supply-chain architects therefore distinguish sharply between waste and strategic redundancy. Maintaining modest domestic backup stock, qualifying two geographically separated component vendors, and designing modular products able to swap alternative chips undoubtedly raise routine overhead slightly during peaceful quarters. In accounting spreadsheets narrowly focused on immediate quarterly margins, those protective cushions register misleadingly as idle expense rather than valuable catastrophe insurance.",
+        "Crucially, rethinking efficiency does not imply abandoning global trade or erecting expensive warehouses behind every street corner. Rather, mature risk planning accepts a modest tradeoff: sacrificing the last few percentage points of theoretical speed buys continuity when inevitable shocks strike. True operational intelligence asks not only how cheaply a network runs on a cloudless Tuesday, but whether it still delivers essential medicine, food, and repairs when storms knock out the shortest line. Modest investments in flexibility today routinely outperform expensive emergency scrambles once global corridors tighten unexpectedly. Organizations that budget realistically for backup vendors and modular parts navigate sudden droughts, port jams, and market shocks with far steadier service. Resilience ultimately costs far less than rebuilding shattered supply links from scratch."
+      ],
+      "sentences": [
+        "For decades, business schools glorified lean just-in-time logistics as the pinnacle of modern industrial elegance.",
+        "By minimizing warehouse storage, trimming redundant suppliers, and timing component deliveries precisely to factory assembly clocks, corporations liberated immense pools of tied-up cash and pushed retail prices lower worldwide.",
+        "During tranquil years of predictable maritime freight and stable geopolitics, stripping away safety buffers looked unmistakably intelligent—an unalloyed triumph of algorithmic precision over dusty storerooms.",
+        "Yet whenever abrupt disruptions ripple across global corridors—a grounded cargo vessel blocking a narrow canal, a severe regional drought idling river barges, or sudden factory shutdowns—hyper-lean systems expose an unsettling asymmetry.",
+        "Removing slack multiplies efficiency during calm weather while erasing shock absorbers precisely when turbulence arrives.",
+        "A missing dollar-priced sensor chip fabricated inside a single specialized plant can paralyze an entire multi-billion-dollar vehicle line for weeks, turning modest inventory savings into catastrophic revenue losses.",
+        "Resilient supply-chain architects therefore distinguish sharply between waste and strategic redundancy.",
+        "Maintaining modest domestic backup stock, qualifying two geographically separated component vendors, and designing modular products able to swap alternative chips undoubtedly raise routine overhead slightly during peaceful quarters.",
+        "In accounting spreadsheets narrowly focused on immediate quarterly margins, those protective cushions register misleadingly as idle expense rather than valuable catastrophe insurance.",
+        "Crucially, rethinking efficiency does not imply abandoning global trade or erecting expensive warehouses behind every street corner.",
+        "Rather, mature risk planning accepts a modest tradeoff: sacrificing the last few percentage points of theoretical speed buys continuity when inevitable shocks strike.",
+        "True operational intelligence asks not only how cheaply a network runs on a cloudless Tuesday, but whether it still delivers essential medicine, food, and repairs when storms knock out the shortest line.",
+        "Modest investments in flexibility today routinely outperform expensive emergency scrambles once global corridors tighten unexpectedly.",
+        "Organizations that budget realistically for backup vendors and modular parts navigate sudden droughts, port jams, and market shocks with far steadier service.",
+        "Resilience ultimately costs far less than rebuilding shattered supply links from scratch."
+      ],
+      "wordCount": 325
+    },
+    {
+      "id": "vm8_p1",
+      "title": "Judging Historical Choices Without Modern Hindsight",
+      "phase": "VACT",
+      "cefrLevel": "B2+",
+      "textType": "ARTICLE",
+      "paragraphs": [
+        "Walk through a contemporary history gallery and caption writers face an extraordinarily delicate balancing act. Visitors understandably evaluate past decisions through modern ethical lenses, questioning why nineteenth-century builders ignored urban pollution or why earlier educators restricted curricula so narrowly. Yet professional historians warn persistently against presentism—the tempting habit of condemning historical figures solely for failing to possess scientific knowledge, social norms, or communication tools that did not yet exist during their lifetimes.",
+        "Avoidance of presentism does not require excusing genuine cruelty or pretending every past injustice was simply harmless tradition. Historians distinguish rigorously between moral judgment and historical comprehension. Explaining why a coastal engineer in 1890 trusted concrete seawalls over mangrove belts illuminates the incomplete ecological data and urgent commercial pressures shaping that era; it never implies modern planners should copy outdated designs once superior evidence becomes widely available.",
+        "Overlooking historical context also damages self-awareness in the present. When readers congratulate themselves effortlessly for spotting the obvious blunders of ancestors, they risk growing blind to comparable blind spots embedded inside contemporary habits. Future citizens scrolling past archival records a century from now will likely pause in astonishment at practices today's society defends routinely as efficient, unavoidable, or thoroughly modern.",
+        "Thoughtful museum captions therefore pair candid honesty with disciplined curiosity. Rather than reducing bygone generations into caricatures of pure ignorance or flawless heroism, placing real constraints alongside real consequences teaches humility. Learning to ask what information people actually held—and whose voices stayed excluded from the room—transforms history from a courtroom trial into a sharper mirror for examining our own choices. Approaching bygone choices with rigorous context helps museums nurture both historical accuracy and thoughtful civic empathy. When visitors examine archival letters, budgets, and maps beside contemporary commentary, they leave equipped to question comfortable assumptions in their own era. That reflective habit turns every quiet gallery walk into practical training for clearer democratic judgment."
+      ],
+      "sentences": [
+        "Walk through a contemporary history gallery and caption writers face an extraordinarily delicate balancing act.",
+        "Visitors understandably evaluate past decisions through modern ethical lenses, questioning why nineteenth-century builders ignored urban pollution or why earlier educators restricted curricula so narrowly.",
+        "Yet professional historians warn persistently against presentism—the tempting habit of condemning historical figures solely for failing to possess scientific knowledge, social norms, or communication tools that did not yet exist during their lifetimes.",
+        "Avoidance of presentism does not require excusing genuine cruelty or pretending every past injustice was simply harmless tradition.",
+        "Historians distinguish rigorously between moral judgment and historical comprehension.",
+        "Explaining why a coastal engineer in 1890 trusted concrete seawalls over mangrove belts illuminates the incomplete ecological data and urgent commercial pressures shaping that era; it never implies modern planners should copy outdated designs once superior evidence becomes widely available.",
+        "Overlooking historical context also damages self-awareness in the present.",
+        "When readers congratulate themselves effortlessly for spotting the obvious blunders of ancestors, they risk growing blind to comparable blind spots embedded inside contemporary habits.",
+        "Future citizens scrolling past archival records a century from now will likely pause in astonishment at practices today's society defends routinely as efficient, unavoidable, or thoroughly modern.",
+        "Thoughtful museum captions therefore pair candid honesty with disciplined curiosity.",
+        "Rather than reducing bygone generations into caricatures of pure ignorance or flawless heroism, placing real constraints alongside real consequences teaches humility.",
+        "Learning to ask what information people actually held—and whose voices stayed excluded from the room—transforms history from a courtroom trial into a sharper mirror for examining our own choices.",
+        "Approaching bygone choices with rigorous context helps museums nurture both historical accuracy and thoughtful civic empathy.",
+        "When visitors examine archival letters, budgets, and maps beside contemporary commentary, they leave equipped to question comfortable assumptions in their own era.",
+        "That reflective habit turns every quiet gallery walk into practical training for clearer democratic judgment."
+      ],
+      "wordCount": 312
+    },
+    {
+      "id": "vm8_p2",
+      "title": "The Hidden Footprint of Cloud Computing",
+      "phase": "VACT",
+      "cefrLevel": "C1",
+      "textType": "REPORT",
+      "paragraphs": [
+        "Everyday digital vocabulary—saving photos to 'the cloud,' streaming films effortlessly, or querying remote assistants—cleverly evokes something weightless drifting invisibly overhead. Physically, however, the internet resides inside sprawling windowless data centers crammed with racks of silicon processors humming continuously beside backup diesel turbines and industrial cooling chillers. As cloud storage and generative computation surge globally, energy researchers warn that treating digital tasks as environmentally free obscures real electricity and freshwater demands growing quietly behind suburban concrete walls.",
+        "Electricity consumption captures only half the resource ledger. Generating continuous computational heat forces many inland server halls to evaporate millions of liters of treated municipal drinking water annually through cooling towers simply to keep fragile circuit boards within safe temperature limits. During multi-year droughts across arid industrial basins, neighbors watching lawn sprinklers restricted naturally question why anonymous server parks continue drawing potable supplies round the clock—turning abstract software demand into tangible local water politics.",
+        "To decouple digital convenience from unchecked ecological strain, leading engineering teams are redesigning both hardware timing and physical siting. Direct liquid cooling recycles fluid inside closed loops that eliminate massive tower evaporation, while waste heat captured from warm processor racks increasingly warms nearby municipal swimming pools, apartment radiators, and winter greenhouses across northern Europe. Equally promising, workload scheduling software shifts flexible overnight tasks—like video transcoding or archive indexing—toward regions experiencing surplus afternoon wind or solar generation.",
+        "Ordinary users rarely need to retreat from connected work or abandon reliable cloud backups to participate sensibly. Deleting redundant high-resolution video drafts, favoring energy-conscious platforms publishing transparent water metrics, and remembering that every sleek interface depends on finite copper, water, and power restore grounded awareness. Making the cloud visible again is the first realistic step toward keeping digital progress compatible with planetary limits. Honest accounting of power and cooling water turns invisible software convenience into measurable environmental responsibility. As communities demand transparent metrics alongside faster digital tools, engineers gain stronger incentives to build leaner chips and cleaner regional grids."
+      ],
+      "sentences": [
+        "Everyday digital vocabulary—saving photos to 'the cloud,' streaming films effortlessly, or querying remote assistants—cleverly evokes something weightless drifting invisibly overhead.",
+        "Physically, however, the internet resides inside sprawling windowless data centers crammed with racks of silicon processors humming continuously beside backup diesel turbines and industrial cooling chillers.",
+        "As cloud storage and generative computation surge globally, energy researchers warn that treating digital tasks as environmentally free obscures real electricity and freshwater demands growing quietly behind suburban concrete walls.",
+        "Electricity consumption captures only half the resource ledger.",
+        "Generating continuous computational heat forces many inland server halls to evaporate millions of liters of treated municipal drinking water annually through cooling towers simply to keep fragile circuit boards within safe temperature limits.",
+        "During multi-year droughts across arid industrial basins, neighbors watching lawn sprinklers restricted naturally question why anonymous server parks continue drawing potable supplies round the clock—turning abstract software demand into tangible local water politics.",
+        "To decouple digital convenience from unchecked ecological strain, leading engineering teams are redesigning both hardware timing and physical siting.",
+        "Direct liquid cooling recycles fluid inside closed loops that eliminate massive tower evaporation, while waste heat captured from warm processor racks increasingly warms nearby municipal swimming pools, apartment radiators, and winter greenhouses across northern Europe.",
+        "Equally promising, workload scheduling software shifts flexible overnight tasks—like video transcoding or archive indexing—toward regions experiencing surplus afternoon wind or solar generation.",
+        "Ordinary users rarely need to retreat from connected work or abandon reliable cloud backups to participate sensibly.",
+        "Deleting redundant high-resolution video drafts, favoring energy-conscious platforms publishing transparent water metrics, and remembering that every sleek interface depends on finite copper, water, and power restore grounded awareness.",
+        "Making the cloud visible again is the first realistic step toward keeping digital progress compatible with planetary limits.",
+        "Honest accounting of power and cooling water turns invisible software convenience into measurable environmental responsibility.",
+        "As communities demand transparent metrics alongside faster digital tools, engineers gain stronger incentives to build leaner chips and cleaner regional grids."
+      ],
+      "wordCount": 325
+    }
+  ],
+  "questions": [
+    {
+      "id": "vm05_wc_01",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_12",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The ancient ceramic vase ____ on the top glass shelf survived two coastal earthquakes without cracking.",
+      "segments": [],
+      "options": [
+        "displayed",
+        "displaying",
+        "to display",
+        "was displayed"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: quá khứ phân từ bị động 'displayed' rút gọn mệnh đề 'which was displayed'.",
+        "Sai: dạng chủ động không hợp lý vì chiếc bình không tự trưng bày.",
+        "Sai: 'to display' chỉ mục đích, không rút gọn trạng thái đang được trưng bày.",
+        "Sai: thiếu đại từ quan hệ nên tạo câu có hai động từ chia thì ('was displayed' và 'survived')."
+      ],
+      "trapTag": "VACT_WC_PART_REL",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Chọn từ"
+    },
+    {
+      "id": "vm05_wc_02",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_01",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "While the volunteers ____ damaged mangroves near the estuary, a sudden squall swept across the bay.",
+      "segments": [],
+      "options": [
+        "replanted",
+        "were replanting",
+        "have replanted",
+        "had been replant"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: quá khứ đơn không thể hiện rõ hành động đang diễn ra liên tục thì bị sự cố cắt ngang.",
+        "Đúng: 'While + quá khứ tiếp diễn, quá khứ đơn' diễn tả hành động nền đang diễn ra thì cơn giông ập tới.",
+        "Sai: hiện tại hoàn thành không phối hợp với quá khứ đơn 'swept'.",
+        "Sai: sai dạng động từ ('had been replanted' mới đúng ngữ pháp nhưng sai nghĩa chủ động)."
+      ],
+      "trapTag": "VACT_WC_PAST_CONT",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Chọn từ"
+    },
+    {
+      "id": "vm05_wc_03",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_11",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The library catalog contained ____ outdated shelf codes that visitors wasted twenty minutes locating a single atlas.",
+      "segments": [],
+      "options": [
+        "such",
+        "so much",
+        "so many",
+        "too"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'such' đứng trước danh từ số nhiều không cần 'that' nhưng nếu đi kèm lượng nhiều thường là 'such outdated codes' (không nhấn số lượng bằng 'so many').",
+        "Sai: 'so much' chỉ dùng cho danh từ không đếm được.",
+        "Đúng: 'so many + N(đếm được số nhiều) + that' chuẩn ngữ pháp và tự nhiên nhất.",
+        "Sai: 'too' đi với 'to V', không đi với mệnh đề 'that'."
+      ],
+      "trapTag": "VACT_WC_RESULT",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Chọn từ"
+    },
+    {
+      "id": "vm05_wc_04",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_07",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Because the technician was stuck in ferry traffic, the student operators calibrated the telescope by ____.",
+      "segments": [],
+      "options": [
+        "them",
+        "theirs",
+        "their",
+        "themselves"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'by them' mang nghĩa đứng cạnh họ hoặc do họ làm trong câu bị động, không nhấn nghĩa tự làm.",
+        "Sai: 'theirs' là đại từ sở hữu, sai nghĩa ở đây.",
+        "Sai: 'their' là tính từ sở hữu, cần danh từ theo sau.",
+        "Đúng: 'by themselves' nghĩa là tự mình làm không cần người hướng dẫn."
+      ],
+      "trapTag": "VACT_WC_REFLEXIVE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Chọn từ"
+    },
+    {
+      "id": "vm05_wc_05",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_04",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Frequent afternoon power cuts prompted local bakeries to ____ backup batteries before the summer rush.",
+      "segments": [],
+      "options": [
+        "install",
+        "inherit",
+        "interrupt",
+        "forgive"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'install backup batteries' nghĩa là lắp đặt pin dự phòng.",
+        "Sai: 'inherit' (thừa kế) không hợp ngữ cảnh thiết bị điện.",
+        "Sai: 'interrupt' (gián đoạn) trái nghĩa với mục tiêu phòng mất điện.",
+        "Sai: 'forgive' (tha thứ) chỉ dùng với người/lỗi lầm."
+      ],
+      "trapTag": "VACT_WC_VOCAB",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Từ vựng/Cụm từ"
+    },
+    {
+      "id": "vm05_er_01",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_15",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Frightening by the sudden thunderclap above the rooftop, the stray puppy squeezed quietly beneath the bicycle rack.",
+      "segments": [
+        "Frightening by",
+        "above the rooftop",
+        "squeezed quietly",
+        "beneath the bicycle rack"
+      ],
+      "options": [
+        "Frightening by",
+        "above the rooftop",
+        "squeezed quietly",
+        "beneath the bicycle rack"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Sai: chú chó bị làm cho hoảng sợ nên phải dùng phân từ bị động 'Frightened by', không dùng 'Frightening by'.",
+        "Đúng ngữ pháp: cụm giới từ chỉ vị trí trên mái nhà.",
+        "Đúng ngữ pháp: quá khứ đơn đi với trạng từ 'quietly'.",
+        "Đúng ngữ pháp: giới từ 'beneath' chỉ vị trí chuẩn."
+      ],
+      "trapTag": "VACT_ERR_PARTICIPLE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm05_er_02",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_02",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The report describing three coastal erosion sites along the peninsula were posted on the district portal yesterday.",
+      "segments": [
+        "describing",
+        "three coastal erosion sites",
+        "were posted",
+        "yesterday"
+      ],
+      "options": [
+        "describing",
+        "three coastal erosion sites",
+        "were posted",
+        "yesterday"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Đúng ngữ pháp: phân từ chủ động rút gọn 'which describes'.",
+        "Đúng ngữ pháp: tân ngữ số nhiều của 'describing'.",
+        "Sai: chủ ngữ chính là 'The report' (số ít) chứ không phải 'sites' -> sửa thành 'was posted'.",
+        "Đúng ngữ pháp: trạng từ thời gian quá khứ khớp thể bị động quá khứ đơn."
+      ],
+      "trapTag": "VACT_ERR_SVA_INTERVENING",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm05_er_03",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_10",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "If every apartment block collects rainwater from its tiled roof, municipal drainage tanks would overflow far less often.",
+      "segments": [
+        "collects rainwater",
+        "from its tiled roof",
+        "would overflow",
+        "far less often"
+      ],
+      "options": [
+        "collects rainwater",
+        "from its tiled roof",
+        "would overflow",
+        "far less often"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Sai: mệnh đề chính có 'would overflow' (điều kiện loại 2 giả định hiện tại) nên mệnh đề If phải lùi quá khứ đơn 'collected', không dùng 'collects'.",
+        "Đúng ngữ pháp: tính từ sở hữu 'its' khớp 'apartment block'.",
+        "Đúng ngữ pháp: cấu trúc kết quả của điều kiện loại 2.",
+        "Đúng ngữ pháp: cụm trạng từ so sánh tần suất chính xác."
+      ],
+      "trapTag": "VACT_ERR_COND_2",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm05_er_04",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_08",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Although the ferry crew worked efficient under heavy rain, loading the cargo trucks still took forty minutes.",
+      "segments": [
+        "worked efficient",
+        "under heavy rain",
+        "loading the cargo trucks",
+        "took forty minutes"
+      ],
+      "options": [
+        "worked efficient",
+        "under heavy rain",
+        "loading the cargo trucks",
+        "took forty minutes"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Sai: bổ nghĩa cho động từ 'worked' phải là trạng từ 'efficiently', không dùng tính từ 'efficient'.",
+        "Đúng ngữ pháp: cụm giới từ miêu tả điều kiện thời tiết.",
+        "Đúng ngữ pháp: cụm danh động từ làm chủ ngữ mệnh đề chính.",
+        "Đúng ngữ pháp: quá khứ đơn phù hợp ngữ cảnh."
+      ],
+      "trapTag": "VACT_ERR_WORD_FORM",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm05_er_05",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_16",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The neighborhood renovation improved both pedestrian lighting along the canal as well as bicycle parking near the market.",
+      "segments": [
+        "improved both",
+        "along the canal",
+        "as well as",
+        "near the market"
+      ],
+      "options": [
+        "improved both",
+        "along the canal",
+        "as well as",
+        "near the market"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Đúng ngữ pháp: động từ quá khứ và từ mở đầu cặp liên từ 'both'.",
+        "Đúng ngữ pháp: cụm giới từ nơi chốn.",
+        "Sai: cặp tương quan bắt buộc là 'both A and B', không được phối 'both ... as well as' -> sửa thành 'and'.",
+        "Đúng ngữ pháp: cụm giới từ chỉ vị trí chuẩn."
+      ],
+      "trapTag": "VACT_ERR_BOTH_AND",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm05_cm_01",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_03",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Quang brought three extra umbrellas to the seminar, though the forecast promised clear skies all week.",
+      "segments": [],
+      "options": [
+        "Quang should have brought three extra umbrellas to the seminar.",
+        "Quang refused to bring any umbrellas because the skies stayed clear.",
+        "Quang need not have brought three extra umbrellas, yet he brought them anyway.",
+        "Quang could not find three umbrellas before leaving for the seminar."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: ngược nghĩa — không hề cần mang thêm ô.",
+        "Sai: trái ngược với việc Quang đã mang đi.",
+        "Đúng: 'need not have V3' diễn tả việc đã làm nhưng thực ra không cần thiết.",
+        "Sai: phủ định việc anh ta có ô."
+      ],
+      "trapTag": "VACT_CM_NEEDNT_HAVE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Gần nghĩa"
+    },
+    {
+      "id": "vm05_cm_02",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_14",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Workers are installing solar crosswalk lights outside the primary school this week.",
+      "segments": [],
+      "options": [
+        "Solar crosswalk lights were installed outside the primary school last week.",
+        "Solar crosswalk lights have installed themselves outside the primary school.",
+        "Solar crosswalk lights will install workers outside the primary school this week.",
+        "Solar crosswalk lights are being installed outside the primary school this week."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: sai thì từ hiện tại tiếp diễn sang quá khứ đơn và đổi tuần.",
+        "Sai: đèn không thể tự lắp đặt mình.",
+        "Sai: đảo ngược phi lý chủ thể – đối tượng.",
+        "Đúng: bị động hiện tại tiếp diễn 'are being + V3' giữ nguyên thời gian 'this week'."
+      ],
+      "trapTag": "VACT_CM_PASSIVE_CONT",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Gần nghĩa"
+    },
+    {
+      "id": "vm05_cm_03",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_12",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Nga wrote clear margin summaries so that her study partner could review the chapter faster.",
+      "segments": [],
+      "options": [
+        "Nga wrote clear margin summaries in order to help her study partner review the chapter faster.",
+        "Because her study partner refused to read, Nga erased her margin summaries.",
+        "Nga's margin summaries prevented her study partner from reviewing the chapter.",
+        "Nga reviewed the chapter faster although she avoided writing margin summaries."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'so that + S + could V' chỉ mục đích tương đương 'in order to help sb V'.",
+        "Sai: thêm chi tiết 'refused' và 'erased' trái gốc.",
+        "Sai: đảo ngược tác dụng thành cản trở.",
+        "Sai: phủ định việc Nga đã viết tóm tắt."
+      ],
+      "trapTag": "VACT_CM_SO_THAT",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Gần nghĩa"
+    },
+    {
+      "id": "vm05_cm_04",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_09",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The refurbished ferry runs much more smoothly than the old steel vessel did.",
+      "segments": [],
+      "options": [
+        "The old steel vessel ran just as smoothly as the refurbished ferry.",
+        "The old steel vessel did not run nearly as smoothly as the refurbished ferry.",
+        "The refurbished ferry runs far less smoothly than the old steel vessel.",
+        "Neither ferry ran smoothly across the river crossing."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: biến so sánh hơn thành so sánh bằng.",
+        "Đúng: 'A runs much more smoothly than B' tương đương 'B did not run nearly as smoothly as A'.",
+        "Sai: đảo ngược đối tượng mượt hơn.",
+        "Sai: phủ định sự mượt mà của cả hai."
+      ],
+      "trapTag": "VACT_CM_NOT_AS",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Gần nghĩa"
+    },
+    {
+      "id": "vm05_cm_05",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_10",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "If the club does not confirm bus seats by Thursday, the Saturday field trip will be canceled.",
+      "segments": [],
+      "options": [
+        "Because the club confirmed bus seats early, the field trip was canceled.",
+        "The Saturday field trip will happen even if the club never confirms bus seats.",
+        "Unless the club confirms bus seats by Thursday, the Saturday field trip will be canceled.",
+        "Provided the club confirms bus seats by Thursday, the trip will be canceled."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: biến câu điều kiện tương lai thành quá khứ và đảo logic.",
+        "Sai: trái ngược với điều kiện hủy chuyến.",
+        "Đúng: 'If ... does not + V' tương đương hoàn toàn 'Unless + S + V(khẳng định)'.",
+        "Sai: 'Provided' nghĩa là miễn là, dẫn tới kết quả ngược lại."
+      ],
+      "trapTag": "VACT_CM_UNLESS",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 5 • Gần nghĩa"
+    },
+    {
+      "id": "vm05_r1_01",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p1",
+      "difficulty": "MOCK",
+      "prompt": "What is the main focus of the article?",
+      "segments": [],
+      "options": [
+        "Why professional carpenters should abandon their personal toolboxes",
+        "How tool libraries reduce waste, cut costs, and foster practical skills through sharing",
+        "Why public book branches refuse to lend sewing machines",
+        "How fragile single-use tools outlast industrial-grade gear"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đoạn 4 thừa nhận thợ chuyên nghiệp vẫn cần hộp đồ nghề riêng.",
+        "Đúng: toàn bài giải thích mô hình thư viện dụng cụ cộng đồng, lợi ích tiết kiệm và gắn kết láng giềng.",
+        "Sai: bài chỉ nói thư viện dụng cụ dùng chung logic mượn – trả với thư viện sách.",
+        "Sai: ngược hoàn toàn — đồ dùng công nghiệp bền hơn hàng rẻ dùng một lần."
+      ],
+      "trapTag": "MAIN_IDEA",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "Đoạn 1–4 • Ý chính"
+    },
+    {
+      "id": "vm05_r1_02",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p1",
+      "difficulty": "MOCK",
+      "prompt": "What percentage of its lifespan does an average household power drill spend unused?",
+      "segments": [],
+      "options": [
+        "Roughly half",
+        "About seventy percent",
+        "Over ninety-nine percent",
+        "Less than ten percent"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: tỷ lệ thực tế cao hơn rất nhiều.",
+        "Sai: không phải bảy mươi phần trăm.",
+        "Đúng: đoạn 1 nêu máy khoan, máy cắt gạch và máy rửa áp lực nằm bám bụi hơn 99% vòng đời.",
+        "Sai: hoàn toàn ngược với số liệu bài."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 0,
+      "sourceLabel": "Đoạn 1 • Chi tiết"
+    },
+    {
+      "id": "vm05_r1_03",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p1",
+      "difficulty": "MOCK",
+      "prompt": "How do tool libraries keep borrowed equipment safe for users?",
+      "segments": [],
+      "options": [
+        "Borrowers are required to replace every blade after one afternoon",
+        "Members must pass a two-year university engineering degree",
+        "Only professional mechanics are permitted to hold library cards",
+        "Stewards inspect blades, charge batteries, check safety guards, and offer safety cards"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: không bắt thay lưỡi sau một buổi.",
+        "Sai: bài không yêu cầu bằng kỹ sư đại học.",
+        "Sai: người thuê nhà, thiếu niên hay người mới đều mượn được.",
+        "Đúng: nhân viên phụ trách kiểm tra lưỡi, sạc pin, rà chắn an toàn và cung cấp thẻ hướng dẫn an toàn."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Đoạn 2 • Chi tiết"
+    },
+    {
+      "id": "vm05_r1_04",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p1",
+      "difficulty": "MOCK",
+      "prompt": "The word 'reciprocity' in paragraph 3 is closest in meaning to what?",
+      "segments": [],
+      "options": [
+        "mutual sharing and exchange",
+        "strict competition",
+        "expensive insurance",
+        "silent isolation"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: khách mượn đồ trao đổi qua lại lời khuyên sửa tường, phanh xe đạp và đèn ban công.",
+        "Sai: trái nghĩa với tinh thần hỗ trợ nhau.",
+        "Sai: không liên quan bảo hiểm.",
+        "Sai: trái nghĩa với tương tác trong hàng chờ."
+      ],
+      "trapTag": "VOCAB_CONTEXT",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "Đoạn 3 • Từ vựng ngữ cảnh"
+    },
+    {
+      "id": "vm05_r1_05",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p1",
+      "difficulty": "MOCK",
+      "prompt": "The pronoun 'it' in 'it enables neighborhoods to build far more together' refers to what?",
+      "segments": [],
+      "options": [
+        "fixing a van",
+        "owning less",
+        "filling landfills",
+        "charging batteries"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: không nhắc sửa xe tải van.",
+        "Đúng: mệnh đề trước là 'Owning less does not mean fixing less; frequently, it enables...', nên 'it' chỉ việc sở hữu ít đồ riêng hơn.",
+        "Sai: đổ đầy bãi rác là điều mô hình tránh.",
+        "Sai: không nói sạc pin trong câu kết."
+      ],
+      "trapTag": "REFERENCE",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "Đoạn 4 • Đại từ quy chiếu"
+    },
+    {
+      "id": "vm05_r1_06",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p1",
+      "difficulty": "MOCK",
+      "prompt": "Which statement about tool libraries is NOT true according to the article?",
+      "segments": [],
+      "options": [
+        "Annual fees can be waived for low-income families or volunteers",
+        "Borrowing helps beginners test hobbies without large upfront costs",
+        "Industrial-grade shared gear beats fragile single-use bargains",
+        "Tool libraries replace the need for full-time mechanics' van toolboxes"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đoạn 2 xác nhận miễn phí thường niên cho hộ thu nhập thấp/tình nguyện viên.",
+        "Sai: đoạn 3 xác nhận người mới tránh tốn hàng trăm đô để thử sở thích.",
+        "Sai: đoạn 4 xác nhận dùng chung đồ bền công nghiệp tốt hơn đồ rẻ hỏng nhanh.",
+        "Đúng: đoạn 4 nói rõ mô hình không phù hợp nhu cầu khẩn cấp hằng ngày nên thợ chuyên vẫn giữ hộp đồ nghề riêng."
+      ],
+      "trapTag": "NOT_EXCEPT",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "Đoạn 2–4 • Ngoại lệ"
+    },
+    {
+      "id": "vm05_r1_07",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p1",
+      "difficulty": "MOCK",
+      "prompt": "Why might a renter hesitate to try weekend woodworking without a tool library?",
+      "segments": [],
+      "options": [
+        "Tool librarians refuse to lend ladders to tenants",
+        "Apartments legally ban all wooden stools indoors",
+        "High upfront equipment purchases feel risky before knowing if the hobby will stick",
+        "Hardware shops sell only camping lanterns on weekends"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: đoạn 3 nêu trực tiếp người thuê nhà mượn đồ thử.",
+        "Sai: không có luật cấm ghế gỗ trong căn hộ.",
+        "Đúng: chi hàng trăm đô mua máy trước khi biết mình có hợp với sở thích mới hay không khiến người mới chần chừ.",
+        "Sai: không có ý cửa hàng chỉ bán đèn cắm trại."
+      ],
+      "trapTag": "INFERENCE",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Đoạn 3 • Suy luận"
+    },
+    {
+      "id": "vm05_r2_01",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p2",
+      "difficulty": "MOCK",
+      "prompt": "What is the primary topic of the passage?",
+      "segments": [],
+      "options": [
+        "How the honeybee waggle dance encodes direction and distance in darkness and inspires robotics",
+        "Why queen bees issue turn-by-turn satellite orders to foraging scouts",
+        "How turbulent winds help bees follow floral scent trails for two kilometers",
+        "Why glass observation hives stop honeybees from tracking the sun"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: toàn bài giải thích cách điệu nhảy lắc bụng mã hóa hướng/khoảng cách trong tổ tối và gợi cảm hứng cho robot.",
+        "Sai: đoạn 4 khẳng định không có ong chúa trung tâm nào ra lệnh bản đồ từng bước.",
+        "Sai: đoạn 1 nói rõ ong KHÔNG dựa vào vệt mùi trong không khí nhiễu loạn.",
+        "Sai: tổ kính chỉ giúp con người quan sát điệu nhảy."
+      ],
+      "trapTag": "MAIN_IDEA",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "Đoạn 1–4 • Ý chính"
+    },
+    {
+      "id": "vm05_r2_02",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p2",
+      "difficulty": "MOCK",
+      "prompt": "What does the angle of the straight run relative to straight upward indicate?",
+      "segments": [],
+      "options": [
+        "The exact sugar concentration inside morning rain",
+        "The compass direction of the flowers relative to the sun",
+        "The age of the queen resting inside the dark hive",
+        "The number of drones waiting outside the meadow"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: không chỉ nồng độ đường trong nước mưa.",
+        "Đúng: góc chạy thẳng so với phương thẳng đứng tương ứng chính xác hướng từ tổ tới hoa so với vị trí Mặt Trời.",
+        "Sai: không liên quan tuổi ong chúa.",
+        "Sai: không phải số lượng drone."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Đoạn 2 • Chi tiết"
+    },
+    {
+      "id": "vm05_r2_03",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p2",
+      "difficulty": "MOCK",
+      "prompt": "How is flight distance represented in the waggle dance?",
+      "segments": [],
+      "options": [
+        "By the duration of the waggling pulse during the straight run",
+        "By the volume of nectar spilled onto the comb",
+        "By the color of blossoms pasted onto the bee's wings",
+        "By how loudly the queen buzzes from the center"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: thời lượng rung lắc tỷ lệ thuận có thể dự đoán với khoảng cách bay tới bãi hoa.",
+        "Sai: không nói đổ mật ra sáp.",
+        "Sai: không dán cánh hoa lên cánh ong.",
+        "Sai: ong chúa không phát chỉ dẫn."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Đoạn 2 • Chi tiết"
+    },
+    {
+      "id": "vm05_r2_04",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p2",
+      "difficulty": "MOCK",
+      "prompt": "The word 'choreography' in paragraph 1 is closest in meaning to what?",
+      "segments": [],
+      "options": [
+        "weather chart",
+        "chemical smell",
+        "loud argument",
+        "planned sequence of movements"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: không phải biểu đồ thời tiết.",
+        "Sai: không phải mùi hóa học.",
+        "Sai: không mang nghĩa tranh cãi.",
+        "Đúng: chuỗi chuyển động nhịp nhàng chính xác được ví như vũ đạo ('choreography')."
+      ],
+      "trapTag": "VOCAB_CONTEXT",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "Đoạn 1 • Từ vựng ngữ cảnh"
+    },
+    {
+      "id": "vm05_r2_05",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p2",
+      "difficulty": "MOCK",
+      "prompt": "The pronoun 'they' in 'they press sensitive antennae lightly' refers to what?",
+      "segments": [],
+      "options": [
+        "floral scents",
+        "rescue search drones",
+        "neighboring bees following the dance",
+        "collapsed buildings"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: mùi hoa không có râu cảm biến.",
+        "Sai: drone tìm kiếm xuất hiện ở đoạn 4.",
+        "Đúng: quy chiếu những con ong lân cận theo dõi điệu nhảy trong bóng tối hoàn toàn.",
+        "Sai: không phải tòa nhà sụp đổ."
+      ],
+      "trapTag": "REFERENCE",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "Đoạn 3 • Đại từ quy chiếu"
+    },
+    {
+      "id": "vm05_r2_06",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p2",
+      "difficulty": "MOCK",
+      "prompt": "Hive-mates detect the dance in complete darkness in all of the following ways EXCEPT which one?",
+      "segments": [],
+      "options": [
+        "Through touching vibrations with sensitive antennae",
+        "By switching on tiny glowing spots along the honeycomb",
+        "By reading subtle shifts in trembling wax",
+        "By sensing air movement generated by the dancer"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: dùng râu nhạy cảm chạm rung động được nêu rõ.",
+        "Đúng: ong không hề phát sáng trên tổ sáp tối đen.",
+        "Sai: đọc rung động trên nền sáp được nêu rõ.",
+        "Sai: cảm nhận chuyển động không khí được nêu rõ."
+      ],
+      "trapTag": "NOT_EXCEPT",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "Đoạn 3 • Ngoại lệ"
+    },
+    {
+      "id": "vm05_r2_07",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p2",
+      "difficulty": "MOCK",
+      "prompt": "Why does a bee adjust her dancing angle forty minutes later?",
+      "segments": [],
+      "options": [
+        "Because the honeycomb tilts sideways during bright afternoons",
+        "Because Earth's meadows physically slide eastward every hour",
+        "Because she corrects for the sun's changing position across the sky",
+        "Because watching bees demand simpler straight directions later"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: tổ sáp thẳng đứng cố định.",
+        "Sai: đồng cỏ không trôi sang phía đông.",
+        "Đúng: cô ong tự động xoay nhẹ góc chạy thẳng để bù cho độ dịch chuyển biểu kiến của Mặt Trời trên bầu trời.",
+        "Sai: bài không nói ong xem đòi hướng đơn giản hơn."
+      ],
+      "trapTag": "INFERENCE",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "Đoạn 3 • Suy luận"
+    },
+    {
+      "id": "vm05_r2_08",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm5_p2",
+      "difficulty": "MOCK",
+      "prompt": "What makes the honeybee model appealing for rescue drones in dense forests?",
+      "segments": [],
+      "options": [
+        "It guarantees satellite connections never drop inside collapsed buildings",
+        "It replaces metal drone motors with lightweight honeycomb wax",
+        "It trains drones to gather nectar from flowering forest trees",
+        "It coordinates decentralized teams effectively even without central command or satellite links"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: ngược lại, nó hữu ích KHI mất kết nối vệ tinh.",
+        "Sai: không chế động cơ bằng sáp ong.",
+        "Sai: không liên quan lấy mật.",
+        "Đúng: bầy ong truyền tin cục bộ phi tập trung không cần chỉ huy trung tâm hay sóng vệ tinh — lý tưởng cho tìm kiếm cứu nạn nơi mất tín hiệu."
+      ],
+      "trapTag": "SYNTHESIS",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "Đoạn 1 & 4 • Kết nối ứng dụng"
+    },
+    {
+      "id": "vm06_wc_01",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_10",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Only after the backup generator passed inspection ____ permission to reopen the basement clinic.",
+      "segments": [],
+      "options": [
+        "the director granted",
+        "did the director grant",
+        "granted the director",
+        "the director had granted"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: mệnh đề chính sau 'Only after...' bắt buộc phải đảo ngữ.",
+        "Đúng: 'Only after + S + V2 + did + S + V(nguyên mẫu)'.",
+        "Sai: tiếng Anh hiện đại không đảo động từ thường trực tiếp kiểu 'granted the director'.",
+        "Sai: vừa không đảo ngữ vừa thừa thì hoàn thành."
+      ],
+      "trapTag": "VACT_WC_ONLY_IF",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Chọn từ"
+    },
+    {
+      "id": "vm06_wc_02",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_06",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Despite launching two promotional videos, the museum attracted ____ visitors during the stormy weekend.",
+      "segments": [],
+      "options": [
+        "every",
+        "a great deal",
+        "hardly any",
+        "much"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'every' chỉ đi với danh từ số ít ('visitor').",
+        "Sai: 'a great deal of' chỉ đi với danh từ không đếm được và thiếu 'of'.",
+        "Đúng: 'hardly any + N(đếm được số nhiều)' nghĩa là hầu như không có du khách nào.",
+        "Sai: 'much' không đi với danh từ đếm được số nhiều 'visitors'."
+      ],
+      "trapTag": "VACT_WC_HARDLY_ANY",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Chọn từ"
+    },
+    {
+      "id": "vm06_wc_03",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_13",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The editor reminded every contributor ____ the verified bibliography alongside the final draft.",
+      "segments": [],
+      "options": [
+        "attaching",
+        "attached",
+        "attach",
+        "to attach"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: động từ 'remind' theo cấu trúc 'remind sb to V', không dùng V-ing.",
+        "Sai: quá khứ phân từ sai cấu trúc sau 'remind sb'.",
+        "Sai: thiếu 'to' sau tân ngữ.",
+        "Đúng: 'reminded every contributor to attach'."
+      ],
+      "trapTag": "VACT_WC_REPORT_VERB",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Chọn từ"
+    },
+    {
+      "id": "vm06_wc_04",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_09",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The updated solar lamp provides ____ brightness as the previous model while drawing half the electricity.",
+      "segments": [],
+      "options": [
+        "as much",
+        "more",
+        "so many",
+        "twice"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'as much + N(không đếm được) + as' so sánh bằng chuẩn với 'brightness'.",
+        "Sai: 'more' đi với 'than', không đi với 'as'.",
+        "Sai: 'so many' dùng cho danh từ đếm được số nhiều.",
+        "Sai: 'twice' thiếu 'as much' đứng giữa ('twice as much brightness as')."
+      ],
+      "trapTag": "VACT_WC_CMP_RATIO",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Chọn từ"
+    },
+    {
+      "id": "vm06_wc_05",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_04",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Long-term urban heat plans rarely succeed unless agencies ____ practical steps to expand tree canopies.",
+      "segments": [],
+      "options": [
+        "delay",
+        "adopt",
+        "abolish",
+        "borrow"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: trì hoãn khiến kế hoạch thất bại chứ không giúp thành công.",
+        "Đúng: cụm tự nhiên 'adopt practical steps' nghĩa là áp dụng/triển khai các bước thực tế.",
+        "Sai: 'abolish' (bãi bỏ) trái ngược logic câu.",
+        "Sai: 'borrow practical steps' không tự nhiên."
+      ],
+      "trapTag": "VACT_WC_COLLOCATION",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Từ vựng/Cụm từ"
+    },
+    {
+      "id": "vm06_er_01",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_01",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "By the time the firefighters arrived at the warehouse, the smoke already cleared from the upper hallway.",
+      "segments": [
+        "arrived at",
+        "the warehouse",
+        "already cleared",
+        "from the upper hallway"
+      ],
+      "options": [
+        "arrived at",
+        "the warehouse",
+        "already cleared",
+        "from the upper hallway"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Đúng ngữ pháp: quá khứ đơn hợp mệnh đề 'By the time'.",
+        "Đúng ngữ pháp: cụm danh từ nơi chốn sau giới từ 'at'.",
+        "Sai: hành động hoàn tất trước 'arrived' bắt buộc dùng quá khứ hoàn thành 'had already cleared'.",
+        "Đúng ngữ pháp: cụm giới từ chỉ nguồn gốc/vị trí."
+      ],
+      "trapTag": "VACT_ERR_TENSE_SEQ",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm06_er_02",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_12",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The student whom designed the cardboard solar cooker won first prize at the provincial science exhibition.",
+      "segments": [
+        "whom designed",
+        "the cardboard solar cooker",
+        "won first prize",
+        "at the provincial"
+      ],
+      "options": [
+        "whom designed",
+        "the cardboard solar cooker",
+        "won first prize",
+        "at the provincial"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Sai: đại từ quan hệ đóng vai trò CHỦ NGỮ của 'designed' phải là 'who' (hoặc 'that'), không dùng tân ngữ 'whom'.",
+        "Đúng ngữ pháp: tân ngữ cụm danh từ chuẩn.",
+        "Đúng ngữ pháp: cụm quá khứ đơn cố định 'won first prize'.",
+        "Đúng ngữ pháp: cụm giới từ chỉ nơi diễn ra triển lãm."
+      ],
+      "trapTag": "VACT_ERR_REL_WHO",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm06_er_03",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_11",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Because of the seminar room was unusually noisy, speakers distributed printed summary sheets beforehand.",
+      "segments": [
+        "Because of",
+        "unusually noisy",
+        "distributed printed",
+        "beforehand"
+      ],
+      "options": [
+        "Because of",
+        "unusually noisy",
+        "distributed printed",
+        "beforehand"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Sai: theo sau là cả mệnh đề 'the seminar room was...' nên phải dùng liên từ 'Because', không dùng giới từ 'Because of'.",
+        "Đúng ngữ pháp: trạng từ 'unusually' bổ nghĩa cho tính từ 'noisy'.",
+        "Đúng ngữ pháp: quá khứ phân từ 'printed' làm tính từ trước danh từ.",
+        "Đúng ngữ pháp: trạng từ chỉ thời điểm 'trước đó'."
+      ],
+      "trapTag": "VACT_ERR_CONCESSION",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm06_er_04",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_02",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Fifteen kilometers of muddy mountain road are far too long for volunteers to walk before nightfall.",
+      "segments": [
+        "Fifteen kilometers",
+        "are far too long",
+        "to walk",
+        "before nightfall"
+      ],
+      "options": [
+        "Fifteen kilometers",
+        "are far too long",
+        "to walk",
+        "before nightfall"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Đúng ngữ pháp: cụm đo lường khoảng cách làm chủ ngữ.",
+        "Sai: đơn vị khoảng cách, thời gian hoặc tiền bạc được xem là MỘT tổng thể số ít -> sửa 'are' thành 'is'.",
+        "Đúng ngữ pháp: cấu trúc 'too long for sb to V' chuẩn.",
+        "Đúng ngữ pháp: cụm giới từ thời gian chuẩn."
+      ],
+      "trapTag": "VACT_ERR_SVA_MEAS",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm06_er_05",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_08",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Heavy coastal rain adversely effected the morning harvest schedule across three cooperative orchards.",
+      "segments": [
+        "adversely effected",
+        "morning harvest schedule",
+        "across three",
+        "cooperative orchards"
+      ],
+      "options": [
+        "adversely effected",
+        "morning harvest schedule",
+        "across three",
+        "cooperative orchards"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Sai: 'effect' làm động từ nghĩa là 'gây ra/thực hiện' (chính sách); mang nghĩa 'ảnh hưởng/tác động' bắt buộc dùng động từ 'affected'.",
+        "Đúng ngữ pháp: cụm danh từ ghép chuẩn.",
+        "Đúng ngữ pháp: giới từ + số từ chỉ phạm vi.",
+        "Đúng ngữ pháp: cụm danh từ số nhiều hợp lệ."
+      ],
+      "trapTag": "VACT_ERR_CONFUSABLE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm06_cm_01",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_14",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Nobody informed the evening ferry passengers about the sudden dock relocation.",
+      "segments": [],
+      "options": [
+        "The evening ferry passengers were informed early about the dock relocation.",
+        "Everyone told the ferry passengers about the sudden dock relocation.",
+        "The dock relocation prevented passengers from boarding the morning ferry.",
+        "The evening ferry passengers were not informed about the sudden dock relocation."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: trái nghĩa với 'Nobody informed'.",
+        "Sai: đảo ngược hoàn toàn chủ thể.",
+        "Sai: tự thêm chi tiết không có ('morning ferry', 'prevented').",
+        "Đúng: 'Nobody informed X' tương đương bị động phủ định 'X were not informed'."
+      ],
+      "trapTag": "VACT_CM_ACTIVE_TO_PASS",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Gần nghĩa"
+    },
+    {
+      "id": "vm06_cm_02",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_03",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Perhaps the delivery rider left the fragile lamp beside the downstairs guard desk.",
+      "segments": [],
+      "options": [
+        "The delivery rider may have left the fragile lamp beside the downstairs guard desk.",
+        "The delivery rider must have left the fragile lamp at the guard desk.",
+        "The delivery rider cannot have left the fragile lamp at the guard desk.",
+        "The delivery rider should have left the fragile lamp upstairs."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'Perhaps + S + V2' tương đương 'may/might have + V3' (khả năng quá khứ không chắc).",
+        "Sai: 'must have V3' mang tính chắc chắn cao, không khớp 'Perhaps'.",
+        "Sai: phủ định hoàn toàn khả năng đã để.",
+        "Sai: biến thành lời khuyên/tiếc nuối ở trên lầu."
+      ],
+      "trapTag": "VACT_CM_MAY_HAVE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Gần nghĩa"
+    },
+    {
+      "id": "vm06_cm_03",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_15",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Careful proofreading caught the duplicated chart just before printing.",
+      "segments": [],
+      "options": [
+        "Printing finished before anyone noticed the duplicated chart.",
+        "The duplicated chart prevented careful proofreading before printing.",
+        "It was careful proofreading that caught the duplicated chart just before printing.",
+        "Only printing mistakes were removed during careful proofreading."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: trái ngược thời điểm 'just before printing'.",
+        "Sai: đảo ngược chủ thể – tân ngữ.",
+        "Đúng: câu chẻ 'It was ... that ...' nhấn mạnh chính xác yếu tố 'careful proofreading' giữ nguyên nghĩa gốc.",
+        "Sai: đổi sang ý khác không có ở câu gốc."
+      ],
+      "trapTag": "VACT_CM_CLEFT",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Gần nghĩa"
+    },
+    {
+      "id": "vm06_cm_04",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_10",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "If only we had reserved the riverside studio before holiday prices climbed.",
+      "segments": [],
+      "options": [
+        "We reserved the riverside studio early to avoid higher holiday prices.",
+        "We regret not reserving the riverside studio before holiday prices climbed.",
+        "Holiday prices dropped immediately after we reserved the studio.",
+        "We hope holiday prices will stay low next summer."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: ngược sự thật quá khứ (thực tế chưa đặt trước).",
+        "Đúng: 'If only + S + had V3' diễn tả sự nuối tiếc về điều đã không làm trong quá khứ.",
+        "Sai: trái ngược hoàn toàn với 'climbed'.",
+        "Sai: chuyển sang mong ước tương lai không liên quan."
+      ],
+      "trapTag": "VACT_CM_IF_ONLY",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Gần nghĩa"
+    },
+    {
+      "id": "vm06_cm_05",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_09",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "When cyclists ride more slowly near crosswalks, pedestrians feel safer.",
+      "segments": [],
+      "options": [
+        "The slower cyclists ride near crosswalks, the more nervous pedestrians feel.",
+        "Cycling speed has no relationship with pedestrian safety at crosswalks.",
+        "Pedestrians feel safest whenever cyclists speed past crosswalks.",
+        "The slower cyclists ride near crosswalks, the safer pedestrians feel."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đổi 'safer' thành 'more nervous' (trái nghĩa).",
+        "Sai: phủ định mối liên hệ.",
+        "Sai: đảo ngược hoàn toàn logic an toàn.",
+        "Đúng: diễn đạt chuẩn cấu trúc so sánh kép 'The slower ..., the safer ...'."
+      ],
+      "trapTag": "VACT_CM_DOUBLE_COMP",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 6 • Gần nghĩa"
+    },
+    {
+      "id": "vm06_r1_01",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p1",
+      "difficulty": "MOCK",
+      "prompt": "What is the primary focus of the report?",
+      "segments": [],
+      "options": [
+        "Why cities should paint every expressway jet black to reduce glare",
+        "How rooftop satellites cool down bedrooms at sunset",
+        "The benefits, pedestrian glare tradeoffs, and durability limits of reflective cool pavements",
+        "Why shade trees stop working during monsoon rainstorms"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: nhựa đường tối hấp thụ và tỏa nhiệt nặng hơn.",
+        "Sai: vệ tinh chỉ đo nhiệt chứ không làm mát phòng ngủ.",
+        "Đúng: toàn bài phân tích ưu điểm hạ nhiệt bề mặt, nhược điểm chói/nhiệt phản xạ cho người đi bộ, độ bền và giải pháp kết hợp cây xanh.",
+        "Sai: bài khuyến khích trồng hàng cây bóng mát."
+      ],
+      "trapTag": "MAIN_IDEA",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "Đoạn 1–4 • Ý chính"
+    },
+    {
+      "id": "vm06_r1_02",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p1",
+      "difficulty": "MOCK",
+      "prompt": "How do dark asphalt streets contribute to nighttime urban heat?",
+      "segments": [],
+      "options": [
+        "They block wind from reaching nearby highway cameras",
+        "They bounce excessive glare upward toward bedroom curtains",
+        "They freeze monsoon silt into insulated dark blankets",
+        "They absorb solar energy by day and radiate trapped heat after sunset"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: không liên quan camera giao thông.",
+        "Sai: phản xạ chói sáng là đặc điểm của mặt đường sơn sáng.",
+        "Sai: không đề cập đóng băng bùn.",
+        "Đúng: mặt đường nhựa tối hấp thụ bức xạ ban ngày rồi tỏa nhiệt giữ lại về phía nhà dân sau hoàng hôn."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 0,
+      "sourceLabel": "Đoạn 1 • Chi tiết"
+    },
+    {
+      "id": "vm06_r1_03",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p1",
+      "difficulty": "MOCK",
+      "prompt": "Why might a pedestrian still feel hotter above pale reflective pavement?",
+      "segments": [],
+      "options": [
+        "Bright pavement reflects extra sunlight upward onto faces and bodies without tree shade",
+        "Reflective coatings release boiling steam during dry afternoons",
+        "Sidewalks become steeper whenever pale paint dries",
+        "Bus stops turn dark gray inside bright afternoon sunlight"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: ánh sáng phản xạ ngược từ mặt đường sáng chiếu lên mặt và thân người đi bộ nếu thiếu bóng cây che.",
+        "Sai: không hề tiết hơi nước sôi.",
+        "Sai: không thay đổi độ dốc vỉa hè.",
+        "Sai: trạm xe buýt không tự đổi màu."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Đoạn 2 • Chi tiết"
+    },
+    {
+      "id": "vm06_r1_04",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p1",
+      "difficulty": "MOCK",
+      "prompt": "The word 'edge' in 'narrowing their cooling edge' is closest in meaning to what?",
+      "segments": [],
+      "options": [
+        "sharp corner",
+        "advantage",
+        "budget fee",
+        "wet border"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: không mang nghĩa mép nhọn vật lý.",
+        "Đúng: lốp xe, dầu máy và bùn gió mùa làm sẫm lớp phủ, thu hẹp lợi thế làm mát của chúng.",
+        "Sai: không phải khoản phí ngân sách.",
+        "Sai: không chỉ rìa ướt."
+      ],
+      "trapTag": "VOCAB_CONTEXT",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Đoạn 3 • Từ vựng ngữ cảnh"
+    },
+    {
+      "id": "vm06_r1_05",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p1",
+      "difficulty": "MOCK",
+      "prompt": "The pronoun 'their' in 'narrowing their cooling edge' refers to what?",
+      "segments": [],
+      "options": [
+        "rainy seasons",
+        "tire marks",
+        "fresh reflective coatings",
+        "city planners"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: mùa mưa là yếu tố làm bẩn lớp phủ.",
+        "Sai: vết lốp xe làm mất hiệu quả làm mát chứ không có lợi thế làm mát.",
+        "Đúng: quy chiếu các lớp phủ đường phản xạ mới ('fresh reflective coatings').",
+        "Sai: không phải người quy hoạch."
+      ],
+      "trapTag": "REFERENCE",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Đoạn 3 • Đại từ quy chiếu"
+    },
+    {
+      "id": "vm06_r1_06",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p1",
+      "difficulty": "MOCK",
+      "prompt": "Which factor is NOT mentioned as degrading pale reflective pavements over time?",
+      "segments": [],
+      "options": [
+        "Deep underground tree roots freezing solid",
+        "Leaked motor oil",
+        "Monsoon silt",
+        "Rubber tire marks"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: bài ở khí hậu nóng, không hề đề cập rễ cây đóng băng cứng.",
+        "Sai: dầu động cơ rò rỉ được nêu trực tiếp.",
+        "Sai: bùn gió mùa được nêu trực tiếp.",
+        "Sai: vết cao su lốp xe được nêu trực tiếp."
+      ],
+      "trapTag": "NOT_EXCEPT",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Đoạn 3 • Ngoại lệ"
+    },
+    {
+      "id": "vm06_r1_07",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p1",
+      "difficulty": "MOCK",
+      "prompt": "Why can thermal-camera flyovers alone overstate the comfort of cool pavements?",
+      "segments": [],
+      "options": [
+        "They fly only at midnight when street lamps stay dark",
+        "They measure road surface temperature rather than radiant heat hitting human bodies",
+        "They fail to detect asphalt roads narrower than ten meters",
+        "They erase tree canopies from digital city photographs"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: bài nêu kết quả giữa trưa nắng đỉnh điểm ('peak midday glare').",
+        "Đúng: camera đo mặt đường mát hơn nhưng người đi bộ ở tầm mặt đất còn chịu tia phản xạ ngược lên cơ thể.",
+        "Sai: không đề cập độ rộng tối thiểu.",
+        "Sai: không nhắc xóa tán cây khỏi ảnh."
+      ],
+      "trapTag": "INFERENCE",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Đoạn 1 & 2 • Suy luận"
+    },
+    {
+      "id": "vm06_r2_01",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p2",
+      "difficulty": "MOCK",
+      "prompt": "What is the essay's central thesis?",
+      "segments": [],
+      "options": [
+        "Voice dictation destroys vocabulary accuracy and should be avoided entirely",
+        "Office workers never benefit from speaking meeting summaries into microphones",
+        "Handwriting essays takes less time than speaking aloud into modern smartphones",
+        "Dictation excels at fast idea capture, while slower writing and revision build tighter argument structure"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đoạn 1 khẳng định độ chính xác cao và đoạn 4 khuyên dùng đọc chính tả để phá băng ý tưởng ban đầu.",
+        "Sai: bài thừa nhận nó giúp đỡ mỏi cổ tay và ghi nhanh ý tưởng.",
+        "Sai: nói chắc chắn nhanh hơn viết tay.",
+        "Đúng: toàn bài phân tích sự khác biệt giữa tốc độ nói liền mạch và nhịp ngừng biên tập khi viết, khuyến khích kết hợp hai giai đoạn."
+      ],
+      "trapTag": "MAIN_IDEA",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "Đoạn 1–4 • Ý chính"
+    },
+    {
+      "id": "vm06_r2_02",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p2",
+      "difficulty": "MOCK",
+      "prompt": "What stylistic weaknesses often appear in essays drafted solely by voice dictation?",
+      "segments": [],
+      "options": [
+        "Overly dense academic citations and short poetic lines",
+        "Missing vowels and illegible handwriting errors",
+        "Looser flow, more repetition, and weaker logical structure",
+        "Excessively rigid grammar devoid of natural examples"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: bài không nhắc trích dẫn học thuật dày đặc.",
+        "Sai: điện thoại chuyển giọng nói thành chữ sạch chứ không lỗi nét chữ.",
+        "Đúng: đoạn 1 mô tả bài nói nhanh thường lỏng lẻo hơn, lặp lại hơn và mỏng hơn về cấu trúc logic.",
+        "Sai: ngược lại, nói có vẻ tự nhiên và giàu ví dụ nhanh hơn."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "Đoạn 1 • Chi tiết"
+    },
+    {
+      "id": "vm06_r2_03",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p2",
+      "difficulty": "MOCK",
+      "prompt": "What do micro-pauses during typing or handwriting allow writers to do?",
+      "segments": [],
+      "options": [
+        "Skip directly to the final bibliography without rereading",
+        "Look back, tighten wordy phrases, sharpen transitions, and trim detours",
+        "Keep talking continuously so listeners stay awake",
+        "Memorize entire paragraphs verbatim without a screen"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: trái ngược với thói quen nhìn ngược lại ba dòng.",
+        "Đúng: khoảng dừng nửa giây giúp người viết liếc lại, rút gọn bổ ngữ rườm rà, chọn từ nối sắc hơn và cắt ý thừa.",
+        "Sai: đó là áp lực của nói trực tiếp.",
+        "Sai: không đề cập học thuộc lòng."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Đoạn 2 • Chi tiết"
+    },
+    {
+      "id": "vm06_r2_04",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p2",
+      "difficulty": "MOCK",
+      "prompt": "The word 'prune' in paragraph 2 is closest in meaning to what?",
+      "segments": [],
+      "options": [
+        "trim away",
+        "glue together",
+        "highlight boldly",
+        "translate quickly"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'prune redundant detours' nghĩa là cắt tỉa bỏ những đoạn vòng vo thừa thãi.",
+        "Sai: không mang nghĩa dán vào nhau.",
+        "Sai: không có nghĩa tô đậm.",
+        "Sai: không liên quan dịch thuật."
+      ],
+      "trapTag": "VOCAB_CONTEXT",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Đoạn 2 • Từ vựng ngữ cảnh"
+    },
+    {
+      "id": "vm06_r2_05",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p2",
+      "difficulty": "MOCK",
+      "prompt": "The phrase 'this structural distinction' refers to what?",
+      "segments": [],
+      "options": [
+        "the gap between wrist pain and loud microphones",
+        "the choice between short emails and long novels",
+        "the difference between smartphones and laptop keyboards",
+        "the contrast between linear real-time speech and paused, recursive writing"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: không phải khoảng cách giữa đau cổ tay và micro.",
+        "Sai: không bàn độ dài email với tiểu thuyết.",
+        "Sai: không chỉ thuần khác biệt phần cứng.",
+        "Đúng: quy chiếu sự khác biệt nhịp tư duy giữa nói tuyến tính thời gian thực và viết có khoảng ngừng sửa đổi ở đoạn 2."
+      ],
+      "trapTag": "REFERENCE",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Đoạn 3 • Đại từ quy chiếu"
+    },
+    {
+      "id": "vm06_r2_06",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p2",
+      "difficulty": "MOCK",
+      "prompt": "Speaking aloud supports all of the following especially well EXCEPT which task?",
+      "segments": [],
+      "options": [
+        "Associative brainstorming",
+        "Lowering self-criticism early on",
+        "Finalizing hierarchical counterargument placement without editing",
+        "Quickly uncovering fresh examples"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: động não liên tưởng được nêu trực tiếp.",
+        "Sai: giảm tự phê bình giúp ý tưởng tuôn nhanh.",
+        "Đúng: sắp xếp phản biện phân tầng thuộc giai đoạn chỉnh sửa phân tích chậm rãi.",
+        "Sai: khơi ra ví dụ tươi mới nhanh chóng."
+      ],
+      "trapTag": "NOT_EXCEPT",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "Đoạn 3 • Ngoại lệ"
+    },
+    {
+      "id": "vm06_r2_07",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p2",
+      "difficulty": "MOCK",
+      "prompt": "What problem does 'the blank-page freeze' refer to?",
+      "segments": [],
+      "options": [
+        "Software crashing when microphones stay muted",
+        "Loss of battery charge during late-night writing",
+        "Cold temperatures slowing down touchscreen keyboards",
+        "Difficulty starting to draft ideas when staring at an empty document"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: không liên quan lỗi sập phần mềm.",
+        "Sai: không nhắc hết pin.",
+        "Sai: không nói thời tiết lạnh.",
+        "Đúng: nỗi bí ý tưởng khi đối diện trang trắng; nói tự do giúp phá vỡ sự chần chừ ban đầu."
+      ],
+      "trapTag": "INFERENCE",
+      "evidenceSentenceIdx": 12,
+      "sourceLabel": "Đoạn 4 • Suy luận"
+    },
+    {
+      "id": "vm06_r2_08",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm6_p2",
+      "difficulty": "MOCK",
+      "prompt": "What is the rhetorical effect of the closing sentence?",
+      "segments": [],
+      "options": [
+        "It summarizes both tools' distinct strengths in a concise contrast",
+        "It dismisses voice recorders as useless for modern writers",
+        "It argues that speed always outperforms careful revision",
+        "It introduces a brand-new topic about public speaking contests"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'Speed sparks the first thought; deliberate revision turns speech into lasting prose' gói gọn công thức phối hợp hai giai đoạn rất sắc nét.",
+        "Sai: câu đầu ghi nhận tốc độ giúp khơi ý tưởng đầu tiên.",
+        "Sai: câu sau khẳng định chỉnh sửa cẩn trọng mới tạo nên văn xuôi bền vững.",
+        "Sai: không mở đề tài thi hùng biện."
+      ],
+      "trapTag": "AUTHOR_PURPOSE",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "Đoạn 4 • Ý nghĩa câu kết"
+    },
+    {
+      "id": "vm07_wc_01",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_10",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Scarcely ____ the coastal levee completed when an unseasonal cyclone tested every reinforced gate.",
+      "segments": [],
+      "options": [
+        "the engineers had",
+        "did the engineers",
+        "had the engineers",
+        "were the engineers"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: sau 'Scarcely' đầu câu bắt buộc phải đảo trợ động từ lên trước chủ ngữ.",
+        "Sai: 'did' không đi với mệnh đề mang nghĩa bị động/hoàn thành không rõ (và 'completed' cần trợ 'had' hoặc 'were').",
+        "Đúng: cấu trúc đảo ngữ 'Scarcely + had + S + V3 + when + S + V2' chuẩn.",
+        "Sai: 'were the engineers completed' sai nghĩa hoàn toàn (kỹ sư không bị hoàn thiện)."
+      ],
+      "trapTag": "VACT_WC_INVERSION_SO",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Chọn từ"
+    },
+    {
+      "id": "vm07_wc_02",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_15",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "____ all earlier weather records, the meteorologist concluded that the harbor fog was drifting inland earlier.",
+      "segments": [],
+      "options": [
+        "To be reviewed",
+        "Reviewed",
+        "Being reviewed",
+        "Having reviewed"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'To be reviewed' sai thể bị động.",
+        "Sai: 'Reviewed' mang nghĩa bị động, không hợp chủ ngữ 'the meteorologist'.",
+        "Sai: 'Being reviewed' sai nghĩa bị động tiếp diễn.",
+        "Đúng: phân từ hoàn thành chủ động 'Having reviewed' nhấn mạnh hành động rà soát xong trước khi rút ra kết luận."
+      ],
+      "trapTag": "VACT_WC_PERFECT_PART",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Chọn từ"
+    },
+    {
+      "id": "vm07_wc_03",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_12",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The report describes three pilot wetlands, the largest ____ now buffers nearly four thousand suburban homes.",
+      "segments": [],
+      "options": [
+        "of which",
+        "of them",
+        "that",
+        "whose"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: sau dấu phẩy và cụm chỉ số lượng 'the largest', cần 'of which' thay cho 'three pilot wetlands'.",
+        "Sai: dùng 'of them' gây lỗi nối câu sai dấu phẩy (comma splice).",
+        "Sai: không dùng 'that' sau giới từ/dấu phẩy kiểu không xác định.",
+        "Sai: 'whose' cần danh từ theo sau, không đi với 'the largest'."
+      ],
+      "trapTag": "VACT_WC_PREP_WHICH",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Chọn từ"
+    },
+    {
+      "id": "vm07_wc_04",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_03",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The lab manual clearly states that hazardous samples ____ inside labeled steel cabinets after sunset.",
+      "segments": [],
+      "options": [
+        "stored",
+        "be stored",
+        "storing",
+        "having stored"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: thiếu trợ động từ bị động 'be'.",
+        "Đúng: mệnh đề giả định (present subjunctive) sau 'states/recommends/requires that' dùng 'be + V3' ('be stored').",
+        "Sai: V-ing sai nghĩa bị động.",
+        "Sai: sai cấu trúc động từ chia thì/giả định."
+      ],
+      "trapTag": "VACT_WC_MODAL_SHOULD",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Chọn từ"
+    },
+    {
+      "id": "vm07_wc_05",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_08",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Rather than concealing early trial glitches, the team published a candid note to ____ reader trust.",
+      "segments": [],
+      "options": [
+        "undermine",
+        "postpone",
+        "preserve",
+        "forfeit"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'undermine' (làm xói mòn) ngược với mục tiêu công khai trung thực.",
+        "Sai: 'postpone' (trì hoãn) không hợp nghĩa với 'trust'.",
+        "Đúng: 'preserve reader trust' nghĩa là giữ gìn niềm tin của độc giả.",
+        "Sai: 'forfeit' (đánh mất) trái nghĩa logic câu."
+      ],
+      "trapTag": "VACT_WC_VOCAB",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Từ vựng/Cụm từ"
+    },
+    {
+      "id": "vm07_er_01",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_02",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The museum curator, along with two visiting conservationists, have drafted fresh guidelines for lighting delicate textiles.",
+      "segments": [
+        "The museum curator",
+        "along with two visiting conservationists",
+        "have drafted",
+        "for lighting delicate textiles"
+      ],
+      "options": [
+        "The museum curator",
+        "along with two visiting conservationists",
+        "have drafted",
+        "for lighting delicate textiles"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Đúng ngữ pháp: chủ ngữ chính số ít của câu.",
+        "Đúng ngữ pháp: cụm bổ sung đi kèm giữa hai dấu phẩy không làm thay đổi số của chủ ngữ chính.",
+        "Sai: động từ hòa hợp với 'The museum curator' (số ít) -> sửa 'have drafted' thành 'has drafted'.",
+        "Đúng ngữ pháp: giới từ 'for' + V-ing chuẩn."
+      ],
+      "trapTag": "VACT_ERR_SVA_ALONG",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm07_er_02",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_14",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Before submitting the architectural grant, the club had a structural engineer checked the load calculations carefully.",
+      "segments": [
+        "Before submitting",
+        "had a structural engineer",
+        "checked",
+        "the load calculations carefully"
+      ],
+      "options": [
+        "Before submitting",
+        "had a structural engineer",
+        "checked",
+        "the load calculations carefully"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Đúng ngữ pháp: giới từ 'Before' + V-ing rút gọn hợp lệ.",
+        "Đúng ngữ pháp: mở đầu thể sai khiến chủ động 'have someone do something'.",
+        "Sai: cấu trúc 'have someone + V(nguyên mẫu)' nên phải sửa 'checked' thành 'check'.",
+        "Đúng ngữ pháp: cụm tân ngữ + trạng từ chuẩn."
+      ],
+      "trapTag": "VACT_ERR_CAUSATIVE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm07_er_03",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_16",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The community seed bank not only preserves rare drought-hardy grains but also it trains teenagers in soil testing.",
+      "segments": [
+        "not only preserves",
+        "rare drought-hardy grains",
+        "but also it trains",
+        "in soil testing"
+      ],
+      "options": [
+        "not only preserves",
+        "rare drought-hardy grains",
+        "but also it trains",
+        "in soil testing"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Đúng ngữ pháp: 'not only' đặt ngay trước động từ chia 'preserves'.",
+        "Đúng ngữ pháp: tân ngữ cụm danh từ chuẩn.",
+        "Sai: khi hai vế chung chủ ngữ và 'not only' đi trước động từ, sau 'but also' phải song song bằng động từ 'trains' (bỏ 'it').",
+        "Đúng ngữ pháp: cụm giới từ 'train sb in sth' chuẩn."
+      ],
+      "trapTag": "VACT_ERR_NOT_ONLY",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm07_er_04",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_09",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Average afternoon humidity inside the shaded courtyard is noticeably lower than the exposed concrete parking lot.",
+      "segments": [
+        "Average afternoon humidity",
+        "noticeably lower",
+        "than",
+        "the exposed concrete parking lot"
+      ],
+      "options": [
+        "Average afternoon humidity",
+        "noticeably lower",
+        "than",
+        "the exposed concrete parking lot"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Đúng ngữ pháp: cụm chủ ngữ chỉ đại lượng độ ẩm.",
+        "Đúng ngữ pháp: trạng từ 'noticeably' bổ nghĩa so sánh hơn 'lower'.",
+        "Đúng ngữ pháp: liên từ so sánh 'than'.",
+        "Sai: lỗi so sánh khập khiễng (độ ẩm so với bãi đỗ xe) -> phải sửa thành 'that of the exposed concrete parking lot' (hoặc 'than in the exposed...')."
+      ],
+      "trapTag": "VACT_ERR_COMPARE_LOGIC",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm07_er_05",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_07",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Each participant in the maritime safety seminar must sign their name beside the emergency exit roster before boarding.",
+      "segments": [
+        "Each participant",
+        "must sign",
+        "their name",
+        "before boarding"
+      ],
+      "options": [
+        "Each participant",
+        "must sign",
+        "their name",
+        "before boarding"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Đúng ngữ pháp: 'Each + N(số ít)' làm chủ ngữ chuẩn.",
+        "Đúng ngữ pháp: khuyết thiếu 'must' đi với nguyên mẫu.",
+        "Sai: theo quy chuẩn ngữ pháp thi V-ACT truyền thống, 'Each participant' số ít đòi hỏi tính từ sở hữu số ít 'his or her name' thay vì 'their name'.",
+        "Đúng ngữ pháp: giới từ 'before' + V-ing chuẩn."
+      ],
+      "trapTag": "VACT_ERR_REF_AMBIG",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm07_cm_01",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_10",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "But for the lighthouse keeper's radio alert, the trawler would have struck the submerged reef.",
+      "segments": [],
+      "options": [
+        "If the lighthouse keeper had not sent a radio alert, the trawler would have struck the submerged reef.",
+        "The trawler struck the reef despite receiving the lighthouse keeper's radio alert.",
+        "Unless the lighthouse keeper sends a radio alert, the trawler will strike the reef.",
+        "Because the keeper forgot to radio, the trawler drifted onto the reef."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'But for + N, S would have V3' tương đương điều kiện loại 3 'If ... had not V3...'.",
+        "Sai: đảo ngược sự thật (tàu đã không đâm đá ngầm nhờ cảnh báo).",
+        "Sai: đổi sang điều kiện loại 1 tương lai.",
+        "Sai: sai hoàn toàn sự kiện gốc."
+      ],
+      "trapTag": "VACT_CM_BUT_FOR",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Gần nghĩa"
+    },
+    {
+      "id": "vm07_cm_02",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_14",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Historians say that the coastal salt pans have operated continuously for three centuries.",
+      "segments": [],
+      "options": [
+        "Historians doubt whether the coastal salt pans ever operated.",
+        "The coastal salt pans were said to stop operating three centuries ago.",
+        "The coastal salt pans are said to have operated continuously for three centuries.",
+        "The coastal salt pans will operate continuously for three centuries starting today."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: trái ngược với 'say that ... have operated'.",
+        "Sai: đổi sang quá khứ và trái nghĩa 'stop operating'.",
+        "Đúng: bị động khách quan lùi hoàn thành 'S are said to have V3' giữ chuẩn thì hiện tại hoàn thành gốc.",
+        "Sai: đổi sang tương lai."
+      ],
+      "trapTag": "VACT_CM_PASSIVE_PERF",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Gần nghĩa"
+    },
+    {
+      "id": "vm07_cm_03",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_11",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "However complex the statistical chart appears, the main trend remains unmistakable.",
+      "segments": [],
+      "options": [
+        "Because the statistical chart is complex, nobody can detect any trend.",
+        "No matter how complex the statistical chart appears, the main trend remains unmistakable.",
+        "The statistical chart appears simple precisely because the main trend changed.",
+        "Unless the statistical chart stays simple, the trend disappears completely."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đảo ngược nghĩa nhượng bộ thành không thấy xu hướng.",
+        "Đúng: 'However + adj + S + V' tương đương hoàn toàn 'No matter how + adj + S + V'.",
+        "Sai: thêm sai 'simple' và 'changed'.",
+        "Sai: sai cấu trúc lẫn nghĩa."
+      ],
+      "trapTag": "VACT_CM_NO_MATTER",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Gần nghĩa"
+    },
+    {
+      "id": "vm07_cm_04",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_01",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "We did not recognize the value of baseline soil logs until the drought struck.",
+      "segments": [],
+      "options": [
+        "We recognized the value of baseline soil logs long before the drought struck.",
+        "Not until we recognized the soil logs did the drought begin.",
+        "Because of the baseline soil logs, the drought never struck our region.",
+        "Only when the drought struck did we recognize the value of baseline soil logs."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: trái ngược mốc thời điểm 'until the drought struck'.",
+        "Sai: đảo ngược hoàn toàn nhân quả và thứ tự thời gian.",
+        "Sai: bịa nguyên nhân không có trong câu gốc.",
+        "Đúng: 'not ... until X' tương đương đảo ngữ 'Only when X + did + S + V'."
+      ],
+      "trapTag": "VACT_CM_ONLY_WHEN",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Gần nghĩa"
+    },
+    {
+      "id": "vm07_cm_05",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_16",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The committee chose to upgrade existing bus stops instead of building a costly new terminal.",
+      "segments": [],
+      "options": [
+        "The committee opted to renovate existing bus stops rather than construct an expensive new terminal.",
+        "The committee built a costly new terminal rather than upgrading existing bus stops.",
+        "The committee canceled both bus-stop upgrades and the new terminal plan.",
+        "Building a new terminal proved less expensive than upgrading bus stops."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: giữ nguyên quyết định nâng cấp trạm cũ thay vì xây nhà ga mới đắt đỏ.",
+        "Sai: đảo ngược hoàn toàn lựa chọn của ủy ban.",
+        "Sai: phủ định sạch cả hai kế hoạch.",
+        "Sai: trái ngược với 'costly new terminal'."
+      ],
+      "trapTag": "VACT_CM_RATHER_THAN",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 7 • Gần nghĩa"
+    },
+    {
+      "id": "vm07_r1_01",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p1",
+      "difficulty": "MOCK",
+      "prompt": "What is the primary theme of the passage?",
+      "segments": [],
+      "options": [
+        "Why ocean ecosystems vanish completely below two hundred meters",
+        "Why deep-sea mineral mining protects fragile abyssal mussels",
+        "How crimson tubeworms use photosynthesis inside bright volcanic caves",
+        "How deep-sea vents sustain chemosynthetic life without sunlight and what that implies"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đó là quan niệm cũ trước phát hiện năm 1977.",
+        "Sai: đoạn 4 cảnh báo khai khoáng có thể hủy hoại hệ sinh thái mong manh.",
+        "Sai: giun ống sống trong bóng tối tuyệt đối nhờ vi khuẩn hóa tổng hợp.",
+        "Đúng: toàn bài giải thích hệ sinh thái miệng phun thủy nhiệt không cần nắng (hóa tổng hợp), cộng sinh giun ống và ý nghĩa cho thiên văn sinh học lẫn bảo tồn."
+      ],
+      "trapTag": "MAIN_IDEA",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Đoạn 1–4 • Ý chính"
+    },
+    {
+      "id": "vm07_r1_02",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p1",
+      "difficulty": "MOCK",
+      "prompt": "What energy source drives primary food production around hydrothermal vents?",
+      "segments": [],
+      "options": [
+        "Chemical oxidation of sulfide compounds by bacteria",
+        "Faint moonlight filtering through deep mineral chimneys",
+        "Fallen forest leaves swept down oceanic trenches",
+        "Solar heat stored inside giant crimson plumes"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: vi khuẩn vi mô oxy hóa hợp chất sunfua để tạo đường hữu cơ mà không cần photon ánh sáng nào.",
+        "Sai: đáy sâu 2 km hoàn toàn tối đen.",
+        "Sai: không đề cập lá rừng rơi.",
+        "Sai: năng lượng đến từ địa nhiệt hóa học, không phải nắng."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Đoạn 2 • Chi tiết"
+    },
+    {
+      "id": "vm07_r1_03",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p1",
+      "difficulty": "MOCK",
+      "prompt": "How do adult giant tubeworms obtain nourishment despite lacking mouths and stomachs?",
+      "segments": [],
+      "options": [
+        "They absorb dissolved sugar directly through metal shells",
+        "They swim upward nightly to feed near sunlit ocean waves",
+        "They host symbiotic bacteria internally that convert chemicals into food",
+        "They trap drifting crabs inside pale limestone tubes"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: chúng không có vỏ kim loại.",
+        "Sai: không có ý bơi lên tầng mặt.",
+        "Đúng: cơ quan chuyên biệt bên trong chứa hàng tỷ vi khuẩn cộng sinh chuyển hóa oxy và sunfua thành dưỡng chất nuôi vật chủ.",
+        "Sai: chúng không bắt cua ăn."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Đoạn 3 • Chi tiết"
+    },
+    {
+      "id": "vm07_r1_04",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p1",
+      "difficulty": "MOCK",
+      "prompt": "The word 'caustic' in paragraph 2 is closest in meaning to what?",
+      "segments": [],
+      "options": [
+        "sweet and gentle",
+        "harsh and chemically corrosive",
+        "frozen and silent",
+        "brightly colorful"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: trái nghĩa với 'violently toxic'.",
+        "Đúng: luồng nước chứa hóa chất độc hại ăn mòn đối với sinh vật tầng mặt thông thường.",
+        "Sai: nước phun ra cực nóng ('superheated').",
+        "Sai: nước phun sẫm màu tối."
+      ],
+      "trapTag": "VOCAB_CONTEXT",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Đoạn 2 • Từ vựng ngữ cảnh"
+    },
+    {
+      "id": "vm07_r1_05",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p1",
+      "difficulty": "MOCK",
+      "prompt": "The phrase 'those invisible producers' refers to what?",
+      "segments": [],
+      "options": [
+        "giant crimson tubeworms",
+        "submersible researchers",
+        "pale deep-sea crabs",
+        "chemosynthetic bacteria"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: giun ống là sinh vật lớn cộng sinh với nhóm vi khuẩn đó.",
+        "Sai: nhà nghiên cứu là người phát hiện bằng tàu lặn.",
+        "Sai: cua không phải sinh vật sản xuất thức ăn sơ cấp.",
+        "Đúng: quy chiếu các vi khuẩn hóa tổng hợp tạo thức ăn hữu cơ ở đoạn 2."
+      ],
+      "trapTag": "REFERENCE",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Đoạn 3 • Đại từ quy chiếu"
+    },
+    {
+      "id": "vm07_r1_06",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p1",
+      "difficulty": "MOCK",
+      "prompt": "Which statement about deep-sea vents is NOT supported by the passage?",
+      "segments": [],
+      "options": [
+        "Giant tubeworms live near scalding vents surrounded by freezing water",
+        "Before 1977, biologists expected deep vents to dominate global food webs",
+        "Commercial vent mining raises serious ecological concerns",
+        "Icy moons in the outer solar system might hold warmed subsurface oceans"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đoạn 3 xác nhận 'just inches from scalding mineral vents surrounded by near-freezing abyssal water'.",
+        "Đúng: ngược hoàn toàn — trước 1977 sách giáo khoa tin hầu hết hệ sinh thái đều phụ thuộc ánh sáng mặt trời.",
+        "Sai: đoạn 4 xác nhận câu hỏi đạo đức cấp bách về khai khoáng đáy biển.",
+        "Sai: đoạn 4 xác nhận giả thuyết về đại dương nước mặn ẩn dưới mặt trăng băng."
+      ],
+      "trapTag": "NOT_EXCEPT",
+      "evidenceSentenceIdx": 0,
+      "sourceLabel": "Đoạn 1–4 • Ngoại lệ"
+    },
+    {
+      "id": "vm07_r1_07",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p1",
+      "difficulty": "MOCK",
+      "prompt": "Why did vent discoveries alter how astrobiologists search for extraterrestrial life?",
+      "segments": [],
+      "options": [
+        "They demonstrated humans can mine deep space effortlessly next decade",
+        "They proved distant icy moons are covered with crimson volcanic trees",
+        "They showed life can thrive without sunlight wherever heat, water, and chemicals meet",
+        "They revealed bacteria prefer frozen air over saltwater oceans"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: bài không bàn khai khoáng không gian.",
+        "Sai: không nói mặt trăng băng có cây núi lửa.",
+        "Đúng: chứng minh sự sống không bị giới hạn ở bề mặt đầy nắng mà có thể nảy nở nhờ nhiệt thủy triều và hóa học dưới đại dương kín.",
+        "Sai: vi khuẩn ở đây sống trong môi trường nước mặn quanh miệng phun."
+      ],
+      "trapTag": "INFERENCE",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "Đoạn 4 • Suy luận"
+    },
+    {
+      "id": "vm07_r2_01",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p2",
+      "difficulty": "MOCK",
+      "prompt": "What is the essay's central argument?",
+      "segments": [],
+      "options": [
+        "Stripping all buffers for just-in-time speed creates severe fragility, making selective redundancy wise",
+        "Global maritime trade should be abolished in favor of local workshops",
+        "Algorithmic warehouse software always raises retail consumer prices",
+        "Modest backup inventories guarantee zero supply delays during every canal closure"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: tối ưu hóa cực đoan loại bỏ vùng đệm khiến chuỗi cung ứng mong manh khi gặp cú sốc, nên cần dự phòng chiến lược có chọn lọc.",
+        "Sai: đoạn 4 khẳng định không đề xuất từ bỏ thương mại toàn cầu.",
+        "Sai: đoạn 1 xác nhận mô hình tinh gọn giúp hạ giá bán lẻ toàn cầu trong thời bình.",
+        "Sai: bài nói dự phòng giảm rủi ro gián đoạn chứ không cam kết triệt tiêu 100%."
+      ],
+      "trapTag": "MAIN_IDEA",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Đoạn 1–4 • Ý chính"
+    },
+    {
+      "id": "vm07_r2_02",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p2",
+      "difficulty": "MOCK",
+      "prompt": "Why did just-in-time logistics look so successful during stable decades?",
+      "segments": [],
+      "options": [
+        "It tripled storage buffers for essential medical chips",
+        "It forced factories to build duplicate plants inside every country",
+        "It prevented cargo vessels from ever entering narrow canals",
+        "It freed capital from warehouse storage and lowered retail prices"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: mô hình tinh gọn cắt bỏ đệm dự phòng.",
+        "Sai: ngược hoàn toàn — nó cắt bớt nhà cung cấp dự phòng.",
+        "Sai: không kiểm soát tuyến kênh đào.",
+        "Đúng: giảm lưu kho, cắt nhà cung cấp trùng lặp giúp giải phóng dòng tiền bị đóng băng và hạ giá sản phẩm."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "Đoạn 1 • Chi tiết"
+    },
+    {
+      "id": "vm07_r2_03",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p2",
+      "difficulty": "MOCK",
+      "prompt": "How can a single missing one-dollar sensor cause massive financial harm?",
+      "segments": [],
+      "options": [
+        "It forces accountants to hide quarterly spreadsheets illegally",
+        "It destroys maritime barges traveling through narrow canals",
+        "It halts an entire high-value assembly line when no backup source exists",
+        "It automatically triples the retail price of steel tires"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: không nhắc gian lận sổ sách.",
+        "Sai: không làm hỏng sà lan.",
+        "Đúng: con chip cảm biến nhỏ sản xuất tại duy nhất một nhà máy có thể làm tê liệt dây chuyền ô tô nhiều tỷ đô hàng tuần.",
+        "Sai: không nói giá lốp thép tăng gấp ba."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Đoạn 2 • Chi tiết"
+    },
+    {
+      "id": "vm07_r2_04",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p2",
+      "difficulty": "MOCK",
+      "prompt": "The word 'unalloyed' in paragraph 1 is closest in meaning to what?",
+      "segments": [],
+      "options": [
+        "dangerously broken",
+        "pure and unmixed",
+        "heavily taxed",
+        "briefly forgotten"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: trái nghĩa với góc nhìn khen ngợi thời bình ở đoạn 1.",
+        "Đúng: 'an unalloyed triumph' nghĩa là chiến thắng hoàn toàn/thuần khiết không tì vết.",
+        "Sai: không liên quan thuế.",
+        "Sai: không mang nghĩa bị quên."
+      ],
+      "trapTag": "VOCAB_CONTEXT",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "Đoạn 1 • Từ vựng ngữ cảnh"
+    },
+    {
+      "id": "vm07_r2_05",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p2",
+      "difficulty": "MOCK",
+      "prompt": "The phrase 'those protective cushions' in paragraph 3 refers to what?",
+      "segments": [],
+      "options": [
+        "backup stock, dual suppliers, and swappable modular designs",
+        "accounting spreadsheets from tranquil years",
+        "grounding incidents in narrow canals",
+        "unnecessary dusty storerooms worldwide"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: quy chiếu tồn kho dự phòng, hai nhà cung cấp tách biệt địa lý và thiết kế mô-đun thay thế được ở câu ngay trước.",
+        "Sai: bảng kế toán là thứ ghi nhận sai bản chất của vùng đệm.",
+        "Sai: tàu mắc cạn là cú sốc gây gián đoạn.",
+        "Sai: không nói kho bụi vô ích."
+      ],
+      "trapTag": "REFERENCE",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Đoạn 3 • Đại từ quy chiếu"
+    },
+    {
+      "id": "vm07_r2_06",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p2",
+      "difficulty": "MOCK",
+      "prompt": "All of the following disruption examples are cited in paragraph 2 EXCEPT which one?",
+      "segments": [],
+      "options": [
+        "A grounded cargo ship blocking a canal",
+        "A regional drought stopping river barges",
+        "Sudden factory shutdowns",
+        "A cyberattack erasing retail store price tags"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: tàu hàng mắc cạn chặn kênh đào được nêu rõ.",
+        "Sai: hạn hán vùng làm ngưng sà lan sông được nêu rõ.",
+        "Sai: nhà máy đóng cửa đột ngột được nêu rõ.",
+        "Đúng: bài không hề nhắc tấn công mạng xóa nhãn giá."
+      ],
+      "trapTag": "NOT_EXCEPT",
+      "evidenceSentenceIdx": 3,
+      "sourceLabel": "Đoạn 2–3 • Ngoại lệ"
+    },
+    {
+      "id": "vm07_r2_07",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p2",
+      "difficulty": "MOCK",
+      "prompt": "Why do narrow quarterly spreadsheets discourage companies from investing in resilience?",
+      "segments": [],
+      "options": [
+        "They treat insurance-like buffers merely as idle costs because crises happen irregularly",
+        "They refuse to track warehouse rent expenses inside spreadsheets",
+        "They overvalue modular chips designed by competing universities",
+        "They force customers to demand slower delivery speeds"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: khi nhìn thuần lợi nhuận quý trước mắt, chi phí đệm an toàn hiện lên như khoản chi chết thay vì bảo hiểm thảm họa.",
+        "Sai: họ vẫn theo dõi chi phí kho rất kỹ.",
+        "Sai: không liên quan trường đại học.",
+        "Sai: không có ý khách đòi giao chậm hơn."
+      ],
+      "trapTag": "INFERENCE",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "Đoạn 3 • Suy luận"
+    },
+    {
+      "id": "vm07_r2_08",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm7_p2",
+      "difficulty": "MOCK",
+      "prompt": "What does the contrast between 'a cloudless Tuesday' and 'storms' convey?",
+      "segments": [],
+      "options": [
+        "Weather reports should replace accounting audits in every corporation",
+        "Delivery trucks perform identically regardless of severe weather forecasts",
+        "True efficiency must be judged under stress as well as during ideal calm conditions",
+        "Cloudy Tuesdays always cause higher factory maintenance bills"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: không đề xuất bỏ kiểm toán kế toán.",
+        "Sai: không phải nói nghĩa đen về xe tải.",
+        "Đúng: năng lực vận hành thực thụ không chỉ rẻ vào ngày yên bình lý tưởng mà còn phải cung ứng được thuốc men, lương thực khi bão ập tới.",
+        "Sai: hoàn toàn mang tính ẩn dụ."
+      ],
+      "trapTag": "AUTHOR_PURPOSE",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "Đoạn 4 • Ý nghĩa câu kết"
+    },
+    {
+      "id": "vm08_wc_01",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_01",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The oceanographers ____ deep salinity plumes for three consecutive hours before the winch cable snapped.",
+      "segments": [],
+      "options": [
+        "measured",
+        "are measuring",
+        "have been measuring",
+        "had been measuring"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: quá khứ đơn không làm nổi bật quá trình liên tục suốt 3 tiếng trước mốc 'snapped'.",
+        "Sai: hiện tại tiếp diễn sai mốc thời gian.",
+        "Sai: hiện tại hoàn thành tiếp diễn không đi với mốc quá khứ 'snapped'.",
+        "Đúng: 'had been + V-ing' diễn tả hành động kéo dài liên tục trong quá khứ trước một sự kiện quá khứ khác."
+      ],
+      "trapTag": "VACT_WC_PAST_PERF_CONT",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Chọn từ"
+    },
+    {
+      "id": "vm08_wc_02",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_10",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "____ the museum to extend evening opening hours, working parents would visit exhibitions far more regularly.",
+      "segments": [],
+      "options": [
+        "Were",
+        "If",
+        "Had",
+        "Should"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: đảo ngữ câu điều kiện loại 2 'Were + S + to V, S + would V'.",
+        "Sai: cấu trúc 'If + the museum to extend' thiếu động từ chia thì.",
+        "Sai: 'Had' dùng cho điều kiện loại 3 đi với V3.",
+        "Sai: 'Should' dùng cho điều kiện loại 1 ('will visit'), không khớp 'would visit'."
+      ],
+      "trapTag": "VACT_WC_WERE_INV",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Chọn từ"
+    },
+    {
+      "id": "vm08_wc_03",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_11",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "____ having limited laboratory funding, the secondary students built a remarkably accurate air-quality monitor.",
+      "segments": [],
+      "options": [
+        "Although",
+        "Even though",
+        "In spite of",
+        "Because"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'Although' bắt buộc theo sau là mệnh đề đầy đủ (S + V), không dùng trước V-ing kiểu này.",
+        "Sai: 'Even though' đòi hỏi mệnh đề đầy đủ.",
+        "Đúng: 'In spite of + V-ing' diễn tả nhượng bộ hoàn hảo.",
+        "Sai: sai nghĩa nhân quả (thiếu kinh phí không khiến máy chính xác hơn)."
+      ],
+      "trapTag": "VACT_WC_INSPITE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Chọn từ"
+    },
+    {
+      "id": "vm08_wc_04",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_06",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The reviewer inspected two proposed bridge sketches, yet ____ satisfied the wind-resistance requirements.",
+      "segments": [],
+      "options": [
+        "none",
+        "neither",
+        "both",
+        "every"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'none' dùng cho từ 3 đối tượng trở lên; câu chỉ nêu đúng 'two'.",
+        "Đúng: 'neither' phủ định cả 2 đối tượng được nêu ('two proposed bridge sketches').",
+        "Sai: 'both' trái ngược liên từ tương phản 'yet' và không hợp nghĩa phủ định.",
+        "Sai: 'every' phải đi kèm danh từ và mang nghĩa khẳng định."
+      ],
+      "trapTag": "VACT_WC_NONE_NEITHER",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Chọn từ"
+    },
+    {
+      "id": "vm08_wc_05",
+      "type": "VACT_WORD_CHOICE",
+      "phase": "VACT",
+      "moduleId": "mod_04",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Transparent citations enable independent readers to ____ a study's conclusions back to raw evidence.",
+      "segments": [],
+      "options": [
+        "shatter",
+        "boast",
+        "abandon",
+        "trace"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'shatter' (làm vỡ tan) không tự nhiên với 'back to raw evidence'.",
+        "Sai: 'boast' (khoe khoang) không khớp ngữ cảnh học thuật.",
+        "Sai: 'abandon' (từ bỏ) trái nghĩa logic câu.",
+        "Đúng: cụm 'trace X back to Y' nghĩa là truy ngược kết luận về bằng chứng gốc."
+      ],
+      "trapTag": "VACT_WC_COLLOCATION",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Từ vựng/Cụm từ"
+    },
+    {
+      "id": "vm08_er_01",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_15",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Designed specifically for humid coastal schools, students appreciated the library's natural cross-ventilation windows immediately.",
+      "segments": [
+        "Designed specifically",
+        "for humid coastal schools",
+        "students appreciated",
+        "cross-ventilation windows immediately"
+      ],
+      "options": [
+        "Designed specifically",
+        "for humid coastal schools",
+        "students appreciated",
+        "cross-ventilation windows immediately"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Đúng ngữ pháp: quá khứ phân từ bị động mở đầu bổ nghĩa cho công trình/cửa sổ.",
+        "Đúng ngữ pháp: cụm giới từ chỉ đối tượng áp dụng.",
+        "Sai: lỗi treo chủ ngữ — học sinh không phải là thứ 'được thiết kế cho trường ven biển ẩm' -> cần đưa 'the library's natural cross-ventilation windows' làm chủ ngữ chính.",
+        "Đúng ngữ pháp: tân ngữ + trạng từ chuẩn."
+      ],
+      "trapTag": "VACT_ERR_DANGLING",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm08_er_02",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_08",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "The committee questioned the reliable of an online poll conducted without verifying duplicate accounts.",
+      "segments": [
+        "questioned",
+        "the reliable of",
+        "conducted without",
+        "verifying duplicate accounts"
+      ],
+      "options": [
+        "questioned",
+        "the reliable of",
+        "conducted without",
+        "verifying duplicate accounts"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Đúng ngữ pháp: quá khứ đơn chuẩn.",
+        "Sai: giữa 'the' và 'of' bắt buộc dùng danh từ 'reliability', không dùng tính từ 'reliable'.",
+        "Đúng ngữ pháp: phân từ bị động rút gọn 'which was conducted'.",
+        "Đúng ngữ pháp: sau giới từ 'without' dùng V-ing."
+      ],
+      "trapTag": "VACT_ERR_WORD_FORM",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm08_er_03",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_02",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "One of the rare native orchids that grows inside the cloud forest faces serious habitat loss from trail clearing.",
+      "segments": [
+        "One of the",
+        "that grows",
+        "faces serious",
+        "from trail clearing"
+      ],
+      "options": [
+        "One of the",
+        "that grows",
+        "faces serious",
+        "from trail clearing"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Đúng ngữ pháp: mở đầu chủ ngữ số ít 'One of...'.",
+        "Sai: mệnh đề quan hệ 'that ...' bổ nghĩa cho danh từ số nhiều gần nhất 'rare native orchids' nên động từ phải là 'grow' (trong khi động từ chính 'faces' vẫn số ít theo 'One').",
+        "Đúng ngữ pháp: động từ chính 'faces' hòa hợp chuẩn với 'One'.",
+        "Đúng ngữ pháp: cụm giới từ chỉ nguyên nhân chuẩn."
+      ],
+      "trapTag": "VACT_ERR_SVA_REL",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm08_er_04",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_13",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Tourists frequently ask the archivist where can they inspect digitized maps drawn before the harbor expansion.",
+      "segments": [
+        "frequently ask",
+        "where can they inspect",
+        "digitized maps",
+        "before the harbor expansion"
+      ],
+      "options": [
+        "frequently ask",
+        "where can they inspect",
+        "digitized maps",
+        "before the harbor expansion"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Đúng ngữ pháp: thì hiện tại đơn theo trạng từ 'frequently'.",
+        "Sai: câu hỏi gián tiếp không đảo trợ động từ -> phải sửa thành 'where they can inspect'.",
+        "Đúng ngữ pháp: quá khứ phân từ làm tính từ bổ nghĩa cho 'maps'.",
+        "Đúng ngữ pháp: cụm thời gian chuẩn."
+      ],
+      "trapTag": "VACT_ERR_INDIRECT_Q",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm08_er_05",
+      "type": "VACT_ERROR_ID",
+      "phase": "VACT",
+      "moduleId": "mod_05",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "According to the report, an European consortium will launch two low-orbit satellites to track agricultural droughts.",
+      "segments": [
+        "According to the report",
+        "an European consortium",
+        "will launch",
+        "to track agricultural droughts"
+      ],
+      "options": [
+        "According to the report",
+        "an European consortium",
+        "will launch",
+        "to track agricultural droughts"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Đúng ngữ pháp: cụm dẫn nguồn học thuật chuẩn.",
+        "Sai: 'European' bắt đầu bằng âm phụ âm /j/ (/ˌjʊə.rəˈpiː.ən/) nên phải dùng 'a European consortium', không dùng 'an'.",
+        "Đúng ngữ pháp: thì tương lai đơn chuẩn.",
+        "Đúng ngữ pháp: động từ nguyên mẫu có 'to' chỉ mục đích."
+      ],
+      "trapTag": "VACT_ERR_ARTICLE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Tìm lỗi sai"
+    },
+    {
+      "id": "vm08_cm_01",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_10",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Had the ferry crew double-checked the fuel gauge, the vessel would not have stalled offshore.",
+      "segments": [],
+      "options": [
+        "Because the ferry crew double-checked the fuel gauge, the vessel arrived safely.",
+        "The ferry crew failed to double-check the fuel gauge, so the vessel stalled offshore.",
+        "If the crew checks the fuel gauge today, the vessel will never stall.",
+        "The vessel stalled offshore even after the crew double-checked the fuel gauge."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: trái ngược sự thật quá khứ.",
+        "Đúng: đảo ngữ điều kiện loại 3 hàm ý thực tế quá khứ ngược lại (không kiểm tra nên tàu chết máy ngoài khơi).",
+        "Sai: đổi sang điều kiện hiện tại/tương lai.",
+        "Sai: sai nghĩa câu gốc."
+      ],
+      "trapTag": "VACT_CM_HAD_BEEN",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Gần nghĩa"
+    },
+    {
+      "id": "vm08_cm_02",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_11",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Despite its steep construction expense, the elevated bike corridor quickly repaid its cost in reduced congestion.",
+      "segments": [],
+      "options": [
+        "Reduced congestion made it impossible to finish building the bike corridor.",
+        "Because the bike corridor was cheap to build, it failed to reduce congestion.",
+        "The elevated bike corridor caused worse congestion despite costing very little.",
+        "Although constructing the elevated bike corridor was expensive, it soon paid for itself by easing congestion."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: bóp méo quan hệ nhân quả.",
+        "Sai: trái ngược cả giá thành lẫn kết quả.",
+        "Sai: đảo ngược toàn bộ thông tin gốc.",
+        "Đúng: chuyển chuẩn cụm giới từ 'Despite + N' thành mệnh đề nhượng bộ 'Although + S + V' giữ đúng ý hoàn vốn nhờ giảm kẹt xe."
+      ],
+      "trapTag": "VACT_CM_HOWEVER",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Gần nghĩa"
+    },
+    {
+      "id": "vm08_cm_03",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_14",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Strict ventilation standards must be satisfied before any chemistry workshop opens.",
+      "segments": [],
+      "options": [
+        "Strict ventilation standards are optional once a chemistry workshop opens.",
+        "Any chemistry workshop may open before strict ventilation standards are checked.",
+        "No chemistry workshop may open unless it satisfies strict ventilation standards.",
+        "Only chemistry workshops failing ventilation rules remain open."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: biến bắt buộc thành tùy chọn.",
+        "Sai: đảo ngược thứ tự bắt buộc.",
+        "Đúng: 'must be satisfied before ... opens' tương đương 'No ... may open unless it satisfies ...'.",
+        "Sai: trái nghĩa hoàn toàn."
+      ],
+      "trapTag": "VACT_CM_PASSIVE_MOD",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Gần nghĩa"
+    },
+    {
+      "id": "vm08_cm_04",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_09",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "For preserving fragile coastal marshes, few measures prove more effective than restoring natural tidal flow.",
+      "segments": [],
+      "options": [
+        "Restoring natural tidal flow is among the most effective ways to protect fragile coastal marshes.",
+        "Restoring natural tidal flow is far less effective than building rigid concrete walls.",
+        "Natural tidal flow destroys fragile coastal marshes faster than anything else.",
+        "Nearly every coastal measure outperforms restoring natural tidal flow."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'few measures prove more effective than X' nghĩa là X thuộc nhóm biện pháp hiệu quả hàng đầu.",
+        "Sai: thêm chi tiết tường bê tông không có và đảo ngược đánh giá.",
+        "Sai: trái nghĩa hoàn toàn.",
+        "Sai: ngược nghĩa với 'few measures'."
+      ],
+      "trapTag": "VACT_CM_NOTHING_MORE",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Gần nghĩa"
+    },
+    {
+      "id": "vm08_cm_05",
+      "type": "VACT_CLOSEST_MEANING",
+      "phase": "VACT",
+      "moduleId": "mod_13",
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "\"I never leaked the preliminary survey figures to any reporter,\" the analyst insisted.",
+      "segments": [],
+      "options": [
+        "The analyst admitted leaking the preliminary survey figures to a reporter.",
+        "The analyst strongly denied having leaked the preliminary survey figures to any reporter.",
+        "The analyst promised to leak the survey figures to reporters later.",
+        "The analyst regretted hiding the survey figures from local reporters."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'admitted' (thừa nhận) trái nghĩa hoàn toàn.",
+        "Đúng: 'never leaked ... insisted' tương đương 'strongly denied having leaked ...'.",
+        "Sai: đổi sang lời hứa tương lai.",
+        "Sai: sai nghĩa câu gốc."
+      ],
+      "trapTag": "VACT_CM_REPORT_DENY",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock 8 • Gần nghĩa"
+    },
+    {
+      "id": "vm08_r1_01",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p1",
+      "difficulty": "MOCK",
+      "prompt": "What is the primary message of the article?",
+      "segments": [],
+      "options": [
+        "Understanding past choices in context avoids presentism without excusing harm and fosters humility",
+        "Museums should erase all critical commentary from nineteenth-century captions",
+        "Modern engineers should continue copying 1890 concrete seawalls indefinitely",
+        "Future generations will admire every habit practiced by modern society"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: toàn bài phân biệt giữa hiểu ngữ cảnh lịch sử và biện minh sai trái, giúp người hiện đại tránh tự mãn.",
+        "Sai: đoạn 4 kêu gọi giữ sự trung thực thẳng thắn ('candid honesty').",
+        "Sai: đoạn 2 khẳng định không hề bảo ta sao chép thiết kế lỗi thời.",
+        "Sai: đoạn 3 nói ngược lại rằng hậu thế có thể ngạc nhiên trước thói quen hiện nay."
+      ],
+      "trapTag": "MAIN_IDEA",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Đoạn 1–4 • Ý chính"
+    },
+    {
+      "id": "vm08_r1_02",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p1",
+      "difficulty": "MOCK",
+      "prompt": "What is 'presentism' as defined in paragraph 1?",
+      "segments": [],
+      "options": [
+        "Displaying historical artifacts inside glass cases without dates",
+        "Studying contemporary politics exclusively inside university libraries",
+        "Judging past people solely by modern knowledge and norms unavailable in their era",
+        "Refusing to admit that nineteenth-century cities experienced pollution"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: không liên quan chuyện bỏ ngày trên tủ kính.",
+        "Sai: không phải định nghĩa ngành khoa học chính trị.",
+        "Đúng: thói quen lên án nhân vật lịch sử chỉ vì họ thiếu tri thức khoa học, chuẩn mực xã hội hay công cụ chưa hề tồn tại thời đó.",
+        "Sai: bài không phủ nhận ô nhiễm đô thị thế kỷ 19."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "Đoạn 1 • Chi tiết"
+    },
+    {
+      "id": "vm08_r1_03",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p1",
+      "difficulty": "MOCK",
+      "prompt": "What does explaining an 1890 engineer's concrete seawall choice clarify?",
+      "segments": [],
+      "options": [
+        "That modern cities must demolish mangrove belts right away",
+        "The incomplete ecological data and commercial pressures shaping decisions back then",
+        "That every historical tradition deserves uncritical praise",
+        "That concrete resists storms better than living tidal forests"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: không khuyên phá rừng ngập mặn.",
+        "Đúng: nó soi sáng giới hạn dữ liệu sinh thái và sức ép thương mại thời bấy giờ chứ không bảo sao chép.",
+        "Sai: đoạn 2 mở đầu khẳng định KHÔNG bào chữa cho tàn nhẫn hay coi bất công là vô hại.",
+        "Sai: bài không khẳng định bê tông tốt hơn rừng ngập mặn."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Đoạn 2 • Chi tiết"
+    },
+    {
+      "id": "vm08_r1_04",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p1",
+      "difficulty": "MOCK",
+      "prompt": "The word 'caricatures' in paragraph 4 is closest in meaning to what?",
+      "segments": [],
+      "options": [
+        "scientific instruments",
+        "verified legal contracts",
+        "detailed maps",
+        "oversimplified, exaggerated portraits"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: không phải dụng cụ khoa học.",
+        "Sai: không phải hợp đồng pháp lý.",
+        "Sai: không chỉ bản đồ.",
+        "Đúng: giản lược người xưa thành những bức biếm họa cực đoan (hoặc hoàn toàn ngu dốt, hoặc anh hùng hoàn hảo)."
+      ],
+      "trapTag": "VOCAB_CONTEXT",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "Đoạn 4 • Từ vựng ngữ cảnh"
+    },
+    {
+      "id": "vm08_r1_05",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p1",
+      "difficulty": "MOCK",
+      "prompt": "The pronoun 'it' in 'it never implies modern planners should copy outdated designs' refers to what?",
+      "segments": [],
+      "options": [
+        "explaining why the 1890 engineer trusted concrete seawalls",
+        "copying urgent commercial pressures",
+        "ignoring ecological data today",
+        "hiding archival museum records"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: quy chiếu mệnh đề danh động từ trước dấu chấm phẩy về việc lý giải nguyên nhân lựa chọn năm 1890.",
+        "Sai: áp lực thương mại không mang nghĩa hàm ý sao chép.",
+        "Sai: bài khuyên không bỏ qua dữ liệu vượt trội hiện nay.",
+        "Sai: không nhắc giấu hồ sơ."
+      ],
+      "trapTag": "REFERENCE",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Đoạn 2 • Đại từ quy chiếu"
+    },
+    {
+      "id": "vm08_r1_06",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p1",
+      "difficulty": "MOCK",
+      "prompt": "Which reflective question does the author NOT recommend asking about history?",
+      "segments": [],
+      "options": [
+        "What information did people actually possess at the time?",
+        "Whose voices were excluded from decision-making rooms?",
+        "How real constraints interacted with actual consequences",
+        "How quickly can we turn galleries into courtroom trials?"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: hỏi thông tin thực sự họ có được nêu rõ.",
+        "Sai: hỏi tiếng nói nào bị gạt ra ngoài phòng quyết định được nêu rõ.",
+        "Sai: đặt giới hạn thực tế cạnh hệ quả thực tế được nêu rõ.",
+        "Đúng: câu cuối khẳng định chuyển lịch sử TỪ phiên tòa xét xử THÀNH tấm gương soi mình, không phải ngược lại."
+      ],
+      "trapTag": "NOT_EXCEPT",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "Đoạn 4 • Ngoại lệ"
+    },
+    {
+      "id": "vm08_r1_07",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p1",
+      "difficulty": "MOCK",
+      "prompt": "Why does the author remind readers that future citizens may judge our habits?",
+      "segments": [],
+      "options": [
+        "To prove archival records will disappear before one hundred years",
+        "To curb modern arrogance and encourage inspecting our own overlooked blind spots",
+        "To discourage societies from adopting efficient technologies today",
+        "To argue that moral standards never evolve across centuries"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: hậu thế vẫn lướt xem hồ sơ lưu trữ.",
+        "Đúng: giúp người đọc hiện đại bớt tự mãn và biết tự rà soát điểm mù trong thói quen thời nay.",
+        "Sai: bài không phản đối hiệu quả công nghệ nói chung.",
+        "Sai: ngược lại, bài nhấn mạnh chuẩn mực và tri thức luôn thay đổi theo thời gian."
+      ],
+      "trapTag": "INFERENCE",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Đoạn 3 • Suy luận"
+    },
+    {
+      "id": "vm08_r2_01",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p2",
+      "difficulty": "MOCK",
+      "prompt": "What is the primary focus of the report?",
+      "segments": [],
+      "options": [
+        "Why suburban neighborhoods should shut down public swimming pools near server halls",
+        "Why ordinary users must abandon cloud backups and return strictly to paper notebooks",
+        "The real electricity and water demands of cloud data centers and engineering strategies to lower them",
+        "How generative computation floats weightlessly without physical hardware"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: đoạn 3 nói nhiệt thải trung tâm dữ liệu giúp sưởi ấm bể bơi đô thị.",
+        "Sai: đoạn 4 khẳng định người dùng không cần bỏ sao lưu đám mây đáng tin cậy.",
+        "Đúng: toàn bài bóc tách tiêu thụ điện – nước thực tế phía sau từ 'đám mây', các giải pháp kỹ thuật và hành động thực tế của người dùng.",
+        "Sai: đoạn 1 phản bác ảo giác vô hình, không trọng lượng."
+      ],
+      "trapTag": "MAIN_IDEA",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "Đoạn 1–4 • Ý chính"
+    },
+    {
+      "id": "vm08_r2_02",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p2",
+      "difficulty": "MOCK",
+      "prompt": "Why do many inland server halls consume large volumes of municipal water?",
+      "segments": [],
+      "options": [
+        "To cool humming circuit boards through evaporative cooling towers",
+        "To clean concrete exterior walls after daily sandstorms",
+        "To power backup diesel turbines during winter freezes",
+        "To irrigate nearby suburban lawn sprinklers at night"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: bốc hơi hàng triệu lít nước sạch qua tháp làm mát để giữ bo mạch ở ngưỡng nhiệt an toàn.",
+        "Sai: không phải rửa tường bê tông.",
+        "Sai: không nói chạy tuabin diesel bằng nước uống.",
+        "Sai: ngược lại, người dân bị hạn chế tưới cỏ trong khi trạm máy chủ vẫn hút nước."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Đoạn 2 • Chi tiết"
+    },
+    {
+      "id": "vm08_r2_03",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p2",
+      "difficulty": "MOCK",
+      "prompt": "How does workload scheduling software trim emissions without lowering computing power?",
+      "segments": [],
+      "options": [
+        "By turning off all swimming pool heaters during northern winters",
+        "By shifting flexible jobs to locations with surplus renewable energy at that moment",
+        "By forcing users to upload only black-and-white low-resolution photos",
+        "By replacing copper cables with recycled wooden frames"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: tận dụng nhiệt thải sưởi bể bơi là giải pháp khác.",
+        "Đúng: điều phối tác vụ linh hoạt (như mã hóa lại video, lập chỉ mục kho lưu trữ) sang vùng đang dư điện gió/mặt trời.",
+        "Sai: không đề cập ép ảnh đen trắng.",
+        "Sai: không thay cáp đồng bằng khung gỗ."
+      ],
+      "trapTag": "DETAIL",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "Đoạn 3 • Chi tiết"
+    },
+    {
+      "id": "vm08_r2_04",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p2",
+      "difficulty": "MOCK",
+      "prompt": "The word 'potable' in paragraph 2 is closest in meaning to what?",
+      "segments": [],
+      "options": [
+        "darkly polluted",
+        "easy to carry",
+        "safe to drink",
+        "politically hidden"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: trái nghĩa với nước sạch đã qua xử lý.",
+        "Sai: đó là nghĩa của 'portable', bẫy chính tả dễ nhầm.",
+        "Đúng: 'potable supplies' là nguồn nước uống sạch đạt chuẩn đô thị (khớp với 'treated municipal drinking water' ở câu trước).",
+        "Sai: không mang nghĩa giấu kín."
+      ],
+      "trapTag": "VOCAB_CONTEXT",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Đoạn 2 • Từ vựng ngữ cảnh"
+    },
+    {
+      "id": "vm08_r2_05",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p2",
+      "difficulty": "MOCK",
+      "prompt": "What do closed-loop direct liquid cooling systems eliminate?",
+      "segments": [],
+      "options": [
+        "surplus afternoon wind generation",
+        "backup diesel turbines",
+        "apartment radiators in Europe",
+        "massive cooling-tower evaporation"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: điện gió dư là lợi thế phối hợp lịch tải.",
+        "Sai: bài không đề cập bỏ máy phát diesel dự phòng.",
+        "Sai: bộ tản nhiệt căn hộ nhận nhiệt thải hữu ích.",
+        "Đúng: làm mát bằng chất lỏng tuần hoàn kín giúp loại bỏ lượng lớn nước bay hơi ở tháp giải nhiệt."
+      ],
+      "trapTag": "REFERENCE",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Đoạn 3 • Đại từ quy chiếu"
+    },
+    {
+      "id": "vm08_r2_06",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p2",
+      "difficulty": "MOCK",
+      "prompt": "Which practical mitigation step is NOT mentioned in the report?",
+      "segments": [],
+      "options": [
+        "Disconnecting every reliable cloud backup system worldwide",
+        "Shifting flexible workloads toward renewable surpluses",
+        "Deleting redundant high-resolution video drafts",
+        "Reusing data-center waste heat for pools and greenhouses"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: đoạn 4 khẳng định rõ người dùng hiếm khi cần từ bỏ sao lưu đám mây đáng tin cậy.",
+        "Sai: điều phối tác vụ sang vùng dư điện tái tạo được nêu rõ.",
+        "Sai: xóa các bản nháp video độ phân giải cao dư thừa được nêu rõ.",
+        "Sai: tái sử dụng nhiệt thải cho bể bơi và nhà kính mùa đông được nêu rõ."
+      ],
+      "trapTag": "NOT_EXCEPT",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "Đoạn 3–4 • Ngoại lệ"
+    },
+    {
+      "id": "vm08_r2_07",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p2",
+      "difficulty": "MOCK",
+      "prompt": "Why might residents in arid regions feel resentful toward local server parks during droughts?",
+      "segments": [],
+      "options": [
+        "Residents lose access to reliable cloud photo backups overnight",
+        "Server parks intentionally dump polluted mud into apartment sinks",
+        "Everyday households face water restrictions while unseen data centers keep using drinking water",
+        "Data centers refuse to install concrete walls blocking wind"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: không đề cập mất quyền truy cập ảnh.",
+        "Sai: bài nói nước bốc hơi qua tháp làm mát, không đổ bùn bẩn vào vòi nhà dân.",
+        "Đúng: trong khi người dân bị hạn chế tưới cỏ, các khu máy chủ vô danh vẫn dùng nước sạch cả ngày đêm, tạo mâu thuẫn chính trị nguồn nước.",
+        "Sai: trung tâm dữ liệu thực tế có tường bê tông không cửa sổ."
+      ],
+      "trapTag": "INFERENCE",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Đoạn 2 • Suy luận"
+    },
+    {
+      "id": "vm08_r2_08",
+      "type": "VACT_READING",
+      "phase": "VACT",
+      "moduleId": null,
+      "passageId": "vm8_p2",
+      "difficulty": "MOCK",
+      "prompt": "What does 'Making the cloud visible again' signify in the final sentence?",
+      "segments": [],
+      "options": [
+        "Painting windowless concrete walls bright blue to match sky clouds",
+        "Recognizing the physical infrastructure and finite resources behind digital services",
+        "Building rooftop servers directly above open public sidewalks",
+        "Stopping journalists from publishing water-usage metrics"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: không phải sơn tường xanh da trời.",
+        "Đúng: nhìn rõ hạ tầng vật lý, đồng, nước và điện hữu hạn phía sau các giao diện bóng bẩy là bước đầu tiên để phát triển số bền vững.",
+        "Sai: không đề xuất đặt máy chủ trên vỉa hè.",
+        "Sai: bài cổ vũ công khai minh bạch chỉ số nước ('transparent water metrics')."
+      ],
+      "trapTag": "AUTHOR_PURPOSE",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "Đoạn 4 • Ý nghĩa câu kết"
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "mock_vact_05",
+      "title": "Đề thi thử V-ACT #05 (B2 • Chuẩn 30 câu)",
+      "phase": "VACT",
+      "durationMinutes": 40,
+      "questionIds": [
+        "vm05_wc_01",
+        "vm05_wc_02",
+        "vm05_wc_03",
+        "vm05_wc_04",
+        "vm05_wc_05",
+        "vm05_er_01",
+        "vm05_er_02",
+        "vm05_er_03",
+        "vm05_er_04",
+        "vm05_er_05",
+        "vm05_cm_01",
+        "vm05_cm_02",
+        "vm05_cm_03",
+        "vm05_cm_04",
+        "vm05_cm_05",
+        "vm05_r1_01",
+        "vm05_r1_02",
+        "vm05_r1_03",
+        "vm05_r1_04",
+        "vm05_r1_05",
+        "vm05_r1_06",
+        "vm05_r1_07",
+        "vm05_r2_01",
+        "vm05_r2_02",
+        "vm05_r2_03",
+        "vm05_r2_04",
+        "vm05_r2_05",
+        "vm05_r2_06",
+        "vm05_r2_07",
+        "vm05_r2_08"
+      ],
+      "description": "Đề chuẩn cấu trúc V-ACT 2025–2027: 5 chọn từ + 5 tìm lỗi sai + 5 câu gần nghĩa + 2 bài đọc (7 + 8 câu)."
+    },
+    {
+      "id": "mock_vact_06",
+      "title": "Đề thi thử V-ACT #06 (B2 • Chuẩn 30 câu)",
+      "phase": "VACT",
+      "durationMinutes": 40,
+      "questionIds": [
+        "vm06_wc_01",
+        "vm06_wc_02",
+        "vm06_wc_03",
+        "vm06_wc_04",
+        "vm06_wc_05",
+        "vm06_er_01",
+        "vm06_er_02",
+        "vm06_er_03",
+        "vm06_er_04",
+        "vm06_er_05",
+        "vm06_cm_01",
+        "vm06_cm_02",
+        "vm06_cm_03",
+        "vm06_cm_04",
+        "vm06_cm_05",
+        "vm06_r1_01",
+        "vm06_r1_02",
+        "vm06_r1_03",
+        "vm06_r1_04",
+        "vm06_r1_05",
+        "vm06_r1_06",
+        "vm06_r1_07",
+        "vm06_r2_01",
+        "vm06_r2_02",
+        "vm06_r2_03",
+        "vm06_r2_04",
+        "vm06_r2_05",
+        "vm06_r2_06",
+        "vm06_r2_07",
+        "vm06_r2_08"
+      ],
+      "description": "Đề chuẩn cấu trúc V-ACT 2025–2027: 5 chọn từ + 5 tìm lỗi sai + 5 câu gần nghĩa + 2 bài đọc (7 + 8 câu)."
+    },
+    {
+      "id": "mock_vact_07",
+      "title": "Đề thi thử V-ACT #07 (B2–C1 • Chuẩn 30 câu)",
+      "phase": "VACT",
+      "durationMinutes": 40,
+      "questionIds": [
+        "vm07_wc_01",
+        "vm07_wc_02",
+        "vm07_wc_03",
+        "vm07_wc_04",
+        "vm07_wc_05",
+        "vm07_er_01",
+        "vm07_er_02",
+        "vm07_er_03",
+        "vm07_er_04",
+        "vm07_er_05",
+        "vm07_cm_01",
+        "vm07_cm_02",
+        "vm07_cm_03",
+        "vm07_cm_04",
+        "vm07_cm_05",
+        "vm07_r1_01",
+        "vm07_r1_02",
+        "vm07_r1_03",
+        "vm07_r1_04",
+        "vm07_r1_05",
+        "vm07_r1_06",
+        "vm07_r1_07",
+        "vm07_r2_01",
+        "vm07_r2_02",
+        "vm07_r2_03",
+        "vm07_r2_04",
+        "vm07_r2_05",
+        "vm07_r2_06",
+        "vm07_r2_07",
+        "vm07_r2_08"
+      ],
+      "description": "Đề chuẩn cấu trúc V-ACT 2025–2027 (nâng cao): 5 chọn từ + 5 tìm lỗi sai + 5 câu gần nghĩa + 2 bài đọc (7 + 8 câu)."
+    },
+    {
+      "id": "mock_vact_08",
+      "title": "Đề thi thử V-ACT #08 (B2–C1 • Chuẩn 30 câu)",
+      "phase": "VACT",
+      "durationMinutes": 40,
+      "questionIds": [
+        "vm08_wc_01",
+        "vm08_wc_02",
+        "vm08_wc_03",
+        "vm08_wc_04",
+        "vm08_wc_05",
+        "vm08_er_01",
+        "vm08_er_02",
+        "vm08_er_03",
+        "vm08_er_04",
+        "vm08_er_05",
+        "vm08_cm_01",
+        "vm08_cm_02",
+        "vm08_cm_03",
+        "vm08_cm_04",
+        "vm08_cm_05",
+        "vm08_r1_01",
+        "vm08_r1_02",
+        "vm08_r1_03",
+        "vm08_r1_04",
+        "vm08_r1_05",
+        "vm08_r1_06",
+        "vm08_r1_07",
+        "vm08_r2_01",
+        "vm08_r2_02",
+        "vm08_r2_03",
+        "vm08_r2_04",
+        "vm08_r2_05",
+        "vm08_r2_06",
+        "vm08_r2_07",
+        "vm08_r2_08"
+      ],
+      "description": "Đề chuẩn cấu trúc V-ACT 2025–2027 (nâng cao): 5 chọn từ + 5 tìm lỗi sai + 5 câu gần nghĩa + 2 bài đọc (7 + 8 câu)."
+    }
+  ]
+}
