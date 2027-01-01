@@ -81,4 +81,40 @@ class ReminderTimeCalculatorTest {
             zoneId = hcmZone
         )
     }
+
+    @Test
+    fun `computeNextDayDelayMillis skips to tomorrow when executed 1 second early`() {
+        val now = ZonedDateTime.of(2026, 5, 10, 19, 59, 59, 0, hcmZone)
+        val delayMs = ReminderScheduler.computeNextDayDelayMillis(
+            nowMillis = now.toInstant().toEpochMilli(),
+            targetHour = 20,
+            targetMinute = 0,
+            zoneId = hcmZone
+        )
+        assertEquals(24 * 60 * 60 * 1000L + 1000L, delayMs)
+    }
+
+    @Test
+    fun `computeNextDayDelayMillis skips to tomorrow when executed within target minute`() {
+        val now = ZonedDateTime.of(2026, 5, 10, 20, 0, 42, 0, hcmZone)
+        val delayMs = ReminderScheduler.computeNextDayDelayMillis(
+            nowMillis = now.toInstant().toEpochMilli(),
+            targetHour = 20,
+            targetMinute = 0,
+            zoneId = hcmZone
+        )
+        assertEquals(24 * 60 * 60 * 1000L - 42_000L, delayMs)
+    }
+
+    @Test
+    fun `computeNextDayDelayMillis skips past immediate midnight when 1 second early for 00_00`() {
+        val now = ZonedDateTime.of(2026, 5, 10, 23, 59, 59, 0, hcmZone)
+        val delayMs = ReminderScheduler.computeNextDayDelayMillis(
+            nowMillis = now.toInstant().toEpochMilli(),
+            targetHour = 0,
+            targetMinute = 0,
+            zoneId = hcmZone
+        )
+        assertEquals(24 * 60 * 60 * 1000L + 1000L, delayMs)
+    }
 }

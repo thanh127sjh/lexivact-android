@@ -33,6 +33,7 @@ object ReminderScheduler {
     const val WORK_NAME = "lexivact_daily_reminder"
     const val NOTIFICATION_CHANNEL_ID = "lexivact_daily_study"
     const val NOTIFICATION_ID = 1001
+    private val MIN_NEXT_OCCURRENCE_LEAD_MILLIS = TimeUnit.HOURS.toMillis(1)
 
     /**
      * Computes delay in milliseconds from [nowMillis] to the next occurrence of
@@ -57,8 +58,31 @@ object ReminderScheduler {
     }
 
     /**
-     * Schedules the next daily study reminder using a chained one-time work request
-     * so wall-clock time remains accurate across DST transitions.
+     * Computes delay in milliseconds from [nowMillis] to the next day's occurrence of
+     * [targetHour]:[targetMinute] in [zoneId] for worker self-rescheduling, ensuring a
+     * lead time > 1 hour so slightly early or same-minute worker execution never re-fires
+     * on the same day.
+     */
+    fun computeNextDayDelayMillis(
+        nowMillis: Long,
+        targetHour: Int,
+        targetMinute: Int,
+        zoneId: ZoneId
+    ): Long {
+        require(targetHour in 0..23) { "targetHour must be in 0..23, got $targetHour" }
+        require(targetMinute in 0..59) { "targetMinute must be in 0..59, got $targetMinute" }
+
+        val now = Instant.ofEpochMilli(nowMillis).atZone(zoneId)
+        var candidate = now.toLocalDate().atTime(targetHour, targetMinute).atZone(zoneId)
+        while (Duration.between(now, candidate).toMillis() <= MIN_NEXT_OCCURRENCE_LEAD_MILLIS) {
+            candidate = candidate.toLocalDate().plusDays(1).atTime(targetHour, targetMinute).atZone(zoneId)
+        }
+        return Duration.between(now, candidate).toMillis()
+    }
+
+    /**
+     * Schedules the daily study reminder (replacing any prior schedule) from user settings
+     * or boot receiver so wall-clock time remains accurate across DST transitions.
      */
     fun scheduleDaily(context: Context, hour: Int, minute: Int) {
         val delayMillis = computeInitialDelayMillis(
@@ -67,6 +91,28 @@ object ReminderScheduler {
             targetMinute = minute,
             zoneId = ZoneId.systemDefault()
         )
+        enqueueReminderWork(context, delayMillis, ExistingWorkPolicy.REPLACE)
+    }
+
+    /**
+     * Chains tomorrow's reminder from inside [DailyReminderWorker] using
+     * [ExistingWorkPolicy.APPEND_OR_REPLACE] so the currently running worker is never cancelled.
+     */
+    fun scheduleNextOccurrence(context: Context, hour: Int, minute: Int) {
+        val delayMillis = computeNextDayDelayMillis(
+            nowMillis = System.currentTimeMillis(),
+            targetHour = hour,
+            targetMinute = minute,
+            zoneId = ZoneId.systemDefault()
+        )
+        enqueueReminderWork(context, delayMillis, ExistingWorkPolicy.APPEND_OR_REPLACE)
+    }
+
+    private fun enqueueReminderWork(
+        context: Context,
+        delayMillis: Long,
+        policy: ExistingWorkPolicy
+    ) {
         val request = OneTimeWorkRequestBuilder<DailyReminderWorker>()
             .setInitialDelay(delayMillis, TimeUnit.MILLISECONDS)
             .addTag(WORK_NAME)
@@ -74,7 +120,7 @@ object ReminderScheduler {
 
         WorkManager.getInstance(context.applicationContext).enqueueUniqueWork(
             WORK_NAME,
-            ExistingWorkPolicy.REPLACE,
+            policy,
             request
         )
     }
@@ -114,19 +160,17 @@ class DailyReminderWorker(
             db.close()
         }
 
-        // Schedule tomorrow's occurrence at the configured wall-clock hour/minute.
-        ReminderScheduler.scheduleDaily(
+        if (hasNotificationPermission()) {
+            ensureNotificationChannel()
+            postReminderNotification(dueVocab, dueErrors)
+        }
+
+        // Chain tomorrow's occurrence after posting notification without cancelling this running worker.
+        ReminderScheduler.scheduleNextOccurrence(
             context = applicationContext,
             hour = profile.reminderHour,
             minute = profile.reminderMinute
         )
-
-        if (!hasNotificationPermission()) {
-            return Result.success()
-        }
-
-        ensureNotificationChannel()
-        postReminderNotification(dueVocab, dueErrors)
         return Result.success()
     }
 
