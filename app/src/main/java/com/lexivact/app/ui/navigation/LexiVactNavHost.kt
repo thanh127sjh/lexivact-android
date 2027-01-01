@@ -49,11 +49,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.lexivact.app.AppContainer
+import com.lexivact.app.ui.errorlog.ErrorNotebookScreen
 import com.lexivact.app.ui.grammar.GrammarMicroLessonScreen
 import com.lexivact.app.ui.grammar.GrammarRoadmapScreen
 import com.lexivact.app.ui.grammar.QuestionDrillScreen
 import com.lexivact.app.ui.home.HomeDashboardScreen
 import com.lexivact.app.ui.onboarding.OnboardingAndDiagnosticScreen
+import com.lexivact.app.ui.reading.ReadingStudioScreen
 import com.lexivact.app.ui.vocab.VocabTypingScreen
 
 /**
@@ -325,26 +327,27 @@ fun LexiVactNavHost(
                 )
             }
 
-            // Task 12 replacement slot: ReadingStudioScreen
             composable(
                 route = LexiVactRoutes.READING_STUDIO,
                 arguments = listOf(navArgument(LexiVactRoutes.ARG_PASSAGE_ID) { type = NavType.StringType })
             ) { entry ->
                 val passageId = entry.arguments?.getString(LexiVactRoutes.ARG_PASSAGE_ID).orEmpty()
-                FeaturePlaceholderScreen(
-                    title = "Phòng đọc hiểu tương tác",
-                    description = "Bài đọc $passageId với tra từ chạm offline, lưu vào SRS và tô sáng câu bằng chứng sẽ được gắn vào đây (Task 12).",
-                    badgeText = "passageId = $passageId",
-                    onBack = { navController.popBackStack() }
+                ReadingStudioScreen(
+                    container = container,
+                    passageId = passageId,
+                    onBack = { navController.popBackStack() },
+                    onOpenPassage = { nextPassageId ->
+                        navController.navigate(LexiVactRoutes.readingStudio(nextPassageId)) {
+                            popUpTo(LexiVactRoutes.READING_STUDIO) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
                 )
             }
 
-            // Task 12 replacement slot: ErrorNotebookScreen
             composable(LexiVactRoutes.ERROR_NOTEBOOK) {
-                FeaturePlaceholderScreen(
-                    title = "Sổ lỗi 1–3–7",
-                    description = "Danh sách câu sai đến hạn và ôn lại ngắt quãng 1–3–7 ngày sẽ được gắn vào đây (Task 12).",
-                    badgeText = LexiVactRoutes.ERROR_NOTEBOOK,
+                ErrorNotebookScreen(
+                    container = container,
                     onBack = { navController.popBackStack() }
                 )
             }
