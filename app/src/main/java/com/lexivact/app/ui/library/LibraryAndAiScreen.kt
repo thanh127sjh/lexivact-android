@@ -122,6 +122,7 @@ import com.lexivact.app.ui.reading.READING_MAX_FONT_SP
 import com.lexivact.app.ui.reading.READING_MIN_FONT_SP
 import com.lexivact.app.ui.reading.fontSizeSpFromScale
 import com.lexivact.app.ui.theme.extendedColors
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -1415,7 +1416,7 @@ private fun GeminiTutorTabContent(
     val ext = MaterialTheme.extendedColors
 
     var savedApiKey by remember { mutableStateOf<String?>(null) }
-    var keyInput by rememberSaveable { mutableStateOf("") }
+    var keyInput by remember { mutableStateOf("") }
     var showApiKey by rememberSaveable { mutableStateOf(false) }
     var isTestingKey by remember { mutableStateOf(false) }
     var keyStatusNote by remember { mutableStateOf<String?>(null) }
@@ -1439,10 +1440,16 @@ private fun GeminiTutorTabContent(
 
     // Load encrypted key lazily off the main thread; zero network calls.
     LaunchedEffect(Unit) {
-        val loaded = withContext(Dispatchers.IO) {
-            container.secureKeyStore.loadApiKey()
+        try {
+            val loaded = withContext(Dispatchers.IO) {
+                container.secureKeyStore.loadApiKey()
+            }
+            savedApiKey = loaded
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (e: Exception) {
+            keyErrorNote = "Không thể đọc khóa API đã lưu: ${e.message ?: "lỗi Keystore"}"
         }
-        savedApiKey = loaded
     }
 
     val hasConfiguredKey = !savedApiKey.isNullOrBlank()
@@ -1501,18 +1508,25 @@ private fun GeminiTutorTabContent(
                     onClick = {
                         val toSave = keyInput.trim()
                         scope.launch {
-                            withContext(Dispatchers.IO) {
-                                container.secureKeyStore.saveApiKey(toSave)
+                            try {
+                                withContext(Dispatchers.IO) {
+                                    container.secureKeyStore.saveApiKey(toSave)
+                                }
+                                savedApiKey = toSave.ifEmpty { null }
+                                keyInput = ""
+                                keyErrorNote = null
+                                keyStatusNote = if (toSave.isEmpty()) {
+                                    "Đã xóa khóa API."
+                                } else {
+                                    "Đã lưu khóa API an toàn trên thiết bị."
+                                }
+                                onShowMessage(keyStatusNote.orEmpty())
+                            } catch (ce: CancellationException) {
+                                throw ce
+                            } catch (e: Exception) {
+                                keyStatusNote = null
+                                keyErrorNote = "Không thể lưu khóa API: ${e.message ?: "lỗi Keystore"}"
                             }
-                            savedApiKey = toSave.ifEmpty { null }
-                            keyInput = ""
-                            keyErrorNote = null
-                            keyStatusNote = if (toSave.isEmpty()) {
-                                "Đã xóa khóa API."
-                            } else {
-                                "Đã lưu khóa API an toàn trên thiết bị."
-                            }
-                            onShowMessage(keyStatusNote.orEmpty())
                         }
                     },
                     enabled = keyInput.isNotBlank(),
@@ -1524,14 +1538,21 @@ private fun GeminiTutorTabContent(
                 OutlinedButton(
                     onClick = {
                         scope.launch {
-                            withContext(Dispatchers.IO) {
-                                container.secureKeyStore.clearApiKey()
+                            try {
+                                withContext(Dispatchers.IO) {
+                                    container.secureKeyStore.clearApiKey()
+                                }
+                                savedApiKey = null
+                                keyInput = ""
+                                keyStatusNote = "Đã xóa khóa API và quay về chế độ offline hoàn toàn."
+                                keyErrorNote = null
+                                onShowMessage(keyStatusNote.orEmpty())
+                            } catch (ce: CancellationException) {
+                                throw ce
+                            } catch (e: Exception) {
+                                keyStatusNote = null
+                                keyErrorNote = "Không thể xóa khóa API: ${e.message ?: "lỗi Keystore"}"
                             }
-                            savedApiKey = null
-                            keyInput = ""
-                            keyStatusNote = "Đã xóa khóa API và quay về chế độ offline hoàn toàn."
-                            keyErrorNote = null
-                            onShowMessage(keyStatusNote.orEmpty())
                         }
                     },
                     enabled = hasConfiguredKey
@@ -1754,10 +1775,15 @@ private fun GeminiTutorTabContent(
                         onClick = {
                             if (chosenList.isEmpty()) return@Button
                             isSavingVocab = true
+                            analysisError = null
                             scope.launch {
                                 try {
                                     val saved = container.studyRepository.saveAiExtractedVocab(chosenList)
                                     onShowMessage("Đã lưu ${saved.size} từ vào kho SRS.")
+                                } catch (ce: CancellationException) {
+                                    throw ce
+                                } catch (e: Exception) {
+                                    analysisError = "Không thể lưu từ vựng vào kho SRS: ${e.message ?: "lỗi cơ sở dữ liệu"}"
                                 } finally {
                                     isSavingVocab = false
                                 }
@@ -1838,10 +1864,16 @@ private fun GeminiTutorTabContent(
                             phase = drillPhase,
                             count = drillCount
                         ).onSuccess { pack ->
-                            val summary = container.studyRepository.saveAiGeneratedPack(pack)
-                            val msg = "Đã tạo & lưu '${summary.title}' (${summary.questionsImported} câu hỏi AI)."
-                            drillSummaryText = msg
-                            onShowMessage(msg)
+                            try {
+                                val summary = container.studyRepository.saveAiGeneratedPack(pack)
+                                val msg = "Đã tạo & lưu '${summary.title}' (${summary.questionsImported} câu hỏi AI)."
+                                drillSummaryText = msg
+                                onShowMessage(msg)
+                            } catch (ce: CancellationException) {
+                                throw ce
+                            } catch (e: Exception) {
+                                drillError = "Không thể lưu bài luyện AI: ${e.message ?: "lỗi cơ sở dữ liệu"}"
+                            }
                         }.onFailure { err ->
                             drillError = err.message ?: "Không thể sinh đề luyện AI."
                         }

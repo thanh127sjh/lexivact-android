@@ -858,6 +858,7 @@ fun MockExamRunnerScreen(
 
     var isSubmitted by rememberSaveable(examId, syntheticMini) { mutableStateOf(false) }
     var autoSubmitted by rememberSaveable(examId, syntheticMini) { mutableStateOf(false) }
+    var autoSubmitAttempted by rememberSaveable(examId, syntheticMini) { mutableStateOf(false) }
     var isReviewMode by rememberSaveable(examId, syntheticMini) { mutableStateOf(false) }
     var reviewFilterWrongOnly by rememberSaveable(examId, syntheticMini) { mutableStateOf(false) }
 
@@ -1019,16 +1020,41 @@ fun MockExamRunnerScreen(
     val latestCurrentIndex by rememberUpdatedState(currentIndex)
     val latestRemaining by rememberUpdatedState(remainingSeconds)
     val latestElapsedRaw by rememberUpdatedState(elapsedByIndexRaw)
+    val latestSubmitError by rememberUpdatedState(submitError)
+    val latestAutoSubmitAttempted by rememberUpdatedState(autoSubmitAttempted)
 
     // Live countdown & per-question elapsed timer (pauses strictly when Pause dialog is open or app stopped).
-    LaunchedEffect(isLoading, loadError, questions.isEmpty(), isSubmitted, showPauseDialog, isSubmitting, timerInitialized) {
-        if (isLoading || loadError != null || questions.isEmpty() || isSubmitted || showPauseDialog || isSubmitting || !timerInitialized) {
+    LaunchedEffect(
+        isLoading,
+        loadError,
+        questions.isEmpty(),
+        isSubmitted,
+        showPauseDialog,
+        isSubmitting,
+        timerInitialized,
+        autoSubmitAttempted,
+        submitError
+    ) {
+        if (
+            isLoading ||
+            loadError != null ||
+            questions.isEmpty() ||
+            isSubmitted ||
+            showPauseDialog ||
+            isSubmitting ||
+            !timerInitialized ||
+            (autoSubmitAttempted && remainingSeconds <= 0) ||
+            (remainingSeconds <= 0 && submitError != null)
+        ) {
             return@LaunchedEffect
         }
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (!isSubmitted && !showPauseDialog && !isSubmitting) {
                 if (latestRemaining <= 0) {
-                    latestSubmit(true)
+                    if (!latestAutoSubmitAttempted && latestSubmitError == null) {
+                        autoSubmitAttempted = true
+                        latestSubmit(true)
+                    }
                     break
                 }
                 delay(1000L)
@@ -1042,7 +1068,10 @@ fun MockExamRunnerScreen(
                 val nextRemaining = (latestRemaining - 1).coerceAtLeast(0)
                 remainingSeconds = nextRemaining
                 if (nextRemaining == 0) {
-                    latestSubmit(true)
+                    if (!latestAutoSubmitAttempted && latestSubmitError == null) {
+                        autoSubmitAttempted = true
+                        latestSubmit(true)
+                    }
                     break
                 }
             }
@@ -1731,12 +1760,29 @@ fun MockExamRunnerScreen(
                                 .padding(horizontal = 16.dp, vertical = 8.dp),
                             shape = MaterialTheme.shapes.small
                         ) {
-                            Text(
-                                text = submitError.orEmpty(),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = ext.onErrorContainer,
-                                modifier = Modifier.padding(10.dp)
-                            )
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = submitError.orEmpty(),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = ext.onErrorContainer,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                TextButton(
+                                    onClick = { performSubmit(autoSubmitAttempted || remainingSeconds <= 0) },
+                                    enabled = !isSubmitting
+                                ) {
+                                    Text(
+                                        text = "Thử nộp lại",
+                                        color = ext.onErrorContainer
+                                    )
+                                }
+                            }
                         }
                     }
 
