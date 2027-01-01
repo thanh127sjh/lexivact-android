@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -99,9 +100,12 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     } else {
+                        val initialStartAtHome by rememberSaveable {
+                            mutableStateOf(readyProfile.onboardingCompleted)
+                        }
                         LexiVactNavHost(
                             container = container,
-                            startAtHome = readyProfile.onboardingCompleted,
+                            startAtHome = initialStartAtHome,
                             onToggleDarkMode = { enabled ->
                                 scope.launch {
                                     container.studyRepository.updateProfile { it.copy(darkMode = enabled) }

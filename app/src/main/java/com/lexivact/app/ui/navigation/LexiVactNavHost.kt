@@ -3,6 +3,7 @@ package com.lexivact.app.ui.navigation
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -34,6 +35,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -138,7 +140,9 @@ fun LexiVactNavHost(
     val currentRoute = backStackEntry?.destination?.route
     val showBottomBar = currentRoute in TopLevelRouteSet
 
-    val startDestination = if (startAtHome) LexiVactRoutes.HOME else LexiVactRoutes.ONBOARDING
+    val latchedStartDestination = rememberSaveable {
+        if (startAtHome) LexiVactRoutes.HOME else LexiVactRoutes.ONBOARDING
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -186,10 +190,11 @@ fun LexiVactNavHost(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = startDestination,
+            startDestination = latchedStartDestination,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .consumeWindowInsets(innerPadding)
         ) {
             composable(LexiVactRoutes.ONBOARDING) {
                 OnboardingAndDiagnosticScreen(

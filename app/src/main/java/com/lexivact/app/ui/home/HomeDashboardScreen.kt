@@ -81,6 +81,7 @@ import com.lexivact.app.ui.theme.extendedColors
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import kotlin.math.roundToInt
 
 private val ShortDateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
@@ -972,11 +973,16 @@ private fun buildSparklinePoints(state: DashboardState): List<SparklinePoint> {
         points += SparklinePoint(label = "Đầu vào", scoreOutOf30 = baseline.coerceIn(0, 30))
     }
     val recentMocks = state.recentAttempts
-        .filter { it.phase == ExamPhase.VACT.name }
+        .filter { it.phase == ExamPhase.VACT.name && it.totalQuestions > 0 }
         .take(5)
         .reversed()
     recentMocks.forEachIndexed { idx, attempt ->
-        points += SparklinePoint(label = "Đề ${idx + 1}", scoreOutOf30 = attempt.rawCorrect.coerceIn(0, 30))
+        val scaledOutOf30 = if (attempt.totalQuestions == 30) {
+            attempt.rawCorrect.coerceIn(0, 30)
+        } else {
+            (attempt.rawCorrect * 30f / attempt.totalQuestions).roundToInt().coerceIn(0, 30)
+        }
+        points += SparklinePoint(label = "Đề ${idx + 1}", scoreOutOf30 = scaledOutOf30)
     }
     points += SparklinePoint(label = "Hiện tại", scoreOutOf30 = state.predictedVactScore.coerceIn(0, 30))
     return points
