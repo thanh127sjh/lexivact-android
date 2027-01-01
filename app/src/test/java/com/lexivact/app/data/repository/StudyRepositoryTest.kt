@@ -3,6 +3,7 @@ package com.lexivact.app.data.repository
 import com.lexivact.app.data.local.BackupManager
 import com.lexivact.app.data.local.ContentSources
 import com.lexivact.app.data.local.DailyStudyLogEntity
+import com.lexivact.app.data.local.DiagnosticSnapshotEntity
 import com.lexivact.app.data.local.ErrorLogEntity
 import com.lexivact.app.data.local.FullBackupV1
 import com.lexivact.app.data.local.GrammarModuleEntity
@@ -51,6 +52,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
     val mockExamsFlow = MutableStateFlow<List<MockExamEntity>>(emptyList())
     val mockAttemptsFlow = MutableStateFlow<List<MockAttemptEntity>>(emptyList())
     val dailyLogsFlow = MutableStateFlow<List<DailyStudyLogEntity>>(emptyList())
+    val snapshotsFlow = MutableStateFlow<List<DiagnosticSnapshotEntity>>(emptyList())
 
     val vocab = linkedMapOf<String, VocabItemEntity>()
     val srs = linkedMapOf<String, VocabSrsStateEntity>()
@@ -62,6 +64,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
     val mockExams = linkedMapOf<String, MockExamEntity>()
     val mockAttempts = linkedMapOf<String, MockAttemptEntity>()
     val dailyLogs = linkedMapOf<Long, DailyStudyLogEntity>()
+    val diagnosticSnapshots = linkedMapOf<String, DiagnosticSnapshotEntity>()
     var transactionCount = 0
 
     fun emitAll() {
@@ -74,6 +77,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
         mockExamsFlow.value = mockExams.values.toList()
         mockAttemptsFlow.value = mockAttempts.values.sortedByDescending { it.completedAtEpochMs }
         dailyLogsFlow.value = dailyLogs.values.sortedByDescending { it.epochDay }
+        snapshotsFlow.value = diagnosticSnapshots.values.sortedByDescending { it.takenAtEpochMs }
     }
 
     override suspend fun <T> runInTransaction(block: suspend () -> T): T {
@@ -88,6 +92,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
         val snapExams = mockExams.toMap()
         val snapAttempts = mockAttempts.toMap()
         val snapLogs = dailyLogs.toMap()
+        val snapSnapshots = diagnosticSnapshots.toMap()
         return try {
             val result = block()
             emitAll()
@@ -103,6 +108,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
             mockExams.clear(); mockExams.putAll(snapExams)
             mockAttempts.clear(); mockAttempts.putAll(snapAttempts)
             dailyLogs.clear(); dailyLogs.putAll(snapLogs)
+            diagnosticSnapshots.clear(); diagnosticSnapshots.putAll(snapSnapshots)
             emitAll()
             throw e
         }
@@ -234,6 +240,14 @@ private class InMemoryStudyStore : StudyPersistencePort {
     override suspend fun upsertDailyLogs(logs: List<DailyStudyLogEntity>) {
         logs.forEach { dailyLogs[it.epochDay] = it }
         dailyLogsFlow.value = dailyLogs.values.sortedByDescending { it.epochDay }
+    }
+
+    override fun observeDiagnosticSnapshots(): Flow<List<DiagnosticSnapshotEntity>> = snapshotsFlow
+    override suspend fun getAllDiagnosticSnapshots(): List<DiagnosticSnapshotEntity> =
+        diagnosticSnapshots.values.sortedByDescending { it.takenAtEpochMs }
+    override suspend fun upsertDiagnosticSnapshots(snapshots: List<DiagnosticSnapshotEntity>) {
+        snapshots.forEach { diagnosticSnapshots[it.id] = it }
+        snapshotsFlow.value = diagnosticSnapshots.values.sortedByDescending { it.takenAtEpochMs }
     }
 }
 
@@ -1022,5 +1036,102 @@ class StudyRepositoryTest {
         val repo = StudyRepository(store, BackupManager(), todayEpochDayProvider = { 100L })
         val queue = repo.buildDailyVocabQueue(100L)
         assertEquals(listOf("v_b2", "v_b2p", "v_c1", "v_b1"), queue.newCards.map { it.item.id })
+    }
+
+    @Test
+    fun v102_recordStudyMinutesAndMockAutoLog_respectClampingAndAntiDoubleCount() = runTest {
+        val store = InMemoryStudyStore()
+        var mutations = 0
+        val repo = StudyRepository(
+            store = store,
+            backupManager = BackupManager(),
+            todayEpochDayProvider = { 200L },
+            clockEpochMs = { 5_000L },
+            onProgressMutated = { mutations++ }
+        )
+
+        val log1 = repo.recordStudyMinutes(25, epochDay = 200L)
+        assertEquals(25, log1.studyMinutes)
+        assertEquals(1, store.profileFlow.value?.currentStreak)
+        assertEquals(1, mutations)
+
+        // Mock with autoLogStudyMinutes = false (Pomodoro active) must NOT add minutes
+        val q = makeQuestion("qm1", QuestionType.VACT_WORD_CHOICE, ExamPhase.VACT)
+        store.upsertQuestions(listOf(q))
+        repo.submitMockAttempt(
+            examId = "vm1",
+            phase = ExamPhase.VACT,
+            responses = listOf(com.lexivact.app.domain.exam.MockQuestionResponse("qm1", QuestionType.VACT_WORD_CHOICE, true, 40)),
+            selectedIndicesByQuestionId = mapOf("qm1" to 0),
+            durationSeconds = 600,
+            autoLogStudyMinutes = false,
+            todayEpochDay = 200L
+        )
+        assertEquals(25, store.dailyLogs[200L]?.studyMinutes)
+
+        // Mock with autoLogStudyMinutes = true adds rounded minutes (600s = 10m)
+        repo.submitMockAttempt(
+            examId = "vm1",
+            phase = ExamPhase.VACT,
+            responses = listOf(com.lexivact.app.domain.exam.MockQuestionResponse("qm1", QuestionType.VACT_WORD_CHOICE, true, 40)),
+            selectedIndicesByQuestionId = mapOf("qm1" to 0),
+            durationSeconds = 600,
+            autoLogStudyMinutes = true,
+            todayEpochDay = 200L
+        )
+        assertEquals(35, store.dailyLogs[200L]?.studyMinutes)
+    }
+
+    @Test
+    fun v102_completeDiagnosticRetake_preservesMasteredAndBackupRoundTripsSnapshots() = runTest {
+        val store = InMemoryStudyStore()
+        var nowMs = 1_000L
+        store.upsertGrammarModules(
+            listOf(
+                GrammarModuleEntity("gm_01", 1, "Thì động từ", "Core", phase = ExamPhase.VACT.name, masteryTier = MasteryTier.GAP.name, practiceCorrect = 2, practiceTotal = 5, mastered = false),
+                GrammarModuleEntity("gm_02", 2, "Bị động", "Core", phase = ExamPhase.VACT.name, masteryTier = MasteryTier.SOLID.name, practiceCorrect = 11, practiceTotal = 12, mastered = true)
+            )
+        )
+        store.upsertProfile(
+            UserProfileEntity(
+                id = 1,
+                onboardingCompleted = true,
+                diagnosticBaselineOutOf30 = 15
+            )
+        )
+        val repo = StudyRepository(
+            store = store,
+            backupManager = BackupManager(),
+            todayEpochDayProvider = { 130L },
+            clockEpochMs = { nowMs++ }
+        )
+
+        // Retake without prior snapshot (simulates v1.0.1 upgrader)
+        val outcome = repo.completeDiagnosticRetake(
+            answers = listOf(
+                DiagnosticAnswer("d1", "gm_01", DiagnosticSection.GRAMMAR, isCorrect = true, confidence = Confidence.SURE, elapsedSeconds = 15),
+                DiagnosticAnswer("d2", "gm_02", DiagnosticSection.GRAMMAR, isCorrect = false, confidence = Confidence.UNSURE, elapsedSeconds = 35)
+            ),
+            todayEpochDay = 130L
+        )
+
+        // gm_01 upgraded GAP -> SOLID, practice counts untouched
+        assertEquals(MasteryTier.SOLID.name, store.grammar["gm_01"]?.masteryTier)
+        assertEquals(2, store.grammar["gm_01"]?.practiceCorrect)
+        assertEquals(5, store.grammar["gm_01"]?.practiceTotal)
+        // gm_02 already mastered=true -> preserved as SOLID & mastered=true despite missing diagnostic Q
+        assertEquals(MasteryTier.SOLID.name, store.grammar["gm_02"]?.masteryTier)
+        assertTrue(store.grammar["gm_02"]!!.mastered)
+        assertEquals(11, store.grammar["gm_02"]?.practiceCorrect)
+        assertEquals(listOf("gm_02"), outcome.diff.preservedMasteredModuleIds)
+        assertEquals(listOf("gm_01"), outcome.diff.upgradedModules.map { it.moduleId })
+        assertEquals(1, store.diagnosticSnapshots.size)
+
+        // Backup round-trip preserves diagnosticSnapshots
+        val exported = repo.exportBackupJson("1.0.2")
+        store.diagnosticSnapshots.clear()
+        store.emitAll()
+        assertTrue(repo.restoreBackupJson(exported).isSuccess)
+        assertEquals(1, store.diagnosticSnapshots.size)
     }
 }

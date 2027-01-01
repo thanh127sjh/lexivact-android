@@ -21,6 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -71,6 +72,7 @@ import com.lexivact.app.data.local.GrammarModuleEntity
 import com.lexivact.app.data.local.LexiVactDatabase
 import com.lexivact.app.data.local.QuestionEntity
 import com.lexivact.app.data.local.ReadingPassageEntity
+import com.lexivact.app.data.repository.DiagnosticRetakeOutcome
 import com.lexivact.app.domain.diagnostic.CefrStartBand
 import com.lexivact.app.domain.diagnostic.Confidence
 import com.lexivact.app.domain.diagnostic.DiagnosticAnswer
@@ -1285,3 +1287,316 @@ private fun readingTierLabel(tier: ReadingStartTier): String = when (tier) {
 
 private fun formatTime(hour: Int, minute: Int): String =
     String.format(Locale.US, "%02d:%02d", hour, minute)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DiagnosticRetakeScreen(
+    container: AppContainer,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val scope = rememberCoroutineScope()
+    var isLoading by remember { mutableStateOf(true) }
+    var loadError by remember { mutableStateOf<String?>(null) }
+    var diagnosticItems by remember { mutableStateOf<List<DiagnosticItem>>(emptyList()) }
+    var currentIndex by remember { mutableIntStateOf(0) }
+    var selectedOptionIndex by remember { mutableIntStateOf(-1) }
+    var selectedConfidence by remember { mutableStateOf<Confidence?>(null) }
+    var itemStartMs by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    val recordedAnswers = remember { mutableStateListOf<DiagnosticAnswer>() }
+    var retakeOutcome by remember { mutableStateOf<DiagnosticRetakeOutcome?>(null) }
+
+    LaunchedEffect(Unit) {
+        try {
+            val bundle = withContext(Dispatchers.IO) {
+                DiagnosticDataLoader.load(container.database)
+            }
+            if (bundle.items.isEmpty()) {
+                loadError = "Không tìm thấy câu hỏi chẩn đoán (DIAGNOSTIC) trong kho dữ liệu."
+            } else {
+                diagnosticItems = bundle.items
+                currentIndex = 0
+                itemStartMs = SystemClock.elapsedRealtime()
+            }
+        } catch (e: Exception) {
+            loadError = "Không thể tải bài kiểm tra chẩn đoán: ${e.message ?: "lỗi dữ liệu"}"
+        } finally {
+            isLoading = false
+        }
+    }
+
+    LaunchedEffect(currentIndex, diagnosticItems.size) {
+        if (diagnosticItems.isNotEmpty()) {
+            itemStartMs = SystemClock.elapsedRealtime()
+            selectedOptionIndex = -1
+            selectedConfidence = null
+        }
+    }
+
+    fun submitCurrentAnswer() {
+        val item = diagnosticItems.getOrNull(currentIndex) ?: return
+        if (selectedOptionIndex !in 0 until item.options.size) return
+        if (item.section == DiagnosticSection.GRAMMAR && selectedConfidence == null) return
+
+        val elapsedSeconds = ((SystemClock.elapsedRealtime() - itemStartMs) / 1000L)
+            .toInt()
+            .coerceAtLeast(1)
+
+        recordedAnswers += DiagnosticAnswer(
+            questionId = item.question.id,
+            moduleId = item.question.moduleId,
+            section = item.section,
+            isCorrect = selectedOptionIndex == item.question.correctIndex,
+            confidence = selectedConfidence ?: Confidence.SURE,
+            elapsedSeconds = elapsedSeconds
+        )
+
+        if (currentIndex + 1 < diagnosticItems.size) {
+            currentIndex += 1
+        } else {
+            isLoading = true
+            scope.launch {
+                try {
+                    retakeOutcome = container.studyRepository.completeDiagnosticRetake(
+                        answers = recordedAnswers.toList()
+                    )
+                } finally {
+                    isLoading = false
+                }
+            }
+        }
+    }
+
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            text = "Kiểm tra lại Chẩn đoán",
+                            style = MaterialTheme.typography.titleLarge
+                        )
+                        Text(
+                            text = "Đo tiến bộ định kỳ (không hạ chuyên đề đã vững)",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Quay lại")
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background
+                )
+            )
+        }
+    ) { padding ->
+        val outcome = retakeOutcome
+        when {
+            outcome != null -> {
+                DiagnosticRetakeComparisonContent(
+                    outcome = outcome,
+                    onDone = onBack,
+                    modifier = Modifier.padding(padding)
+                )
+            }
+            loadError != null -> {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .padding(24.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = loadError.orEmpty(),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        textAlign = TextAlign.Center
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Button(onClick = onBack) { Text("Quay lại") }
+                }
+            }
+            diagnosticItems.isEmpty() && isLoading -> {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    CircularProgressIndicator()
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text("Đang chuẩn bị 28 câu chẩn đoán...")
+                }
+            }
+            else -> {
+                val item = diagnosticItems.getOrNull(currentIndex)
+                if (item != null) {
+                    DiagnosticQuestionContent(
+                        item = item,
+                        currentIndex = currentIndex,
+                        totalCount = diagnosticItems.size,
+                        selectedOptionIndex = selectedOptionIndex,
+                        selectedConfidence = selectedConfidence,
+                        isLoading = isLoading,
+                        onSelectOption = { selectedOptionIndex = it },
+                        onSelectConfidence = { selectedConfidence = it },
+                        onSubmit = { submitCurrentAnswer() },
+                        modifier = Modifier.padding(padding)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DiagnosticRetakeComparisonContent(
+    outcome: DiagnosticRetakeOutcome,
+    onDone: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val diff = outcome.diff
+    val ext = MaterialTheme.extendedColors
+    val deltaText = when {
+        diff.baselineDelta == null -> "Mốc đầu tiên"
+        diff.baselineDelta > 0 -> "+${diff.baselineDelta} điểm"
+        diff.baselineDelta < 0 -> "${diff.baselineDelta} điểm"
+        else -> "Giữ nguyên"
+    }
+    val deltaBg = when {
+        (diff.baselineDelta ?: 0) > 0 -> ext.correctContainer
+        (diff.baselineDelta ?: 0) < 0 -> ext.warningContainer
+        else -> MaterialTheme.colorScheme.primaryContainer
+    }
+    val deltaFg = when {
+        (diff.baselineDelta ?: 0) > 0 -> ext.onCorrectContainer
+        (diff.baselineDelta ?: 0) < 0 -> ext.onWarningContainer
+        else -> MaterialTheme.colorScheme.onPrimaryContainer
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "So sánh Trước vs. Sau",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = if (diff.previousBaselineOutOf30 != null) {
+                        "${diff.previousBaselineOutOf30}/30 → ${diff.newBaselineOutOf30}/30"
+                    } else {
+                        "${diff.newBaselineOutOf30}/30"
+                    },
+                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Surface(shape = RoundedCornerShape(10.dp), color = deltaBg) {
+                    Text(
+                        text = deltaText,
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = deltaFg,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                    )
+                }
+                Text(
+                    text = "Vững: ${diff.newSolidCount} • Rỉ: ${diff.newRustyCount} • Hổng: ${diff.newGapCount}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (diff.preservedMasteredModuleIds.isNotEmpty()) {
+                    Text(
+                        text = "Đã bảo toàn ${diff.preservedMasteredModuleIds.size} chuyên đề đạt chuẩn Thành thạo (≥80%).",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = ext.correct,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+        }
+
+        if (diff.upgradedModules.isNotEmpty()) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "Chuyên đề đã tăng hạng (${diff.upgradedModules.size})",
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        color = ext.correct
+                    )
+                    diff.upgradedModules.forEach { change ->
+                        Text(
+                            text = "• ${change.moduleTitle}: ${change.fromTier.name} → ${change.toTier.name}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+            }
+        }
+
+        if (diff.regressedModules.isNotEmpty()) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "Cần ôn lại thêm (${diff.regressedModules.size})",
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        color = ext.warning
+                    )
+                    diff.regressedModules.forEach { change ->
+                        Text(
+                            text = "• ${change.moduleTitle}: ${change.fromTier.name} → ${change.toTier.name}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+            }
+        }
+
+        Button(
+            onClick = onDone,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp)
+        ) {
+            Text("Hoàn tất & quay lại học")
+        }
+    }
+}

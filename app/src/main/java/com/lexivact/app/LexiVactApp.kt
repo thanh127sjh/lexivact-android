@@ -10,6 +10,8 @@ import com.lexivact.app.data.local.SeedSyncResult
 import com.lexivact.app.data.remote.GeminiTutorClient
 import com.lexivact.app.data.repository.StudyRepository
 import com.lexivact.app.service.OfflineTtsManager
+import com.lexivact.app.service.PomodoroSessionController
+import com.lexivact.app.widget.LexiVactWidgetUpdater
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.FileNotFoundException
@@ -50,10 +52,15 @@ class AppContainer(context: Context) {
         )
     }
 
+    val pomodoroController: PomodoroSessionController by lazy {
+        PomodoroSessionController()
+    }
+
     val studyRepository: StudyRepository by lazy {
         StudyRepository(
             db = database,
-            backupManager = backupManager
+            backupManager = backupManager,
+            onProgressMutated = { LexiVactWidgetUpdater.requestUpdate(appContext) }
         )
     }
 

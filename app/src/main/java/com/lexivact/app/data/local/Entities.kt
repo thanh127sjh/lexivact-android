@@ -303,3 +303,24 @@ data class DailyStudyLogEntity(
     val drillCorrectCount: Int = 0,
     val errorReviewedCount: Int = 0
 )
+
+@Serializable
+@Entity(
+    tableName = "diagnostic_snapshots",
+    indices = [
+        Index(value = ["takenAtEpochMs"])
+    ]
+)
+data class DiagnosticSnapshotEntity(
+    @PrimaryKey val id: String,
+    val takenAtEpochMs: Long,
+    val epochDay: Long,
+    val estimatedBaselineOutOf30: Int,
+    val vocabStartBand: String,
+    val readingStartTier: String,
+    val solidCount: Int,
+    val rustyCount: Int,
+    val gapCount: Int,
+    val moduleTiersJson: String = "{}",
+    val isInitial: Boolean = false
+)

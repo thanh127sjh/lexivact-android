@@ -4,6 +4,7 @@ import androidx.room.withTransaction
 import com.lexivact.app.data.local.BackupManager
 import com.lexivact.app.data.local.ContentSources
 import com.lexivact.app.data.local.DailyStudyLogEntity
+import com.lexivact.app.data.local.DiagnosticSnapshotEntity
 import com.lexivact.app.data.local.ErrorLogEntity
 import com.lexivact.app.data.local.FullBackupV1
 import com.lexivact.app.data.local.GrammarModuleEntity
@@ -17,6 +18,8 @@ import com.lexivact.app.data.local.UserProfileEntity
 import com.lexivact.app.data.local.VocabItemEntity
 import com.lexivact.app.data.local.VocabSrsStateEntity
 import com.lexivact.app.data.local.toEntity
+import com.lexivact.app.domain.analytics.DiagnosticRetakeDiff
+import com.lexivact.app.domain.analytics.StudyAnalyticsEngine
 import com.lexivact.app.domain.diagnostic.CefrStartBand
 import com.lexivact.app.domain.diagnostic.DiagnosticAnswer
 import com.lexivact.app.domain.diagnostic.DiagnosticEngine
@@ -150,6 +153,12 @@ data class MockSubmissionResult(
     val loggedErrorsCount: Int
 )
 
+data class DiagnosticRetakeOutcome(
+    val report: DiagnosticReport,
+    val snapshot: DiagnosticSnapshotEntity,
+    val diff: DiagnosticRetakeDiff
+)
+
 data class PackImportSummary(
     val packId: String,
     val title: String,
@@ -257,6 +266,10 @@ interface StudyPersistencePort {
     suspend fun getAllDailyLogs(): List<DailyStudyLogEntity>
     suspend fun getDailyLog(epochDay: Long): DailyStudyLogEntity?
     suspend fun upsertDailyLogs(logs: List<DailyStudyLogEntity>)
+
+    fun observeDiagnosticSnapshots(): Flow<List<DiagnosticSnapshotEntity>>
+    suspend fun getAllDiagnosticSnapshots(): List<DiagnosticSnapshotEntity>
+    suspend fun upsertDiagnosticSnapshots(snapshots: List<DiagnosticSnapshotEntity>)
 }
 
 class RoomStudyPersistenceAdapter(
@@ -432,6 +445,16 @@ class RoomStudyPersistenceAdapter(
         if (logs.isNotEmpty()) db.dailyStudyLogDao().upsertAll(logs)
     }
 
+    override fun observeDiagnosticSnapshots(): Flow<List<DiagnosticSnapshotEntity>> =
+        db.diagnosticSnapshotDao().observeAll()
+
+    override suspend fun getAllDiagnosticSnapshots(): List<DiagnosticSnapshotEntity> =
+        db.diagnosticSnapshotDao().getAll()
+
+    override suspend fun upsertDiagnosticSnapshots(snapshots: List<DiagnosticSnapshotEntity>) {
+        if (snapshots.isNotEmpty()) db.diagnosticSnapshotDao().upsertAll(snapshots)
+    }
+
     private companion object {
         const val SQLITE_IN_CHUNK_SIZE = 500
     }
@@ -446,18 +469,21 @@ class StudyRepository(
     private val store: StudyPersistencePort,
     private val backupManager: BackupManager = BackupManager(),
     private val todayEpochDayProvider: () -> Long = { LocalDate.now(ZoneId.systemDefault()).toEpochDay() },
-    private val clockEpochMs: () -> Long = { System.currentTimeMillis() }
+    private val clockEpochMs: () -> Long = { System.currentTimeMillis() },
+    private val onProgressMutated: (() -> Unit)? = null
 ) {
     constructor(
         db: LexiVactDatabase,
         backupManager: BackupManager = BackupManager(),
         todayEpochDayProvider: () -> Long = { LocalDate.now(ZoneId.systemDefault()).toEpochDay() },
-        clockEpochMs: () -> Long = { System.currentTimeMillis() }
+        clockEpochMs: () -> Long = { System.currentTimeMillis() },
+        onProgressMutated: (() -> Unit)? = null
     ) : this(
         store = RoomStudyPersistenceAdapter(db),
         backupManager = backupManager,
         todayEpochDayProvider = todayEpochDayProvider,
-        clockEpochMs = clockEpochMs
+        clockEpochMs = clockEpochMs,
+        onProgressMutated = onProgressMutated
     )
 
     private val json = PackValidator.json
@@ -563,6 +589,9 @@ class StudyRepository(
     fun observeSrsStates(): Flow<List<VocabSrsStateEntity>> = store.observeSrsStates()
     fun observeGrammarModules(): Flow<List<GrammarModuleEntity>> = store.observeGrammarModules()
     fun observeReadingPassages(): Flow<List<ReadingPassageEntity>> = store.observeReadingPassages()
+    fun observeAllDailyLogs(): Flow<List<DailyStudyLogEntity>> = store.observeDailyLogs()
+    fun observeAllMockAttempts(): Flow<List<MockAttemptEntity>> = store.observeMockAttempts()
+    fun observeDiagnosticSnapshots(): Flow<List<DiagnosticSnapshotEntity>> = store.observeDiagnosticSnapshots()
 
     /**
      * Authoritative standalone reading passages stream: excludes any passage tied to a mock exam
@@ -623,72 +652,229 @@ class StudyRepository(
     suspend fun getProfile(): UserProfileEntity =
         store.getProfile() ?: UserProfileEntity(id = 1)
 
-    suspend fun updateProfile(transform: (UserProfileEntity) -> UserProfileEntity): UserProfileEntity =
-        store.runInTransaction {
+    suspend fun updateProfile(transform: (UserProfileEntity) -> UserProfileEntity): UserProfileEntity {
+        val result = store.runInTransaction {
             val current = store.getProfile() ?: UserProfileEntity(id = 1)
             val updated = transform(current).copy(id = 1, updatedAtEpochMs = clockEpochMs())
             store.upsertProfile(updated)
             updated
         }
+        onProgressMutated?.invoke()
+        return result
+    }
 
     suspend fun completeDiagnosticOnboarding(
         answers: List<DiagnosticAnswer>,
         vactExamEpochDay: Long? = null,
         thptExamEpochDay: Long? = null
-    ): DiagnosticReport = store.runInTransaction {
-        val modules = store.getAllGrammarModules().sortedBy { it.orderIndex }
-        val report = DiagnosticEngine.evaluate(
-            answers = answers,
-            allModuleIdsInDefaultOrder = modules.map { it.id }
-        )
-
-        for (module in modules) {
-            val tier = report.grammarTiers[module.id] ?: MasteryTier.RUSTY
-            store.updateGrammarProgress(
-                id = module.id,
-                masteryTier = tier.name,
-                practiceCorrect = module.practiceCorrect,
-                practiceTotal = module.practiceTotal,
-                mastered = module.mastered
+    ): DiagnosticReport {
+        val result = store.runInTransaction {
+            val now = clockEpochMs()
+            val today = todayEpochDayProvider()
+            val modules = store.getAllGrammarModules().sortedBy { it.orderIndex }
+            val report = DiagnosticEngine.evaluate(
+                answers = answers,
+                allModuleIdsInDefaultOrder = modules.map { it.id }
             )
-        }
 
-        val currentProfile = store.getProfile() ?: UserProfileEntity(id = 1)
-        store.upsertProfile(
-            currentProfile.copy(
-                id = 1,
-                onboardingCompleted = true,
-                vactExamEpochDay = vactExamEpochDay ?: currentProfile.vactExamEpochDay,
-                thptExamEpochDay = thptExamEpochDay ?: currentProfile.thptExamEpochDay,
-                diagnosticBaselineOutOf30 = report.estimatedBaselineOutOf30,
+            val finalTiers = linkedMapOf<String, String>()
+            for (module in modules) {
+                val tier = report.grammarTiers[module.id] ?: MasteryTier.RUSTY
+                finalTiers[module.id] = tier.name
+                store.updateGrammarProgress(
+                    id = module.id,
+                    masteryTier = tier.name,
+                    practiceCorrect = module.practiceCorrect,
+                    practiceTotal = module.practiceTotal,
+                    mastered = module.mastered
+                )
+            }
+
+            if (answers.isNotEmpty()) {
+                val solidCount = finalTiers.values.count { it == MasteryTier.SOLID.name }
+                val rustyCount = finalTiers.values.count { it == MasteryTier.RUSTY.name }
+                val gapCount = finalTiers.values.count { it == MasteryTier.GAP.name }
+                store.upsertDiagnosticSnapshots(
+                    listOf(
+                        DiagnosticSnapshotEntity(
+                            id = "diag_init_$now",
+                            takenAtEpochMs = now,
+                            epochDay = today,
+                            estimatedBaselineOutOf30 = report.estimatedBaselineOutOf30,
+                            vocabStartBand = report.vocabStartBand.name,
+                            readingStartTier = report.readingStartTier.name,
+                            solidCount = solidCount,
+                            rustyCount = rustyCount,
+                            gapCount = gapCount,
+                            moduleTiersJson = json.encodeToString(finalTiers),
+                            isInitial = true
+                        )
+                    )
+                )
+            }
+
+            val currentProfile = store.getProfile() ?: UserProfileEntity(id = 1)
+            store.upsertProfile(
+                currentProfile.copy(
+                    id = 1,
+                    onboardingCompleted = true,
+                    vactExamEpochDay = vactExamEpochDay ?: currentProfile.vactExamEpochDay,
+                    thptExamEpochDay = thptExamEpochDay ?: currentProfile.thptExamEpochDay,
+                    diagnosticBaselineOutOf30 = report.estimatedBaselineOutOf30,
+                    vocabStartBand = report.vocabStartBand.name,
+                    readingStartTier = report.readingStartTier.name,
+                    updatedAtEpochMs = now
+                )
+            )
+            report
+        }
+        onProgressMutated?.invoke()
+        return result
+    }
+
+    suspend fun completeDiagnosticRetake(
+        answers: List<DiagnosticAnswer>,
+        todayEpochDay: Long = todayEpochDayProvider()
+    ): DiagnosticRetakeOutcome {
+        val result = store.runInTransaction {
+            val now = clockEpochMs()
+            val modules = store.getAllGrammarModules().sortedBy { it.orderIndex }
+            val currentProfile = store.getProfile() ?: UserProfileEntity(id = 1)
+            val existingSnapshots = store.getAllDiagnosticSnapshots().sortedByDescending { it.takenAtEpochMs }
+            val latestSnapshot = existingSnapshots.firstOrNull()
+
+            val previousBaseline = latestSnapshot?.estimatedBaselineOutOf30
+                ?: currentProfile.diagnosticBaselineOutOf30
+            val previousTiers: Map<String, MasteryTier> = if (latestSnapshot != null) {
+                decodeModuleTiers(latestSnapshot.moduleTiersJson)
+            } else {
+                modules.associate { it.id to parseMasteryTier(it.masteryTier) }
+            }
+
+            val report = DiagnosticEngine.evaluate(
+                answers = answers,
+                allModuleIdsInDefaultOrder = modules.map { it.id }
+            )
+
+            val preservedMasteredIds = mutableListOf<String>()
+            val finalTiers = linkedMapOf<String, MasteryTier>()
+            val moduleTitlesById = modules.associate { it.id to it.title }
+
+            for (module in modules) {
+                val evaluatedTier = report.grammarTiers[module.id] ?: MasteryTier.RUSTY
+                val effectiveTier = if (module.mastered) {
+                    preservedMasteredIds += module.id
+                    MasteryTier.SOLID
+                } else {
+                    evaluatedTier
+                }
+                finalTiers[module.id] = effectiveTier
+                store.updateGrammarProgress(
+                    id = module.id,
+                    masteryTier = effectiveTier.name,
+                    practiceCorrect = module.practiceCorrect,
+                    practiceTotal = module.practiceTotal,
+                    mastered = module.mastered
+                )
+            }
+
+            val solidCount = finalTiers.values.count { it == MasteryTier.SOLID }
+            val rustyCount = finalTiers.values.count { it == MasteryTier.RUSTY }
+            val gapCount = finalTiers.values.count { it == MasteryTier.GAP }
+            val snapshot = DiagnosticSnapshotEntity(
+                id = "diag_retake_$now",
+                takenAtEpochMs = now,
+                epochDay = todayEpochDay,
+                estimatedBaselineOutOf30 = report.estimatedBaselineOutOf30,
                 vocabStartBand = report.vocabStartBand.name,
                 readingStartTier = report.readingStartTier.name,
-                updatedAtEpochMs = clockEpochMs()
+                solidCount = solidCount,
+                rustyCount = rustyCount,
+                gapCount = gapCount,
+                moduleTiersJson = json.encodeToString(finalTiers.mapValues { it.value.name }),
+                isInitial = false
             )
-        )
-        report
+            store.upsertDiagnosticSnapshots(listOf(snapshot))
+
+            val updatedProfile = applyStreakUpdate(
+                currentProfile.copy(
+                    id = 1,
+                    onboardingCompleted = true,
+                    diagnosticBaselineOutOf30 = report.estimatedBaselineOutOf30,
+                    vocabStartBand = report.vocabStartBand.name,
+                    readingStartTier = report.readingStartTier.name,
+                    updatedAtEpochMs = now
+                ),
+                todayEpochDay
+            )
+            store.upsertProfile(updatedProfile)
+
+            val diff = StudyAnalyticsEngine.computeDiagnosticDiff(
+                previousBaselineOutOf30 = previousBaseline,
+                previousTiers = previousTiers,
+                newReport = report,
+                finalTiers = finalTiers,
+                preservedMasteredIds = preservedMasteredIds,
+                moduleTitlesById = moduleTitlesById
+            )
+            DiagnosticRetakeOutcome(
+                report = report,
+                snapshot = snapshot,
+                diff = diff
+            )
+        }
+        onProgressMutated?.invoke()
+        return result
+    }
+
+    suspend fun recordStudyMinutes(
+        minutesDelta: Int,
+        epochDay: Long = todayEpochDayProvider()
+    ): DailyChecklistState {
+        val clamped = minutesDelta.coerceIn(0, 120)
+        if (clamped == 0) {
+            return store.getDailyLog(epochDay).toChecklistState(epochDay)
+        }
+        val result = store.runInTransaction {
+            val existing = store.getDailyLog(epochDay) ?: DailyStudyLogEntity(epochDay = epochDay)
+            val updated = existing.copy(studyMinutes = existing.studyMinutes + clamped)
+            store.upsertDailyLogs(listOf(updated))
+
+            val profile = store.getProfile() ?: UserProfileEntity(id = 1)
+            val updatedProfile = applyStreakUpdate(profile, epochDay)
+            if (updatedProfile != profile) {
+                store.upsertProfile(updatedProfile)
+            }
+            updated.toChecklistState(epochDay)
+        }
+        onProgressMutated?.invoke()
+        return result
     }
 
     suspend fun markDailyBlockCompleted(
         block: DailyBlock,
         studyMinutesDelta: Int = 0,
         epochDay: Long = todayEpochDayProvider()
-    ): DailyChecklistState = store.runInTransaction {
-        val existing = store.getDailyLog(epochDay) ?: DailyStudyLogEntity(epochDay = epochDay)
-        val updated = existing.copy(
-            studyMinutes = existing.studyMinutes + studyMinutesDelta.coerceAtLeast(0),
-            vocabBlockDone = existing.vocabBlockDone || block == DailyBlock.VOCAB,
-            grammarBlockDone = existing.grammarBlockDone || block == DailyBlock.GRAMMAR,
-            readingBlockDone = existing.readingBlockDone || block == DailyBlock.READING
-        )
-        store.upsertDailyLogs(listOf(updated))
+    ): DailyChecklistState {
+        val result = store.runInTransaction {
+            val existing = store.getDailyLog(epochDay) ?: DailyStudyLogEntity(epochDay = epochDay)
+            val updated = existing.copy(
+                studyMinutes = existing.studyMinutes + studyMinutesDelta.coerceAtLeast(0),
+                vocabBlockDone = existing.vocabBlockDone || block == DailyBlock.VOCAB,
+                grammarBlockDone = existing.grammarBlockDone || block == DailyBlock.GRAMMAR,
+                readingBlockDone = existing.readingBlockDone || block == DailyBlock.READING
+            )
+            store.upsertDailyLogs(listOf(updated))
 
-        val profile = store.getProfile() ?: UserProfileEntity(id = 1)
-        val updatedProfile = applyStreakUpdate(profile, epochDay)
-        if (updatedProfile != profile) {
-            store.upsertProfile(updatedProfile)
+            val profile = store.getProfile() ?: UserProfileEntity(id = 1)
+            val updatedProfile = applyStreakUpdate(profile, epochDay)
+            if (updatedProfile != profile) {
+                store.upsertProfile(updatedProfile)
+            }
+            updated.toChecklistState(epochDay)
         }
-        updated.toChecklistState(epochDay)
+        onProgressMutated?.invoke()
+        return result
     }
 
     // ---- Vocabulary Typing SRS ----
@@ -747,45 +933,52 @@ class StudyRepository(
         priorWrongAttempts: Int,
         overrideGrade: SrsGrade? = null,
         markVocabBlockDone: Boolean = false,
+        studyMinutesDelta: Int = 0,
         todayEpochDay: Long = todayEpochDayProvider()
-    ): VocabReviewOutcome = store.runInTransaction {
-        val gradeResult = TypingDiffGrader.grade(
-            userInput = userInput,
-            expected = expectedAnswer,
-            hintLevelUsed = hintLevelUsed,
-            priorWrongAttempts = priorWrongAttempts
-        )
-        val appliedGrade = overrideGrade ?: gradeResult.suggestedGrade
-        val currentDomain = store.getSrsByVocabId(vocabId)?.toDomain()
-            ?: SrsCardState(vocabId = vocabId, dueEpochDay = todayEpochDay)
-        val nextDomain = Sm2Scheduler.nextState(currentDomain, appliedGrade, todayEpochDay)
-        val nextEntity = nextDomain.toEntity(
-            lastTypingAccuracy = gradeResult.accuracy,
-            lastReviewedEpochDay = todayEpochDay
-        )
-        store.upsertSrsStates(listOf(nextEntity))
+    ): VocabReviewOutcome {
+        val outcome = store.runInTransaction {
+            val gradeResult = TypingDiffGrader.grade(
+                userInput = userInput,
+                expected = expectedAnswer,
+                hintLevelUsed = hintLevelUsed,
+                priorWrongAttempts = priorWrongAttempts
+            )
+            val appliedGrade = overrideGrade ?: gradeResult.suggestedGrade
+            val currentDomain = store.getSrsByVocabId(vocabId)?.toDomain()
+                ?: SrsCardState(vocabId = vocabId, dueEpochDay = todayEpochDay)
+            val nextDomain = Sm2Scheduler.nextState(currentDomain, appliedGrade, todayEpochDay)
+            val nextEntity = nextDomain.toEntity(
+                lastTypingAccuracy = gradeResult.accuracy,
+                lastReviewedEpochDay = todayEpochDay
+            )
+            store.upsertSrsStates(listOf(nextEntity))
 
-        val existingLog = store.getDailyLog(todayEpochDay) ?: DailyStudyLogEntity(epochDay = todayEpochDay)
-        val updatedLog = existingLog.copy(
-            vocabTypedCount = existingLog.vocabTypedCount + 1,
-            vocabBlockDone = existingLog.vocabBlockDone || markVocabBlockDone
-        )
-        store.upsertDailyLogs(listOf(updatedLog))
+            val existingLog = store.getDailyLog(todayEpochDay) ?: DailyStudyLogEntity(epochDay = todayEpochDay)
+            val safeMinutes = studyMinutesDelta.coerceIn(0, 60)
+            val updatedLog = existingLog.copy(
+                studyMinutes = existingLog.studyMinutes + safeMinutes,
+                vocabTypedCount = existingLog.vocabTypedCount + 1,
+                vocabBlockDone = existingLog.vocabBlockDone || markVocabBlockDone
+            )
+            store.upsertDailyLogs(listOf(updatedLog))
 
-        if (markVocabBlockDone) {
-            val profile = store.getProfile() ?: UserProfileEntity(id = 1)
-            val updatedProfile = applyStreakUpdate(profile, todayEpochDay)
-            if (updatedProfile != profile) {
-                store.upsertProfile(updatedProfile)
+            if (markVocabBlockDone || safeMinutes > 0) {
+                val profile = store.getProfile() ?: UserProfileEntity(id = 1)
+                val updatedProfile = applyStreakUpdate(profile, todayEpochDay)
+                if (updatedProfile != profile) {
+                    store.upsertProfile(updatedProfile)
+                }
             }
-        }
 
-        VocabReviewOutcome(
-            gradeResult = gradeResult,
-            appliedGrade = appliedGrade,
-            updatedState = nextEntity,
-            checklist = updatedLog.toChecklistState(todayEpochDay)
-        )
+            VocabReviewOutcome(
+                gradeResult = gradeResult,
+                appliedGrade = appliedGrade,
+                updatedState = nextEntity,
+                checklist = updatedLog.toChecklistState(todayEpochDay)
+            )
+        }
+        onProgressMutated?.invoke()
+        return outcome
     }
 
     suspend fun saveVocabFromDto(
@@ -829,67 +1022,74 @@ class StudyRepository(
         question: QuestionEntity,
         selectedOptionIndex: Int,
         markGrammarBlockDone: Boolean = false,
+        studyMinutesDelta: Int = 0,
         todayEpochDay: Long = todayEpochDayProvider()
-    ): QuestionAnswerOutcome = store.runInTransaction {
-        val isCorrect = selectedOptionIndex == question.correctIndex
-        val existingLog = store.getDailyLog(todayEpochDay) ?: DailyStudyLogEntity(epochDay = todayEpochDay)
-        val updatedLog = existingLog.copy(
-            drillAnsweredCount = existingLog.drillAnsweredCount + 1,
-            drillCorrectCount = existingLog.drillCorrectCount + if (isCorrect) 1 else 0,
-            grammarBlockDone = existingLog.grammarBlockDone || markGrammarBlockDone
-        )
-        store.upsertDailyLogs(listOf(updatedLog))
-
-        var updatedError: ErrorLogEntity? = null
-        if (!isCorrect) {
-            val prevError = store.getErrorByQuestionId(question.id)
-            val mistake = ErrorLogScheduler.recordMistake(
-                questionId = question.id,
-                trapTag = question.trapTag,
-                todayEpochDay = todayEpochDay
+    ): QuestionAnswerOutcome {
+        val outcome = store.runInTransaction {
+            val isCorrect = selectedOptionIndex == question.correctIndex
+            val existingLog = store.getDailyLog(todayEpochDay) ?: DailyStudyLogEntity(epochDay = todayEpochDay)
+            val safeMinutes = studyMinutesDelta.coerceIn(0, 60)
+            val updatedLog = existingLog.copy(
+                studyMinutes = existingLog.studyMinutes + safeMinutes,
+                drillAnsweredCount = existingLog.drillAnsweredCount + 1,
+                drillCorrectCount = existingLog.drillCorrectCount + if (isCorrect) 1 else 0,
+                grammarBlockDone = existingLog.grammarBlockDone || markGrammarBlockDone
             )
-            updatedError = mistake.toEntity(
-                selectedOptionIndex = selectedOptionIndex,
-                wrongCount = (prevError?.wrongCount ?: 0) + 1,
-                lastAttemptEpochDay = todayEpochDay
-            )
-            store.upsertErrors(listOf(updatedError))
-        }
+            store.upsertDailyLogs(listOf(updatedLog))
 
-        val moduleId = question.moduleId
-        if (!moduleId.isNullOrBlank()) {
-            val module = store.getGrammarModuleById(moduleId)
-            if (module != null) {
-                val nextTotal = module.practiceTotal + 1
-                val nextCorrect = module.practiceCorrect + if (isCorrect) 1 else 0
-                val minSamples = module.starterQuestionCount.coerceAtLeast(1)
-                val qualifiesMastery = nextTotal >= minSamples &&
-                    DiagnosticEngine.isModuleMastered(nextCorrect, nextTotal, minSamples)
-                val mastered = module.mastered || qualifiesMastery
-                val nextTier = if (mastered) MasteryTier.SOLID.name else module.masteryTier
-                store.updateGrammarProgress(
-                    id = module.id,
-                    masteryTier = nextTier,
-                    practiceCorrect = nextCorrect,
-                    practiceTotal = nextTotal,
-                    mastered = mastered
+            var updatedError: ErrorLogEntity? = null
+            if (!isCorrect) {
+                val prevError = store.getErrorByQuestionId(question.id)
+                val mistake = ErrorLogScheduler.recordMistake(
+                    questionId = question.id,
+                    trapTag = question.trapTag,
+                    todayEpochDay = todayEpochDay
                 )
+                updatedError = mistake.toEntity(
+                    selectedOptionIndex = selectedOptionIndex,
+                    wrongCount = (prevError?.wrongCount ?: 0) + 1,
+                    lastAttemptEpochDay = todayEpochDay
+                )
+                store.upsertErrors(listOf(updatedError))
             }
-        }
 
-        if (markGrammarBlockDone) {
-            val profile = store.getProfile() ?: UserProfileEntity(id = 1)
-            val updatedProfile = applyStreakUpdate(profile, todayEpochDay)
-            if (updatedProfile != profile) {
-                store.upsertProfile(updatedProfile)
+            val moduleId = question.moduleId
+            if (!moduleId.isNullOrBlank()) {
+                val module = store.getGrammarModuleById(moduleId)
+                if (module != null) {
+                    val nextTotal = module.practiceTotal + 1
+                    val nextCorrect = module.practiceCorrect + if (isCorrect) 1 else 0
+                    val minSamples = module.starterQuestionCount.coerceAtLeast(1)
+                    val qualifiesMastery = nextTotal >= minSamples &&
+                        DiagnosticEngine.isModuleMastered(nextCorrect, nextTotal, minSamples)
+                    val mastered = module.mastered || qualifiesMastery
+                    val nextTier = if (mastered) MasteryTier.SOLID.name else module.masteryTier
+                    store.updateGrammarProgress(
+                        id = module.id,
+                        masteryTier = nextTier,
+                        practiceCorrect = nextCorrect,
+                        practiceTotal = nextTotal,
+                        mastered = mastered
+                    )
+                }
             }
-        }
 
-        QuestionAnswerOutcome(
-            isCorrect = isCorrect,
-            correctIndex = question.correctIndex,
-            errorLogUpdated = updatedError
-        )
+            if (markGrammarBlockDone || safeMinutes > 0) {
+                val profile = store.getProfile() ?: UserProfileEntity(id = 1)
+                val updatedProfile = applyStreakUpdate(profile, todayEpochDay)
+                if (updatedProfile != profile) {
+                    store.upsertProfile(updatedProfile)
+                }
+            }
+
+            QuestionAnswerOutcome(
+                isCorrect = isCorrect,
+                correctIndex = question.correctIndex,
+                errorLogUpdated = updatedError
+            )
+        }
+        onProgressMutated?.invoke()
+        return outcome
     }
 
     // ---- Reading Studio & Tap-to-Lookup ----
@@ -994,21 +1194,25 @@ class StudyRepository(
         passageId: String,
         studyMinutesDelta: Int = 0,
         todayEpochDay: Long = todayEpochDayProvider()
-    ): DailyChecklistState = store.runInTransaction {
-        store.updateReadingState(id = passageId, completed = true, lastReadEpochDay = todayEpochDay)
-        val existing = store.getDailyLog(todayEpochDay) ?: DailyStudyLogEntity(epochDay = todayEpochDay)
-        val updated = existing.copy(
-            studyMinutes = existing.studyMinutes + studyMinutesDelta.coerceAtLeast(0),
-            readingBlockDone = true
-        )
-        store.upsertDailyLogs(listOf(updated))
+    ): DailyChecklistState {
+        val result = store.runInTransaction {
+            store.updateReadingState(id = passageId, completed = true, lastReadEpochDay = todayEpochDay)
+            val existing = store.getDailyLog(todayEpochDay) ?: DailyStudyLogEntity(epochDay = todayEpochDay)
+            val updated = existing.copy(
+                studyMinutes = existing.studyMinutes + studyMinutesDelta.coerceIn(0, 60),
+                readingBlockDone = true
+            )
+            store.upsertDailyLogs(listOf(updated))
 
-        val profile = store.getProfile() ?: UserProfileEntity(id = 1)
-        val updatedProfile = applyStreakUpdate(profile, todayEpochDay)
-        if (updatedProfile != profile) {
-            store.upsertProfile(updatedProfile)
+            val profile = store.getProfile() ?: UserProfileEntity(id = 1)
+            val updatedProfile = applyStreakUpdate(profile, todayEpochDay)
+            if (updatedProfile != profile) {
+                store.upsertProfile(updatedProfile)
+            }
+            updated.toChecklistState(todayEpochDay)
         }
-        updated.toChecklistState(todayEpochDay)
+        onProgressMutated?.invoke()
+        return result
     }
 
     // ---- Error Notebook (1–3–7) ----
@@ -1143,67 +1347,85 @@ class StudyRepository(
         responses: List<MockQuestionResponse>,
         selectedIndicesByQuestionId: Map<String, Int>,
         durationSeconds: Int,
+        autoLogStudyMinutes: Boolean = true,
         todayEpochDay: Long = todayEpochDayProvider()
-    ): MockSubmissionResult = store.runInTransaction {
-        val now = clockEpochMs()
-        val report = ExamScoringEngine.scoreMock(phase = phase, responses = responses)
+    ): MockSubmissionResult {
+        val result = store.runInTransaction {
+            val now = clockEpochMs()
+            val report = ExamScoringEngine.scoreMock(phase = phase, responses = responses)
 
-        val storedResponses = responses.map { resp ->
-            StoredMockResponse(
-                questionId = resp.questionId,
-                type = resp.type.name,
-                selectedOptionIndex = selectedIndicesByQuestionId[resp.questionId] ?: -1,
-                isCorrect = resp.isCorrect,
-                elapsedSeconds = resp.elapsedSeconds
+            val storedResponses = responses.map { resp ->
+                StoredMockResponse(
+                    questionId = resp.questionId,
+                    type = resp.type.name,
+                    selectedOptionIndex = selectedIndicesByQuestionId[resp.questionId] ?: -1,
+                    isCorrect = resp.isCorrect,
+                    elapsedSeconds = resp.elapsedSeconds
+                )
+            }
+            val sectionAccuracyJson = json.encodeToString(
+                report.sectionAccuracy.mapKeys { it.key.name }
+            )
+            val avgSecondsJson = json.encodeToString(
+                report.avgSecondsByType.mapKeys { it.key.name }
+            )
+
+            val attempt = MockAttemptEntity(
+                id = "attempt_${examId}_$now",
+                examId = examId,
+                phase = phase.name,
+                rawCorrect = report.rawCorrect,
+                totalQuestions = report.totalQuestions,
+                scaledScore = report.scaledScore,
+                maxScaledScore = report.maxScaledScore,
+                sectionAccuracyJson = sectionAccuracyJson,
+                avgSecondsByTypeJson = avgSecondsJson,
+                responsesJson = json.encodeToString(storedResponses),
+                durationSeconds = durationSeconds.coerceAtLeast(0),
+                completedAtEpochMs = now
+            )
+            store.upsertMockAttempts(listOf(attempt))
+
+            if (autoLogStudyMinutes && durationSeconds >= 30) {
+                val minutesEarned = ((durationSeconds + 30) / 60).coerceIn(1, 60)
+                val existingLog = store.getDailyLog(todayEpochDay) ?: DailyStudyLogEntity(epochDay = todayEpochDay)
+                store.upsertDailyLogs(
+                    listOf(existingLog.copy(studyMinutes = existingLog.studyMinutes + minutesEarned))
+                )
+                val profile = store.getProfile() ?: UserProfileEntity(id = 1)
+                val updatedProfile = applyStreakUpdate(profile, todayEpochDay)
+                if (updatedProfile != profile) {
+                    store.upsertProfile(updatedProfile)
+                }
+            }
+
+            val wrongIds = responses.filter { !it.isCorrect }.map { it.questionId }.distinct()
+            val questionsById = store.getQuestionsByIds(wrongIds).associateBy { it.id }
+            val errorsToUpsert = mutableListOf<ErrorLogEntity>()
+            for (qId in wrongIds) {
+                val question = questionsById[qId] ?: continue
+                val prevError = store.getErrorByQuestionId(qId)
+                val mistake = ErrorLogScheduler.recordMistake(
+                    questionId = qId,
+                    trapTag = question.trapTag,
+                    todayEpochDay = todayEpochDay
+                )
+                errorsToUpsert += mistake.toEntity(
+                    selectedOptionIndex = selectedIndicesByQuestionId[qId] ?: -1,
+                    wrongCount = (prevError?.wrongCount ?: 0) + 1,
+                    lastAttemptEpochDay = todayEpochDay
+                )
+            }
+            store.upsertErrors(errorsToUpsert)
+
+            MockSubmissionResult(
+                attempt = attempt,
+                report = report,
+                loggedErrorsCount = errorsToUpsert.size
             )
         }
-        val sectionAccuracyJson = json.encodeToString(
-            report.sectionAccuracy.mapKeys { it.key.name }
-        )
-        val avgSecondsJson = json.encodeToString(
-            report.avgSecondsByType.mapKeys { it.key.name }
-        )
-
-        val attempt = MockAttemptEntity(
-            id = "attempt_${examId}_$now",
-            examId = examId,
-            phase = phase.name,
-            rawCorrect = report.rawCorrect,
-            totalQuestions = report.totalQuestions,
-            scaledScore = report.scaledScore,
-            maxScaledScore = report.maxScaledScore,
-            sectionAccuracyJson = sectionAccuracyJson,
-            avgSecondsByTypeJson = avgSecondsJson,
-            responsesJson = json.encodeToString(storedResponses),
-            durationSeconds = durationSeconds.coerceAtLeast(0),
-            completedAtEpochMs = now
-        )
-        store.upsertMockAttempts(listOf(attempt))
-
-        val wrongIds = responses.filter { !it.isCorrect }.map { it.questionId }.distinct()
-        val questionsById = store.getQuestionsByIds(wrongIds).associateBy { it.id }
-        val errorsToUpsert = mutableListOf<ErrorLogEntity>()
-        for (qId in wrongIds) {
-            val question = questionsById[qId] ?: continue
-            val prevError = store.getErrorByQuestionId(qId)
-            val mistake = ErrorLogScheduler.recordMistake(
-                questionId = qId,
-                trapTag = question.trapTag,
-                todayEpochDay = todayEpochDay
-            )
-            errorsToUpsert += mistake.toEntity(
-                selectedOptionIndex = selectedIndicesByQuestionId[qId] ?: -1,
-                wrongCount = (prevError?.wrongCount ?: 0) + 1,
-                lastAttemptEpochDay = todayEpochDay
-            )
-        }
-        store.upsertErrors(errorsToUpsert)
-
-        MockSubmissionResult(
-            attempt = attempt,
-            report = report,
-            loggedErrorsCount = errorsToUpsert.size
-        )
+        onProgressMutated?.invoke()
+        return result
     }
 
     // ---- Imports, AI Persistence & Backups ----
@@ -1357,6 +1579,7 @@ class StudyRepository(
         val nonSeedExams = store.getAllMockExams().filter { it.source != ContentSources.SEED }
         val attempts = store.getAllMockAttempts()
         val dailyLogs = store.getAllDailyLogs()
+        val diagnosticSnapshots = store.getAllDiagnosticSnapshots()
 
         val backup = FullBackupV1(
             appVersionName = appVersionName,
@@ -1370,7 +1593,8 @@ class StudyRepository(
             errorLogs = errorLogs,
             customMockExams = nonSeedExams,
             mockAttempts = attempts,
-            dailyStudyLogs = dailyLogs
+            dailyStudyLogs = dailyLogs,
+            diagnosticSnapshots = diagnosticSnapshots
         )
         return backupManager.serialize(backup)
     }
@@ -1464,6 +1688,7 @@ class StudyRepository(
 
                 store.upsertMockAttempts(backup.mockAttempts)
                 store.upsertDailyLogs(backup.dailyStudyLogs)
+                store.upsertDiagnosticSnapshots(backup.diagnosticSnapshots)
 
                 BackupRestoreSummary(
                     restoredVocabCount = vocabToUpsert.size,
@@ -1475,7 +1700,7 @@ class StudyRepository(
                     needsSeedResync = needsSeedResync
                 )
             }
-        )
+        ).also { onProgressMutated?.invoke() }
     }
 
     // ---- Helpers ----
@@ -1672,6 +1897,16 @@ class StudyRepository(
     } catch (_: Exception) {
         emptyList()
     }
+
+    private fun decodeModuleTiers(rawJson: String): Map<String, MasteryTier> = try {
+        json.decodeFromString<Map<String, String>>(rawJson)
+            .mapValues { parseMasteryTier(it.value) }
+    } catch (_: Exception) {
+        emptyMap()
+    }
+
+    private fun parseMasteryTier(raw: String): MasteryTier =
+        MasteryTier.entries.firstOrNull { it.name == raw } ?: MasteryTier.RUSTY
 
     private fun normalizedWordPosKey(word: String, pos: String): Pair<String, String> =
         word.trim().lowercase(Locale.ROOT) to pos.trim().lowercase(Locale.ROOT)

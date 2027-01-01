@@ -423,3 +423,21 @@ interface DailyStudyLogDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(logs: List<DailyStudyLogEntity>)
 }
+
+@Dao
+interface DiagnosticSnapshotDao {
+    @Query("SELECT * FROM diagnostic_snapshots ORDER BY takenAtEpochMs DESC")
+    fun observeAll(): Flow<List<DiagnosticSnapshotEntity>>
+
+    @Query("SELECT * FROM diagnostic_snapshots ORDER BY takenAtEpochMs DESC")
+    suspend fun getAll(): List<DiagnosticSnapshotEntity>
+
+    @Query("SELECT * FROM diagnostic_snapshots ORDER BY takenAtEpochMs DESC LIMIT 1")
+    suspend fun getLatest(): DiagnosticSnapshotEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(snapshot: DiagnosticSnapshotEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(snapshots: List<DiagnosticSnapshotEntity>)
+}

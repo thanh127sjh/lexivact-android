@@ -102,6 +102,7 @@ import com.lexivact.app.domain.model.ExamPhase
 import com.lexivact.app.domain.model.PackValidator
 import com.lexivact.app.domain.model.QuestionType
 import com.lexivact.app.domain.model.TrapRowDto
+import com.lexivact.app.service.StudyTimeTracker
 import com.lexivact.app.ui.theme.extendedColors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -164,6 +165,7 @@ fun GrammarRoadmapScreen(
     onOpenGrammarLesson: (moduleId: String) -> Unit,
     onOpenThptDrill: (questionType: String) -> Unit,
     onOpenReadingStudio: (passageId: String) -> Unit = {},
+    onOpenDiagnosticRetake: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val repository = container.studyRepository
@@ -242,20 +244,28 @@ fun GrammarRoadmapScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    FilterChip(
-                        selected = activePhase == ExamPhase.VACT,
-                        onClick = { selectedViewPhaseName = ExamPhase.VACT.name },
-                        label = { Text("Pha 1: V-ACT (12 tuần)") }
-                    )
-                    FilterChip(
-                        selected = activePhase == ExamPhase.THPTQG,
-                        onClick = { selectedViewPhaseName = ExamPhase.THPTQG.name },
-                        label = { Text("Pha 2: THPTQG QĐ 764") }
-                    )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilterChip(
+                            selected = activePhase == ExamPhase.VACT,
+                            onClick = { selectedViewPhaseName = ExamPhase.VACT.name },
+                            label = { Text("Pha 1: V-ACT (12 tuần)") }
+                        )
+                        FilterChip(
+                            selected = activePhase == ExamPhase.THPTQG,
+                            onClick = { selectedViewPhaseName = ExamPhase.THPTQG.name },
+                            label = { Text("Pha 2: THPTQG QĐ 764") }
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = onOpenDiagnosticRetake,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Thi lại Chẩn đoán định kỳ (28 câu)")
+                    }
                 }
             }
 
@@ -1104,6 +1114,7 @@ fun QuestionDrillScreen(
     modifier: Modifier = Modifier
 ) {
     val scope = rememberCoroutineScope()
+    val studyTimeTracker = remember { StudyTimeTracker() }
     var hasApiKey by remember { mutableStateOf(false) }
     val matchedTypeDrill = remember(moduleId) {
         QuestionType.entries.firstOrNull { it.name == moduleId }
@@ -1202,10 +1213,14 @@ fun QuestionDrillScreen(
         isSubmitting = true
         scope.launch {
             try {
+                val studyMinutesDelta = studyTimeTracker.flushDeltaMinutes(
+                    isPomodoroFocusActive = container.pomodoroController.isFocusActive()
+                )
                 val outcome = container.studyRepository.recordQuestionAnswer(
                     question = question,
                     selectedOptionIndex = chosen,
-                    markGrammarBlockDone = isLast
+                    markGrammarBlockDone = isLast,
+                    studyMinutesDelta = studyMinutesDelta
                 )
                 isSubmitted = true
                 if (outcome.isCorrect) {

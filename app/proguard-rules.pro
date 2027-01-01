@@ -44,6 +44,10 @@
     public <init>();
     *;
 }
+-keep class com.lexivact.app.widget.LexiVactWidgetProvider {
+    public <init>();
+    *;
+}
 -keep class * extends androidx.work.ListenableWorker {
     public <init>(android.content.Context, androidx.work.WorkerParameters);
 }

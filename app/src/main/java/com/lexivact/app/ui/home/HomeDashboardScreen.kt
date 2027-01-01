@@ -22,6 +22,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.ArrowDropDown
 import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.AvTimer
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.DarkMode
@@ -75,6 +77,7 @@ import com.lexivact.app.data.local.GrammarModuleEntity
 import com.lexivact.app.data.local.ReadingPassageEntity
 import com.lexivact.app.data.repository.DashboardState
 import com.lexivact.app.data.repository.StudyRepository
+import com.lexivact.app.domain.analytics.StudyAnalyticsEngine
 import com.lexivact.app.domain.diagnostic.MasteryTier
 import com.lexivact.app.domain.diagnostic.ReadingStartTier
 import com.lexivact.app.domain.model.ExamPhase
@@ -106,15 +109,22 @@ fun HomeDashboardScreen(
     onOpenReadingStudio: (passageId: String) -> Unit,
     onOpenErrorNotebook: () -> Unit,
     onOpenMocks: () -> Unit,
+    onOpenAnalytics: () -> Unit = {},
+    onOpenPomodoro: () -> Unit = {},
+    onOpenDiagnosticRetake: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val scope = rememberCoroutineScope()
     val dashboardFlow = remember(repository) { repository.observeDashboard() }
     val grammarModulesFlow = remember(repository) { repository.observeGrammarModules() }
     val readingPassagesFlow = remember(repository) { repository.observeStandaloneReadingPassages() }
+    val snapshotsFlow = remember(repository) { repository.observeDiagnosticSnapshots() }
+    val dailyLogsFlow = remember(repository) { repository.observeAllDailyLogs() }
     val dashboard by dashboardFlow.collectAsState(initial = null)
     val grammarModules by grammarModulesFlow.collectAsState(initial = emptyList())
     val readingPassages by readingPassagesFlow.collectAsState(initial = emptyList())
+    val snapshots by snapshotsFlow.collectAsState(initial = emptyList())
+    val dailyLogs by dailyLogsFlow.collectAsState(initial = emptyList())
 
     var showPhaseMenu by remember { mutableStateOf(false) }
     var editingVactDate by remember { mutableStateOf(false) }
@@ -146,6 +156,15 @@ fun HomeDashboardScreen(
         pickNextReadingPassage(readingPassages, currentPhase, state.profile.readingStartTier)
     }
     val sparklinePoints = remember(state) { buildSparklinePoints(state) }
+    val retakePrompt = remember(state.profile, snapshots, dailyLogs, state.todayEpochDay) {
+        StudyAnalyticsEngine.evaluateRetakePrompt(
+            onboardingCompleted = state.profile.onboardingCompleted,
+            snapshots = snapshots,
+            logs = dailyLogs,
+            profileUpdatedAtEpochMs = state.profile.updatedAtEpochMs,
+            todayEpochDay = state.todayEpochDay
+        )
+    }
 
     if (editingVactDate) {
         ExamDateEditorDialog(
@@ -240,6 +259,22 @@ fun HomeDashboardScreen(
 
                     Spacer(modifier = Modifier.width(4.dp))
 
+                    IconButton(onClick = onOpenPomodoro) {
+                        Icon(
+                            imageVector = Icons.Outlined.AvTimer,
+                            contentDescription = "Đồng hồ Pomodoro",
+                            tint = MaterialTheme.colorScheme.onBackground
+                        )
+                    }
+
+                    IconButton(onClick = onOpenAnalytics) {
+                        Icon(
+                            imageVector = Icons.Outlined.BarChart,
+                            contentDescription = "Thống kê & Heatmap",
+                            tint = MaterialTheme.colorScheme.onBackground
+                        )
+                    }
+
                     IconButton(onClick = { onToggleDarkMode(!state.profile.darkMode) }) {
                         Icon(
                             imageVector = if (state.profile.darkMode) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
@@ -290,15 +325,54 @@ fun HomeDashboardScreen(
                     predictedOutOf30 = state.predictedVactScore,
                     points = sparklinePoints,
                     currentPhase = currentPhase,
-                    onClickMocks = onOpenMocks
+                    onClickMocks = onOpenMocks,
+                    onClickAnalytics = onOpenAnalytics
                 )
+            }
+
+            if (retakePrompt.shouldSuggest) {
+                item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.large,
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer
+                        )
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(14.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "${retakePrompt.milestoneLabel} — Đã qua ${retakePrompt.daysSinceLastDiagnostic} ngày",
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                                Text(
+                                    text = "Làm lại bài Chẩn đoán 28 câu để đo tiến bộ từ GAP/RUSTY → SOLID.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Button(onClick = onOpenDiagnosticRetake) {
+                                Text("Thi lại")
+                            }
+                        }
+                    }
+                }
             }
 
             item {
                 DailyChecklistHeader(
                     completedBlocks = state.checklist.completedBlocks,
                     studyMinutes = state.checklist.studyMinutes,
-                    targetMinutes = state.profile.dailyStudyMinutesTarget
+                    targetMinutes = state.profile.dailyStudyMinutesTarget,
+                    onOpenPomodoro = onOpenPomodoro
                 )
             }
 
@@ -453,7 +527,8 @@ private fun PredictedScoreCard(
     predictedOutOf30: Int,
     points: List<SparklinePoint>,
     currentPhase: ExamPhase,
-    onClickMocks: () -> Unit
+    onClickMocks: () -> Unit,
+    onClickAnalytics: () -> Unit
 ) {
     val lineColor = MaterialTheme.colorScheme.primary
     val targetLineColor = MaterialTheme.extendedColors.correct
@@ -580,6 +655,19 @@ private fun PredictedScoreCard(
                     }
                 }
             }
+
+            TextButton(
+                onClick = onClickAnalytics,
+                modifier = Modifier.align(Alignment.End)
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.BarChart,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Xem thống kê & Heatmap 90 ngày →")
+            }
         }
     }
 }
@@ -681,7 +769,8 @@ private fun ScoreSparklineCanvas(
 private fun DailyChecklistHeader(
     completedBlocks: Int,
     studyMinutes: Int,
-    targetMinutes: Int
+    targetMinutes: Int,
+    onOpenPomodoro: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
@@ -694,11 +783,18 @@ private fun DailyChecklistHeader(
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Text(
-                text = "$completedBlocks/3 khối • ${studyMinutes}/${targetMinutes}p",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
+            TextButton(
+                onClick = onOpenPomodoro,
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.AvTimer,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("${studyMinutes}/${targetMinutes}p • Pomodoro")
+            }
         }
         LinearProgressIndicator(
             progress = { completedBlocks / 3f },
@@ -709,6 +805,20 @@ private fun DailyChecklistHeader(
                 MaterialTheme.extendedColors.correct
             } else {
                 MaterialTheme.colorScheme.primary
+            },
+            trackColor = MaterialTheme.colorScheme.surfaceVariant
+        )
+        LinearProgressIndicator(
+            progress = {
+                (studyMinutes.toFloat() / targetMinutes.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp),
+            color = if (studyMinutes >= targetMinutes) {
+                MaterialTheme.extendedColors.correct
+            } else {
+                MaterialTheme.colorScheme.secondary
             },
             trackColor = MaterialTheme.colorScheme.surfaceVariant
         )

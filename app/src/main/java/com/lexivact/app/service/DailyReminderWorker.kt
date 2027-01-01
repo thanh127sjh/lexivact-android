@@ -20,6 +20,7 @@ import androidx.work.WorkerParameters
 import com.lexivact.app.MainActivity
 import com.lexivact.app.R
 import com.lexivact.app.data.local.LexiVactDatabase
+import com.lexivact.app.widget.LexiVactWidgetUpdater
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -273,6 +274,7 @@ class BootReminderReceiver : BroadcastReceiver() {
                         minute = profile.reminderMinute
                     )
                 }
+                LexiVactWidgetUpdater.requestUpdate(appContext)
             } catch (ce: CancellationException) {
                 throw ce
             } catch (_: Exception) {

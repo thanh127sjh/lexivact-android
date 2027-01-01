@@ -92,6 +92,7 @@ import com.lexivact.app.domain.srs.DiffOp
 import com.lexivact.app.domain.srs.SrsGrade
 import com.lexivact.app.domain.srs.TypingDiffGrader
 import com.lexivact.app.domain.srs.TypingGradeResult
+import com.lexivact.app.service.StudyTimeTracker
 import com.lexivact.app.service.TtsStatus
 import com.lexivact.app.ui.theme.extendedColors
 import kotlinx.coroutines.launch
@@ -110,6 +111,7 @@ fun VocabTypingScreen(
     val scope = rememberCoroutineScope()
     val keyboardController = LocalSoftwareKeyboardController.current
     val ttsStatus by container.ttsManager.status.collectAsState()
+    val studyTimeTracker = remember { StudyTimeTracker() }
 
     var isLoading by remember { mutableStateOf(true) }
     var loadError by remember { mutableStateOf<String?>(null) }
@@ -257,6 +259,9 @@ fun VocabTypingScreen(
         isSavingReview = true
         scope.launch {
             try {
+                val studyMinutesDelta = studyTimeTracker.flushDeltaMinutes(
+                    isPomodoroFocusActive = container.pomodoroController.isFocusActive()
+                )
                 container.studyRepository.recordVocabReview(
                     vocabId = card.item.id,
                     userInput = typedInput,
@@ -264,7 +269,8 @@ fun VocabTypingScreen(
                     hintLevelUsed = hintLevel,
                     priorWrongAttempts = priorWrongAttempts,
                     overrideGrade = selectedGrade,
-                    markVocabBlockDone = willFinishSession
+                    markVocabBlockDone = willFinishSession,
+                    studyMinutesDelta = studyMinutesDelta
                 )
 
                 totalReviewsSubmitted++

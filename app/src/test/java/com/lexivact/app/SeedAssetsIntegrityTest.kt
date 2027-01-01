@@ -256,6 +256,7 @@ class SeedAssetsIntegrityTest {
         val mockExams = linkedMapOf<String, MockExamEntity>()
         val mockAttempts = linkedMapOf<String, MockAttemptEntity>()
         val dailyStudyLogs = linkedMapOf<Long, DailyStudyLogEntity>()
+        val diagnosticSnapshots = linkedMapOf<String, com.lexivact.app.data.local.DiagnosticSnapshotEntity>()
         val glossary = linkedMapOf<Pair<String, String>, OfflineGlossaryEntity>()
         var transactionCount = 0
 
@@ -420,6 +421,14 @@ class SeedAssetsIntegrityTest {
         override suspend fun getDailyLog(epochDay: Long): DailyStudyLogEntity? = dailyStudyLogs[epochDay]
         override suspend fun upsertDailyLogs(logs: List<DailyStudyLogEntity>) {
             logs.forEach { dailyStudyLogs[it.epochDay] = it }
+        }
+
+        override fun observeDiagnosticSnapshots(): Flow<List<com.lexivact.app.data.local.DiagnosticSnapshotEntity>> =
+            MutableStateFlow(diagnosticSnapshots.values.sortedByDescending { it.takenAtEpochMs })
+        override suspend fun getAllDiagnosticSnapshots(): List<com.lexivact.app.data.local.DiagnosticSnapshotEntity> =
+            diagnosticSnapshots.values.sortedByDescending { it.takenAtEpochMs }
+        override suspend fun upsertDiagnosticSnapshots(snapshots: List<com.lexivact.app.data.local.DiagnosticSnapshotEntity>) {
+            snapshots.forEach { diagnosticSnapshots[it.id] = it }
         }
     }
 }

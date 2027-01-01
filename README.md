@@ -5,7 +5,7 @@
 - **Phase 1 — V-ACT English (90-day standalone track, 25+/30 target):** 30-question exam format (5 word choice, 5 error ID, 5 closest meaning, 7-question passage, 8-question passage).
 - **Phase 2 — THPTQG 2027 Bridge (QĐ 764, 8.5–9.0+ target):** 40-question / 50-minute format (6 ad cloze, 6 leaflet cloze, 5 ordering, 5 clause insertion, 8-question reading, 10-question reading).
 
-Core study features work 100% offline with zero unsolicited network calls: diagnostic onboarding, SM-2+ typed contextual SRS vocabulary, 5-minute grammar micro-lessons with 6-column trap matrices, tap-to-save reading studio backed by an offline EN–VI glossary, 1–3–7 error notebook, timed mock exams, CSV/JSON import & backup, daily reminders, and optional **BYOK Gemini** tutoring (API key encrypted via Android Keystore AES-GCM, sent over HTTPS only to `generativelanguage.googleapis.com` on explicit user action).
+Core study features work 100% offline with zero unsolicited network calls: diagnostic onboarding & periodic Week 4 / Week 8 re-diagnostic (`diagnostic_snapshots` via Room migration `1 → 2`), SM-2+ typed contextual SRS vocabulary, 5-minute grammar micro-lessons with 6-column trap matrices, tap-to-save reading studio backed by an offline EN–VI glossary, 1–3–7 error notebook, timed mock exams, **90-day analytics heatmap & per-type pacing**, **Pomodoro 25/5 & 50/10 timer with anti-double-count automatic study-minute tracking**, **Android home-screen AppWidget (`RemoteViews`)**, CSV/JSON import & backup, daily reminders, and optional **BYOK Gemini** tutoring (API key encrypted via Android Keystore AES-GCM, sent over HTTPS only to `generativelanguage.googleapis.com` on explicit user action).
 
 ## Architecture
 
@@ -66,8 +66,8 @@ Release builds enable `isMinifyEnabled = true` and `isShrinkResources = true` wi
 The verified signed APK is exported to:
 
 ```text
-/storage/emulated/0/Download/LexiVACT-v1.0.1.apk
+/storage/emulated/0/Download/LexiVACT-v1.0.2.apk
 ```
 
-- **On-device:** Open the Android **Files / Downloads** app, tap `LexiVACT-v1.0.1.apk`, allow installs from unknown sources if prompted, and tap **Install**.
-- **Via ADB:** `adb install -r /storage/emulated/0/Download/LexiVACT-v1.0.1.apk`
+- **On-device:** Open the Android **Files / Downloads** app, tap `LexiVACT-v1.0.2.apk`, allow installs from unknown sources if prompted, and tap **Install**.
+- **Via ADB:** `adb install -r /storage/emulated/0/Download/LexiVACT-v1.0.2.apk`

@@ -993,7 +993,8 @@ fun MockExamRunnerScreen(
                         phase = examPhase,
                         responses = responses,
                         selectedIndicesByQuestionId = selectedById,
-                        durationSeconds = usedSeconds
+                        durationSeconds = usedSeconds,
+                        autoLogStudyMinutes = !container.pomodoroController.isFocusActive()
                     )
                     submissionRawCorrect = result.report.rawCorrect
                     submissionTotalQuestions = result.report.totalQuestions

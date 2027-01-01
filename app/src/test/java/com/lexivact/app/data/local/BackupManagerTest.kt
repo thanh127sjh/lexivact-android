@@ -229,4 +229,27 @@ class BackupManagerTest {
         assertTrue(nonIntVersion.isFailure)
         assertTrue(nonIntVersion.exceptionOrNull()!!.message!!.contains("backupSchemaVersion"))
     }
+
+    @Test
+    fun deserializeLegacyBackupWithoutDiagnosticSnapshotsAndRejectsDuplicateSnapshots() {
+        val legacyJson = """{"backupSchemaVersion": 1, "userProfile": null, "dailyStudyLogs": []}"""
+        val parsed = manager.deserialize(legacyJson)
+        assertTrue(parsed.isSuccess)
+        assertTrue(parsed.getOrThrow().diagnosticSnapshots.isEmpty())
+
+        val duplicateSnapshots = manager.deserialize(
+            """
+            {
+              "backupSchemaVersion": 1,
+              "userProfile": null,
+              "diagnosticSnapshots": [
+                {"id": "s1", "takenAtEpochMs": 1, "epochDay": 1, "estimatedBaselineOutOf30": 18, "vocabStartBand": "B1_CORE", "readingStartTier": "WARMUP_B1", "solidCount": 2, "rustyCount": 4, "gapCount": 10},
+                {"id": "s1", "takenAtEpochMs": 2, "epochDay": 30, "estimatedBaselineOutOf30": 22, "vocabStartBand": "B1_PLUS_MIXED", "readingStartTier": "STANDARD_VACT_B2", "solidCount": 6, "rustyCount": 4, "gapCount": 6}
+              ]
+            }
+            """.trimIndent()
+        )
+        assertTrue(duplicateSnapshots.isFailure)
+        assertTrue(duplicateSnapshots.exceptionOrNull()!!.message!!.contains("s1"))
+    }
 }

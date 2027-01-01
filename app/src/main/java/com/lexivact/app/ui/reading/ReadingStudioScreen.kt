@@ -95,6 +95,7 @@ import com.lexivact.app.data.remote.ExternalTextAnalysis
 import com.lexivact.app.data.repository.ReadingPassageDetail
 import com.lexivact.app.data.repository.ReadingWordLookupResult
 import com.lexivact.app.domain.model.PackValidator
+import com.lexivact.app.service.StudyTimeTracker
 import com.lexivact.app.service.TtsStatus
 import com.lexivact.app.ui.grammar.QuestionCardView
 import com.lexivact.app.ui.theme.extendedColors
@@ -359,6 +360,7 @@ fun ReadingStudioScreen(
     val repository = container.studyRepository
     val ttsManager = container.ttsManager
     val ttsStatus by ttsManager.status.collectAsState()
+    val studyTimeTracker = remember { StudyTimeTracker() }
     val standalonePassagesFlow = remember(repository) {
         repository.observeStandaloneReadingPassages()
     }
@@ -549,10 +551,14 @@ fun ReadingStudioScreen(
 
         isSubmitting = true
         coroutineScope.launch {
+            val studyMinutesDelta = studyTimeTracker.flushDeltaMinutes(
+                isPomodoroFocusActive = container.pomodoroController.isFocusActive()
+            )
             val outcome = repository.recordQuestionAnswer(
                 question = q,
                 selectedOptionIndex = chosen,
-                markGrammarBlockDone = false
+                markGrammarBlockDone = false,
+                studyMinutesDelta = studyMinutesDelta
             )
             val updatedSubmitted = submittedIds + q.id
             submittedIdsEncoded = encodeStringSet(updatedSubmitted)
@@ -563,10 +569,12 @@ fun ReadingStudioScreen(
             // "Xem bằng chứng trong bài đọc" reliably highlights, expands, and scrolls.
 
             if (passage != null && updatedSubmitted.size >= questions.size && !passageCompletedRecorded) {
-                val elapsedMinutes = max(1, ((System.currentTimeMillis() - sessionStartMs) / 60_000L).toInt())
+                val trailingMinutes = studyTimeTracker.flushDeltaMinutes(
+                    isPomodoroFocusActive = container.pomodoroController.isFocusActive()
+                )
                 repository.markReadingPassageCompleted(
                     passageId = passage.id,
-                    studyMinutesDelta = elapsedMinutes
+                    studyMinutesDelta = trailingMinutes
                 )
                 passageCompletedRecorded = true
             }
@@ -995,12 +1003,12 @@ fun ReadingStudioScreen(
                                 Button(
                                     onClick = {
                                         coroutineScope.launch {
+                                            val deltaMinutes = studyTimeTracker.flushDeltaMinutes(
+                                                isPomodoroFocusActive = container.pomodoroController.isFocusActive()
+                                            )
                                             repository.markReadingPassageCompleted(
                                                 passageId = passage.id,
-                                                studyMinutesDelta = max(
-                                                    1,
-                                                    ((System.currentTimeMillis() - sessionStartMs) / 60_000L).toInt()
-                                                )
+                                                studyMinutesDelta = deltaMinutes
                                             )
                                             passageCompletedRecorded = true
                                             showSummary = true
