@@ -24,11 +24,35 @@ val releaseStorePassword = releaseSigningProp("lexivact.storePassword", "LEXIVAC
 val releaseKeyAlias = releaseSigningProp("lexivact.keyAlias", "LEXIVACT_KEY_ALIAS")
 val releaseKeyPassword = releaseSigningProp("lexivact.keyPassword", "LEXIVACT_KEY_PASSWORD")
 val releaseStoreFile = releaseStoreFilePath?.let { rootProject.file(it) }
-val hasReleaseSigning = releaseStoreFile != null &&
-    releaseStoreFile.isFile &&
-    releaseStorePassword != null &&
-    releaseKeyAlias != null &&
-    releaseKeyPassword != null
+
+val anyReleaseSigningConfigured = listOf(
+    releaseStoreFilePath,
+    releaseStorePassword,
+    releaseKeyAlias,
+    releaseKeyPassword
+).any { !it.isNullOrBlank() }
+
+val hasReleaseSigning = if (anyReleaseSigningConfigured) {
+    val missingProps = buildList {
+        if (releaseStoreFilePath.isNullOrBlank()) add("lexivact.storeFile / LEXIVACT_STORE_FILE")
+        if (releaseStorePassword.isNullOrBlank()) add("lexivact.storePassword / LEXIVACT_STORE_PASSWORD")
+        if (releaseKeyAlias.isNullOrBlank()) add("lexivact.keyAlias / LEXIVACT_KEY_ALIAS")
+        if (releaseKeyPassword.isNullOrBlank()) add("lexivact.keyPassword / LEXIVACT_KEY_PASSWORD")
+    }
+    if (missingProps.isNotEmpty()) {
+        throw GradleException(
+            "Incomplete release signing configuration. Missing: ${missingProps.joinToString(", ")}."
+        )
+    }
+    if (releaseStoreFile == null || !releaseStoreFile.isFile) {
+        throw GradleException(
+            "Release signing keystore file does not exist or is not a file: ${releaseStoreFile?.path ?: releaseStoreFilePath}"
+        )
+    }
+    true
+} else {
+    false
+}
 
 android {
     namespace = "com.lexivact.app"
