@@ -503,6 +503,18 @@ CORE_LEARNER_OVERRIDES: dict[tuple[str, str], str] = {
     ("math", "n"): "môn toán, toán học",
     ("wonderful", "adj"): "tuyệt vời, kỳ diệu",
     ("fly", "v"): "bay; đi máy bay; thả (diều)",
+    ("hide", "v"): "trốn, ẩn nấp; giấu giếm",
+    ("kid", "n"): "đứa trẻ, trẻ con",
+    ("guard", "n"): "người bảo vệ, lính gác; sự canh gác",
+    ("episode", "n"): "tập (phim, chương trình); giai đoạn, tình tiết",
+    ("clock", "n"): "đồng hồ",
+    ("feeling", "n"): "cảm giác, cảm xúc",
+    ("hat", "n"): "cái mũ, nón",
+    ("coach", "n"): "huấn luyện viên; xe khách đường dài",
+    ("broadcast", "v"): "phát sóng, truyền hình, truyền thanh",
+    ("pulse", "n"): "nhịp mạch (động mạch); xung nhịp",
+    ("split", "n"): "sự chia rẽ, sự tách ra; vết nứt",
+    ("sensitive", "adj"): "nhạy cảm; dễ bị tổn thương",
     ("trigger", "n"): "tác nhân kích hoạt; cò súng",
     ("list", "n"): "danh sách, bảng liệt kê",
     ("list", "v"): "liệt kê, lập danh sách",
@@ -599,6 +611,7 @@ ACADEMIC_PRIORITY_LEMMAS = {
     "virtually", "significantly", "substantially", "dramatically", "sharply",
     "steadily", "rapidly", "merely", "solely", "largely", "mostly", "partly",
     "entirely", "rarely", "seldom", "frequently", "annually", "initially",
+    "gradually", "sensitive",
     "eventually", "ultimately", "previously", "currently", "meanwhile",
     "instead", "otherwise", "likewise", "similarly", "nonetheless", "hence",
     "thus", "throughout", "beyond", "within", "towards", "among", "between",
@@ -1141,7 +1154,7 @@ def main() -> int:
         type=Path,
         default=Path(tempfile.gettempdir()) / "lexivact_open_glossary_cache",
     )
-    parser.add_argument("--target-count", type=int, default=2950)
+    parser.add_argument("--target-count", type=int, default=2980)
     args = parser.parse_args()
 
     payload = build_glossary(args.cache_dir, args.output, args.target_count)
