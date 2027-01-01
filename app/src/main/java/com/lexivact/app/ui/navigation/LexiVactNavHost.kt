@@ -1,46 +1,30 @@
 package com.lexivact.app.ui.navigation
 
 import android.net.Uri
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Today
-import androidx.compose.material.icons.outlined.Construction
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Today
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -54,6 +38,9 @@ import com.lexivact.app.ui.grammar.GrammarMicroLessonScreen
 import com.lexivact.app.ui.grammar.GrammarRoadmapScreen
 import com.lexivact.app.ui.grammar.QuestionDrillScreen
 import com.lexivact.app.ui.home.HomeDashboardScreen
+import com.lexivact.app.ui.library.LibraryAndAiScreen
+import com.lexivact.app.ui.mock.MockExamHubScreen
+import com.lexivact.app.ui.mock.MockExamRunnerScreen
 import com.lexivact.app.ui.onboarding.OnboardingAndDiagnosticScreen
 import com.lexivact.app.ui.reading.ReadingStudioScreen
 import com.lexivact.app.ui.vocab.VocabTypingScreen
@@ -76,13 +63,14 @@ object LexiVactRoutes {
     const val GRAMMAR_DRILL = "grammar_drill/{moduleId}/{difficulty}"
     const val READING_STUDIO = "reading_studio/{passageId}"
     const val ERROR_NOTEBOOK = "error_notebook"
-    const val MOCK_RUNNER = "mock_runner/{examId}"
+    const val MOCK_RUNNER = "mock_runner/{examId}?duration={duration}"
     const val MOCK_SYNTHETIC_MINI = "mock_synthetic_mini"
 
     const val ARG_MODULE_ID = "moduleId"
     const val ARG_DIFFICULTY = "difficulty"
     const val ARG_PASSAGE_ID = "passageId"
     const val ARG_EXAM_ID = "examId"
+    const val ARG_DURATION = "duration"
 
     fun grammarLesson(moduleId: String): String =
         "grammar_lesson/${Uri.encode(moduleId)}"
@@ -93,8 +81,14 @@ object LexiVactRoutes {
     fun readingStudio(passageId: String): String =
         "reading_studio/${Uri.encode(passageId)}"
 
-    fun mockRunner(examId: String): String =
-        "mock_runner/${Uri.encode(examId)}"
+    fun mockRunner(examId: String, durationMinutes: Int? = null): String {
+        val encodedId = Uri.encode(examId)
+        return if (durationMinutes != null && durationMinutes > 0) {
+            "mock_runner/$encodedId?duration=$durationMinutes"
+        } else {
+            "mock_runner/$encodedId?duration=0"
+        }
+    }
 }
 
 private data class BottomNavItem(
@@ -264,27 +258,22 @@ fun LexiVactNavHost(
                 )
             }
 
-            // Task 13 replacement slot: MockHubScreen
             composable(LexiVactRoutes.MOCKS) {
-                FeaturePlaceholderScreen(
-                    title = "Thi thử V-ACT & THPTQG",
-                    description = "Danh sách đề thi bấm giờ 30 câu / 40 câu và nút tạo Mini-Mock hỗn hợp sẽ được gắn vào đây (Task 13).",
-                    badgeText = "Tab Thi thử",
-                    onBack = null,
-                    primaryActionLabel = "Thử tuyến Mini-Mock",
-                    onPrimaryAction = {
+                MockExamHubScreen(
+                    container = container,
+                    onStartExam = { examId, durationMinutes ->
+                        navController.navigate(LexiVactRoutes.mockRunner(examId, durationMinutes))
+                    },
+                    onStartSyntheticMini = {
                         navController.navigate(LexiVactRoutes.MOCK_SYNTHETIC_MINI)
                     }
                 )
             }
 
-            // Task 13 replacement slot: LibraryAndAiScreen
             composable(LexiVactRoutes.LIBRARY) {
-                FeaturePlaceholderScreen(
-                    title = "Kho từ & Gia sư AI",
-                    description = "Tìm kiếm từ vựng, nhập CSV/JSON, sao lưu dữ liệu, cài đặt BYOK Gemini và ghi nhận bản quyền từ điển sẽ được gắn vào đây (Task 13).",
-                    badgeText = "Tab Kho & AI",
-                    onBack = null
+                LibraryAndAiScreen(
+                    container = container,
+                    onToggleDarkMode = onToggleDarkMode
                 )
             }
 
@@ -352,119 +341,35 @@ fun LexiVactNavHost(
                 )
             }
 
-            // Task 13 replacement slot: MockRunnerScreen
             composable(
                 route = LexiVactRoutes.MOCK_RUNNER,
-                arguments = listOf(navArgument(LexiVactRoutes.ARG_EXAM_ID) { type = NavType.StringType })
+                arguments = listOf(
+                    navArgument(LexiVactRoutes.ARG_EXAM_ID) { type = NavType.StringType },
+                    navArgument(LexiVactRoutes.ARG_DURATION) {
+                        type = NavType.IntType
+                        defaultValue = 0
+                    }
+                )
             ) { entry ->
                 val examId = entry.arguments?.getString(LexiVactRoutes.ARG_EXAM_ID).orEmpty()
-                FeaturePlaceholderScreen(
-                    title = "Phòng thi bấm giờ",
-                    description = "Bài thi $examId sẽ được gắn vào đây (Task 13).",
-                    badgeText = "examId = $examId",
+                val rawDuration = entry.arguments?.getInt(LexiVactRoutes.ARG_DURATION) ?: 0
+                MockExamRunnerScreen(
+                    container = container,
+                    examId = examId,
+                    durationOverrideMinutes = rawDuration.takeIf { it > 0 },
+                    syntheticMini = false,
                     onBack = { navController.popBackStack() }
                 )
             }
 
-            // Task 13 replacement slot: MockRunnerScreen (synthetic mini-mock)
             composable(LexiVactRoutes.MOCK_SYNTHETIC_MINI) {
-                FeaturePlaceholderScreen(
-                    title = "Mini-Mock hỗn hợp",
-                    description = "Đề tổng hợp tự động ưu tiên câu chưa giải quyết trong Sổ lỗi sẽ được gắn vào đây (Task 13).",
-                    badgeText = LexiVactRoutes.MOCK_SYNTHETIC_MINI,
+                MockExamRunnerScreen(
+                    container = container,
+                    examId = null,
+                    durationOverrideMinutes = null,
+                    syntheticMini = true,
                     onBack = { navController.popBackStack() }
                 )
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun FeaturePlaceholderScreen(
-    title: String,
-    description: String,
-    badgeText: String,
-    onBack: (() -> Unit)?,
-    primaryActionLabel: String? = null,
-    onPrimaryAction: (() -> Unit)? = null
-) {
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            TopAppBar(
-                title = { Text(text = title, style = MaterialTheme.typography.titleLarge) },
-                navigationIcon = {
-                    if (onBack != null) {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                                contentDescription = "Quay lại"
-                            )
-                        }
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
-                    titleContentColor = MaterialTheme.colorScheme.onBackground
-                )
-            )
-        }
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(horizontal = 24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large,
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(24.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Construction,
-                        contentDescription = null,
-                        modifier = Modifier.size(36.dp),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center
-                    )
-                    Text(
-                        text = badgeText,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = description,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
-                    )
-                    if (primaryActionLabel != null && onPrimaryAction != null) {
-                        Button(
-                            onClick = onPrimaryAction,
-                            modifier = Modifier
-                                .padding(top = 8.dp)
-                                .fillMaxWidth()
-                        ) {
-                            Text(primaryActionLabel)
-                        }
-                    }
-                }
             }
         }
     }
