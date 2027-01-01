@@ -47,6 +47,7 @@ import kotlinx.serialization.encodeToString
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -722,18 +723,20 @@ class StudyRepository(
         source: String = ContentSources.CUSTOM
     ): VocabItemEntity = store.runInTransaction {
         val allVocab = store.getAllVocab()
-        val existingById = allVocab.firstOrNull { it.id == dto.id }
-        if (existingById != null) {
-            if (existingById.source == ContentSources.SEED) return@runInTransaction existingById
-            return@runInTransaction existingById
-        }
         val key = normalizedWordPosKey(dto.word, dto.pos)
         val existingByWordPos = allVocab.firstOrNull { normalizedWordPosKey(it.word, it.pos) == key }
         if (existingByWordPos != null) {
             return@runInTransaction existingByWordPos
         }
 
-        val entity = dto.toEntity(source = source, createdAtEpochMs = clockEpochMs())
+        val existingIds = allVocab.mapTo(HashSet()) { it.id }
+        val resolvedId = if (dto.id.isBlank() || dto.id in existingIds) {
+            mintUniqueVocabId(source = source, word = dto.word, pos = dto.pos, usedIds = existingIds)
+        } else {
+            dto.id
+        }
+
+        val entity = dto.copy(id = resolvedId).toEntity(source = source, createdAtEpochMs = clockEpochMs())
         store.upsertVocab(listOf(entity))
         entity
     }
@@ -1115,11 +1118,59 @@ class StudyRepository(
         return Result.success(persistPack(pack, source))
     }
 
-    suspend fun saveAiGeneratedPack(pack: LexiVactPackV1): PackImportSummary =
-        persistPack(pack, ContentSources.AI)
+    suspend fun saveAiGeneratedPack(pack: LexiVactPackV1): PackImportSummary {
+        val existingVocabIds = store.getAllVocab().mapTo(HashSet()) { it.id }
+        val existingGrammarIds = store.getAllGrammarModules().mapTo(HashSet()) { it.id }
+        val existingPassageIds = store.getAllReadingPassages().mapTo(HashSet()) { it.id }
+        val existingQuestionIds = store.getAllQuestions().mapTo(HashSet()) { it.id }
+        val existingMockIds = store.getAllMockExams().mapTo(HashSet()) { it.id }
+        val namespacedPack = namespaceAiPack(
+            pack = pack,
+            existingVocabIds = existingVocabIds,
+            existingGrammarIds = existingGrammarIds,
+            existingPassageIds = existingPassageIds,
+            existingQuestionIds = existingQuestionIds,
+            existingMockIds = existingMockIds
+        )
+        return persistPack(namespacedPack, ContentSources.AI)
+    }
 
     suspend fun saveAiExtractedVocab(items: List<VocabSeedDto>): List<VocabItemEntity> =
-        items.map { saveVocabFromDto(it, source = ContentSources.AI) }
+        store.runInTransaction {
+            if (items.isEmpty()) return@runInTransaction emptyList()
+            val allVocab = store.getAllVocab()
+            val byWordPos = allVocab.associateBy { normalizedWordPosKey(it.word, it.pos) }.toMutableMap()
+            val usedIds = allVocab.mapTo(HashSet()) { it.id }
+            val toInsert = mutableListOf<VocabItemEntity>()
+            val result = mutableListOf<VocabItemEntity>()
+            val now = clockEpochMs()
+
+            for (dto in items) {
+                val key = normalizedWordPosKey(dto.word, dto.pos)
+                val existing = byWordPos[key]
+                if (existing != null) {
+                    result += existing
+                    continue
+                }
+                val resolvedId = mintUniqueVocabId(
+                    source = ContentSources.AI,
+                    word = dto.word,
+                    pos = dto.pos,
+                    usedIds = usedIds
+                )
+                usedIds.add(resolvedId)
+                val entity = dto.copy(id = resolvedId).toEntity(
+                    source = ContentSources.AI,
+                    createdAtEpochMs = now
+                )
+                byWordPos[key] = entity
+                toInsert += entity
+                result += entity
+            }
+
+            store.upsertVocab(toInsert)
+            result
+        }
 
     suspend fun importVocabCsv(
         rawCsv: String,
@@ -1569,8 +1620,104 @@ class StudyRepository(
         val logs: List<DailyStudyLogEntity>
     )
 
+    private fun namespaceAiPack(
+        pack: LexiVactPackV1,
+        existingVocabIds: MutableSet<String>,
+        existingGrammarIds: MutableSet<String>,
+        existingPassageIds: MutableSet<String>,
+        existingQuestionIds: MutableSet<String>,
+        existingMockIds: MutableSet<String>
+    ): LexiVactPackV1 {
+        val prefix = "ai_${clockEpochMs()}_${aiPackSequence.incrementAndGet()}"
+        val packId = "${prefix}_${slugify(pack.packId)}"
+
+        val vocabIdMap = linkedMapOf<String, String>()
+        val remintedVocab = pack.vocab.mapIndexed { idx, dto ->
+            val nextId = ensureUniqueId("${prefix}_v_${idx + 1}_${slugify(dto.id)}", existingVocabIds)
+            vocabIdMap[dto.id] = nextId
+            dto.copy(id = nextId)
+        }
+
+        val grammarIdMap = linkedMapOf<String, String>()
+        val remintedGrammar = pack.grammarModules.mapIndexed { idx, dto ->
+            val nextId = ensureUniqueId("${prefix}_g_${idx + 1}_${slugify(dto.id)}", existingGrammarIds)
+            grammarIdMap[dto.id] = nextId
+            dto.copy(id = nextId)
+        }
+
+        val passageIdMap = linkedMapOf<String, String>()
+        val remintedPassages = pack.passages.mapIndexed { idx, dto ->
+            val nextId = ensureUniqueId("${prefix}_p_${idx + 1}_${slugify(dto.id)}", existingPassageIds)
+            passageIdMap[dto.id] = nextId
+            dto.copy(id = nextId)
+        }
+
+        val questionIdMap = linkedMapOf<String, String>()
+        val remintedQuestions = pack.questions.mapIndexed { idx, dto ->
+            val nextId = ensureUniqueId("${prefix}_q_${idx + 1}_${slugify(dto.id)}", existingQuestionIds)
+            questionIdMap[dto.id] = nextId
+            dto.copy(
+                id = nextId,
+                // Remap moduleId ONLY if that module was defined inside this AI pack;
+                // preserve references to existing SEED grammar_modules.
+                moduleId = dto.moduleId?.let { grammarIdMap[it] ?: it },
+                passageId = dto.passageId?.let { passageIdMap[it] ?: it }
+            )
+        }
+
+        val remintedMocks = pack.mockExams.mapIndexed { idx, dto ->
+            val nextId = ensureUniqueId("${prefix}_m_${idx + 1}_${slugify(dto.id)}", existingMockIds)
+            dto.copy(
+                id = nextId,
+                questionIds = dto.questionIds.map { qId -> questionIdMap[qId] ?: qId }
+            )
+        }
+
+        return pack.copy(
+            packId = packId,
+            vocab = remintedVocab,
+            grammarModules = remintedGrammar,
+            passages = remintedPassages,
+            questions = remintedQuestions,
+            mockExams = remintedMocks
+        )
+    }
+
+    private fun mintUniqueVocabId(
+        source: String,
+        word: String,
+        pos: String,
+        usedIds: Set<String>
+    ): String {
+        val prefix = if (source == ContentSources.AI) "ai_vocab" else slugify(source)
+        val base = "${prefix}_${slugify(word)}_${slugify(pos)}"
+        if (base !in usedIds) return base
+        var suffix = 2
+        while ("${base}_$suffix" in usedIds) {
+            suffix++
+        }
+        return "${base}_$suffix"
+    }
+
+    private fun ensureUniqueId(base: String, usedIds: MutableSet<String>): String {
+        if (usedIds.add(base)) return base
+        var suffix = 2
+        while (!usedIds.add("${base}_$suffix")) {
+            suffix++
+        }
+        return "${base}_$suffix"
+    }
+
+    private fun slugify(value: String): String =
+        value.trim()
+            .lowercase(Locale.ROOT)
+            .replace(NON_ALNUM_REGEX, "_")
+            .trim('_')
+            .ifEmpty { "item" }
+
     private companion object {
         const val MASTERED_VOCAB_INTERVAL_DAYS = 6
         val NON_ALNUM_REGEX = Regex("[^a-z0-9]+")
+        val aiPackSequence = AtomicLong(0L)
     }
 }

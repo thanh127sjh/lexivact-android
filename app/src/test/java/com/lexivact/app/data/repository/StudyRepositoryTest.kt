@@ -16,7 +16,14 @@ import com.lexivact.app.data.local.VocabItemEntity
 import com.lexivact.app.data.local.VocabSrsStateEntity
 import com.lexivact.app.domain.diagnostic.MasteryTier
 import com.lexivact.app.domain.model.ExamPhase
+import com.lexivact.app.domain.model.GrammarModuleSeedDto
+import com.lexivact.app.domain.model.LexiVactPackV1
+import com.lexivact.app.domain.model.MockExamSeedDto
+import com.lexivact.app.domain.model.QuestionSeedDto
 import com.lexivact.app.domain.model.QuestionType
+import com.lexivact.app.domain.model.ReadingPassageSeedDto
+import com.lexivact.app.domain.model.TrapRowDto
+import com.lexivact.app.domain.model.VocabSeedDto
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -534,5 +541,164 @@ class StudyRepositoryTest {
         assertEquals(4, result.getOrThrow().appliedSeedVersionPreserved)
         assertTrue(result.getOrThrow().needsSeedResync)
         assertNull(store.vocab["nonexistent"])
+    }
+
+    @Test
+    fun saveAiExtractedVocab_remintsCollidingAiIdsAndSavesBothDistinctWords() = runTest {
+        val store = InMemoryStudyStore()
+        val repo = StudyRepository(store, BackupManager(), clockEpochMs = { 1000L })
+
+        val firstWord = VocabSeedDto(
+            id = "ai_vocab_001",
+            word = "mitigate",
+            pos = "v",
+            meaningVi = "làm giảm nhẹ",
+            clozeSentence = "Trees ____ heat.",
+            clozeAnswer = "mitigate"
+        )
+        val secondWordWithSameId = VocabSeedDto(
+            id = "ai_vocab_001",
+            word = "resilient",
+            pos = "adj",
+            meaningVi = "kiên cường",
+            clozeSentence = "A ____ city recovers quickly.",
+            clozeAnswer = "resilient"
+        )
+        val duplicateOfFirst = firstWord.copy(id = "ai_vocab_999", meaningVi = "giảm bớt")
+
+        val saved1 = repo.saveAiExtractedVocab(listOf(firstWord))
+        val saved2 = repo.saveAiExtractedVocab(listOf(secondWordWithSameId))
+        val savedDup = repo.saveAiExtractedVocab(listOf(duplicateOfFirst))
+
+        assertEquals(2, store.vocab.size)
+        assertEquals("mitigate", saved1.single().word)
+        assertEquals("resilient", saved2.single().word)
+        assertEquals(saved1.single().id, savedDup.single().id)
+        assertTrue(saved1.single().id != saved2.single().id)
+
+        // Direct saveVocabFromDto collision with different (word, pos) also remints instead of dropping
+        val collidingCustom = VocabSeedDto(
+            id = saved1.single().id,
+            word = "sustainable",
+            pos = "adj",
+            meaningVi = "bền vững",
+            clozeSentence = "We need ____ energy.",
+            clozeAnswer = "sustainable"
+        )
+        val saved3 = repo.saveVocabFromDto(collidingCustom, source = ContentSources.CUSTOM)
+        assertEquals(3, store.vocab.size)
+        assertEquals("sustainable", saved3.word)
+        assertTrue(saved3.id != saved1.single().id)
+    }
+
+    @Test
+    fun saveAiGeneratedPack_namespacesCollidingIdsAndPreservesInternalAndSeedRefs() = runTest {
+        val store = InMemoryStudyStore()
+        // Pre-populate a SEED grammar module that an AI question references
+        store.grammar["seed_g_01"] = GrammarModuleEntity(
+            id = "seed_g_01",
+            orderIndex = 1,
+            title = "Seed Agreement",
+            coreIdeaVi = "Seed rule",
+            source = ContentSources.SEED
+        )
+        store.emitAll()
+
+        val repo = StudyRepository(store, BackupManager(), clockEpochMs = { 5000L })
+
+        val pack1 = LexiVactPackV1(
+            packId = "ai_drill",
+            title = "AI Drill 1",
+            phase = ExamPhase.VACT,
+            grammarModules = listOf(
+                GrammarModuleSeedDto(
+                    id = "g_local",
+                    orderIndex = 99,
+                    title = "Local AI Note",
+                    coreIdeaVi = "Local rule",
+                    formulaAndSignals = listOf("S + V"),
+                    trapMatrix = listOf(TrapRowDto("s", "m", "r", "rule", "ex", "sc"))
+                )
+            ),
+            passages = listOf(
+                ReadingPassageSeedDto(
+                    id = "p_01",
+                    title = "Passage 1",
+                    cefrLevel = "B2",
+                    paragraphs = listOf("First sentence.")
+                )
+            ),
+            questions = listOf(
+                QuestionSeedDto(
+                    id = "q_01",
+                    type = QuestionType.VACT_WORD_CHOICE,
+                    phase = ExamPhase.VACT,
+                    moduleId = "seed_g_01",
+                    prompt = "Drill 1 Q1",
+                    options = listOf("A", "B", "C", "D"),
+                    correctIndex = 0,
+                    optionExplanations = listOf("e1", "e2", "e3", "e4"),
+                    trapTag = "TRAP_1"
+                ),
+                QuestionSeedDto(
+                    id = "q_02",
+                    type = QuestionType.VACT_READING,
+                    phase = ExamPhase.VACT,
+                    moduleId = "g_local",
+                    passageId = "p_01",
+                    prompt = "Drill 1 Q2",
+                    options = listOf("A", "B", "C", "D"),
+                    correctIndex = 1,
+                    optionExplanations = listOf("e1", "e2", "e3", "e4"),
+                    trapTag = "TRAP_2",
+                    evidenceSentenceIdx = 0
+                )
+            ),
+            mockExams = listOf(
+                MockExamSeedDto(
+                    id = "m_01",
+                    title = "Mini 1",
+                    phase = ExamPhase.VACT,
+                    durationMinutes = 10,
+                    questionIds = listOf("q_01", "q_02")
+                )
+            )
+        )
+
+        val pack2 = pack1.copy(
+            title = "AI Drill 2",
+            questions = listOf(
+                pack1.questions[0].copy(prompt = "Drill 2 Q1"),
+                pack1.questions[1].copy(prompt = "Drill 2 Q2")
+            )
+        )
+
+        val sum1 = repo.saveAiGeneratedPack(pack1)
+        val sum2 = repo.saveAiGeneratedPack(pack2)
+
+        assertTrue(sum1.packId != sum2.packId)
+        assertEquals(4, store.questions.size)
+        assertEquals(2, store.passages.size)
+        assertEquals(2, store.mockExams.size)
+        assertEquals(3, store.grammar.size) // 1 SEED + 2 namespaced local AI modules
+
+        val prompts = store.questions.values.map { it.prompt }.toSet()
+        assertTrue("Drill 1 Q1" in prompts)
+        assertTrue("Drill 2 Q1" in prompts)
+
+        // Seed grammar module reference preserved; local module & passage refs remapped
+        val q1s = store.questions.values.filter { it.prompt.endsWith("Q1") }
+        assertTrue(q1s.all { it.moduleId == "seed_g_01" })
+
+        val q2s = store.questions.values.filter { it.prompt.endsWith("Q2") }
+        assertTrue(q2s.all { it.moduleId in store.grammar.keys && it.moduleId != "g_local" })
+        assertTrue(q2s.all { it.passageId in store.passages.keys && it.passageId != "p_01" })
+
+        // Mock exam questionIds remapped to live namespaced question IDs
+        val allMockQIds = store.mockExams.values.flatMap {
+            com.lexivact.app.domain.model.PackValidator.json.decodeFromString<List<String>>(it.questionIdsJson)
+        }
+        assertEquals(4, allMockQIds.toSet().size)
+        assertTrue(allMockQIds.all { it in store.questions.keys })
     }
 }

@@ -292,4 +292,86 @@ class GeminiTutorClientTest {
         assertTrue(fail.isFailure)
         assertFalse(fail.exceptionOrNull()?.message.orEmpty().contains("secret-xyz"))
     }
+
+    @Test
+    fun malformedEnvelopes_returnFailureWithoutUncaughtExceptions() = runTest {
+        val malformedEnvelopes = listOf(
+            """{"error": "bad request"}""",
+            """{"candidates": [null]}""",
+            """{"candidates": [{"content": {"parts": [{"text": null}]}}]}""",
+            """{"candidates": [{"content": {"parts": ["not-an-object"]}}]}""",
+            """["unexpected-array"]"""
+        )
+        for (envelope in malformedEnvelopes) {
+            val transport = FakeGeminiHttpTransport { Result.success(envelope) }
+            val client = GeminiTutorClient(transport)
+            val result = client.explainMistake(
+                apiKey = "top-secret-key",
+                questionPrompt = "Prompt",
+                options = listOf("a", "b", "c", "d"),
+                correctIndex = 0,
+                chosenIndex = 1,
+                trapTag = "TAG"
+            )
+            assertTrue("Expected failure for envelope: $envelope", result.isFailure)
+            assertFalse(
+                "Error message must not leak key for envelope: $envelope",
+                result.exceptionOrNull()?.message.orEmpty().contains("top-secret-key")
+            )
+        }
+    }
+
+    @Test
+    fun sanitizeKeyFromError_redactsApiKeyInTransportAndApiErrors() = runTest {
+        val secretKey = "AIzaSy-secret-token-999"
+
+        val transportFail = FakeGeminiHttpTransport {
+            Result.failure(IOException("Request failed with key $secretKey at proxy"))
+        }
+        val transportClient = GeminiTutorClient(transportFail)
+        val transportRes = transportClient.explainMistake(
+            apiKey = secretKey,
+            questionPrompt = "Prompt",
+            options = listOf("a", "b", "c", "d"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "TAG"
+        )
+        assertTrue(transportRes.isFailure)
+        val transportMsg = transportRes.exceptionOrNull()?.message.orEmpty()
+        assertFalse("Transport error leaked key: $transportMsg", transportMsg.contains(secretKey))
+        assertTrue("Expected [REDACTED] in transport error: $transportMsg", transportMsg.contains("[REDACTED]"))
+
+        val apiErrorEnvelope = """{"error": {"message": "API key not valid: $secretKey"}}"""
+        val apiFail = FakeGeminiHttpTransport { Result.success(apiErrorEnvelope) }
+        val apiClient = GeminiTutorClient(apiFail)
+        val apiRes = apiClient.explainMistake(
+            apiKey = secretKey,
+            questionPrompt = "Prompt",
+            options = listOf("a", "b", "c", "d"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "TAG"
+        )
+        assertTrue(apiRes.isFailure)
+        val apiMsg = apiRes.exceptionOrNull()?.message.orEmpty()
+        assertFalse("API error leaked key: $apiMsg", apiMsg.contains(secretKey))
+        assertTrue("Expected [REDACTED] in API error: $apiMsg", apiMsg.contains("[REDACTED]"))
+
+        val stringApiErrorEnvelope = """{"error": "Rejected key $secretKey"}"""
+        val stringApiFail = FakeGeminiHttpTransport { Result.success(stringApiErrorEnvelope) }
+        val stringApiClient = GeminiTutorClient(stringApiFail)
+        val stringApiRes = stringApiClient.explainMistake(
+            apiKey = secretKey,
+            questionPrompt = "Prompt",
+            options = listOf("a", "b", "c", "d"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "TAG"
+        )
+        assertTrue(stringApiRes.isFailure)
+        val stringApiMsg = stringApiRes.exceptionOrNull()?.message.orEmpty()
+        assertFalse("String API error leaked key: $stringApiMsg", stringApiMsg.contains(secretKey))
+        assertTrue("Expected [REDACTED] in string API error: $stringApiMsg", stringApiMsg.contains("[REDACTED]"))
+    }
 }

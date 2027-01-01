@@ -10,11 +10,12 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
@@ -85,8 +86,15 @@ class OkHttpGeminiHttpTransport(
     private fun extractApiErrorMessage(rawBody: String): String? {
         if (rawBody.isBlank()) return null
         return try {
-            val root = Json.parseToJsonElement(rawBody).jsonObject
-            root["error"]?.jsonObject?.get("message")?.jsonPrimitive?.content?.trim()
+            val root = Json.parseToJsonElement(rawBody) as? JsonObject ?: return null
+            val errorObj = root["error"] as? JsonObject
+            val objMessage = (errorObj?.get("message") as? JsonPrimitive)
+                ?.takeIf { it.isString }
+                ?.contentOrNull
+            val strError = (root["error"] as? JsonPrimitive)
+                ?.takeIf { it.isString }
+                ?.contentOrNull
+            (objMessage ?: strError)?.trim()?.takeIf { it.isNotEmpty() }
         } catch (_: Exception) {
             null
         }
@@ -209,7 +217,7 @@ class GeminiTutorClient(
               ],
               "extractedVocab": [
                 {
-                  "id": "ai_vocab_001",
+                  "id": "ai_vocab_<lemma>_<pos>",
                   "word": "lemma",
                   "pos": "n/v/adj/adv",
                   "ipa": "/.../",
@@ -368,53 +376,87 @@ class GeminiTutorClient(
             return Result.failure(sanitizeKeyFromError(error, apiKey))
         }
 
-        return extractCandidateText(rawResponse)
+        return extractCandidateText(rawResponse, apiKey)
     }
 
-    private fun extractCandidateText(rawResponse: String): Result<String> {
+    private fun extractCandidateText(rawResponse: String, apiKey: String): Result<String> {
         if (rawResponse.isBlank()) {
             return Result.failure(IllegalArgumentException("Phản hồi từ Gemini API trống."))
         }
-        val root = try {
-            envelopeJson.parseToJsonElement(rawResponse).jsonObject
-        } catch (e: Exception) {
-            return Result.failure(
-                IllegalArgumentException("Phản hồi từ Gemini API không đúng định dạng JSON: ${e.message}")
-            )
-        }
+        return runCatching {
+            val root = envelopeJson.parseToJsonElement(rawResponse) as? JsonObject
+                ?: return@runCatching Result.failure(
+                    IllegalArgumentException("Phản hồi từ Gemini API phải là đối tượng JSON.")
+                )
 
-        val apiError = root["error"]?.jsonObject?.get("message")?.jsonPrimitive?.content
-        if (!apiError.isNullOrBlank()) {
-            return Result.failure(IOException("Lỗi từ Gemini API: $apiError"))
-        }
-
-        val candidates = root["candidates"]?.jsonArray
-        if (candidates.isNullOrEmpty()) {
-            val blockReason = root["promptFeedback"]?.jsonObject
-                ?.get("blockReason")?.jsonPrimitive?.content
-            val reasonText = if (!blockReason.isNullOrBlank()) {
-                " (lý do: $blockReason)"
-            } else {
-                ""
+            val errorElement = root["error"]
+            val apiError = when (errorElement) {
+                is JsonObject -> (errorElement["message"] as? JsonPrimitive)
+                    ?.takeIf { it.isString }
+                    ?.contentOrNull
+                    ?: errorElement.toString()
+                is JsonPrimitive -> errorElement.takeIf { it.isString }?.contentOrNull
+                else -> null
+            }?.trim()?.takeIf { it.isNotEmpty() }
+            if (apiError != null) {
+                return@runCatching Result.failure(
+                    sanitizeKeyFromError(IOException("Lỗi từ Gemini API: $apiError"), apiKey)
+                )
             }
-            return Result.failure(
-                IllegalArgumentException("Gemini không trả về kết quả hợp lệ$reasonText.")
+
+            val candidates = root["candidates"] as? JsonArray
+            if (candidates.isNullOrEmpty()) {
+                val promptFeedback = root["promptFeedback"] as? JsonObject
+                val blockReason = (promptFeedback?.get("blockReason") as? JsonPrimitive)
+                    ?.takeIf { it.isString }
+                    ?.contentOrNull
+                val reasonText = if (!blockReason.isNullOrBlank()) {
+                    " (lý do: $blockReason)"
+                } else {
+                    ""
+                }
+                return@runCatching Result.failure(
+                    IllegalArgumentException("Gemini không trả về kết quả hợp lệ$reasonText.")
+                )
+            }
+
+            val firstCandidate = candidates.firstOrNull() as? JsonObject
+                ?: return@runCatching Result.failure(
+                    IllegalArgumentException("Phản hồi từ Gemini API có phần tử candidates không hợp lệ.")
+                )
+            val contentObj = firstCandidate["content"] as? JsonObject
+            val parts = contentObj?.get("parts") as? JsonArray
+            if (parts.isNullOrEmpty()) {
+                return@runCatching Result.failure(
+                    IllegalArgumentException("Gemini trả về nội dung rỗng.")
+                )
+            }
+
+            val text = parts
+                .mapNotNull { part ->
+                    val partObj = part as? JsonObject ?: return@mapNotNull null
+                    (partObj["text"] as? JsonPrimitive)
+                        ?.takeIf { it.isString }
+                        ?.contentOrNull
+                }
+                .joinToString("\n")
+                .trim()
+            if (text.isEmpty()) {
+                return@runCatching Result.failure(
+                    IllegalArgumentException("Gemini không trả về văn bản.")
+                )
+            }
+            Result.success(text)
+        }.getOrElse { error ->
+            Result.failure(
+                sanitizeKeyFromError(
+                    IllegalArgumentException(
+                        "Phản hồi từ Gemini API không đúng định dạng JSON: ${error.message ?: "lỗi phân tích"}"
+                    ),
+                    apiKey
+                )
             )
         }
-
-        val parts = candidates[0].jsonObject["content"]?.jsonObject?.get("parts")?.jsonArray
-        if (parts.isNullOrEmpty()) {
-            return Result.failure(IllegalArgumentException("Gemini trả về nội dung rỗng."))
-        }
-
-        val text = parts
-            .mapNotNull { it.jsonObject["text"]?.jsonPrimitive?.content }
-            .joinToString("\n")
-            .trim()
-        if (text.isEmpty()) {
-            return Result.failure(IllegalArgumentException("Gemini không trả về văn bản."))
-        }
-        return Result.success(text)
     }
 
     private fun validateAnalysis(analysis: ExternalTextAnalysis): String? {
@@ -446,7 +488,11 @@ class GeminiTutorClient(
         val message = error.message ?: return error
         if (apiKey.isEmpty() || !message.contains(apiKey)) return error
         val redacted = message.replace(apiKey, "[REDACTED]")
-        return IOException(redacted)
+        return if (error is IllegalArgumentException) {
+            IllegalArgumentException(redacted)
+        } else {
+            IOException(redacted)
+        }
     }
 
     companion object {
