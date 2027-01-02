@@ -441,3 +441,24 @@ interface DiagnosticSnapshotDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(snapshots: List<DiagnosticSnapshotEntity>)
 }
+
+@Dao
+interface ReadingHighlightDao {
+    @Query("SELECT * FROM reading_highlights WHERE passageId = :passageId")
+    fun observeByPassageId(passageId: String): Flow<ReadingHighlightEntity?>
+
+    @Query("SELECT * FROM reading_highlights WHERE passageId = :passageId")
+    suspend fun getByPassageId(passageId: String): ReadingHighlightEntity?
+
+    @Query("SELECT * FROM reading_highlights ORDER BY passageId ASC")
+    suspend fun getAll(): List<ReadingHighlightEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(highlight: ReadingHighlightEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(highlights: List<ReadingHighlightEntity>)
+
+    @Query("DELETE FROM reading_highlights WHERE passageId = :passageId")
+    suspend fun deleteByPassageId(passageId: String)
+}

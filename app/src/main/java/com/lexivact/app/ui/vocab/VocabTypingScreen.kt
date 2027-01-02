@@ -49,6 +49,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -147,6 +150,10 @@ fun VocabTypingScreen(
     var inputError by rememberSaveable { mutableStateOf<String?>(null) }
     var showWordFamilyHint by rememberSaveable { mutableStateOf(false) }
     var isSavingReview by remember { mutableStateOf(false) }
+    var studyModeName by rememberSaveable { mutableStateOf(VocabStudyMode.DEEP_TYPING.name) }
+    var flashcardFlipped by rememberSaveable { mutableStateOf(false) }
+    val studyMode = VocabStudyMode.entries.firstOrNull { it.name == studyModeName }
+        ?: VocabStudyMode.DEEP_TYPING
 
     fun persistQueueState() {
         savedQueueIds = ArrayList(sessionQueue.map { it.item.id })
@@ -165,6 +172,7 @@ fun VocabTypingScreen(
         gradeResult = null
         inputError = null
         showWordFamilyHint = false
+        flashcardFlipped = false
     }
 
     LaunchedEffect(Unit) {
@@ -307,6 +315,50 @@ fun VocabTypingScreen(
         }
     }
 
+    fun confirmFlashcardRating(card: VocabStudyCard, selectedGrade: SrsGrade) {
+        if (isSavingReview) return
+        val priorRequeues = requeueCounts[card.item.id] ?: 0
+        val shouldRequeue = selectedGrade == SrsGrade.AGAIN && priorRequeues < MAX_REQUEUES_PER_CARD
+        val willFinishSession = !shouldRequeue && sessionQueue.size <= 1
+
+        isSavingReview = true
+        scope.launch {
+            try {
+                val studyMinutesDelta = studyTimeTracker.flushDeltaMinutes(
+                    isPomodoroFocusActive = container.pomodoroController.isFocusActive()
+                )
+                container.studyRepository.submitFlashcardReview(
+                    vocabId = card.item.id,
+                    grade = selectedGrade,
+                    markVocabBlockDone = willFinishSession,
+                    studyMinutesDelta = studyMinutesDelta
+                )
+                totalReviewsSubmitted++
+                if (selectedGrade == SrsGrade.GOOD || selectedGrade == SrsGrade.EASY) {
+                    exactMatchesCount++
+                }
+                if (sessionQueue.isNotEmpty()) {
+                    val finishedCard = sessionQueue.removeAt(0)
+                    if (shouldRequeue) {
+                        requeueCounts[finishedCard.item.id] = priorRequeues + 1
+                        totalRequeues++
+                        sessionQueue.add(finishedCard.copy(isNew = false))
+                    } else if (finishedCard.item.id !in resolvedIds) {
+                        resolvedIds.add(finishedCard.item.id)
+                        completedUniqueCount++
+                    }
+                }
+                resetCardState()
+                if (sessionQueue.isEmpty()) {
+                    sessionFinished = true
+                }
+                persistQueueState()
+            } finally {
+                isSavingReview = false
+            }
+        }
+    }
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
@@ -315,7 +367,11 @@ fun VocabTypingScreen(
                 title = {
                     Column {
                         Text(
-                            text = "Từ vựng gõ sâu SRS",
+                            text = when (studyMode) {
+                                VocabStudyMode.DEEP_TYPING -> "Từ vựng gõ sâu SRS"
+                                VocabStudyMode.QUICK_FLASHCARD -> "Ôn nhanh Flashcard"
+                                VocabStudyMode.HANDS_FREE_TTS -> "Nghe thụ động TTS"
+                            },
                             style = MaterialTheme.typography.titleLarge
                         )
                         if (!isLoading && initialTotalCount > 0 && !sessionFinished) {
@@ -357,6 +413,37 @@ fun VocabTypingScreen(
                     color = MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant
                 )
+
+                SingleChoiceSegmentedButtonRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                ) {
+                    VocabStudyMode.entries.forEachIndexed { idx, mode ->
+                        SegmentedButton(
+                            selected = studyMode == mode,
+                            onClick = {
+                                if (studyMode != mode) {
+                                    container.ttsManager.stop()
+                                    keyboardController?.hide()
+                                    studyModeName = mode.name
+                                    flashcardFlipped = false
+                                }
+                            },
+                            shape = SegmentedButtonDefaults.itemShape(
+                                index = idx,
+                                count = VocabStudyMode.entries.size
+                            ),
+                            label = {
+                                Text(
+                                    text = mode.labelVi,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    maxLines = 1
+                                )
+                            }
+                        )
+                    }
+                }
             }
 
             if (ttsStatus == TtsStatus.MISSING_VOICE) {
@@ -402,6 +489,40 @@ fun VocabTypingScreen(
                         body = "Tất cả từ vựng đến hạn đã hoàn tất, hoặc chưa có gói dữ liệu từ vựng nào được nạp.",
                         buttonLabel = "Quay về Hôm nay",
                         onAction = onBack
+                    )
+                }
+
+                studyMode == VocabStudyMode.HANDS_FREE_TTS -> {
+                    HandsFreeTtsPane(
+                        cards = sessionQueue.toList(),
+                        ttsManager = container.ttsManager,
+                        onOpenTtsSettings = { container.ttsManager.openTtsSettings(context) },
+                        onCardCompleted = { listenedCount ->
+                            scope.launch {
+                                val deltaMinutes = studyTimeTracker.flushDeltaMinutes(
+                                    isPomodoroFocusActive = container.pomodoroController.isFocusActive()
+                                )
+                                container.studyRepository.recordPassiveListeningProgress(
+                                    studyMinutesDelta = deltaMinutes,
+                                    markVocabBlockDone = listenedCount >= sessionQueue.size && sessionQueue.isNotEmpty()
+                                )
+                            }
+                        },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                studyMode == VocabStudyMode.QUICK_FLASHCARD -> {
+                    QuickFlashcardPane(
+                        card = currentCard,
+                        isFlipped = flashcardFlipped,
+                        ttsStatus = ttsStatus,
+                        isSaving = isSavingReview,
+                        onFlip = { flashcardFlipped = !flashcardFlipped },
+                        onSpeak = { text, slow -> container.ttsManager.speak(text, slow = slow) },
+                        onOpenTtsSettings = { container.ttsManager.openTtsSettings(context) },
+                        onRate = { grade -> confirmFlashcardRating(currentCard, grade) },
+                        modifier = Modifier.weight(1f)
                     )
                 }
 

@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -42,6 +43,7 @@ import androidx.navigation.navArgument
 import com.lexivact.app.AppContainer
 import com.lexivact.app.service.PomodoroStatus
 import com.lexivact.app.ui.analytics.AnalyticsScreen
+import com.lexivact.app.ui.drill.CustomDrillMixerScreen
 import com.lexivact.app.ui.errorlog.ErrorNotebookScreen
 import com.lexivact.app.ui.grammar.GrammarMicroLessonScreen
 import com.lexivact.app.ui.grammar.GrammarRoadmapScreen
@@ -81,12 +83,20 @@ object LexiVactRoutes {
     const val MOCK_SYNTHETIC_MINI = "mock_synthetic_mini"
     const val ANALYTICS = "analytics"
     const val DIAGNOSTIC_RETAKE = "diagnostic_retake"
+    const val CUSTOM_DRILL_MIXER = "custom_drill_mixer"
+    const val CUSTOM_DRILL_RUNNER = "custom_drill_runner/{typesCsv}/{count}/{filter}"
 
     const val ARG_MODULE_ID = "moduleId"
     const val ARG_DIFFICULTY = "difficulty"
     const val ARG_PASSAGE_ID = "passageId"
     const val ARG_EXAM_ID = "examId"
     const val ARG_DURATION = "duration"
+    const val ARG_TYPES_CSV = "typesCsv"
+    const val ARG_COUNT = "count"
+    const val ARG_FILTER = "filter"
+
+    fun customDrillRunner(typesCsv: String, count: Int, filter: String): String =
+        "custom_drill_runner/${Uri.encode(typesCsv)}/$count/${Uri.encode(filter)}"
 
     fun grammarLesson(moduleId: String): String =
         "grammar_lesson/${Uri.encode(moduleId)}"
@@ -159,6 +169,8 @@ fun LexiVactNavHost(
 
     val pomodoroState by container.pomodoroController.state.collectAsState()
     var showPomodoroSheet by rememberSaveable { mutableStateOf(false) }
+    var requestedLibraryTabIndex by rememberSaveable { mutableIntStateOf(0) }
+    var requestedLibraryTabSeq by rememberSaveable { mutableIntStateOf(0) }
 
     val dashboardFlow = remember(container.studyRepository) {
         container.studyRepository.observeDashboard()
@@ -319,6 +331,20 @@ fun LexiVactNavHost(
                     },
                     onOpenDiagnosticRetake = {
                         navController.navigate(LexiVactRoutes.DIAGNOSTIC_RETAKE)
+                    },
+                    onOpenCustomMixer = {
+                        navController.navigate(LexiVactRoutes.CUSTOM_DRILL_MIXER)
+                    },
+                    onOpenBackupTab = {
+                        requestedLibraryTabIndex = 1
+                        requestedLibraryTabSeq += 1
+                        navController.navigate(LexiVactRoutes.LIBRARY) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 )
             }
@@ -337,6 +363,9 @@ fun LexiVactNavHost(
                     },
                     onOpenDiagnosticRetake = {
                         navController.navigate(LexiVactRoutes.DIAGNOSTIC_RETAKE)
+                    },
+                    onOpenCustomMixer = {
+                        navController.navigate(LexiVactRoutes.CUSTOM_DRILL_MIXER)
                     }
                 )
             }
@@ -356,7 +385,9 @@ fun LexiVactNavHost(
             composable(LexiVactRoutes.LIBRARY) {
                 LibraryAndAiScreen(
                     container = container,
-                    onToggleDarkMode = onToggleDarkMode
+                    onToggleDarkMode = onToggleDarkMode,
+                    requestedTabIndex = requestedLibraryTabIndex,
+                    requestedTabSeq = requestedLibraryTabSeq
                 )
             }
 
@@ -472,6 +503,40 @@ fun LexiVactNavHost(
                 DiagnosticRetakeScreen(
                     container = container,
                     onBack = { navController.popBackStack() }
+                )
+            }
+
+            composable(LexiVactRoutes.CUSTOM_DRILL_MIXER) {
+                CustomDrillMixerScreen(
+                    container = container,
+                    onBack = { navController.popBackStack() },
+                    onStartMixedDrill = { typesCsv, count, filter ->
+                        navController.navigate(
+                            LexiVactRoutes.customDrillRunner(typesCsv, count, filter.name)
+                        )
+                    }
+                )
+            }
+
+            composable(
+                route = LexiVactRoutes.CUSTOM_DRILL_RUNNER,
+                arguments = listOf(
+                    navArgument(LexiVactRoutes.ARG_TYPES_CSV) { type = NavType.StringType },
+                    navArgument(LexiVactRoutes.ARG_COUNT) { type = NavType.IntType },
+                    navArgument(LexiVactRoutes.ARG_FILTER) { type = NavType.StringType }
+                )
+            ) { entry ->
+                val typesCsv = entry.arguments?.getString(LexiVactRoutes.ARG_TYPES_CSV).orEmpty()
+                val count = entry.arguments?.getInt(LexiVactRoutes.ARG_COUNT) ?: 10
+                val filter = entry.arguments?.getString(LexiVactRoutes.ARG_FILTER).orEmpty()
+                QuestionDrillScreen(
+                    container = container,
+                    moduleId = "CUSTOM_MIX",
+                    difficulty = "ALL",
+                    onBack = { navController.popBackStack() },
+                    customTypesCsv = typesCsv,
+                    customCount = count,
+                    customFilterName = filter
                 )
             }
         }

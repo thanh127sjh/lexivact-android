@@ -11,6 +11,7 @@ import com.lexivact.app.data.local.MockAttemptEntity
 import com.lexivact.app.data.local.MockExamEntity
 import com.lexivact.app.data.local.OfflineGlossaryEntity
 import com.lexivact.app.data.local.QuestionEntity
+import com.lexivact.app.data.local.ReadingHighlightEntity
 import com.lexivact.app.data.local.ReadingPassageEntity
 import com.lexivact.app.data.local.UserProfileEntity
 import com.lexivact.app.data.local.VocabItemEntity
@@ -29,6 +30,7 @@ import com.lexivact.app.domain.model.QuestionType
 import com.lexivact.app.domain.model.ReadingPassageSeedDto
 import com.lexivact.app.domain.model.TrapRowDto
 import com.lexivact.app.domain.model.VocabSeedDto
+import com.lexivact.app.domain.srs.SrsGrade
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -53,6 +55,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
     val mockAttemptsFlow = MutableStateFlow<List<MockAttemptEntity>>(emptyList())
     val dailyLogsFlow = MutableStateFlow<List<DailyStudyLogEntity>>(emptyList())
     val snapshotsFlow = MutableStateFlow<List<DiagnosticSnapshotEntity>>(emptyList())
+    val highlightsFlow = MutableStateFlow<Map<String, ReadingHighlightEntity>>(emptyMap())
 
     val vocab = linkedMapOf<String, VocabItemEntity>()
     val srs = linkedMapOf<String, VocabSrsStateEntity>()
@@ -65,6 +68,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
     val mockAttempts = linkedMapOf<String, MockAttemptEntity>()
     val dailyLogs = linkedMapOf<Long, DailyStudyLogEntity>()
     val diagnosticSnapshots = linkedMapOf<String, DiagnosticSnapshotEntity>()
+    val readingHighlights = linkedMapOf<String, ReadingHighlightEntity>()
     var transactionCount = 0
 
     fun emitAll() {
@@ -78,6 +82,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
         mockAttemptsFlow.value = mockAttempts.values.sortedByDescending { it.completedAtEpochMs }
         dailyLogsFlow.value = dailyLogs.values.sortedByDescending { it.epochDay }
         snapshotsFlow.value = diagnosticSnapshots.values.sortedByDescending { it.takenAtEpochMs }
+        highlightsFlow.value = readingHighlights.toMap()
     }
 
     override suspend fun <T> runInTransaction(block: suspend () -> T): T {
@@ -93,6 +98,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
         val snapAttempts = mockAttempts.toMap()
         val snapLogs = dailyLogs.toMap()
         val snapSnapshots = diagnosticSnapshots.toMap()
+        val snapHighlights = readingHighlights.toMap()
         return try {
             val result = block()
             emitAll()
@@ -109,6 +115,7 @@ private class InMemoryStudyStore : StudyPersistencePort {
             mockAttempts.clear(); mockAttempts.putAll(snapAttempts)
             dailyLogs.clear(); dailyLogs.putAll(snapLogs)
             diagnosticSnapshots.clear(); diagnosticSnapshots.putAll(snapSnapshots)
+            readingHighlights.clear(); readingHighlights.putAll(snapHighlights)
             emitAll()
             throw e
         }
@@ -248,6 +255,35 @@ private class InMemoryStudyStore : StudyPersistencePort {
     override suspend fun upsertDiagnosticSnapshots(snapshots: List<DiagnosticSnapshotEntity>) {
         snapshots.forEach { diagnosticSnapshots[it.id] = it }
         snapshotsFlow.value = diagnosticSnapshots.values.sortedByDescending { it.takenAtEpochMs }
+    }
+
+    override suspend fun deleteVocabById(id: String) {
+        vocab.remove(id)
+        vocabFlow.value = vocab.values.toList()
+    }
+
+    override suspend fun deleteSrsByVocabId(vocabId: String) {
+        srs.remove(vocabId)
+        srsFlow.value = srs.values.toList()
+    }
+
+    override fun observeReadingHighlight(passageId: String): Flow<ReadingHighlightEntity?> =
+        highlightsFlow.map { it[passageId] }
+
+    override suspend fun getReadingHighlight(passageId: String): ReadingHighlightEntity? =
+        readingHighlights[passageId]
+
+    override suspend fun getAllReadingHighlights(): List<ReadingHighlightEntity> =
+        readingHighlights.values.toList()
+
+    override suspend fun upsertReadingHighlights(highlights: List<ReadingHighlightEntity>) {
+        highlights.forEach { readingHighlights[it.passageId] = it }
+        highlightsFlow.value = readingHighlights.toMap()
+    }
+
+    override suspend fun deleteReadingHighlightByPassageId(passageId: String) {
+        readingHighlights.remove(passageId)
+        highlightsFlow.value = readingHighlights.toMap()
     }
 }
 
@@ -1133,5 +1169,244 @@ class StudyRepositoryTest {
         store.emitAll()
         assertTrue(repo.restoreBackupJson(exported).isSuccess)
         assertEquals(1, store.diagnosticSnapshots.size)
+    }
+
+    @Test
+    fun readingHighlights_togglePersistClearAndRoundTripBackup() = runTest {
+        val store = InMemoryStudyStore()
+        var nowMs = 5_000_000L
+        val repo = StudyRepository(
+            store = store,
+            backupManager = BackupManager(),
+            todayEpochDayProvider = { 200L },
+            clockEpochMs = { nowMs++ }
+        )
+
+        val afterAdd1 = repo.togglePassageHighlight("p_read_1", "0:3")
+        val afterAdd2 = repo.togglePassageHighlight("p_read_1", "1:7")
+        assertEquals(setOf("0:3", "1:7"), afterAdd2)
+        assertEquals(setOf("0:3"), afterAdd1)
+
+        // Backup & restore preserves highlights
+        val exported = repo.exportBackupJson("1.1.0")
+        repo.clearPassageHighlights("p_read_1")
+        assertTrue(repo.observePassageHighlights("p_read_1").first().isEmpty())
+
+        assertTrue(repo.restoreBackupJson(exported).isSuccess)
+        assertEquals(setOf("0:3", "1:7"), repo.observePassageHighlights("p_read_1").first())
+
+        // Toggling an existing key removes it
+        val afterToggleOff = repo.togglePassageHighlight("p_read_1", "0:3")
+        assertEquals(setOf("1:7"), afterToggleOff)
+    }
+
+    @Test
+    fun weeklyBackupReminder_triggersAfter7DaysAndResetsOnExportOrDismiss() = runTest {
+        val store = InMemoryStudyStore()
+        val day100EpochMs = java.time.LocalDate.ofEpochDay(100L)
+            .atStartOfDay(java.time.ZoneId.systemDefault())
+            .toInstant()
+            .toEpochMilli()
+        val day108EpochMs = java.time.LocalDate.ofEpochDay(108L)
+            .atStartOfDay(java.time.ZoneId.systemDefault())
+            .toInstant()
+            .toEpochMilli()
+        var currentDay = 100L
+        var currentMs = day100EpochMs
+
+        store.upsertProfile(
+            UserProfileEntity(
+                id = 1,
+                onboardingCompleted = true,
+                lastBackupEpochMs = 0L
+            )
+        )
+        store.upsertDailyLogs(
+            listOf(DailyStudyLogEntity(epochDay = 100L, studyMinutes = 30))
+        )
+
+        val repo = StudyRepository(
+            store = store,
+            backupManager = BackupManager(),
+            todayEpochDayProvider = { currentDay },
+            clockEpochMs = { currentMs }
+        )
+
+        // Day 100 (day 0 of activity): no reminder yet
+        assertFalse(repo.observeDashboard(todayEpochDay = 100L).first().showWeeklyBackupReminder)
+
+        // Day 107 (7 days without any backup): reminder triggers
+        assertTrue(repo.observeDashboard(todayEpochDay = 107L).first().showWeeklyBackupReminder)
+
+        // Dismiss for 7 days -> hidden on day 107..113, returns on day 114
+        currentDay = 107L
+        repo.dismissBackupReminderForDays(7, todayEpochDay = 107L)
+        assertFalse(repo.observeDashboard(todayEpochDay = 107L).first().showWeeklyBackupReminder)
+        assertFalse(repo.observeDashboard(todayEpochDay = 113L).first().showWeeklyBackupReminder)
+        assertTrue(repo.observeDashboard(todayEpochDay = 114L).first().showWeeklyBackupReminder)
+
+        // Export recorded on day 108 -> hides reminder until day 115
+        currentMs = day108EpochMs
+        repo.recordBackupExported()
+        val dash108 = repo.observeDashboard(todayEpochDay = 108L).first()
+        assertFalse(dash108.showWeeklyBackupReminder)
+        assertEquals(0, dash108.daysSinceLastBackup)
+        assertTrue(repo.observeDashboard(todayEpochDay = 115L).first().showWeeklyBackupReminder)
+    }
+
+    @Test
+    fun customMixedDrill_balancesTypesRespectsFiltersAndNeverLeaksMockOrDiagnostic() = runTest {
+        val store = InMemoryStudyStore()
+        val questions = listOf(
+            makeQuestion("err_1", QuestionType.VACT_ERROR_ID),
+            makeQuestion("err_2", QuestionType.VACT_ERROR_ID),
+            makeQuestion("err_3", QuestionType.VACT_ERROR_ID),
+            makeQuestion("cls_1", QuestionType.VACT_CLOSEST_MEANING),
+            makeQuestion("cls_2", QuestionType.VACT_CLOSEST_MEANING),
+            makeQuestion("mock_err", QuestionType.VACT_ERROR_ID).copy(difficulty = "MOCK"),
+            makeQuestion("diag_err", QuestionType.VACT_ERROR_ID).copy(difficulty = "DIAGNOSTIC"),
+            makeQuestion("in_mock_exam", QuestionType.VACT_ERROR_ID)
+        )
+        store.upsertQuestions(questions)
+        store.upsertMockExams(
+            listOf(
+                MockExamEntity(
+                    id = "m1",
+                    title = "Mock 1",
+                    phase = "VACT",
+                    durationMinutes = 35,
+                    questionIdsJson = """["in_mock_exam"]"""
+                )
+            )
+        )
+        store.upsertErrors(
+            listOf(
+                ErrorLogEntity(questionId = "err_2", trapTag = "T1", resolved = false, wrongCount = 2),
+                ErrorLogEntity(questionId = "cls_2", trapTag = "T2", resolved = true, wrongCount = 1)
+            )
+        )
+        val repo = StudyRepository(store = store, todayEpochDayProvider = { 500L })
+
+        val mixed = repo.buildCustomMixedDrill(
+            types = setOf(QuestionType.VACT_ERROR_ID, QuestionType.VACT_CLOSEST_MEANING),
+            count = 4,
+            filter = com.lexivact.app.data.repository.CustomDrillFilter.ALL,
+            seed = 500L
+        )
+        assertEquals(4, mixed.size)
+        assertEquals(2, mixed.count { it.type == QuestionType.VACT_ERROR_ID.name })
+        assertEquals(2, mixed.count { it.type == QuestionType.VACT_CLOSEST_MEANING.name })
+        val leakedIds = setOf("mock_err", "diag_err", "in_mock_exam")
+        assertTrue(mixed.none { it.id in leakedIds })
+
+        // MISTAKES_ONLY filter returns only error-logged questions
+        val mistakesOnly = repo.buildCustomMixedDrill(
+            types = setOf(QuestionType.VACT_ERROR_ID, QuestionType.VACT_CLOSEST_MEANING),
+            count = 10,
+            filter = com.lexivact.app.data.repository.CustomDrillFilter.MISTAKES_ONLY
+        )
+        assertEquals(setOf("err_2", "cls_2"), mistakesOnly.map { it.id }.toSet())
+
+        // UNSEEN_FIRST puts non-error questions before error-logged ones
+        val unseenFirst = repo.buildCustomMixedDrill(
+            types = setOf(QuestionType.VACT_ERROR_ID),
+            count = 2,
+            filter = com.lexivact.app.data.repository.CustomDrillFilter.UNSEEN_FIRST
+        )
+        assertTrue(unseenFirst.none { it.id == "err_2" })
+    }
+
+    @Test
+    fun manualVocabCrud_createsEditsPromotesSeedAndDeletesWithSrsState() = runTest {
+        val store = InMemoryStudyStore()
+        var nowMs = 10_000L
+        store.upsertVocab(
+            listOf(
+                VocabItemEntity(
+                    id = "seed_v1",
+                    word = "resilient",
+                    pos = "adj",
+                    ipa = "/rɪˈzɪl.jənt/",
+                    meaningVi = "kiên cường",
+                    clozeSentence = "Communities stay ____ after floods.",
+                    clozeAnswer = "resilient",
+                    source = ContentSources.SEED,
+                    createdAtEpochMs = 1000L
+                )
+            )
+        )
+        val repo = StudyRepository(store = store, clockEpochMs = { nowMs++ }, todayEpochDayProvider = { 300L })
+
+        // Create new vocab without ____ -> auto-generates cloze blank
+        val created = repo.saveManualVocab(
+            com.lexivact.app.data.repository.ManualVocabInput(
+                word = "pragmatic",
+                pos = "adj",
+                ipa = "/præɡˈmæt.ɪk/",
+                meaningVi = "thực tế",
+                clozeSentence = "We need a pragmatic solution right now."
+            )
+        ).getOrThrow()
+        assertEquals(ContentSources.CUSTOM, created.source)
+        assertEquals("We need a ____ solution right now.", created.clozeSentence)
+        assertEquals("pragmatic", created.clozeAnswer)
+
+        // Duplicate create fails cleanly
+        val dup = repo.saveManualVocab(
+            com.lexivact.app.data.repository.ManualVocabInput(
+                word = "Pragmatic",
+                pos = "adj",
+                meaningVi = "thực dụng"
+            )
+        )
+        assertTrue(dup.isFailure)
+
+        // Edit SEED item -> promotes to CUSTOM so seed updates never overwrite it
+        val edited = repo.saveManualVocab(
+            com.lexivact.app.data.repository.ManualVocabInput(
+                id = "seed_v1",
+                word = "resilient",
+                pos = "adj",
+                ipa = "/rɪˈzɪl.jənt/",
+                meaningVi = "kiên cường, bền bỉ",
+                clozeSentence = "Coastal mangroves are ____ against storms.",
+                spellingTrapNote = "Một chữ s, một chữ l."
+            )
+        ).getOrThrow()
+        assertEquals("seed_v1", edited.id)
+        assertEquals(ContentSources.CUSTOM, edited.source)
+        assertEquals(1000L, edited.createdAtEpochMs)
+        assertEquals("Coastal mangroves are ____ against storms.", edited.clozeSentence)
+
+        // Flashcard review updates SRS & daily streak, passive listening preserves SRS
+        val fcOutcome = repo.submitFlashcardReview(
+            vocabId = created.id,
+            grade = SrsGrade.GOOD,
+            markVocabBlockDone = true,
+            studyMinutesDelta = 5,
+            todayEpochDay = 300L
+        )
+        assertEquals(1, fcOutcome.updatedState.repetitions)
+        assertTrue(fcOutcome.checklist.vocabBlockDone)
+
+        val srsBeforePassive = store.srs[created.id]
+        repo.recordPassiveListeningProgress(studyMinutesDelta = 3, todayEpochDay = 300L)
+        assertEquals(srsBeforePassive, store.srs[created.id])
+        assertEquals(8, store.dailyLogs[300L]?.studyMinutes)
+
+        // Weak vocab & unresolved errors export queries
+        store.upsertSrsStates(
+            listOf(
+                VocabSrsStateEntity(vocabId = created.id, lapses = 3, intervalDays = 1, easeFactor = 1.8),
+                VocabSrsStateEntity(vocabId = "seed_v1", lapses = 1, intervalDays = 6, easeFactor = 2.5)
+            )
+        )
+        val weak = repo.getWeakVocabForExport(minLapses = 2)
+        assertEquals(listOf(created.id), weak.map { it.item.id })
+
+        // Delete removes both vocab & SRS state
+        assertTrue(repo.deleteVocabItem(created.id))
+        assertFalse(created.id in store.vocab)
+        assertFalse(created.id in store.srs)
     }
 }

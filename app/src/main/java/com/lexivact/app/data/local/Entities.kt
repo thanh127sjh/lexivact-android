@@ -1,5 +1,6 @@
 package com.lexivact.app.data.local
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -43,6 +44,10 @@ data class UserProfileEntity(
     val appliedSeedVersion: Int = 0,
     val glossaryLicense: String = "",
     val glossaryAttribution: String = "",
+    @ColumnInfo(defaultValue = "0")
+    val lastBackupEpochMs: Long = 0L,
+    @ColumnInfo(defaultValue = "0")
+    val backupReminderDismissedUntilEpochDay: Long = 0L,
     val updatedAtEpochMs: Long = 0L
 )
 
@@ -323,4 +328,12 @@ data class DiagnosticSnapshotEntity(
     val gapCount: Int,
     val moduleTiersJson: String = "{}",
     val isInitial: Boolean = false
+)
+
+@Serializable
+@Entity(tableName = "reading_highlights")
+data class ReadingHighlightEntity(
+    @PrimaryKey val passageId: String,
+    val tokenKeysJson: String = "[]",
+    val updatedAtEpochMs: Long = 0L
 )

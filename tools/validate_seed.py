@@ -333,6 +333,7 @@ def validate_seed_dir(
     expect_grammar_questions_min: int | None = None,
     expect_vocab_min: int | None = None,
     expect_vact_passages_min: int | None = None,
+    expect_thpt_passages_min: int | None = None,
     expect_vact_mocks: int | None = None,
     expect_thpt_mocks: int | None = None,
 ) -> tuple[list[str], dict[str, int]]:
@@ -345,6 +346,7 @@ def validate_seed_dir(
         "grammar_drills": 0,
         "passages": 0,
         "standalone_vact_passages": 0,
+        "standalone_thpt_passages": 0,
         "questions": 0,
         "vact_mocks": 0,
         "thpt_mocks": 0,
@@ -679,6 +681,18 @@ def validate_seed_dir(
         1
         for paid, p in passages_by_id.items()
         if p.get("phase", "VACT") == "VACT"
+        and p.get("textType", "ARTICLE") not in {"AD", "LEAFLET", "CLOZE"}
+        and not any(q.get("id") in mock_question_ids for q in passage_questions[paid])
+        and not (
+            passage_questions[paid]
+            and all(str(q.get("difficulty", "")).upper() == "DIAGNOSTIC" for q in passage_questions[paid])
+        )
+    )
+    stats["standalone_thpt_passages"] = sum(
+        1
+        for paid, p in passages_by_id.items()
+        if p.get("phase") == "THPTQG"
+        and p.get("textType", "ARTICLE") not in {"AD", "LEAFLET", "CLOZE"}
         and not any(q.get("id") in mock_question_ids for q in passage_questions[paid])
         and not (
             passage_questions[paid]
@@ -706,6 +720,10 @@ def validate_seed_dir(
     if expect_vact_passages_min is not None and stats["standalone_vact_passages"] < expect_vact_passages_min:
         errors.append(
             f"Ngưỡng bài đọc V-ACT không đạt: có {stats['standalone_vact_passages']} < yêu cầu {expect_vact_passages_min}"
+        )
+    if expect_thpt_passages_min is not None and stats["standalone_thpt_passages"] < expect_thpt_passages_min:
+        errors.append(
+            f"Ngưỡng bài đọc THPTQG không đạt: có {stats['standalone_thpt_passages']} < yêu cầu {expect_thpt_passages_min}"
         )
     if expect_vact_mocks is not None and stats["vact_mocks"] < expect_vact_mocks:
         errors.append(
@@ -1001,6 +1019,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--expect-grammar-questions-min", type=int, default=None)
     parser.add_argument("--expect-vocab-min", type=int, default=None)
     parser.add_argument("--expect-vact-passages-min", type=int, default=None)
+    parser.add_argument("--expect-thpt-passages-min", type=int, default=None)
     parser.add_argument("--expect-vact-mocks", type=int, default=None)
     parser.add_argument("--expect-thpt-mocks", type=int, default=None)
     args = parser.parse_args(argv)
@@ -1018,6 +1037,7 @@ def main(argv: list[str] | None = None) -> int:
         expect_grammar_questions_min=args.expect_grammar_questions_min,
         expect_vocab_min=args.expect_vocab_min,
         expect_vact_passages_min=args.expect_vact_passages_min,
+        expect_thpt_passages_min=args.expect_thpt_passages_min,
         expect_vact_mocks=args.expect_vact_mocks,
         expect_thpt_mocks=args.expect_thpt_mocks,
     )

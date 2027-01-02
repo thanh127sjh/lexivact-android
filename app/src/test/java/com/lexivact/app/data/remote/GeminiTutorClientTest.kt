@@ -533,4 +533,155 @@ class GeminiTutorClientTest {
         assertTrue(invalidResult.exceptionOrNull()?.message.orEmpty().contains("không hợp lệ"))
         assertEquals(requestCountBeforeInvalid, transport.requests.size)
     }
+
+    @Test
+    fun interactionsApiMode_postsToInteractionsEndpointAndParsesStepsAndOutputs() = runTest {
+        val stepsResponse = """
+            {
+              "id": "interactions_001",
+              "status": "completed",
+              "model": "gemini-3.5-flash-lite",
+              "steps": [
+                {
+                  "step_type": "model_output",
+                  "content": [
+                    { "type": "thought", "text": "hidden reasoning" },
+                    { "type": "text", "text": "Đáp án đúng là A theo hòa hợp chủ ngữ." }
+                  ]
+                }
+              ]
+            }
+        """.trimIndent()
+
+        val transport = FakeGeminiHttpTransport { Result.success(stepsResponse) }
+        val client = GeminiTutorClient(
+            httpTransport = transport,
+            apiModeProvider = { GeminiApiMode.INTERACTIONS }
+        )
+
+        val res = client.explainMistake(
+            apiKey = "secret-interactions-key",
+            questionPrompt = "The number of buses ____ doubled.",
+            options = listOf("has", "have", "are", "were"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "SUBJECT_VERB_AGREEMENT"
+        )
+        assertTrue("Expected success: ${res.exceptionOrNull()}", res.isSuccess)
+        assertEquals("Đáp án đúng là A theo hòa hợp chủ ngữ.", res.getOrThrow())
+
+        val req = transport.requests.single()
+        assertEquals(GeminiTutorClient.INTERACTIONS_URL, req.url)
+        assertEquals("secret-interactions-key", req.headers["x-goog-api-key"])
+        val reqBody = PackValidator.json.parseToJsonElement(req.bodyJson).jsonObject
+        assertEquals("gemini-3.5-flash-lite", reqBody["model"]?.jsonPrimitive?.content)
+        assertTrue(reqBody["input"]?.jsonPrimitive?.content.orEmpty().contains("SUBJECT_VERB_AGREEMENT"))
+
+        // Also verify outputs[] fallback format
+        val outputsResponse = """
+            {
+              "id": "interactions_002",
+              "outputs": [
+                { "type": "text", "text": "Phản hồi qua outputs." }
+              ]
+            }
+        """.trimIndent()
+        val outputsClient = GeminiTutorClient(
+            httpTransport = FakeGeminiHttpTransport { Result.success(outputsResponse) },
+            apiModeProvider = { GeminiApiMode.INTERACTIONS }
+        )
+        val outRes = outputsClient.explainMistake(
+            apiKey = "key",
+            questionPrompt = "Q",
+            options = listOf("a", "b", "c", "d"),
+            correctIndex = 0,
+            chosenIndex = 1,
+            trapTag = "TENSE"
+        )
+        assertTrue(outRes.isSuccess)
+        assertEquals("Phản hồi qua outputs.", outRes.getOrThrow())
+    }
+
+    @Test
+    fun analyzeExamImage_sendsMultimodalPayloadAndValidatesVocabInBothApiModes() = runTest {
+        val visionJson = """
+            ```json
+            {
+              "transcribedExcerpt": "14. The committee (A) have reached (B) a unanimous decision...",
+              "explanationVi": "Đáp án sai là A (have reached -> has reached) vì 'The committee' đóng vai trò tập thể thống nhất.",
+              "keyTakeawayVi": "Danh từ tập hợp đi với hành động thống nhất chia động từ số ít.",
+              "extractedVocab": [
+                {
+                  "id": "ai_scan_unanimous_adj",
+                  "word": "unanimous",
+                  "pos": "adj",
+                  "ipa": "/juːˈnæn.ɪ.məs/",
+                  "meaningVi": "nhất trí, đồng lòng",
+                  "theme": "Đề giấy",
+                  "cefrLevel": "C1",
+                  "clozeSentence": "The jury reached a ____ verdict after three hours.",
+                  "clozeAnswer": "unanimous",
+                  "exampleVi": "Bồi thẩm đoàn đạt được phán quyết nhất trí sau ba giờ."
+                }
+              ]
+            }
+            ```
+        """.trimIndent()
+
+        // 1. Standard generateContent multimodal inline_data
+        val gcTransport = FakeGeminiHttpTransport { Result.success(wrapCandidateText(visionJson)) }
+        val gcClient = GeminiTutorClient(gcTransport)
+        val gcResult = gcClient.analyzeExamImage(
+            apiKey = "vision-key-1",
+            imageBase64 = "ZmFrZV9qcGVnX2J5dGVz",
+            mimeType = "image/jpeg",
+            userNote = "Giải thích câu 14"
+        )
+        assertTrue("Expected Vision generateContent success: ${gcResult.exceptionOrNull()}", gcResult.isSuccess)
+        val gcParsed = gcResult.getOrThrow()
+        assertTrue(gcParsed.explanationVi.contains("has reached"))
+        assertEquals(1, gcParsed.extractedVocab.size)
+        assertEquals("unanimous", gcParsed.extractedVocab.single().word)
+
+        val gcBody = PackValidator.json.parseToJsonElement(gcTransport.requests.single().bodyJson).jsonObject
+        val parts = gcBody["contents"]!!.jsonArray[0].jsonObject["parts"]!!.jsonArray
+        assertEquals(2, parts.size)
+        assertEquals("image/jpeg", parts[1].jsonObject["inline_data"]!!.jsonObject["mime_type"]!!.jsonPrimitive.content)
+        assertEquals("ZmFrZV9qcGVnX2J5dGVz", parts[1].jsonObject["inline_data"]!!.jsonObject["data"]!!.jsonPrimitive.content)
+
+        // 2. Interactions API multimodal input array
+        val escapedVision = PackValidator.json.encodeToString(kotlinx.serialization.serializer<String>(), visionJson)
+        val intEnvelope = """{"steps":[{"step_type":"model_output","content":[{"type":"text","text":$escapedVision}]}]}"""
+        val intTransport = FakeGeminiHttpTransport { Result.success(intEnvelope) }
+        val intClient = GeminiTutorClient(
+            httpTransport = intTransport,
+            apiModeProvider = { GeminiApiMode.INTERACTIONS }
+        )
+        val intResult = intClient.analyzeExamImage(
+            apiKey = "vision-key-2",
+            imageBase64 = "ZmFrZV9qcGVnX2J5dGVz",
+            mimeType = "image/jpeg"
+        )
+        assertTrue("Expected Vision Interactions success: ${intResult.exceptionOrNull()}", intResult.isSuccess)
+        val intBody = PackValidator.json.parseToJsonElement(intTransport.requests.single().bodyJson).jsonObject
+        val inputArr = intBody["input"]!!.jsonArray
+        assertEquals("image", inputArr[1].jsonObject["type"]!!.jsonPrimitive.content)
+        assertEquals("ZmFrZV9qcGVnX2J5dGVz", inputArr[1].jsonObject["data"]!!.jsonPrimitive.content)
+
+        // 3. Rejects unsupported MIME type & blank image without network call
+        val badMime = gcClient.analyzeExamImage(apiKey = "k", imageBase64 = "abc", mimeType = "application/pdf")
+        assertTrue(badMime.isFailure)
+        val emptyImg = gcClient.analyzeExamImage(apiKey = "k", imageBase64 = "  ", mimeType = "image/jpeg")
+        assertTrue(emptyImg.isFailure)
+        assertEquals(1, gcTransport.requests.size)
+    }
+
+    @Test
+    fun suggestedModels_containsDefaultModelAndValidNormalizedIds() {
+        assertTrue(GeminiTutorClient.SUGGESTED_MODELS.any { it.id == GeminiTutorClient.DEFAULT_MODEL })
+        for (preset in GeminiTutorClient.SUGGESTED_MODELS) {
+            assertEquals(preset.id, GeminiTutorClient.normalizeModelName(preset.id))
+            assertTrue(preset.labelVi.isNotBlank())
+        }
+    }
 }

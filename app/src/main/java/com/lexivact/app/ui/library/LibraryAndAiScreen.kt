@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -32,17 +33,23 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.Clear
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Replay
 import androidx.compose.material.icons.outlined.Restore
@@ -113,13 +120,19 @@ import com.lexivact.app.data.local.QuestionEntity
 import com.lexivact.app.data.local.ReadingPassageEntity
 import com.lexivact.app.data.local.UserProfileEntity
 import com.lexivact.app.data.local.VocabItemEntity
+import com.lexivact.app.data.remote.ExamImageAnalysis
 import com.lexivact.app.data.remote.ExternalTextAnalysis
+import com.lexivact.app.data.remote.GeminiApiMode
 import com.lexivact.app.data.remote.GeminiTutorClient
 import com.lexivact.app.domain.io.CsvImportResult
 import com.lexivact.app.domain.io.CsvVocabParser
+import com.lexivact.app.domain.io.StudyExportFormatter
 import com.lexivact.app.domain.model.ExamPhase
 import com.lexivact.app.domain.model.LexiVactPackV1
 import com.lexivact.app.domain.model.PackValidator
+import com.lexivact.app.service.CompressedExamImage
+import com.lexivact.app.service.ImageCompressionHelper
+import com.lexivact.app.service.PdfExportGenerator
 import com.lexivact.app.service.ReminderScheduler
 import com.lexivact.app.service.TtsStatus
 import com.lexivact.app.ui.errorlog.computeTopTrapTags
@@ -304,13 +317,20 @@ private suspend fun writeTextToUri(context: Context, uri: Uri, content: String) 
 fun LibraryAndAiScreen(
     container: AppContainer,
     onToggleDarkMode: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    requestedTabIndex: Int = 0,
+    requestedTabSeq: Int = 0
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
     var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(requestedTabSeq) {
+        if (requestedTabSeq > 0) {
+            selectedTabIndex = requestedTabIndex.coerceIn(0, LibraryTab.entries.lastIndex)
+        }
+    }
     val repository = container.studyRepository
     val profileFlow = remember(repository) { repository.observeProfile() }
     val activeErrorsFlow = remember(repository) { repository.observeActiveErrors() }
@@ -398,7 +418,8 @@ fun LibraryAndAiScreen(
                 LibraryTab.VOCAB -> VocabBrowserTabContent(
                     container = container,
                     ttsStatus = ttsStatus,
-                    onOpenTtsSettings = { container.ttsManager.openTtsSettings(context) }
+                    onOpenTtsSettings = { container.ttsManager.openTtsSettings(context) },
+                    onShowMessage = showMessage
                 )
             }
         }
@@ -972,6 +993,15 @@ private fun ImportBackupTabContent(
         }
     }
 
+    val srsStates by remember(container.studyRepository) {
+        container.studyRepository.observeSrsStates()
+    }.collectAsState(initial = emptyList())
+    val activeErrorsForExport by remember(container.studyRepository) {
+        container.studyRepository.observeActiveErrors()
+    }.collectAsState(initial = emptyList())
+    val weakVocabCount = remember(srsStates) { srsStates.count { it.lapses >= 2 } }
+    val unresolvedErrorCount = activeErrorsForExport.size
+
     val backupExportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri ->
@@ -982,11 +1012,122 @@ private fun ImportBackupTabContent(
             try {
                 val json = container.studyRepository.exportBackupJson(BuildConfig.VERSION_NAME)
                 writeTextToUri(context, uri, json)
+                container.studyRepository.recordBackupExported()
                 val msg = "Đã sao lưu toàn bộ tiến độ học thành công."
                 lastStatusMessage = msg
                 onShowMessage(msg)
             } catch (e: Exception) {
                 lastErrorMessage = "Lỗi sao lưu dữ liệu: ${e.message}"
+            } finally {
+                isBusy = false
+            }
+        }
+    }
+
+    val weakVocabCsvLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            isBusy = true
+            lastErrorMessage = null
+            try {
+                val rows = container.studyRepository.getWeakVocabForExport(minLapses = 2)
+                val csv = withContext(Dispatchers.Default) {
+                    StudyExportFormatter.formatWeakVocabCsv(rows)
+                }
+                writeTextToUri(context, uri, csv)
+                val msg = "Đã xuất ${rows.size} từ hay quên ra tệp CSV."
+                lastStatusMessage = msg
+                onShowMessage(msg)
+            } catch (e: Exception) {
+                lastErrorMessage = "Lỗi xuất CSV từ hay quên: ${e.message}"
+            } finally {
+                isBusy = false
+            }
+        }
+    }
+
+    val weakVocabPdfLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/pdf")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            isBusy = true
+            lastErrorMessage = null
+            try {
+                val rows = container.studyRepository.getWeakVocabForExport(minLapses = 2)
+                val entries = StudyExportFormatter.buildWeakVocabPrintEntries(rows)
+                withContext(Dispatchers.IO) {
+                    context.contentResolver.openOutputStream(uri)?.use { out ->
+                        PdfExportGenerator.writeStudySheetPdf(
+                            title = "LexiVACT — Danh sách từ vựng hay quên (Lapses >= 2)",
+                            subtitle = "Tổng cộng ${rows.size} từ cần ôn kỹ trước ngày thi • Xuất ngày ${formatBackupTime(System.currentTimeMillis())}",
+                            entries = entries,
+                            outputStream = out
+                        )
+                    } ?: throw IllegalStateException("Không thể ghi tệp PDF đích.")
+                }
+                val msg = "Đã xuất ${rows.size} từ hay quên ra tệp PDF chuẩn A4."
+                lastStatusMessage = msg
+                onShowMessage(msg)
+            } catch (e: Exception) {
+                lastErrorMessage = "Lỗi xuất PDF từ hay quên: ${e.message}"
+            } finally {
+                isBusy = false
+            }
+        }
+    }
+
+    val errorsCsvLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            isBusy = true
+            lastErrorMessage = null
+            try {
+                val rows = container.studyRepository.getUnresolvedErrorsForExport()
+                val csv = withContext(Dispatchers.Default) {
+                    StudyExportFormatter.formatUnresolvedErrorsCsv(rows)
+                }
+                writeTextToUri(context, uri, csv)
+                val msg = "Đã xuất ${rows.size} câu sổ lỗi chưa khắc phục ra tệp CSV."
+                lastStatusMessage = msg
+                onShowMessage(msg)
+            } catch (e: Exception) {
+                lastErrorMessage = "Lỗi xuất CSV sổ lỗi: ${e.message}"
+            } finally {
+                isBusy = false
+            }
+        }
+    }
+
+    val errorsPdfLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/pdf")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            isBusy = true
+            lastErrorMessage = null
+            try {
+                val rows = container.studyRepository.getUnresolvedErrorsForExport()
+                val entries = StudyExportFormatter.buildUnresolvedErrorsPrintEntries(rows)
+                withContext(Dispatchers.IO) {
+                    context.contentResolver.openOutputStream(uri)?.use { out ->
+                        PdfExportGenerator.writeStudySheetPdf(
+                            title = "LexiVACT — Sổ lỗi sai chưa khắc phục",
+                            subtitle = "Tổng cộng ${rows.size} câu hỏi cần ôn lại • Xuất ngày ${formatBackupTime(System.currentTimeMillis())}",
+                            entries = entries,
+                            outputStream = out
+                        )
+                    } ?: throw IllegalStateException("Không thể ghi tệp PDF đích.")
+                }
+                val msg = "Đã xuất ${rows.size} câu sổ lỗi ra tệp PDF chuẩn A4."
+                lastStatusMessage = msg
+                onShowMessage(msg)
+            } catch (e: Exception) {
+                lastErrorMessage = "Lỗi xuất PDF sổ lỗi: ${e.message}"
             } finally {
                 isBusy = false
             }
@@ -1421,6 +1562,83 @@ private fun ImportBackupTabContent(
             }
         }
 
+        // Targeted Study Sheets Export (Weak Vocab lapses >= 2 & Unresolved Errors -> CSV / PDF)
+        SettingsSectionCard(title = "Xuất tờ ôn tập in giấy (CSV / PDF)", icon = Icons.Outlined.PictureAsPdf) {
+            Text(
+                text = "Xuất riêng danh sách từ hay quên (lapses >= 2) hoặc câu sổ lỗi chưa khắc phục ra CSV/PDF A4 để in giấy ôn gấp trước ngày thi.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Text(
+                text = "Từ hay quên (lapses >= 2): $weakVocabCount từ",
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        weakVocabCsvLauncher.launch(sanitizeExportFileName("lexivact_tu_hay_quen", "csv"))
+                    },
+                    enabled = !isBusy && weakVocabCount > 0,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Từ khó CSV")
+                }
+                Button(
+                    onClick = {
+                        weakVocabPdfLauncher.launch(sanitizeExportFileName("lexivact_tu_hay_quen", "pdf"))
+                    },
+                    enabled = !isBusy && weakVocabCount > 0,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Từ khó PDF")
+                }
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            Text(
+                text = "Sổ lỗi chưa khắc phục: $unresolvedErrorCount câu",
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        errorsCsvLauncher.launch(sanitizeExportFileName("lexivact_so_loi_sai", "csv"))
+                    },
+                    enabled = !isBusy && unresolvedErrorCount > 0,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Sổ lỗi CSV")
+                }
+                Button(
+                    onClick = {
+                        errorsPdfLauncher.launch(sanitizeExportFileName("lexivact_so_loi_sai", "pdf"))
+                    },
+                    enabled = !isBusy && unresolvedErrorCount > 0,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Sổ lỗi PDF")
+                }
+            }
+        }
+
         // Full backup / restore card
         SettingsSectionCard(title = "Sao lưu & Khôi phục toàn bộ", icon = Icons.Outlined.Backup) {
             Text(
@@ -1478,10 +1696,60 @@ private fun GeminiTutorTabContent(
     var keyInput by remember { mutableStateOf("") }
     var savedModel by remember { mutableStateOf(GeminiTutorClient.DEFAULT_MODEL) }
     var modelInput by remember { mutableStateOf(GeminiTutorClient.DEFAULT_MODEL) }
+    var savedApiMode by remember { mutableStateOf(GeminiApiMode.GENERATE_CONTENT) }
     var showApiKey by rememberSaveable { mutableStateOf(false) }
     var isTestingKey by remember { mutableStateOf(false) }
     var keyStatusNote by remember { mutableStateOf<String?>(null) }
     var keyErrorNote by remember { mutableStateOf<String?>(null) }
+
+    // Paper-exam Gemini Vision scanner state
+    val context = LocalContext.current
+    var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
+    var selectedScanImage by remember { mutableStateOf<CompressedExamImage?>(null) }
+    var isPreparingImage by remember { mutableStateOf(false) }
+    var visionNote by rememberSaveable { mutableStateOf("") }
+    var isScanningImage by remember { mutableStateOf(false) }
+    var visionError by remember { mutableStateOf<String?>(null) }
+    var visionResult by remember { mutableStateOf<ExamImageAnalysis?>(null) }
+    val selectedVisionVocabIds = remember { mutableStateMapOf<String, Boolean>() }
+    var isSavingVisionVocab by remember { mutableStateOf(false) }
+
+    fun handlePickedImageUri(uri: Uri) {
+        scope.launch {
+            isPreparingImage = true
+            visionError = null
+            visionResult = null
+            selectedVisionVocabIds.clear()
+            val compressed = withContext(Dispatchers.IO) {
+                ImageCompressionHelper.compressUriToBase64Jpeg(context, uri)
+            }
+            compressed
+                .onSuccess { img ->
+                    selectedScanImage = img
+                }
+                .onFailure { err ->
+                    selectedScanImage = null
+                    visionError = err.message ?: "Không thể xử lý ảnh đã chọn."
+                }
+            isPreparingImage = false
+        }
+    }
+
+    val galleryPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null) handlePickedImageUri(uri)
+    }
+
+    val cameraCaptureLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicture()
+    ) { success ->
+        val uri = pendingCameraUri
+        pendingCameraUri = null
+        if (success && uri != null) {
+            handlePickedImageUri(uri)
+        }
+    }
 
     // Passage analyzer state
     var pastedText by rememberSaveable { mutableStateOf("") }
@@ -1507,15 +1775,20 @@ private fun GeminiTutorTabContent(
         else generatedQuestionIdsEncoded.split("\u001F").filter { it.isNotBlank() }
     }
 
-    // Load encrypted key and model preference lazily off the main thread; zero network calls.
+    // Load encrypted key, model, and API mode lazily off the main thread; zero network calls.
     LaunchedEffect(Unit) {
         try {
-            val (loaded, loadedModel) = withContext(Dispatchers.IO) {
-                container.secureKeyStore.loadApiKey() to container.secureKeyStore.loadGeminiModel()
+            val (loaded, loadedModel, loadedApiMode) = withContext(Dispatchers.IO) {
+                Triple(
+                    container.secureKeyStore.loadApiKey(),
+                    container.secureKeyStore.loadGeminiModel(),
+                    container.secureKeyStore.loadGeminiApiMode()
+                )
             }
             savedApiKey = loaded
             savedModel = loadedModel
             modelInput = loadedModel
+            savedApiMode = loadedApiMode
         } catch (ce: CancellationException) {
             throw ce
         } catch (e: Exception) {
@@ -1645,6 +1918,41 @@ private fun GeminiTutorTabContent(
                 }
             }
 
+            Text(
+                text = "Chọn nhanh model Gemini gợi ý:",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                GeminiTutorClient.SUGGESTED_MODELS.forEach { preset ->
+                    FilterChip(
+                        selected = savedModel == preset.id,
+                        onClick = {
+                            scope.launch {
+                                try {
+                                    val normalized = withContext(Dispatchers.IO) {
+                                        container.secureKeyStore.saveGeminiModel(preset.id)
+                                    }
+                                    savedModel = normalized
+                                    modelInput = normalized
+                                    keyErrorNote = null
+                                    keyStatusNote = "Đã chọn model: $normalized (${preset.descriptionVi})"
+                                    onShowMessage(keyStatusNote.orEmpty())
+                                } catch (ce: CancellationException) {
+                                    throw ce
+                                } catch (e: Exception) {
+                                    keyErrorNote = e.message ?: "Không thể lưu model."
+                                }
+                            }
+                        },
+                        label = { Text(preset.labelVi) }
+                    )
+                }
+            }
+
             OutlinedTextField(
                 value = modelInput,
                 onValueChange = { modelInput = it },
@@ -1655,6 +1963,40 @@ private fun GeminiTutorTabContent(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
+
+            Text(
+                text = "Chuẩn gọi Gemini API:",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = savedApiMode == GeminiApiMode.GENERATE_CONTENT,
+                    onClick = {
+                        scope.launch {
+                            val updated = withContext(Dispatchers.IO) {
+                                container.secureKeyStore.saveGeminiApiMode(GeminiApiMode.GENERATE_CONTENT)
+                            }
+                            savedApiMode = updated
+                            keyStatusNote = "Đang dùng chuẩn generateContent (mặc định)."
+                        }
+                    },
+                    label = { Text("generateContent") }
+                )
+                FilterChip(
+                    selected = savedApiMode == GeminiApiMode.INTERACTIONS,
+                    onClick = {
+                        scope.launch {
+                            val updated = withContext(Dispatchers.IO) {
+                                container.secureKeyStore.saveGeminiApiMode(GeminiApiMode.INTERACTIONS)
+                            }
+                            savedApiMode = updated
+                            keyStatusNote = "Đã bật chuẩn Interactions API (/v1beta/interactions)."
+                        }
+                    },
+                    label = { Text("Interactions API") }
+                )
+            }
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1765,6 +2107,277 @@ private fun GeminiTutorTabContent(
                     style = MaterialTheme.typography.bodySmall,
                     color = ext.error
                 )
+            }
+        }
+
+        // Paper-exam photo scanner (Gemini Vision)
+        SettingsSectionCard(title = "Quét ảnh đề giấy (Gemini Vision)", icon = Icons.Outlined.DocumentScanner) {
+            Text(
+                text = "Chụp trang đề giấy hoặc chọn ảnh từ máy để Gia sư AI giải thích câu sai và trích xuất từ vựng lưu thẳng vào SRS.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        try {
+                            val uri = ImageCompressionHelper.createTempCameraImageUri(context)
+                            pendingCameraUri = uri
+                            cameraCaptureLauncher.launch(uri)
+                        } catch (e: Exception) {
+                            visionError = "Không thể mở Camera: ${e.message ?: "lỗi thiết bị"}"
+                        }
+                    },
+                    enabled = !isPreparingImage && !isScanningImage,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Chụp ảnh")
+                }
+
+                OutlinedButton(
+                    onClick = { galleryPickerLauncher.launch("image/*") },
+                    enabled = !isPreparingImage && !isScanningImage,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Chọn ảnh")
+                }
+            }
+
+            if (isPreparingImage) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                    Text("Đang tối ưu kích thước ảnh...", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+
+            val img = selectedScanImage
+            if (img != null) {
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = ext.correctContainer,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Đã sẵn sàng ảnh JPEG (${img.width}×${img.height}px • ${img.byteSize / 1024} KB)",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = ext.onCorrectContainer,
+                            modifier = Modifier.weight(1f)
+                        )
+                        TextButton(
+                            onClick = {
+                                selectedScanImage = null
+                                visionResult = null
+                                visionError = null
+                                selectedVisionVocabIds.clear()
+                            }
+                        ) {
+                            Text("Xóa")
+                        }
+                    }
+                }
+            }
+
+            OutlinedTextField(
+                value = visionNote,
+                onValueChange = { visionNote = it },
+                label = { Text("Ghi chú thêm (tùy chọn)") },
+                placeholder = { Text("Ví dụ: Giải thích câu 14, mình chọn nhầm B") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Button(
+                onClick = {
+                    val activeKey = savedApiKey.orEmpty()
+                    val readyImg = selectedScanImage ?: return@Button
+                    if (activeKey.isBlank()) return@Button
+                    isScanningImage = true
+                    visionError = null
+                    visionResult = null
+                    selectedVisionVocabIds.clear()
+                    scope.launch {
+                        container.geminiTutorClient.analyzeExamImage(
+                            apiKey = activeKey,
+                            imageBase64 = readyImg.base64,
+                            mimeType = readyImg.mimeType,
+                            userNote = visionNote
+                        ).onSuccess { parsed ->
+                            visionResult = parsed
+                            parsed.extractedVocab.forEach { dto ->
+                                selectedVisionVocabIds[dto.id] = true
+                            }
+                        }.onFailure { err ->
+                            visionError = err.message ?: "Không thể phân tích ảnh đề."
+                        }
+                        isScanningImage = false
+                    }
+                },
+                enabled = hasConfiguredKey && selectedScanImage != null && !isScanningImage && !isPreparingImage,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                if (isScanningImage) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(16.dp),
+                        strokeWidth = 2.dp,
+                        color = contentColorForBackground(MaterialTheme.colorScheme.primary)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Đang đọc & giải thích ảnh...")
+                } else {
+                    Text(
+                        if (!hasConfiguredKey) "Cần lưu API key trước"
+                        else if (selectedScanImage == null) "Chọn hoặc chụp ảnh đề giấy"
+                        else "Giải thích ảnh đề & bóc từ vào SRS"
+                    )
+                }
+            }
+
+            if (visionError != null) {
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = ext.errorContainer,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = visionError.orEmpty(),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = ext.onErrorContainer,
+                        modifier = Modifier.padding(10.dp)
+                    )
+                }
+            }
+
+            val scanned = visionResult
+            if (scanned != null) {
+                if (scanned.transcribedExcerpt.isNotBlank()) {
+                    Surface(
+                        shape = MaterialTheme.shapes.small,
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = "Nội dung đọc được từ ảnh",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
+                            )
+                            Text(
+                                text = scanned.transcribedExcerpt,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
+                }
+
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = "Giải thích chi tiết",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                        Text(
+                            text = scanned.explanationVi,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                        if (scanned.keyTakeawayVi.isNotBlank()) {
+                            HorizontalDivider(color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.2f))
+                            Text(
+                                text = "Mẹo ghi nhớ: ${scanned.keyTakeawayVi}",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+                    }
+                }
+
+                if (scanned.extractedVocab.isNotEmpty()) {
+                    Text(
+                        text = "Từ vựng trích xuất từ đề giấy (${scanned.extractedVocab.size}):",
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
+                    )
+                    scanned.extractedVocab.forEach { dto ->
+                        val checked = selectedVisionVocabIds[dto.id] == true
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { selectedVisionVocabIds[dto.id] = !checked }
+                                .padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Checkbox(
+                                checked = checked,
+                                onCheckedChange = { selectedVisionVocabIds[dto.id] = it }
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "${dto.word} (${dto.pos}) ${dto.ipa}".trim(),
+                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
+                                )
+                                Text(
+                                    text = "${dto.meaningVi} • ${dto.clozeSentence}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+
+                    val pickedDtos = scanned.extractedVocab.filter { selectedVisionVocabIds[it.id] == true }
+                    Button(
+                        onClick = {
+                            if (pickedDtos.isEmpty() || isSavingVisionVocab) return@Button
+                            isSavingVisionVocab = true
+                            scope.launch {
+                                try {
+                                    var savedCount = 0
+                                    for (dto in pickedDtos) {
+                                        container.studyRepository.saveVocabFromDto(dto, source = ContentSources.AI)
+                                        savedCount++
+                                    }
+                                    onShowMessage("Đã lưu $savedCount từ từ ảnh đề giấy vào hàng đợi SRS!")
+                                } finally {
+                                    isSavingVisionVocab = false
+                                }
+                            }
+                        },
+                        enabled = pickedDtos.isNotEmpty() && !isSavingVisionVocab,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            if (isSavingVisionVocab) "Đang lưu..."
+                            else "Lưu ${pickedDtos.size} từ đã chọn vào SRS"
+                        )
+                    }
+                }
             }
         }
 
@@ -2099,6 +2712,9 @@ private fun InlineAiDrillRunner(
     hasApiKey: Boolean,
     onExit: () -> Unit
 ) {
+    BackHandler(enabled = true) {
+        onExit()
+    }
     val scope = rememberCoroutineScope()
     val ext = MaterialTheme.extendedColors
 
@@ -2409,10 +3025,18 @@ private fun InlineAiDrillRunner(
 private fun VocabBrowserTabContent(
     container: AppContainer,
     ttsStatus: TtsStatus,
-    onOpenTtsSettings: () -> Unit
+    onOpenTtsSettings: () -> Unit,
+    onShowMessage: (String) -> Unit
 ) {
+    val scope = rememberCoroutineScope()
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var sourceFilter by rememberSaveable { mutableStateOf("ALL") }
+
+    var showEditorDialog by remember { mutableStateOf(false) }
+    var editingVocabItem by remember { mutableStateOf<VocabItemEntity?>(null) }
+    var editorError by remember { mutableStateOf<String?>(null) }
+    var isSavingVocab by remember { mutableStateOf(false) }
+    var deletingVocabItem by remember { mutableStateOf<VocabItemEntity?>(null) }
 
     val trimmedQuery = searchQuery.trim()
     val searchFlow = remember(container.studyRepository, trimmedQuery) {
@@ -2424,6 +3048,75 @@ private fun VocabBrowserTabContent(
         else rawResults.filter { it.source == sourceFilter }
     }
 
+    if (showEditorDialog) {
+        VocabEditorDialog(
+            initialItem = editingVocabItem,
+            errorMessage = editorError,
+            isSaving = isSavingVocab,
+            onDismiss = {
+                showEditorDialog = false
+                editingVocabItem = null
+                editorError = null
+            },
+            onSave = { input ->
+                isSavingVocab = true
+                editorError = null
+                scope.launch {
+                    val res = container.studyRepository.saveManualVocab(input)
+                    isSavingVocab = false
+                    res.onSuccess { saved ->
+                        showEditorDialog = false
+                        editingVocabItem = null
+                        onShowMessage(
+                            if (input.id == null) "Đã thêm từ \"${saved.word}\" vào kho từ!"
+                            else "Đã cập nhật thẻ \"${saved.word}\"."
+                        )
+                    }.onFailure { err ->
+                        editorError = err.message ?: "Không thể lưu từ vựng."
+                    }
+                }
+            }
+        )
+    }
+
+    val pendingDelete = deletingVocabItem
+    if (pendingDelete != null) {
+        AlertDialog(
+            onDismissRequest = { deletingVocabItem = null },
+            title = { Text("Xóa thẻ từ vựng?") },
+            text = {
+                Text(
+                    "Bạn có chắc muốn xóa \"${pendingDelete.word} (${pendingDelete.pos})\" cùng tiến độ SRS của thẻ này không?"
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val target = pendingDelete
+                        deletingVocabItem = null
+                        scope.launch {
+                            val removed = container.studyRepository.deleteVocabItem(target.id)
+                            if (removed) {
+                                onShowMessage("Đã xóa từ \"${target.word}\".")
+                            }
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    )
+                ) {
+                    Text("Xóa")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { deletingVocabItem = null }) {
+                    Text("Hủy")
+                }
+            }
+        )
+    }
+
     Column(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -2431,21 +3124,39 @@ private fun VocabBrowserTabContent(
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = { searchQuery = it },
-                label = { Text("Tìm từ, nghĩa tiếng Việt hoặc chủ đề") },
-                singleLine = true,
-                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-                trailingIcon = {
-                    if (searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Outlined.Clear, contentDescription = "Xóa tìm kiếm")
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    label = { Text("Tìm từ, nghĩa hoặc chủ đề") },
+                    singleLine = true,
+                    leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                    trailingIcon = {
+                        if (searchQuery.isNotEmpty()) {
+                            IconButton(onClick = { searchQuery = "" }) {
+                                Icon(Icons.Outlined.Clear, contentDescription = "Xóa tìm kiếm")
+                            }
                         }
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
-            )
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+                Button(
+                    onClick = {
+                        editingVocabItem = null
+                        editorError = null
+                        showEditorDialog = true
+                    },
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 14.dp)
+                ) {
+                    Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Thêm")
+                }
+            }
 
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -2512,7 +3223,13 @@ private fun VocabBrowserTabContent(
                     VocabBrowserItemCard(
                         item = item,
                         ttsReady = ttsStatus == TtsStatus.READY,
-                        onSpeak = { slow -> container.ttsManager.speak(item.word, slow = slow) }
+                        onSpeak = { slow -> container.ttsManager.speak(item.word, slow = slow) },
+                        onEdit = {
+                            editingVocabItem = item
+                            editorError = null
+                            showEditorDialog = true
+                        },
+                        onDelete = { deletingVocabItem = item }
                     )
                 }
             }
@@ -2524,7 +3241,9 @@ private fun VocabBrowserTabContent(
 private fun VocabBrowserItemCard(
     item: VocabItemEntity,
     ttsReady: Boolean,
-    onSpeak: (slow: Boolean) -> Unit
+    onSpeak: (slow: Boolean) -> Unit,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -2602,17 +3321,41 @@ private fun VocabBrowserItemCard(
                 overflow = TextOverflow.Ellipsis
             )
 
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                SmallMetaChip(text = item.cefrLevel)
-                SmallMetaChip(text = item.theme)
-                SmallMetaChip(
-                    text = when (item.source) {
-                        ContentSources.SEED -> "Gốc"
-                        ContentSources.READING -> "Bài đọc"
-                        ContentSources.AI -> "AI"
-                        else -> "Tự thêm"
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SmallMetaChip(text = item.cefrLevel)
+                    SmallMetaChip(text = item.theme)
+                    SmallMetaChip(
+                        text = when (item.source) {
+                            ContentSources.SEED -> "Gốc"
+                            ContentSources.READING -> "Bài đọc"
+                            ContentSources.AI -> "AI"
+                            else -> "Tự thêm"
+                        }
+                    )
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = onEdit, modifier = Modifier.size(36.dp)) {
+                        Icon(
+                            imageVector = Icons.Outlined.Edit,
+                            contentDescription = "Sửa ${item.word}",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp)
+                        )
                     }
-                )
+                    IconButton(onClick = onDelete, modifier = Modifier.size(36.dp)) {
+                        Icon(
+                            imageVector = Icons.Outlined.DeleteOutline,
+                            contentDescription = "Xóa ${item.word}",
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
             }
         }
     }

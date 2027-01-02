@@ -169,6 +169,13 @@ class BackupManagerTest {
                     drillCorrectCount = 18,
                     errorReviewedCount = 5
                 )
+            ),
+            readingHighlights = listOf(
+                ReadingHighlightEntity(
+                    passageId = "p_custom_1",
+                    tokenKeysJson = """["0:2","0:5"]""",
+                    updatedAtEpochMs = 1_798_760_000_000L
+                )
             )
         )
 
@@ -251,5 +258,44 @@ class BackupManagerTest {
         )
         assertTrue(duplicateSnapshots.isFailure)
         assertTrue(duplicateSnapshots.exceptionOrNull()!!.message!!.contains("s1"))
+    }
+
+    @Test
+    fun deserializeLegacyV102BackupWithoutReadingHighlightsOrBackupTimestampsSucceeds() {
+        val legacyV102Json = """
+            {
+              "backupSchemaVersion": 1,
+              "appVersionName": "1.0.2",
+              "exportedAtEpochMs": 1798761600000,
+              "userProfile": {
+                "id": 1,
+                "onboardingCompleted": true,
+                "currentPhase": "VACT",
+                "appliedSeedVersion": 1
+              },
+              "dailyStudyLogs": []
+            }
+        """.trimIndent()
+        val parsed = manager.deserialize(legacyV102Json)
+        assertTrue("Expected v1.0.2 backup to deserialize cleanly: ${parsed.exceptionOrNull()}", parsed.isSuccess)
+        val backup = parsed.getOrThrow()
+        assertEquals(0L, backup.userProfile?.lastBackupEpochMs)
+        assertEquals(0L, backup.userProfile?.backupReminderDismissedUntilEpochDay)
+        assertTrue(backup.readingHighlights.isEmpty())
+
+        val duplicateHighlights = manager.deserialize(
+            """
+            {
+              "backupSchemaVersion": 1,
+              "userProfile": null,
+              "readingHighlights": [
+                {"passageId": "p1", "tokenKeysJson": "[\"0:1\"]", "updatedAtEpochMs": 100},
+                {"passageId": "p1", "tokenKeysJson": "[\"0:2\"]", "updatedAtEpochMs": 200}
+              ]
+            }
+            """.trimIndent()
+        )
+        assertTrue(duplicateHighlights.isFailure)
+        assertTrue(duplicateHighlights.exceptionOrNull()!!.message!!.contains("p1"))
     }
 }

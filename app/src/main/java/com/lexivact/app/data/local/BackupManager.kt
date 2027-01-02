@@ -24,7 +24,8 @@ data class FullBackupV1(
     val customMockExams: List<MockExamEntity> = emptyList(),
     val mockAttempts: List<MockAttemptEntity> = emptyList(),
     val dailyStudyLogs: List<DailyStudyLogEntity> = emptyList(),
-    val diagnosticSnapshots: List<DiagnosticSnapshotEntity> = emptyList()
+    val diagnosticSnapshots: List<DiagnosticSnapshotEntity> = emptyList(),
+    val readingHighlights: List<ReadingHighlightEntity> = emptyList()
 )
 
 class BackupManager {
@@ -123,6 +124,7 @@ class BackupManager {
         checkUnique(backup.mockAttempts.map { it.id }, "mockAttempts.id")?.let { return it }
         checkUnique(backup.dailyStudyLogs.map { it.epochDay.toString() }, "dailyStudyLogs.epochDay")?.let { return it }
         checkUnique(backup.diagnosticSnapshots.map { it.id }, "diagnosticSnapshots.id")?.let { return it }
+        checkUnique(backup.readingHighlights.map { it.passageId }, "readingHighlights.passageId")?.let { return it }
 
         for (state in backup.vocabSrsStates) {
             if (state.easeFactor <= 0.0 || !state.easeFactor.isFinite()) {

@@ -13,6 +13,7 @@ import com.lexivact.app.data.local.MockAttemptEntity
 import com.lexivact.app.data.local.MockExamEntity
 import com.lexivact.app.data.local.OfflineGlossaryEntity
 import com.lexivact.app.data.local.QuestionEntity
+import com.lexivact.app.data.local.ReadingHighlightEntity
 import com.lexivact.app.data.local.ReadingPassageEntity
 import com.lexivact.app.data.local.UserProfileEntity
 import com.lexivact.app.data.local.VocabItemEntity
@@ -47,6 +48,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
+import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
@@ -95,7 +97,9 @@ data class DashboardState(
     val totalReadingCount: Int,
     val recentAttempts: List<MockAttemptEntity>,
     val daysUntilVact: Long?,
-    val daysUntilThpt: Long?
+    val daysUntilThpt: Long?,
+    val showWeeklyBackupReminder: Boolean = false,
+    val daysSinceLastBackup: Int? = null
 )
 
 data class VocabStudyCard(
@@ -159,6 +163,39 @@ data class DiagnosticRetakeOutcome(
     val diff: DiagnosticRetakeDiff
 )
 
+enum class CustomDrillFilter {
+    ALL,
+    MISTAKES_ONLY,
+    UNSEEN_FIRST
+}
+
+data class ManualVocabInput(
+    val id: String? = null,
+    val word: String,
+    val pos: String,
+    val ipa: String = "",
+    val meaningVi: String,
+    val theme: String = "Tự thêm",
+    val cefrLevel: String = "B2",
+    val clozeSentence: String = "",
+    val clozeAnswer: String = "",
+    val exampleVi: String = "",
+    val collocations: List<String> = emptyList(),
+    val spellingTrapNote: String = ""
+)
+
+data class WeakVocabExportRow(
+    val item: VocabItemEntity,
+    val lapses: Int,
+    val intervalDays: Int,
+    val easeFactor: Double
+)
+
+data class UnresolvedErrorExportRow(
+    val error: ErrorLogEntity,
+    val question: QuestionEntity
+)
+
 data class PackImportSummary(
     val packId: String,
     val title: String,
@@ -212,12 +249,14 @@ interface StudyPersistencePort {
     suspend fun getAllVocab(): List<VocabItemEntity>
     suspend fun getVocabByIds(ids: List<String>): List<VocabItemEntity>
     suspend fun upsertVocab(items: List<VocabItemEntity>)
+    suspend fun deleteVocabById(id: String)
 
     fun observeSrsStates(): Flow<List<VocabSrsStateEntity>>
     suspend fun getAllSrsStates(): List<VocabSrsStateEntity>
     suspend fun getDueSrsCards(todayEpochDay: Long): List<VocabSrsStateEntity>
     suspend fun getSrsByVocabId(vocabId: String): VocabSrsStateEntity?
     suspend fun upsertSrsStates(states: List<VocabSrsStateEntity>)
+    suspend fun deleteSrsByVocabId(vocabId: String)
 
     suspend fun lookupGlossaryByCandidates(candidates: List<String>): List<OfflineGlossaryEntity>
 
@@ -270,6 +309,12 @@ interface StudyPersistencePort {
     fun observeDiagnosticSnapshots(): Flow<List<DiagnosticSnapshotEntity>>
     suspend fun getAllDiagnosticSnapshots(): List<DiagnosticSnapshotEntity>
     suspend fun upsertDiagnosticSnapshots(snapshots: List<DiagnosticSnapshotEntity>)
+
+    fun observeReadingHighlight(passageId: String): Flow<ReadingHighlightEntity?>
+    suspend fun getReadingHighlight(passageId: String): ReadingHighlightEntity?
+    suspend fun getAllReadingHighlights(): List<ReadingHighlightEntity>
+    suspend fun upsertReadingHighlights(highlights: List<ReadingHighlightEntity>)
+    suspend fun deleteReadingHighlightByPassageId(passageId: String)
 }
 
 class RoomStudyPersistenceAdapter(
@@ -306,6 +351,9 @@ class RoomStudyPersistenceAdapter(
         if (items.isNotEmpty()) db.vocabDao().upsertAll(items)
     }
 
+    override suspend fun deleteVocabById(id: String) =
+        db.vocabDao().deleteById(id)
+
     override fun observeSrsStates(): Flow<List<VocabSrsStateEntity>> =
         db.vocabSrsDao().observeAll()
 
@@ -321,6 +369,9 @@ class RoomStudyPersistenceAdapter(
     override suspend fun upsertSrsStates(states: List<VocabSrsStateEntity>) {
         if (states.isNotEmpty()) db.vocabSrsDao().upsertAll(states)
     }
+
+    override suspend fun deleteSrsByVocabId(vocabId: String) =
+        db.vocabSrsDao().deleteByVocabId(vocabId)
 
     override suspend fun lookupGlossaryByCandidates(candidates: List<String>): List<OfflineGlossaryEntity> {
         if (candidates.isEmpty()) return emptyList()
@@ -455,6 +506,22 @@ class RoomStudyPersistenceAdapter(
         if (snapshots.isNotEmpty()) db.diagnosticSnapshotDao().upsertAll(snapshots)
     }
 
+    override fun observeReadingHighlight(passageId: String): Flow<ReadingHighlightEntity?> =
+        db.readingHighlightDao().observeByPassageId(passageId)
+
+    override suspend fun getReadingHighlight(passageId: String): ReadingHighlightEntity? =
+        db.readingHighlightDao().getByPassageId(passageId)
+
+    override suspend fun getAllReadingHighlights(): List<ReadingHighlightEntity> =
+        db.readingHighlightDao().getAll()
+
+    override suspend fun upsertReadingHighlights(highlights: List<ReadingHighlightEntity>) {
+        if (highlights.isNotEmpty()) db.readingHighlightDao().upsertAll(highlights)
+    }
+
+    override suspend fun deleteReadingHighlightByPassageId(passageId: String) =
+        db.readingHighlightDao().deleteByPassageId(passageId)
+
     private companion object {
         const val SQLITE_IN_CHUNK_SIZE = 500
     }
@@ -563,6 +630,29 @@ class StudyRepository(
                 hasDrillHistory = totalDrillAnswered > 0
             )
 
+            val hasMeaningfulProgress = core.srs.isNotEmpty() || activity.attempts.isNotEmpty() || activity.logs.isNotEmpty()
+            val daysSinceBackup = if (core.profile.lastBackupEpochMs > 0L) {
+                val lastBackupDay = Instant.ofEpochMilli(core.profile.lastBackupEpochMs)
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalDate()
+                    .toEpochDay()
+                (todayEpochDay - lastBackupDay).coerceAtLeast(0L).toInt()
+            } else {
+                null
+            }
+            val earliestActivityDay = activity.logs.minOfOrNull { it.epochDay }
+            val daysSinceFirstActivity = earliestActivityDay?.let { (todayEpochDay - it).coerceAtLeast(0L).toInt() } ?: 0
+            val isBackupOverdue = if (daysSinceBackup != null) {
+                daysSinceBackup >= WEEKLY_BACKUP_REMINDER_DAYS
+            } else {
+                daysSinceFirstActivity >= WEEKLY_BACKUP_REMINDER_DAYS ||
+                    (hasMeaningfulProgress && core.profile.currentStreak >= WEEKLY_BACKUP_REMINDER_DAYS)
+            }
+            val showWeeklyBackupReminder = core.profile.onboardingCompleted &&
+                hasMeaningfulProgress &&
+                isBackupOverdue &&
+                todayEpochDay >= core.profile.backupReminderDismissedUntilEpochDay
+
             DashboardState(
                 profile = core.profile,
                 todayEpochDay = todayEpochDay,
@@ -579,7 +669,9 @@ class StudyRepository(
                 totalReadingCount = activePhasePassages.size,
                 recentAttempts = activity.attempts.take(10),
                 daysUntilVact = core.profile.vactExamEpochDay?.let { (it - todayEpochDay).coerceAtLeast(0L) },
-                daysUntilThpt = core.profile.thptExamEpochDay?.let { (it - todayEpochDay).coerceAtLeast(0L) }
+                daysUntilThpt = core.profile.thptExamEpochDay?.let { (it - todayEpochDay).coerceAtLeast(0L) },
+                showWeeklyBackupReminder = showWeeklyBackupReminder,
+                daysSinceLastBackup = daysSinceBackup
             )
         }
     }
@@ -640,6 +732,76 @@ class StudyRepository(
             counts[type] = (counts[type] ?: 0) + 1
         }
         return counts
+    }
+
+    /**
+     * Builds a custom mixed drill across one or more [QuestionType]s strictly from standalone
+     * practice pools (never leaking mock or diagnostic questions), balanced round-robin across
+     * selected types.
+     */
+    suspend fun buildCustomMixedDrill(
+        types: Set<QuestionType>,
+        count: Int = 10,
+        filter: CustomDrillFilter = CustomDrillFilter.ALL,
+        seed: Long = todayEpochDayProvider()
+    ): List<QuestionEntity> {
+        if (types.isEmpty()) return emptyList()
+        val targetCount = count.coerceIn(1, 50)
+        val mockQuestionIds = extractMockQuestionIds(store.getAllMockExams())
+        val typeNames = types.mapTo(HashSet()) { it.name }
+        val errorsById = store.getAllErrors().associateBy { it.questionId }
+
+        val eligible = store.getAllQuestions()
+            .asSequence()
+            .filter { q ->
+                q.type in typeNames &&
+                    !isNonPracticeDifficulty(q.difficulty) &&
+                    q.id !in mockQuestionIds
+            }
+            .filter { q ->
+                when (filter) {
+                    CustomDrillFilter.MISTAKES_ONLY -> q.id in errorsById
+                    CustomDrillFilter.ALL, CustomDrillFilter.UNSEEN_FIRST -> true
+                }
+            }
+            .toList()
+
+        if (eligible.isEmpty()) return emptyList()
+
+        val rng = Random(seed * 31L + targetCount * 17L + filter.ordinal)
+        val orderedTypes = types.sortedBy { it.ordinal }
+        val buckets = linkedMapOf<String, ArrayDeque<QuestionEntity>>()
+
+        for (type in orderedTypes) {
+            val rawGroup = eligible.filter { it.type == type.name }
+            if (rawGroup.isEmpty()) continue
+            val prioritized = when (filter) {
+                CustomDrillFilter.MISTAKES_ONLY -> {
+                    val unresolved = rawGroup.filter { errorsById[it.id]?.resolved == false }.shuffled(rng)
+                    val resolved = rawGroup.filter { errorsById[it.id]?.resolved == true }.shuffled(rng)
+                    unresolved + resolved
+                }
+                CustomDrillFilter.UNSEEN_FIRST -> {
+                    val unseen = rawGroup.filter { it.id !in errorsById }.shuffled(rng)
+                    val seen = rawGroup.filter { it.id in errorsById }.shuffled(rng)
+                    unseen + seen
+                }
+                CustomDrillFilter.ALL -> rawGroup.shuffled(rng)
+            }
+            buckets[type.name] = ArrayDeque(prioritized)
+        }
+
+        val picked = mutableListOf<QuestionEntity>()
+        while (picked.size < targetCount && buckets.values.any { it.isNotEmpty() }) {
+            for (queue in buckets.values) {
+                if (picked.size >= targetCount) break
+                val next = queue.removeFirstOrNull()
+                if (next != null) {
+                    picked += next
+                }
+            }
+        }
+        return picked
     }
     fun observeActiveErrors(): Flow<List<ErrorLogEntity>> = store.observeActiveErrors()
     fun observeAllErrors(): Flow<List<ErrorLogEntity>> = store.observeAllErrors()
@@ -1002,6 +1164,260 @@ class StudyRepository(
         val entity = dto.copy(id = resolvedId).toEntity(source = source, createdAtEpochMs = clockEpochMs())
         store.upsertVocab(listOf(entity))
         entity
+    }
+
+    suspend fun submitFlashcardReview(
+        vocabId: String,
+        grade: SrsGrade,
+        markVocabBlockDone: Boolean = false,
+        studyMinutesDelta: Int = 0,
+        todayEpochDay: Long = todayEpochDayProvider()
+    ): VocabReviewOutcome {
+        val outcome = store.runInTransaction {
+            val accuracy = when (grade) {
+                SrsGrade.AGAIN -> 0f
+                SrsGrade.HARD -> 0.7f
+                SrsGrade.GOOD -> 0.9f
+                SrsGrade.EASY -> 1.0f
+            }
+            val currentDomain = store.getSrsByVocabId(vocabId)?.toDomain()
+                ?: SrsCardState(vocabId = vocabId, dueEpochDay = todayEpochDay)
+            val nextDomain = Sm2Scheduler.nextState(currentDomain, grade, todayEpochDay)
+            val nextEntity = nextDomain.toEntity(
+                lastTypingAccuracy = accuracy,
+                lastReviewedEpochDay = todayEpochDay
+            )
+            store.upsertSrsStates(listOf(nextEntity))
+
+            val existingLog = store.getDailyLog(todayEpochDay) ?: DailyStudyLogEntity(epochDay = todayEpochDay)
+            val safeMinutes = studyMinutesDelta.coerceIn(0, 60)
+            val updatedLog = existingLog.copy(
+                studyMinutes = existingLog.studyMinutes + safeMinutes,
+                vocabTypedCount = existingLog.vocabTypedCount + 1,
+                vocabBlockDone = existingLog.vocabBlockDone || markVocabBlockDone
+            )
+            store.upsertDailyLogs(listOf(updatedLog))
+
+            val profile = store.getProfile() ?: UserProfileEntity(id = 1)
+            val updatedProfile = applyStreakUpdate(profile, todayEpochDay)
+            if (updatedProfile != profile) {
+                store.upsertProfile(updatedProfile)
+            }
+
+            VocabReviewOutcome(
+                gradeResult = TypingGradeResult(
+                    accuracy = accuracy,
+                    editDistance = if (grade == SrsGrade.AGAIN) 1 else 0,
+                    isExactMatch = grade == SrsGrade.EASY || grade == SrsGrade.GOOD,
+                    suggestedGrade = grade,
+                    tokens = emptyList()
+                ),
+                appliedGrade = grade,
+                updatedState = nextEntity,
+                checklist = updatedLog.toChecklistState(todayEpochDay)
+            )
+        }
+        onProgressMutated?.invoke()
+        return outcome
+    }
+
+    suspend fun recordPassiveListeningProgress(
+        studyMinutesDelta: Int = 0,
+        markVocabBlockDone: Boolean = false,
+        todayEpochDay: Long = todayEpochDayProvider()
+    ): DailyChecklistState {
+        val result = store.runInTransaction {
+            val existingLog = store.getDailyLog(todayEpochDay) ?: DailyStudyLogEntity(epochDay = todayEpochDay)
+            val safeMinutes = studyMinutesDelta.coerceIn(0, 60)
+            val updatedLog = existingLog.copy(
+                studyMinutes = existingLog.studyMinutes + safeMinutes,
+                vocabBlockDone = existingLog.vocabBlockDone || markVocabBlockDone
+            )
+            store.upsertDailyLogs(listOf(updatedLog))
+
+            val profile = store.getProfile() ?: UserProfileEntity(id = 1)
+            val updatedProfile = applyStreakUpdate(profile, todayEpochDay)
+            if (updatedProfile != profile) {
+                store.upsertProfile(updatedProfile)
+            }
+            updatedLog.toChecklistState(todayEpochDay)
+        }
+        onProgressMutated?.invoke()
+        return result
+    }
+
+    suspend fun saveManualVocab(input: ManualVocabInput): Result<VocabItemEntity> {
+        val cleanWord = input.word.trim()
+        val cleanPos = input.pos.trim()
+        val cleanMeaning = input.meaningVi.trim()
+        if (cleanWord.isEmpty()) {
+            return Result.failure(IllegalArgumentException("Vui lòng nhập từ tiếng Anh."))
+        }
+        if (cleanPos.isEmpty()) {
+            return Result.failure(IllegalArgumentException("Vui lòng nhập từ loại (n, v, adj, adv...)."))
+        }
+        if (cleanMeaning.isEmpty()) {
+            return Result.failure(IllegalArgumentException("Vui lòng nhập nghĩa tiếng Việt."))
+        }
+
+        val cleanAnswer = input.clozeAnswer.trim().ifEmpty { cleanWord }
+        val resolvedCloze = resolveManualClozeSentence(
+            rawSentence = input.clozeSentence,
+            answer = cleanAnswer,
+            word = cleanWord
+        )
+        val cleanCollocations = input.collocations.map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+
+        val result = store.runInTransaction {
+            val allVocab = store.getAllVocab()
+            val targetKey = normalizedWordPosKey(cleanWord, cleanPos)
+            val editingId = input.id?.trim()?.takeIf { it.isNotEmpty() }
+
+            if (editingId != null) {
+                val existing = allVocab.firstOrNull { it.id == editingId }
+                    ?: return@runInTransaction Result.failure<VocabItemEntity>(
+                        IllegalArgumentException("Không tìm thấy thẻ từ vựng cần sửa.")
+                    )
+                val conflicting = allVocab.firstOrNull {
+                    it.id != editingId && normalizedWordPosKey(it.word, it.pos) == targetKey
+                }
+                if (conflicting != null) {
+                    return@runInTransaction Result.failure<VocabItemEntity>(
+                        IllegalArgumentException("Từ '$cleanWord' ($cleanPos) đã tồn tại trong kho từ.")
+                    )
+                }
+                val updated = existing.copy(
+                    word = cleanWord,
+                    pos = cleanPos,
+                    ipa = input.ipa.trim(),
+                    meaningVi = cleanMeaning,
+                    theme = input.theme.trim().ifEmpty { existing.theme.ifBlank { "Tự thêm" } },
+                    cefrLevel = input.cefrLevel.trim().ifEmpty { existing.cefrLevel.ifBlank { "B2" } },
+                    collocationsJson = json.encodeToString(cleanCollocations),
+                    clozeSentence = resolvedCloze,
+                    clozeAnswer = cleanAnswer,
+                    exampleVi = input.exampleVi.trim(),
+                    spellingTrapNote = input.spellingTrapNote.trim(),
+                    // Promote to CUSTOM so future seed syncs never overwrite user edits.
+                    source = ContentSources.CUSTOM
+                )
+                store.upsertVocab(listOf(updated))
+                Result.success(updated)
+            } else {
+                val duplicate = allVocab.firstOrNull { normalizedWordPosKey(it.word, it.pos) == targetKey }
+                if (duplicate != null) {
+                    return@runInTransaction Result.failure<VocabItemEntity>(
+                        IllegalArgumentException("Từ '$cleanWord' ($cleanPos) đã có trong kho từ. Hãy mở thẻ đó để sửa.")
+                    )
+                }
+                val existingIds = allVocab.mapTo(HashSet()) { it.id }
+                val newId = mintUniqueVocabId(
+                    source = ContentSources.CUSTOM,
+                    word = cleanWord,
+                    pos = cleanPos,
+                    usedIds = existingIds
+                )
+                val created = VocabItemEntity(
+                    id = newId,
+                    word = cleanWord,
+                    pos = cleanPos,
+                    ipa = input.ipa.trim(),
+                    meaningVi = cleanMeaning,
+                    theme = input.theme.trim().ifEmpty { "Tự thêm" },
+                    cefrLevel = input.cefrLevel.trim().ifEmpty { "B2" },
+                    collocationsJson = json.encodeToString(cleanCollocations),
+                    clozeSentence = resolvedCloze,
+                    clozeAnswer = cleanAnswer,
+                    exampleVi = input.exampleVi.trim(),
+                    spellingTrapNote = input.spellingTrapNote.trim(),
+                    source = ContentSources.CUSTOM,
+                    createdAtEpochMs = clockEpochMs()
+                )
+                store.upsertVocab(listOf(created))
+                Result.success(created)
+            }
+        }
+        if (result.isSuccess) {
+            onProgressMutated?.invoke()
+        }
+        return result
+    }
+
+    suspend fun deleteVocabItem(vocabId: String): Boolean {
+        val cleanId = vocabId.trim()
+        if (cleanId.isEmpty()) return false
+        val deleted = store.runInTransaction {
+            val existing = store.getVocabByIds(listOf(cleanId)).firstOrNull() ?: return@runInTransaction false
+            store.deleteSrsByVocabId(existing.id)
+            store.deleteVocabById(existing.id)
+            true
+        }
+        if (deleted) {
+            onProgressMutated?.invoke()
+        }
+        return deleted
+    }
+
+    suspend fun getWeakVocabForExport(minLapses: Int = 2): List<WeakVocabExportRow> {
+        val threshold = minLapses.coerceAtLeast(1)
+        val vocabById = store.getAllVocab().associateBy { it.id }
+        return store.getAllSrsStates()
+            .asSequence()
+            .filter { it.lapses >= threshold }
+            .mapNotNull { srs ->
+                val item = vocabById[srs.vocabId] ?: return@mapNotNull null
+                WeakVocabExportRow(
+                    item = item,
+                    lapses = srs.lapses,
+                    intervalDays = srs.intervalDays,
+                    easeFactor = srs.easeFactor
+                )
+            }
+            .sortedWith(
+                compareByDescending<WeakVocabExportRow> { it.lapses }
+                    .thenBy { it.easeFactor }
+                    .thenBy { it.item.word.lowercase(Locale.ROOT) }
+            )
+            .toList()
+    }
+
+    suspend fun getUnresolvedErrorsForExport(): List<UnresolvedErrorExportRow> {
+        val questionsById = store.getAllQuestions().associateBy { it.id }
+        return store.getAllErrors()
+            .asSequence()
+            .filter { !it.resolved }
+            .mapNotNull { err ->
+                val q = questionsById[err.questionId] ?: return@mapNotNull null
+                UnresolvedErrorExportRow(error = err, question = q)
+            }
+            .sortedWith(
+                compareByDescending<UnresolvedErrorExportRow> { it.error.wrongCount }
+                    .thenBy { it.error.nextReviewEpochDay }
+                    .thenBy { it.question.id }
+            )
+            .toList()
+    }
+
+    private fun resolveManualClozeSentence(
+        rawSentence: String,
+        answer: String,
+        word: String
+    ): String {
+        val trimmed = rawSentence.trim()
+        if (trimmed.contains(PackValidator.CLOZE_PLACEHOLDER)) {
+            return trimmed
+        }
+        if (trimmed.isNotEmpty()) {
+            val targets = listOf(answer, word).filter { it.isNotBlank() }.distinct()
+            for (target in targets) {
+                val pattern = Regex("(?i)\\b${Regex.escape(target)}\\b")
+                if (pattern.containsMatchIn(trimmed)) {
+                    return pattern.replaceFirst(trimmed, PackValidator.CLOZE_PLACEHOLDER)
+                }
+            }
+            return "$trimmed (${PackValidator.CLOZE_PLACEHOLDER})"
+        }
+        return "Remember to apply ${PackValidator.CLOZE_PLACEHOLDER} accurately in exam contexts."
     }
 
     // ---- Grammar Micro-Lessons & Drills ----
@@ -1568,7 +1984,63 @@ class StudyRepository(
         return CsvVocabParser.export(items)
     }
 
-    suspend fun exportBackupJson(appVersionName: String = "1.0.0"): String {
+    fun observePassageHighlights(passageId: String): Flow<Set<String>> =
+        store.observeReadingHighlight(passageId).map { entity ->
+            decodeHighlightKeys(entity?.tokenKeysJson)
+        }
+
+    suspend fun togglePassageHighlight(passageId: String, tokenKey: String): Set<String> {
+        val cleanPassageId = passageId.trim()
+        val cleanKey = tokenKey.trim()
+        if (cleanPassageId.isEmpty() || cleanKey.isEmpty()) return emptySet()
+        return store.runInTransaction {
+            val current = decodeHighlightKeys(store.getReadingHighlight(cleanPassageId)?.tokenKeysJson)
+                .toMutableSet()
+            if (!current.add(cleanKey)) {
+                current.remove(cleanKey)
+            }
+            if (current.isEmpty()) {
+                store.deleteReadingHighlightByPassageId(cleanPassageId)
+            } else {
+                store.upsertReadingHighlights(
+                    listOf(
+                        ReadingHighlightEntity(
+                            passageId = cleanPassageId,
+                            tokenKeysJson = json.encodeToString(current.sorted()),
+                            updatedAtEpochMs = clockEpochMs()
+                        )
+                    )
+                )
+            }
+            current.toSet()
+        }
+    }
+
+    suspend fun clearPassageHighlights(passageId: String) {
+        val cleanPassageId = passageId.trim()
+        if (cleanPassageId.isEmpty()) return
+        store.runInTransaction {
+            store.deleteReadingHighlightByPassageId(cleanPassageId)
+        }
+    }
+
+    suspend fun recordBackupExported(): UserProfileEntity = updateProfile { profile ->
+        profile.copy(
+            lastBackupEpochMs = clockEpochMs(),
+            backupReminderDismissedUntilEpochDay = 0L
+        )
+    }
+
+    suspend fun dismissBackupReminderForDays(
+        days: Int = WEEKLY_BACKUP_REMINDER_DAYS,
+        todayEpochDay: Long = todayEpochDayProvider()
+    ): UserProfileEntity = updateProfile { profile ->
+        profile.copy(
+            backupReminderDismissedUntilEpochDay = todayEpochDay + days.coerceAtLeast(1)
+        )
+    }
+
+    suspend fun exportBackupJson(appVersionName: String = "1.1.0"): String {
         val profile = store.getProfile()
         val nonSeedVocab = store.getAllVocab().filter { it.source != ContentSources.SEED }
         val srsStates = store.getAllSrsStates()
@@ -1580,6 +2052,7 @@ class StudyRepository(
         val attempts = store.getAllMockAttempts()
         val dailyLogs = store.getAllDailyLogs()
         val diagnosticSnapshots = store.getAllDiagnosticSnapshots()
+        val readingHighlights = store.getAllReadingHighlights()
 
         val backup = FullBackupV1(
             appVersionName = appVersionName,
@@ -1594,7 +2067,8 @@ class StudyRepository(
             customMockExams = nonSeedExams,
             mockAttempts = attempts,
             dailyStudyLogs = dailyLogs,
-            diagnosticSnapshots = diagnosticSnapshots
+            diagnosticSnapshots = diagnosticSnapshots,
+            readingHighlights = readingHighlights
         )
         return backupManager.serialize(backup)
     }
@@ -1689,6 +2163,7 @@ class StudyRepository(
                 store.upsertMockAttempts(backup.mockAttempts)
                 store.upsertDailyLogs(backup.dailyStudyLogs)
                 store.upsertDiagnosticSnapshots(backup.diagnosticSnapshots)
+                store.upsertReadingHighlights(backup.readingHighlights)
 
                 BackupRestoreSummary(
                     restoredVocabCount = vocabToUpsert.size,
@@ -2087,8 +2562,22 @@ class StudyRepository(
             .trim('_')
             .ifEmpty { "item" }
 
+    private fun decodeHighlightKeys(rawJson: String?): Set<String> {
+        if (rawJson.isNullOrBlank()) return emptySet()
+        return try {
+            json.decodeFromString<List<String>>(rawJson)
+                .asSequence()
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+                .toSet()
+        } catch (_: Exception) {
+            emptySet()
+        }
+    }
+
     private companion object {
         const val MASTERED_VOCAB_INTERVAL_DAYS = 6
+        const val WEEKLY_BACKUP_REMINDER_DAYS = 7
         const val DIFFICULTY_MOCK = "MOCK"
         const val DIFFICULTY_DIAGNOSTIC = "DIAGNOSTIC"
         const val SYNTHETIC_MINI_PREFIX = "synthetic_mini_mock"

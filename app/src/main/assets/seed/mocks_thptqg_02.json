@@ -1,0 +1,2530 @@
+{
+  "schemaVersion": 1,
+  "packId": "mocks_thptqg_02",
+  "title": "THPTQG QĐ 764 • Bộ đề thi thử #05 & #06",
+  "phase": "THPTQG",
+  "vocab": [],
+  "grammarModules": [],
+  "passages": [
+    {
+      "id": "tm5_ad",
+      "title": "Ad Cloze: Regional Robotics & Drone Showcase in Can Tho",
+      "phase": "THPTQG",
+      "cefrLevel": "B1+",
+      "textType": "AD",
+      "paragraphs": [
+        "Are you fascinated by autonomous machines and eager to see student-built technology take flight above the Mekong Delta? Come to the Regional Robotics & Drone Showcase in Can Tho this weekend and experience hands-on engineering up close!",
+        "Hosted at the riverside convention plaza, this (1) ____ brings together teenage inventors, university mentors, and agricultural engineers from across thirteen southern provinces. Every aerial prototype (2) ____ inside the netted flight arena must pass a ten-minute battery and propeller safety check before liftoff.",
+        "Visitors are welcome to try (3) ____ lightweight flight simulators designed for orchard mapping and water-quality monitoring. Students keen (4) ____ pursuing mechanical or software careers can also join speed-mentoring tables with local startup founders. Register online before Friday evening to avoid (5) ____ in long ticket queues at the riverside gate.",
+        "Bring your curiosity, meet bold young makers, and (6) ____ inspiration from creative Delta-born engineering solutions!"
+      ],
+      "sentences": [
+        "Are you fascinated by autonomous machines and eager to see student-built technology take flight above the Mekong Delta?",
+        "Come to the Regional Robotics & Drone Showcase in Can Tho this weekend and experience hands-on engineering up close!",
+        "Hosted at the riverside convention plaza, this (1) ____ brings together teenage inventors, university mentors, and agricultural engineers from across thirteen southern provinces.",
+        "Every aerial prototype (2) ____ inside the netted flight arena must pass a ten-minute battery and propeller safety check before liftoff.",
+        "Visitors are welcome to try (3) ____ lightweight flight simulators designed for orchard mapping and water-quality monitoring.",
+        "Students keen (4) ____ pursuing mechanical or software careers can also join speed-mentoring tables with local startup founders.",
+        "Register online before Friday evening to avoid (5) ____ in long ticket queues at the riverside gate.",
+        "Bring your curiosity, meet bold young makers, and (6) ____ inspiration from creative Delta-born engineering solutions!"
+      ],
+      "wordCount": 149
+    },
+    {
+      "id": "tm5_leaf",
+      "title": "Leaflet Cloze: Spotting Phishing & Deepfake Scams Online",
+      "phase": "THPTQG",
+      "cefrLevel": "B2",
+      "textType": "LEAFLET",
+      "paragraphs": [
+        "Online fraudsters now combine convincing fake emails with voice-cloning tools to trick even cautious internet users. Follow this quick cybersecurity guide to keep your accounts, savings, and family contacts safe.",
+        "First, slow down whenever a message claims your bank card will freeze within ten minutes. (7) ____ phishing attacks manufacture fake urgency so targets click links before checking the sender's web address. If a caller sounds exactly like a relative asking for urgent cash, hang up immediately and reach them through (8) ____ trusted channel, such as a saved landline number.",
+        "Second, inspect video calls and payment requests with healthy skepticism rather than panic. Always (9) ____ strange domain names, odd lip movements, or sudden requests to bypass official school and banking apps. (10) ____ convincing caller displays or borrowed profile photos, legitimate institutions never ask for one-time passwords over chat.",
+        "Finally, agree on a simple family code word that strangers cannot copy from public social-media clips. Enabling two-factor authentication adds a vital extra (11) ____ of defense even if a password leaks. Staying alert and verifying unusual requests calmly remains your strongest safeguard against digital (12) ____ today."
+      ],
+      "sentences": [
+        "Online fraudsters now combine convincing fake emails with voice-cloning tools to trick even cautious internet users.",
+        "Follow this quick cybersecurity guide to keep your accounts, savings, and family contacts safe.",
+        "First, slow down whenever a message claims your bank card will freeze within ten minutes.",
+        "(7) ____ phishing attacks manufacture fake urgency so targets click links before checking the sender's web address.",
+        "If a caller sounds exactly like a relative asking for urgent cash, hang up immediately and reach them through (8) ____ trusted channel, such as a saved landline number.",
+        "Second, inspect video calls and payment requests with healthy skepticism rather than panic.",
+        "Always (9) ____ strange domain names, odd lip movements, or sudden requests to bypass official school and banking apps.",
+        "(10) ____ convincing caller displays or borrowed profile photos, legitimate institutions never ask for one-time passwords over chat.",
+        "Finally, agree on a simple family code word that strangers cannot copy from public social-media clips.",
+        "Enabling two-factor authentication adds a vital extra (11) ____ of defense even if a password leaks.",
+        "Staying alert and verifying unusual requests calmly remains your strongest safeguard against digital (12) ____ today."
+      ],
+      "wordCount": 189
+    },
+    {
+      "id": "tm5_clause",
+      "title": "Clause Insertion: Restoring Mangrove Barriers Along Tropical Coasts",
+      "phase": "THPTQG",
+      "cefrLevel": "B2",
+      "textType": "CLOZE",
+      "paragraphs": [
+        "Along low-lying tropical estuaries threatened by rising tides, coastal engineers are pairing concrete seawalls with living belts of mangrove trees. Unlike rigid masonry barriers that crack under repeated storm surges, tangled mangrove roots bend gently with incoming swells, (18) ____. Between high and low tides, these dense root networks also trap rich river silt that gradually raises sinking shorelines.",
+        "Early replanting campaigns, however, suffered disappointing survival rates when well-meaning volunteers pushed seedlings into unsuitable muddy flats. Marine ecologists now map salinity levels and tidal depth carefully, (19) ____. Where natural water circulation has been blocked by abandoned aquaculture dikes, reopening narrow channels often lets wild seeds regenerate on their own.",
+        "Healthy coastal forests deliver economic returns well beyond flood protection. Sheltered among submerged arching roots, (20) ____. Villages managing community mangrove zones report steadier shellfish catches alongside rising eco-tourism income from guided kayak trails.",
+        "Even thriving green belts face ongoing pressure from unplanned port expansion and plastic debris drifting downstream. (21) ____. When science-guided restoration works hand in hand with community livelihoods, coastal woodlands become durable shields (22) ____."
+      ],
+      "sentences": [
+        "Along low-lying tropical estuaries threatened by rising tides, coastal engineers are pairing concrete seawalls with living belts of mangrove trees.",
+        "Unlike rigid masonry barriers that crack under repeated storm surges, tangled mangrove roots bend gently with incoming swells, (18) ____.",
+        "Between high and low tides, these dense root networks also trap rich river silt that gradually raises sinking shorelines.",
+        "Early replanting campaigns, however, suffered disappointing survival rates when well-meaning volunteers pushed seedlings into unsuitable muddy flats.",
+        "Marine ecologists now map salinity levels and tidal depth carefully, (19) ____.",
+        "Where natural water circulation has been blocked by abandoned aquaculture dikes, reopening narrow channels often lets wild seeds regenerate on their own.",
+        "Healthy coastal forests deliver economic returns well beyond flood protection.",
+        "Sheltered among submerged arching roots, (20) ____.",
+        "Villages managing community mangrove zones report steadier shellfish catches alongside rising eco-tourism income from guided kayak trails.",
+        "Even thriving green belts face ongoing pressure from unplanned port expansion and plastic debris drifting downstream.",
+        "(21) ____.",
+        "When science-guided restoration works hand in hand with community livelihoods, coastal woodlands become durable shields (22) ____."
+      ],
+      "wordCount": 179
+    },
+    {
+      "id": "tm5_r1",
+      "title": "Reading 1: How Fermentation Preserved Culinary Heritage Across Asia",
+      "phase": "THPTQG",
+      "cefrLevel": "B2",
+      "textType": "ARTICLE",
+      "paragraphs": [
+        "Long before electric refrigerators hummed inside kitchens, cooks across Asia discovered an invisible ally that turned perishable harvests into enduring pantry staples: microbial fermentation. By salting cabbage in earthenware crocks, packing coastal anchovies with sea salt, or inoculating steamed soybeans with helpful molds, earlier generations kept seasonal surpluses from spoiling during humid monsoons. What began as a survival technique gradually became a pillar of regional culinary identity, yielding complex flavors that modern chemistry still struggles to replicate quickly.",
+        "At its biological core, traditional fermentation relies on encouraging beneficial bacteria and yeasts while suppressing harmful spoilage microbes. When salt draws moisture from sliced mustard greens or radish roots, lactic-acid bacteria thrive in the oxygen-poor brine and convert natural sugars into mild acids. This gentle acidification lowers pH enough to guard vegetables against decay while unlocking savory amino acids known as umami. Because porous clay jars regulate temperature subtly and local air carries distinct wild microbes, traditional makers view each vessel as a living kitchen partner and guard it carefully across generations.",
+        "Over recent decades, however, rapid industrial manufacturing has reshaped how urban families buy fermented sauces and pickles. To cut storage costs, large factories often replace six-month wooden-barrel aging with chemical hydrolysis, flavor enhancers, and pasteurization that halt microbial activity within days. While mass-produced bottles promise uniform saltiness and low prices, food historians warn that standardized recipes risk erasing regional diversity and subtle aromatic layers born of patient aging.",
+        "Encouragingly, a fresh wave of young chefs, nutrition researchers, and home cooks is reviving slow fermentation across busy cities. Beyond celebrating ancestral tastes, dietary studies indicate that unpasteurized fermented foods deliver diverse live cultures supporting gut health. Community workshops now teach apartment dwellers how to keep stoneware jars bubbling safely on compact kitchen counters. Far from being an outdated relic of pre-electric eras, slow fermentation proves that patient traditional craft still enriches modern urban dining."
+      ],
+      "sentences": [
+        "Long before electric refrigerators hummed inside kitchens, cooks across Asia discovered an invisible ally that turned perishable harvests into enduring pantry staples: microbial fermentation.",
+        "By salting cabbage in earthenware crocks, packing coastal anchovies with sea salt, or inoculating steamed soybeans with helpful molds, earlier generations kept seasonal surpluses from spoiling during humid monsoons.",
+        "What began as a survival technique gradually became a pillar of regional culinary identity, yielding complex flavors that modern chemistry still struggles to replicate quickly.",
+        "At its biological core, traditional fermentation relies on encouraging beneficial bacteria and yeasts while suppressing harmful spoilage microbes.",
+        "When salt draws moisture from sliced mustard greens or radish roots, lactic-acid bacteria thrive in the oxygen-poor brine and convert natural sugars into mild acids.",
+        "This gentle acidification lowers pH enough to guard vegetables against decay while unlocking savory amino acids known as umami.",
+        "Because porous clay jars regulate temperature subtly and local air carries distinct wild microbes, traditional makers view each vessel as a living kitchen partner and guard it carefully across generations.",
+        "Over recent decades, however, rapid industrial manufacturing has reshaped how urban families buy fermented sauces and pickles.",
+        "To cut storage costs, large factories often replace six-month wooden-barrel aging with chemical hydrolysis, flavor enhancers, and pasteurization that halt microbial activity within days.",
+        "While mass-produced bottles promise uniform saltiness and low prices, food historians warn that standardized recipes risk erasing regional diversity and subtle aromatic layers born of patient aging.",
+        "Encouragingly, a fresh wave of young chefs, nutrition researchers, and home cooks is reviving slow fermentation across busy cities.",
+        "Beyond celebrating ancestral tastes, dietary studies indicate that unpasteurized fermented foods deliver diverse live cultures supporting gut health.",
+        "Community workshops now teach apartment dwellers how to keep stoneware jars bubbling safely on compact kitchen counters.",
+        "Far from being an outdated relic of pre-electric eras, slow fermentation proves that patient traditional craft still enriches modern urban dining."
+      ],
+      "wordCount": 313
+    },
+    {
+      "id": "tm5_r2",
+      "title": "Reading 2: The Economics of Repairable Electronics and Right-to-Repair Laws",
+      "phase": "THPTQG",
+      "cefrLevel": "C1",
+      "textType": "ESSAY",
+      "paragraphs": [
+        "[I] Whenever a two-year-old smartphone loses charge before noon or a laptop hinge snaps, most owners quickly discover that fixing the device costs nearly as much as buying a brand-new model. [II] Such daunting bills rarely occur by accident, because glued batteries, proprietary screws, and software locks pairing replacement parts to original circuit boards steadily raise servicing costs. [III] In response, consumer coalitions and environmental lawmakers have championed right-to-repair statutes demanding affordable spare parts, open diagnostic guides, and independent repair access. [IV]",
+        "Major electronics manufacturers frequently push back against mandatory repairability standards, citing legitimate engineering trade-offs. Company spokespeople argue that sealed casings safeguard delicate waterproof membranes, prevent inexperienced tinkerers from puncturing lithium batteries, and protect proprietary intellectual property from counterfeit workshops. Behind those safety cautions, however, industry analysts note a powerful financial incentive: shortening the average replacement cycle guarantees steadier quarterly hardware sales. When authorized service centers monopolize genuine screens and battery modules, manufacturers retain strict control over both repair pricing and upgrade timing.",
+        "Supporters of right-to-repair laws counter that safety and serviceability need not stand in permanent opposition. Recent modular laptops and fair-design smartphones demonstrate that pull-tab battery adhesives, standardized fasteners, and clear QR-linked repair diagrams preserve sleek profiles while allowing skilled neighborhood technicians to swap worn components in twenty minutes. Furthermore, transparent repairability scores printed beside retail price tags shift market competition in a subtle way. Once shoppers compare durability ratings openly, they reward brands that design long-lasting machines rather than disposable gadgets.",
+        "Transitioning toward a repair-friendly electronics economy will nevertheless require more than legislative mandates alone. Even when replacement components become affordable, consumers still need trustworthy local technicians, transparent warranty rules, and software security updates extending well past a device's third birthday. Without prolonged software support, a freshly restored phone with a new battery can still grow obsolete overnight. Ultimately, extending the working lifespan of everyday electronics represents one of the fastest, least disruptive ways to conserve scarce earth minerals while saving families meaningful income."
+      ],
+      "sentences": [
+        "[I] Whenever a two-year-old smartphone loses charge before noon or a laptop hinge snaps, most owners quickly discover that fixing the device costs nearly as much as buying a brand-new model.",
+        "[II] Such daunting bills rarely occur by accident, because glued batteries, proprietary screws, and software locks pairing replacement parts to original circuit boards steadily raise servicing costs.",
+        "[III] In response, consumer coalitions and environmental lawmakers have championed right-to-repair statutes demanding affordable spare parts, open diagnostic guides, and independent repair access.",
+        "[IV]",
+        "Major electronics manufacturers frequently push back against mandatory repairability standards, citing legitimate engineering trade-offs.",
+        "Company spokespeople argue that sealed casings safeguard delicate waterproof membranes, prevent inexperienced tinkerers from puncturing lithium batteries, and protect proprietary intellectual property from counterfeit workshops.",
+        "Behind those safety cautions, however, industry analysts note a powerful financial incentive: shortening the average replacement cycle guarantees steadier quarterly hardware sales.",
+        "When authorized service centers monopolize genuine screens and battery modules, manufacturers retain strict control over both repair pricing and upgrade timing.",
+        "Supporters of right-to-repair laws counter that safety and serviceability need not stand in permanent opposition.",
+        "Recent modular laptops and fair-design smartphones demonstrate that pull-tab battery adhesives, standardized fasteners, and clear QR-linked repair diagrams preserve sleek profiles while allowing skilled neighborhood technicians to swap worn components in twenty minutes.",
+        "Furthermore, transparent repairability scores printed beside retail price tags shift market competition in a subtle way.",
+        "Once shoppers compare durability ratings openly, they reward brands that design long-lasting machines rather than disposable gadgets.",
+        "Transitioning toward a repair-friendly electronics economy will nevertheless require more than legislative mandates alone.",
+        "Even when replacement components become affordable, consumers still need trustworthy local technicians, transparent warranty rules, and software security updates extending well past a device's third birthday.",
+        "Without prolonged software support, a freshly restored phone with a new battery can still grow obsolete overnight.",
+        "Ultimately, extending the working lifespan of everyday electronics represents one of the fastest, least disruptive ways to conserve scarce earth minerals while saving families meaningful income."
+      ],
+      "wordCount": 328
+    },
+    {
+      "id": "tm6_ad",
+      "title": "Ad Cloze: Summer Storytelling & Podcast Lab for Teens",
+      "phase": "THPTQG",
+      "cefrLevel": "B1+",
+      "textType": "AD",
+      "paragraphs": [
+        "Do you have untold neighborhood stories waiting to reach listeners far beyond your school hallway? Enroll in our Summer Storytelling & Podcast Lab for Teens this July and turn everyday voices into compelling audio episodes!",
+        "Designed for curious students aged fourteen to eighteen, this (1) ____ guides small teams from initial interview scripts to polished sound mixing. Participants (2) ____ inside our soundproof municipal studio will learn microphone placement, natural pacing, and clean editing from veteran radio producers.",
+        "Rather than reading stiff essays aloud, learners will set (3) ____ to record street musicians, market vendors, and local historians across town. No prior recording background is needed, as friendly editors help every teen become familiar (4) ____ portable recorders and mixing software. Graduates will also have the opportunity (5) ____ their finished ten-minute episodes on the city youth library channel.",
+        "Seats fill quickly, so submit your short story pitch early and (6) ____ your voice heard this summer!"
+      ],
+      "sentences": [
+        "Do you have untold neighborhood stories waiting to reach listeners far beyond your school hallway?",
+        "Enroll in our Summer Storytelling & Podcast Lab for Teens this July and turn everyday voices into compelling audio episodes!",
+        "Designed for curious students aged fourteen to eighteen, this (1) ____ guides small teams from initial interview scripts to polished sound mixing.",
+        "Participants (2) ____ inside our soundproof municipal studio will learn microphone placement, natural pacing, and clean editing from veteran radio producers.",
+        "Rather than reading stiff essays aloud, learners will set (3) ____ to record street musicians, market vendors, and local historians across town.",
+        "No prior recording background is needed, as friendly editors help every teen become familiar (4) ____ portable recorders and mixing software.",
+        "Graduates will also have the opportunity (5) ____ their finished ten-minute episodes on the city youth library channel.",
+        "Seats fill quickly, so submit your short story pitch early and (6) ____ your voice heard this summer!"
+      ],
+      "wordCount": 157
+    },
+    {
+      "id": "tm6_leaf",
+      "title": "Leaflet Cloze: Heatwave Safety for Outdoor Athletes",
+      "phase": "THPTQG",
+      "cefrLevel": "B2",
+      "textType": "LEAFLET",
+      "paragraphs": [
+        "Training hard under blazing afternoon sun pushes heart rates higher and drains body fluids faster than most runners realize. Adopt these simple sports-medicine guidelines to stay strong and safe throughout peak summer heat.",
+        "First, shift demanding sprint drills to early dawn or shaded evening tracks whenever humidity climbs sharply. Drinking a steady (7) ____ of cool electrolyte water before stepping onto the pitch keeps core temperature stable. Pair up with a teammate during long runs so one athlete can watch out for dizziness while (8) ____ tracks hydration breaks.",
+        "Second, wear breathable light-colored jerseys and take brief shade pauses every twenty minutes. Coaches should immediately (9) ____ intense scrimmages whenever the heat index crosses dangerous thresholds. (10) ____ strong physical fitness, even seasoned marathoners can suffer heat exhaustion if they ignore high humidity.",
+        "Finally, cool down gradually after workouts using damp neck towels and gentle stretching indoors. Allowing ten days for gradual heat (11) ____ helps your circulatory system adapt without dangerous strain. Smart pacing today protects both your long-term (12) ____ and your joy in every season ahead."
+      ],
+      "sentences": [
+        "Training hard under blazing afternoon sun pushes heart rates higher and drains body fluids faster than most runners realize.",
+        "Adopt these simple sports-medicine guidelines to stay strong and safe throughout peak summer heat.",
+        "First, shift demanding sprint drills to early dawn or shaded evening tracks whenever humidity climbs sharply.",
+        "Drinking a steady (7) ____ of cool electrolyte water before stepping onto the pitch keeps core temperature stable.",
+        "Pair up with a teammate during long runs so one athlete can watch out for dizziness while (8) ____ tracks hydration breaks.",
+        "Second, wear breathable light-colored jerseys and take brief shade pauses every twenty minutes.",
+        "Coaches should immediately (9) ____ intense scrimmages whenever the heat index crosses dangerous thresholds.",
+        "(10) ____ strong physical fitness, even seasoned marathoners can suffer heat exhaustion if they ignore high humidity.",
+        "Finally, cool down gradually after workouts using damp neck towels and gentle stretching indoors.",
+        "Allowing ten days for gradual heat (11) ____ helps your circulatory system adapt without dangerous strain.",
+        "Smart pacing today protects both your long-term (12) ____ and your joy in every season ahead."
+      ],
+      "wordCount": 179
+    },
+    {
+      "id": "tm6_clause",
+      "title": "Clause Insertion: AI-Assisted Early Flood Forecasting in River Basins",
+      "phase": "THPTQG",
+      "cefrLevel": "B2",
+      "textType": "CLOZE",
+      "paragraphs": [
+        "Across monsoon-fed river basins where sudden upstream cloudbursts can swell tributaries overnight, gaining even two extra days of flood warning saves countless lives and harvests. Traditional hydrological models calculate runoff through heavy physics equations, (18) ____. To close that forecasting gap, hydrologists are now pairing satellite rainfall feeds with machine-learning models trained on decades of global streamflow archives.",
+        "Rather than solving every soil-absorption equation manually, neural networks scan patterns linking upstream rain intensity, terrain slope, and historical river crests. Trained across thousands of diverse watersheds worldwide, (19) ____. Independent field trials show that modern data-driven forecasts extend reliable lead times from roughly forty-eight hours up to five days in several developing regions.",
+        "Still, meteorologists stress that algorithmic accuracy means little if urgent alerts stay trapped inside technical dashboards. Emergency messages must reach village loudspeakers and basic mobile phones in plain local languages, (20) ____. Community drills also help residents understand what a projected one-meter rise looks like on their own familiar street corners.",
+        "Furthermore, warming climates are producing extreme rainfall records that lie beyond past historical datasets. (21) ____. Blending artificial intelligence with ground sensors and neighborhood preparedness creates resilient warning networks (22) ____."
+      ],
+      "sentences": [
+        "Across monsoon-fed river basins where sudden upstream cloudbursts can swell tributaries overnight, gaining even two extra days of flood warning saves countless lives and harvests.",
+        "Traditional hydrological models calculate runoff through heavy physics equations, (18) ____.",
+        "To close that forecasting gap, hydrologists are now pairing satellite rainfall feeds with machine-learning models trained on decades of global streamflow archives.",
+        "Rather than solving every soil-absorption equation manually, neural networks scan patterns linking upstream rain intensity, terrain slope, and historical river crests.",
+        "Trained across thousands of diverse watersheds worldwide, (19) ____.",
+        "Independent field trials show that modern data-driven forecasts extend reliable lead times from roughly forty-eight hours up to five days in several developing regions.",
+        "Still, meteorologists stress that algorithmic accuracy means little if urgent alerts stay trapped inside technical dashboards.",
+        "Emergency messages must reach village loudspeakers and basic mobile phones in plain local languages, (20) ____.",
+        "Community drills also help residents understand what a projected one-meter rise looks like on their own familiar street corners.",
+        "Furthermore, warming climates are producing extreme rainfall records that lie beyond past historical datasets.",
+        "(21) ____.",
+        "Blending artificial intelligence with ground sensors and neighborhood preparedness creates resilient warning networks (22) ____."
+      ],
+      "wordCount": 194
+    },
+    {
+      "id": "tm6_r1",
+      "title": "Reading 1: Urban Pocket Parks and Micro-Climate Cooling",
+      "phase": "THPTQG",
+      "cefrLevel": "B2",
+      "textType": "ARTICLE",
+      "paragraphs": [
+        "In densely built cities where glass towers and dark asphalt streets trap solar radiation well past sunset, summer nights often remain several degrees warmer than surrounding countryside—a phenomenon known as the urban heat island effect. Expanding massive central parks is rarely feasible when inner-city land costs skyrocket. Consequently, municipal planners are turning tiny vacant lots, alley corners, and unused parking strips into shaded mini-gardens known as pocket parks.",
+        "Although an individual pocket park may occupy no more space than two tennis courts, thermal sensors reveal surprisingly noticeable local cooling. Broad tree canopies block direct sunlight from baking concrete pavements, while leafy shrubs release cool moisture into dry street air through evapotranspiration. Replacing impermeable blacktop with gravel paths and rain gardens also lets brief afternoon showers soak into the soil rather than evaporating off blistering stone. Field measurements from dense Asian and Mediterranean districts indicate that a well-shaded pocket park can sit two to four degrees cooler than an adjacent asphalt avenue, and walkers quickly recognize it as a welcome refuge during midday errands.",
+        "Still, turning a leftover urban plot into a thriving green nook demands careful horticultural design. Planting shallow-rooted ornamental grass that demands daily hose watering quickly strains municipal budgets during dry spells. Likewise, placing dense hedges around dark corners without clear sightlines or evening lighting can discourage pedestrians from stepping inside after dusk. Successful designs therefore favor hardy native trees, permeable stone seating, and open street-facing entries that feel welcoming at every hour.",
+        "Admittedly, tiny neighborhood gardens cannot neutralize citywide heatwaves on their own, nor can they substitute for larger ecological reserves or cleaner public transit. Yet their real strength lies in proximity: placing restorative shade just three minutes from crowded apartment stairwells. By cooling sidewalks step by step, pocket parks prove that meaningful climate resilience often starts on the smallest neglected patches of urban ground."
+      ],
+      "sentences": [
+        "In densely built cities where glass towers and dark asphalt streets trap solar radiation well past sunset, summer nights often remain several degrees warmer than surrounding countryside—a phenomenon known as the urban heat island effect.",
+        "Expanding massive central parks is rarely feasible when inner-city land costs skyrocket.",
+        "Consequently, municipal planners are turning tiny vacant lots, alley corners, and unused parking strips into shaded mini-gardens known as pocket parks.",
+        "Although an individual pocket park may occupy no more space than two tennis courts, thermal sensors reveal surprisingly noticeable local cooling.",
+        "Broad tree canopies block direct sunlight from baking concrete pavements, while leafy shrubs release cool moisture into dry street air through evapotranspiration.",
+        "Replacing impermeable blacktop with gravel paths and rain gardens also lets brief afternoon showers soak into the soil rather than evaporating off blistering stone.",
+        "Field measurements from dense Asian and Mediterranean districts indicate that a well-shaded pocket park can sit two to four degrees cooler than an adjacent asphalt avenue, and walkers quickly recognize it as a welcome refuge during midday errands.",
+        "Still, turning a leftover urban plot into a thriving green nook demands careful horticultural design.",
+        "Planting shallow-rooted ornamental grass that demands daily hose watering quickly strains municipal budgets during dry spells.",
+        "Likewise, placing dense hedges around dark corners without clear sightlines or evening lighting can discourage pedestrians from stepping inside after dusk.",
+        "Successful designs therefore favor hardy native trees, permeable stone seating, and open street-facing entries that feel welcoming at every hour.",
+        "Admittedly, tiny neighborhood gardens cannot neutralize citywide heatwaves on their own, nor can they substitute for larger ecological reserves or cleaner public transit.",
+        "Yet their real strength lies in proximity: placing restorative shade just three minutes from crowded apartment stairwells.",
+        "By cooling sidewalks step by step, pocket parks prove that meaningful climate resilience often starts on the smallest neglected patches of urban ground."
+      ],
+      "wordCount": 308
+    },
+    {
+      "id": "tm6_r2",
+      "title": "Reading 2: Why Sleep Architecture Matters More Than Extra Study Hours",
+      "phase": "THPTQG",
+      "cefrLevel": "C1",
+      "textType": "ESSAY",
+      "paragraphs": [
+        "[I] During final-exam weeks, many high schoolers treat midnight sleep as an optional luxury to be traded away for two extra chapters of review. [II] Yet neuroscientists studying human memory insist that total hours logged at a desk tell only half the story of academic performance. [III] Rather than acting as passive downtime, each complete night unfolds through repeating ninety-minute cycles of deep slow-wave slumber and rapid-eye-movement dreaming, forming an intricate sequence called sleep architecture. [IV]",
+        "Each distinct stage within this nightly cycle carries out a specialized cognitive job that waking rehearsal cannot duplicate. Deep slow-wave sleep, which dominates the first half of the night, transfers fragile daily facts from the hippocampus—a temporary neural inbox—into durable long-term networks across the cortex. Later toward dawn, rapid-eye-movement sleep expands, weaving newly stored ideas together with prior knowledge to sharpen problem-solving flexibility and emotional steadiness. Cutting sleep from eight hours down to five therefore does not trim every stage evenly; instead, it disproportionately amputates the final dawn-time REM cycles responsible for creative insight.",
+        "Crucially, even an eight-hour stay in bed fails to deliver restorative architecture when late-night habits fragment those delicate cycles. Bright blue screens scrolled minutes before lights-out suppress melatonin release, delaying the onset of deep slow-wave sleep by nearly an hour. Similarly, heavy evening caffeine lingers inside the bloodstream long after alertness fades, reducing sleep depth even for learners who boast they can nod off effortlessly. When students wake repeatedly to check vibrating phones, they rob the brain of uninterrupted ninety-minute waves needed for clean memory consolidation.",
+        "Protecting healthy sleep architecture requires treating rest as an active phase of studying rather than its enemy. Keeping a consistent wake-up time across weekdays and weekends, halting caffeinated drinks after mid-afternoon, and switching to dim paper revision thirty minutes before bed preserve both deep consolidation and dawn creativity. Students who finish reviewing an hour earlier and wake with intact cycles consistently outperform exhausted peers who blur facts together at two in the morning. In demanding exam seasons, guarding the brain's nightly repair schedule proves far wiser than chasing one more blurry page."
+      ],
+      "sentences": [
+        "[I] During final-exam weeks, many high schoolers treat midnight sleep as an optional luxury to be traded away for two extra chapters of review.",
+        "[II] Yet neuroscientists studying human memory insist that total hours logged at a desk tell only half the story of academic performance.",
+        "[III] Rather than acting as passive downtime, each complete night unfolds through repeating ninety-minute cycles of deep slow-wave slumber and rapid-eye-movement dreaming, forming an intricate sequence called sleep architecture.",
+        "[IV]",
+        "Each distinct stage within this nightly cycle carries out a specialized cognitive job that waking rehearsal cannot duplicate.",
+        "Deep slow-wave sleep, which dominates the first half of the night, transfers fragile daily facts from the hippocampus—a temporary neural inbox—into durable long-term networks across the cortex.",
+        "Later toward dawn, rapid-eye-movement sleep expands, weaving newly stored ideas together with prior knowledge to sharpen problem-solving flexibility and emotional steadiness.",
+        "Cutting sleep from eight hours down to five therefore does not trim every stage evenly; instead, it disproportionately amputates the final dawn-time REM cycles responsible for creative insight.",
+        "Crucially, even an eight-hour stay in bed fails to deliver restorative architecture when late-night habits fragment those delicate cycles.",
+        "Bright blue screens scrolled minutes before lights-out suppress melatonin release, delaying the onset of deep slow-wave sleep by nearly an hour.",
+        "Similarly, heavy evening caffeine lingers inside the bloodstream long after alertness fades, reducing sleep depth even for learners who boast they can nod off effortlessly.",
+        "When students wake repeatedly to check vibrating phones, they rob the brain of uninterrupted ninety-minute waves needed for clean memory consolidation.",
+        "Protecting healthy sleep architecture requires treating rest as an active phase of studying rather than its enemy.",
+        "Keeping a consistent wake-up time across weekdays and weekends, halting caffeinated drinks after mid-afternoon, and switching to dim paper revision thirty minutes before bed preserve both deep consolidation and dawn creativity.",
+        "Students who finish reviewing an hour earlier and wake with intact cycles consistently outperform exhausted peers who blur facts together at two in the morning.",
+        "In demanding exam seasons, guarding the brain's nightly repair schedule proves far wiser than chasing one more blurry page."
+      ],
+      "wordCount": 348
+    }
+  ],
+  "questions": [
+    {
+      "id": "tm5_ad_01",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (1) in the advertisement.",
+      "segments": [],
+      "options": [
+        "regional robotics exciting fair",
+        "exciting regional robotics fair",
+        "fair exciting regional robotics",
+        "robotics fair exciting regional"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đặt tính từ nhận xét 'exciting' sau danh từ bổ nghĩa 'regional robotics' sai trật tự tiếng Anh.",
+        "Đúng: trật tự chuẩn: tính từ nhận xét 'exciting' + phạm vi 'regional' + danh từ bổ nghĩa 'robotics' + danh từ chính 'fair'.",
+        "Sai: danh từ chính 'fair' phải đứng cuối cụm danh từ.",
+        "Sai: đảo danh từ chính 'fair' lên giữa cụm từ làm sai ngữ pháp."
+      ],
+      "trapTag": "THPT_AD_WORD_ORDER",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "Mock THPT 5 • Quảng cáo (1)"
+    },
+    {
+      "id": "tm5_ad_02",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (2) in the advertisement.",
+      "segments": [],
+      "options": [
+        "demonstrating",
+        "was demonstrated",
+        "demonstrated",
+        "which demonstrated"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: nguyên mẫu máy bay không tự trình diễn mà được trình diễn, không dùng hiện tại phân từ chủ động.",
+        "Sai: thừa động từ chia thì khi câu đã có động từ chính 'must pass'.",
+        "Đúng: quá khứ phân từ bị động 'demonstrated' rút gọn mệnh đề quan hệ 'which is demonstrated'.",
+        "Sai: 'which demonstrated' mang nghĩa chủ động và thiếu trợ động từ bị động 'is/was'."
+      ],
+      "trapTag": "THPT_AD_REDUCED_REL",
+      "evidenceSentenceIdx": 3,
+      "sourceLabel": "Mock THPT 5 • Quảng cáo (2)"
+    },
+    {
+      "id": "tm5_ad_03",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (3) in the advertisement.",
+      "segments": [],
+      "options": [
+        "out",
+        "away",
+        "over",
+        "after"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: cụm động từ 'try out' nghĩa là dùng thử, trải nghiệm thiết bị mô phỏng bay.",
+        "Sai: không có cụm 'try away' mang nghĩa dùng thử thiết bị.",
+        "Sai: 'try over' không tạo cụm động từ tự nhiên trong ngữ cảnh này.",
+        "Sai: 'try after' sai giới từ."
+      ],
+      "trapTag": "THPT_AD_PHRASAL_VERB",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Mock THPT 5 • Quảng cáo (3)"
+    },
+    {
+      "id": "tm5_ad_04",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (4) in the advertisement.",
+      "segments": [],
+      "options": [
+        "in",
+        "at",
+        "for",
+        "on"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: dễ nhầm với 'interested in', nhưng 'keen' đi với 'on'.",
+        "Sai: 'keen at' sai giới từ (nhầm 'good at').",
+        "Sai: 'keen for' không dùng trước V-ing 'pursuing'.",
+        "Đúng: cấu trúc cố định 'keen on + V-ing' (hào hứng/say mê theo đuổi điều gì)."
+      ],
+      "trapTag": "THPT_AD_PREP",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Mock THPT 5 • Quảng cáo (4)"
+    },
+    {
+      "id": "tm5_ad_05",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (5) in the advertisement.",
+      "segments": [],
+      "options": [
+        "wait",
+        "waiting",
+        "to wait",
+        "waited"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: sau 'avoid' không dùng động từ nguyên thể không 'to'.",
+        "Đúng: cấu trúc chuẩn 'avoid + V-ing' (tránh phải chờ đợi trong hàng dài).",
+        "Sai: 'avoid' không đi với 'to V'.",
+        "Sai: quá khứ phân từ 'waited' sai cấu trúc ngữ pháp."
+      ],
+      "trapTag": "THPT_AD_VERB_PATTERN",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Mock THPT 5 • Quảng cáo (5)"
+    },
+    {
+      "id": "tm5_ad_06",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (6) in the advertisement.",
+      "segments": [],
+      "options": [
+        "make",
+        "draw",
+        "do",
+        "set"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: không dùng 'make inspiration from'.",
+        "Đúng: cụm kết hợp từ chuẩn 'draw inspiration from' (tìm thấy/lấy cảm hứng từ).",
+        "Sai: 'do inspiration from' sai kết hợp từ.",
+        "Sai: 'set inspiration from' không tồn tại."
+      ],
+      "trapTag": "THPT_AD_COLLOCATION",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Mock THPT 5 • Quảng cáo (6)"
+    },
+    {
+      "id": "tm5_lf_01",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (7) in the leaflet.",
+      "segments": [],
+      "options": [
+        "Much",
+        "Every",
+        "Little",
+        "Most"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'Much' chỉ đi với danh từ không đếm được.",
+        "Sai: 'Every' đi với danh từ đếm được số ít, không hợp 'phishing attacks'.",
+        "Sai: 'Little' chỉ đi với danh từ không đếm được.",
+        "Đúng: 'Most + danh từ đếm được số nhiều' ('Most phishing attacks' = hầu hết các cuộc tấn công giả mạo)."
+      ],
+      "trapTag": "THPT_LEAF_QUANTIFIER",
+      "evidenceSentenceIdx": 3,
+      "sourceLabel": "Mock THPT 5 • Tờ rơi (7)"
+    },
+    {
+      "id": "tm5_lf_02",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (8) in the leaflet.",
+      "segments": [],
+      "options": [
+        "another",
+        "other",
+        "others",
+        "the others"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'another + danh từ đếm được số ít' ('another trusted channel' = một kênh đáng tin cậy khác).",
+        "Sai: 'other' không đứng trước danh từ đếm được số ít không mạo từ như 'channel'.",
+        "Sai: 'others' là đại từ đứng độc lập, không đứng trước danh từ.",
+        "Sai: 'the others' là đại từ, không đứng trước danh từ."
+      ],
+      "trapTag": "THPT_LEAF_OTHER",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Mock THPT 5 • Tờ rơi (8)"
+    },
+    {
+      "id": "tm5_lf_03",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (9) in the leaflet.",
+      "segments": [],
+      "options": [
+        "give in to",
+        "watch out for",
+        "run out of",
+        "come up with"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'give in to' (nhượng bộ trước) trái hoàn toàn lời khuyên cảnh giác.",
+        "Đúng: cụm động từ 'watch out for' nghĩa là cảnh giác, để mắt đề phòng dấu hiệu lạ.",
+        "Sai: 'run out of' (cạn kiệt) không hợp nghĩa câu.",
+        "Sai: 'come up with' (nghĩ ra ý tưởng) không khớp ngữ cảnh."
+      ],
+      "trapTag": "THPT_LEAF_PHRASAL",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Mock THPT 5 • Tờ rơi (9)"
+    },
+    {
+      "id": "tm5_lf_04",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (10) in the leaflet.",
+      "segments": [],
+      "options": [
+        "Owing to",
+        "In addition to",
+        "Regardless of",
+        "In place of"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'Owing to' diễn tả nguyên nhân, trái logic câu nhượng bộ.",
+        "Sai: 'In addition to' (bên cạnh) không thể hiện sự bất chấp yếu tố gây đánh lừa.",
+        "Đúng: 'Regardless of + cụm danh từ' nghĩa là bất kể màn hình gọi hay ảnh đại diện có thuyết phục đến đâu.",
+        "Sai: 'In place of' (thay cho) sai nghĩa."
+      ],
+      "trapTag": "THPT_LEAF_LINKING",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Mock THPT 5 • Tờ rơi (10)"
+    },
+    {
+      "id": "tm5_lf_05",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (11) in the leaflet.",
+      "segments": [],
+      "options": [
+        "layer",
+        "portion",
+        "volume",
+        "grain"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: cụm danh từ chuẩn 'an extra layer of defense' (một lớp phòng vệ bổ sung).",
+        "Sai: 'portion' thường chỉ khẩu phần hoặc phần chia tỉ lệ, không đi với 'of defense'.",
+        "Sai: 'volume' chỉ thể tích, dung lượng hay âm lượng.",
+        "Sai: 'grain' chỉ hạt nhỏ, không hợp ngữ cảnh an ninh mạng."
+      ],
+      "trapTag": "THPT_LEAF_VOCAB",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "Mock THPT 5 • Tờ rơi (11)"
+    },
+    {
+      "id": "tm5_lf_06",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (12) in the leaflet.",
+      "segments": [],
+      "options": [
+        "deceive",
+        "deceptive",
+        "deceptively",
+        "deception"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'deceive' là động từ, không đứng sau tính từ 'digital'.",
+        "Sai: 'deceptive' là tính từ, thiếu danh từ đứng sau giới từ 'against'.",
+        "Sai: 'deceptively' là trạng từ, sai chức năng ngữ pháp.",
+        "Đúng: sau tính từ 'digital' cần danh từ 'deception' (sự lừa đảo số)."
+      ],
+      "trapTag": "THPT_LEAF_NOUN_FORM",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "Mock THPT 5 • Tờ rơi (12)"
+    },
+    {
+      "id": "tm5_or_01",
+      "type": "THPT_ORDERING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Mark the letter A, B, C, or D to indicate the best arrangement of utterances to make a meaningful exchange.",
+      "segments": [
+        "a. Thao: Sounds perfect—I will bring the battery pack and meet you there right after the bell.",
+        "b. Thao: My small circuit board keeps losing power whenever I attach the motor.",
+        "c. Khoa: Let's inspect the wiring together in the physics lab after fourth period."
+      ],
+      "options": [
+        "a-b-c",
+        "c-b-a",
+        "b-c-a",
+        "b-a-c"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: câu tán thành 'Sounds perfect' (a) không thể mở đầu hội thoại.",
+        "Sai: lời rủ kiểm tra dây điện (c) phải đi sau câu nêu sự cố mạch điện (b).",
+        "Đúng: Thảo nêu lỗi bảng mạch mất nguồn (b) -> Khoa đề nghị kiểm tra dây ở phòng thí nghiệm Vật lí (c) -> Thảo đồng ý và hẹn mang bộ pin ra ngay sau trống (a).",
+        "Sai: (a) 'meet you there' chưa có địa điểm 'physics lab' từ (c)."
+      ],
+      "trapTag": "THPT_ORD_DIALOG3",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock THPT 5 • Sắp xếp (13)"
+    },
+    {
+      "id": "tm5_or_02",
+      "type": "THPT_ORDERING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Mark the letter A, B, C, or D to indicate the best arrangement of utterances to make a meaningful exchange.",
+      "segments": [
+        "a. Minh: Sure—should we accept lightly used picture books and math workbooks as well?",
+        "b. Lan: Are you free this Saturday morning to help sort books for the highland library drive?",
+        "c. Lan: That would save us hours, since the bus leaves early on Sunday.",
+        "d. Lan: Yes, as long as the pages are clean and the covers stay intact.",
+        "e. Minh: Got it, and I can borrow my uncle's folding crates to pack them neatly."
+      ],
+      "options": [
+        "b-a-d-e-c",
+        "b-d-a-e-c",
+        "a-b-d-e-c",
+        "b-a-e-d-c"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: Lan hỏi Minh rảnh sáng thứ Bảy phân loại sách không (b) -> Minh đồng ý và hỏi thêm về truyện tranh/vở bài tập (a) -> Lan xác nhận điều kiện sạch, nguyên bìa (d) -> Minh nắm rõ và đề nghị mượn thùng gấp (e) -> Lan cảm ơn vì tiết kiệm nhiều giờ trước chuyến xe Chủ nhật (c).",
+        "Sai: đặt câu trả lời 'Yes, as long as...' (d) trước câu hỏi (a) phá vỡ cặp hỏi–đáp.",
+        "Sai: 'Sure' ở (a) không thể đứng trước lời mời ở (b).",
+        "Sai: 'Got it' ở (e) phải nối sau hướng dẫn của Lan ở (d)."
+      ],
+      "trapTag": "THPT_ORD_DIALOG5",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock THPT 5 • Sắp xếp (14)"
+    },
+    {
+      "id": "tm5_or_03",
+      "type": "THPT_ORDERING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful email.",
+      "segments": [
+        "a. I have always admired how your team delivers timely storm warnings to coastal fishing families.",
+        "b. Dear Mr. Hung, I am writing to ask about a brief job-shadowing visit at your weather station.",
+        "c. Could our three-member science club observe how radar charts are analyzed during any weekday afternoon next month?",
+        "d. Yours sincerely, Quynh Nhu, Grade 12A3.",
+        "e. We would gladly follow all safety guidelines and keep our questions concise so we do not interrupt your shift."
+      ],
+      "options": [
+        "b-c-a-e-d",
+        "b-a-c-e-d",
+        "a-b-c-e-d",
+        "b-a-e-c-d"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: chèn lời bày tỏ sự ngưỡng mộ (a) sau đề nghị cụ thể (c) làm đứt mạch từ câu hỏi lịch sang lời cam kết (e).",
+        "Đúng: lời chào và mục đích viết thư (b) -> lời bày tỏ sự ngưỡng mộ tạo thiện cảm (a) -> đề nghị cụ thể cho nhóm 3 thành viên (c) -> cam kết 'We' tuân thủ quy định an toàn (e) -> lời kết thư (d).",
+        "Sai: mở thư không thể đặt (a) trước lời chào 'Dear Mr. Hung' (b).",
+        "Sai: đại từ 'We' ở (e) chưa có cụm 'our three-member science club' từ (c) đứng trước."
+      ],
+      "trapTag": "THPT_ORD_LETTER",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock THPT 5 • Sắp xếp (15)"
+    },
+    {
+      "id": "tm5_or_04",
+      "type": "THPT_ORDERING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a cohesive paragraph.",
+      "segments": [
+        "a. Whenever sudden saltwater intrusion damages uniform commercial plots, these shared local varieties supply crucial genetic resilience.",
+        "b. Over the past decade, farming cooperatives across southern river deltas have begun establishing community seed banks.",
+        "c. In return, every borrowing household promises to deposit a slightly larger jar of dried seeds after the autumn harvest.",
+        "d. Consequently, preserving heritage seeds together has become a practical climate-adaptation safeguard for smallholder families.",
+        "e. Within these modest storehouses, older growers catalog and lend out dozens of flood-tolerant and salt-hardy native rice strains."
+      ],
+      "options": [
+        "b-e-a-c-d",
+        "e-b-c-a-d",
+        "b-c-e-a-d",
+        "b-e-c-a-d"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: tách câu (c) 'In return, every borrowing household...' khỏi hành động 'lend out' ở (e).",
+        "Sai: cụm 'Within these modest storehouses' (e) không thể mở đoạn trước khi giới thiệu 'community seed banks' ở (b).",
+        "Sai: 'every borrowing household' ở (c) cần câu (e) giới thiệu việc cho mượn hạt giống đứng trước.",
+        "Đúng: giới thiệu ngân hàng hạt giống (b) -> mô tả việc phân loại và cho mượn giống lúa bản địa (e) -> cơ chế hoàn trả 'In return' sau vụ thu (c) -> giá trị chống chịu xâm nhập mặn (a) -> câu kết luận 'Consequently' (d)."
+      ],
+      "trapTag": "THPT_ORD_PARA1",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock THPT 5 • Sắp xếp (16)"
+    },
+    {
+      "id": "tm5_or_05",
+      "type": "THPT_ORDERING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a cohesive paragraph.",
+      "segments": [
+        "a. Still, launching a reliable broadcast schedule required teenagers to master script fact-checking, microphone pacing, and audio editing.",
+        "b. Today, these student-run broadcasts keep remote villages informed while giving shy adolescents a confident public voice.",
+        "c. In several mountainous districts, high school clubs have revived short evening radio shows aired over neighborhood loudspeakers.",
+        "d. Once those technical hurdles were overcome, local listeners began tuning in eagerly for market prices, weather tips, and folk music.",
+        "e. Rather than competing with glossy national television channels, young hosts focus on hyper-local updates relevant to farming families."
+      ],
+      "options": [
+        "c-a-e-d-b",
+        "c-e-d-a-b",
+        "c-e-a-d-b",
+        "e-c-a-d-b"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: tách (a) các rào cản kỹ thuật khỏi (d) 'Once those technical hurdles were overcome'.",
+        "Sai: đặt (d) 'those technical hurdles' trước khi nêu các kỹ năng khó ở (a) làm mất đối tượng quy chiếu.",
+        "Đúng: nêu mô hình phát thanh học sinh (c) -> định hướng nội dung gần gũi địa phương (e) -> thử thách kỹ thuật 'Still' (a) -> kết quả vượt qua 'those technical hurdles' (d) -> câu tổng kết tác động hiện nay 'Today' (b).",
+        "Sai: 'young hosts' ở (e) chưa rõ bối cảnh câu lạc bộ phát thanh học sinh từ (c)."
+      ],
+      "trapTag": "THPT_ORD_PARA2",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock THPT 5 • Sắp xếp (17)"
+    },
+    {
+      "id": "tm5_cl_01",
+      "type": "THPT_CLAUSE_INSERT",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_clause",
+      "difficulty": "MOCK",
+      "prompt": "Choose the option that best completes blank (18) in the passage.",
+      "segments": [],
+      "options": [
+        "absorbing wave energy before it erodes fragile inland embankments",
+        "which they eroded fragile inland embankments during calm mornings",
+        "absorbed wave energy after concrete seawalls cracked underground",
+        "so inland embankments are easily washed away by mild breezes"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: cụm hiện tại phân từ chỉ kết quả 'absorbing wave energy...' nối mượt sau dấu phẩy, diễn tả cơ chế giảm năng lượng sóng của bộ rễ đước.",
+        "Sai: sai ngữ pháp ('which they') và trái ngược hoàn toàn vai trò bảo vệ đê bờ.",
+        "Sai: quá khứ phân từ bị động 'absorbed' không hợp chủ ngữ chủ động 'tangled mangrove roots'.",
+        "Sai: ngược logic bảo vệ bờ biển trước sóng bão."
+      ],
+      "trapTag": "THPT_CLS_PARTICIPLE",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "Mock THPT 5 • Chèn mệnh đề (18)"
+    },
+    {
+      "id": "tm5_cl_02",
+      "type": "THPT_CLAUSE_INSERT",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_clause",
+      "difficulty": "MOCK",
+      "prompt": "Choose the option that best completes blank (19) in the passage.",
+      "segments": [],
+      "options": [
+        "whose boats carry concrete blocks away from shallow lagoons",
+        "that prevents saltwater from ever reaching coastal wetlands again",
+        "which ensures that each chosen species matches the site's natural tidal tolerance",
+        "where volunteers stopped measuring salinity after the first rainy season"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: lạc đề và 'whose boats' không khớp chủ ngữ 'Marine ecologists' hay hành động lập bản đồ.",
+        "Sai: không dùng 'that' sau dấu phẩy trong mệnh đề quan hệ không xác định, hơn nữa rừng ngập mặn cần nước lợ/mặn tự nhiên.",
+        "Đúng: mệnh đề quan hệ bổ nghĩa cả vế trước ', which ensures...' giải thích mục đích đo độ mặn và mực thủy triều.",
+        "Sai: trái ngược với giải pháp khảo sát khoa học ở đoạn 2."
+      ],
+      "trapTag": "THPT_CLS_REL",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Mock THPT 5 • Chèn mệnh đề (19)"
+    },
+    {
+      "id": "tm5_cl_03",
+      "type": "THPT_CLAUSE_INSERT",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_clause",
+      "difficulty": "MOCK",
+      "prompt": "Choose the option that best completes blank (20) in the passage.",
+      "segments": [],
+      "options": [
+        "wooden fishing piers require frequent repainting throughout dry months",
+        "juvenile crabs, shrimp, and reef fish grow safely until they migrate offshore",
+        "coastal storms lose all their rainfall over nearby mountain peaks",
+        "marine biologists harvest concrete gravel to reinforce highway bridges"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: lỗi chủ ngữ lơ lửng (cầu cảng gỗ không trú ẩn trong rễ ngập nước) và lệch ý kinh tế thủy sản.",
+        "Đúng: chủ ngữ 'juvenile crabs, shrimp, and reef fish' khớp chính xác phân từ đầu câu 'Sheltered among submerged arching roots' và dẫn trực tiếp tới câu tiếp theo về sản lượng hải sản.",
+        "Sai: lỗi chủ ngữ không khớp phân từ đầu câu và lạc đề.",
+        "Sai: vô nghĩa về sinh thái lẫn ngữ pháp hòa hợp chủ ngữ."
+      ],
+      "trapTag": "THPT_CLS_MAIN",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Mock THPT 5 • Chèn mệnh đề (20)"
+    },
+    {
+      "id": "tm5_cl_04",
+      "type": "THPT_CLAUSE_INSERT",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_clause",
+      "difficulty": "MOCK",
+      "prompt": "Choose the option that best completes blank (21) in the passage.",
+      "segments": [],
+      "options": [
+        "Every tropical estuary has already eliminated plastic waste without local rules",
+        "Concrete seawalls grow taller automatically whenever river sediment disappears",
+        "Local residents rarely notice whether coastal fisheries decline or recover",
+        "Sustaining these restored forests therefore depends on clear zoning laws and long-term stewardship by nearby households"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: mâu thuẫn trực tiếp với câu trước đang nêu rác nhựa trôi từ thượng nguồn.",
+        "Sai: phi thực tế và không liên quan áp lực quy hoạch cảng.",
+        "Sai: trái ngược đoạn 3 khi người dân hưởng lợi trực tiếp từ thủy sản và du lịch sinh thái.",
+        "Đúng: nối kết quả 'therefore' hợp lý từ áp lực mở rộng cảng/rác thải sang yêu cầu luật phân vùng và sự gìn giữ lâu dài của cộng đồng."
+      ],
+      "trapTag": "THPT_CLS_CONTRAST",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "Mock THPT 5 • Chèn mệnh đề (21)"
+    },
+    {
+      "id": "tm5_cl_05",
+      "type": "THPT_CLAUSE_INSERT",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_clause",
+      "difficulty": "MOCK",
+      "prompt": "Choose the option that best completes blank (22) in the passage.",
+      "segments": [],
+      "options": [
+        "who replace every fishing village with empty shipping terminals",
+        "that protect both shorelines and future generations from intensifying storms",
+        "which forcing coastal communities to abandon traditional shellfish harvests",
+        "what keep rising ocean tides far from tropical latitudes forever"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đại từ 'who' không dùng cho danh từ chỉ vật 'shields' và sai nghĩa hoàn toàn.",
+        "Đúng: mệnh đề quan hệ xác định 'that protect...' bổ nghĩa cho 'durable shields' và khép lại trọn vẹn thông điệp bảo vệ bờ biển.",
+        "Sai: thiếu động từ chia thì sau 'which' ('which forcing' sai cấu trúc) và trái nghĩa.",
+        "Sai: không dùng 'what' làm đại từ quan hệ sau danh từ tiền ngữ 'shields'."
+      ],
+      "trapTag": "THPT_CLS_REL_VAL",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "Mock THPT 5 • Chèn mệnh đề (22)"
+    },
+    {
+      "id": "tm5_r1_01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r1",
+      "difficulty": "MOCK",
+      "prompt": "Which of the following ingredients is NOT mentioned as traditionally fermented in paragraph 1?",
+      "segments": [],
+      "options": [
+        "Cabbage",
+        "Coastal anchovies",
+        "Steamed soybeans",
+        "Roasted coffee beans"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đoạn 1 nhắc trực tiếp muối cải bắp trong chum sành ('salting cabbage').",
+        "Sai: đoạn 1 nhắc ướp cá cơm ven biển với muối biển ('coastal anchovies').",
+        "Sai: đoạn 1 nhắc ủ đậu nành hấp với men mốc có lợi ('steamed soybeans').",
+        "Đúng: hạt cà phê rang hoàn toàn không được đề cập trong đoạn 1."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "Mock THPT 5 • Đọc 1 (23)"
+    },
+    {
+      "id": "tm5_r1_02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r1",
+      "difficulty": "MOCK",
+      "prompt": "The word 'perishable' in paragraph 1 is OPPOSITE in meaning to which of the following?",
+      "segments": [],
+      "options": [
+        "long-lasting",
+        "seasonal",
+        "fragile",
+        "spoiling"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'perishable' nghĩa là dễ hư hỏng nhanh; trái nghĩa trực tiếp là 'long-lasting' (bền lâu, tương ứng với 'enduring' ngay trong câu).",
+        "Sai: 'seasonal' (theo mùa) không phải từ trái nghĩa.",
+        "Sai: 'fragile' (dễ vỡ/mong manh) gần sắc thái dễ hỏng hơn là trái nghĩa.",
+        "Sai: 'spoiling' (đang ôi thiu/hỏng) gần nghĩa với 'perishable'."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 0,
+      "sourceLabel": "Mock THPT 5 • Đọc 1 (24)"
+    },
+    {
+      "id": "tm5_r1_03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r1",
+      "difficulty": "MOCK",
+      "prompt": "The word 'it' in paragraph 2 refers to what?",
+      "segments": [],
+      "options": [
+        "local air",
+        "each vessel",
+        "lactic acid",
+        "natural sugar"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: không khí địa phương không phải đối tượng được xem là 'living kitchen partner' để gìn giữ qua nhiều thế hệ.",
+        "Đúng: mệnh đề chính là 'traditional makers view each vessel as a living kitchen partner and guard it carefully', nên 'it' quy chiếu 'each vessel' (mỗi chum/vại gốm).",
+        "Sai: axit lactic nằm ở câu trước và không phù hợp với động từ 'guard'.",
+        "Sai: đường tự nhiên đã được chuyển hóa thành axit ở câu trước."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Mock THPT 5 • Đọc 1 (25)"
+    },
+    {
+      "id": "tm5_r1_04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r1",
+      "difficulty": "MOCK",
+      "prompt": "The word 'halt' in paragraph 3 could best be replaced by what?",
+      "segments": [],
+      "options": [
+        "accelerate",
+        "observe",
+        "stop",
+        "enrich"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'accelerate' (đẩy nhanh) trái nghĩa với tác dụng thanh trùng làm ngừng vi sinh.",
+        "Sai: 'observe' (quan sát) sai nghĩa.",
+        "Đúng: 'halt microbial activity' nghĩa là làm dừng lại/chặn đứng hoạt động vi sinh vật.",
+        "Sai: 'enrich' (làm phong phú) sai ngữ cảnh."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "Mock THPT 5 • Đọc 1 (26)"
+    },
+    {
+      "id": "tm5_r1_05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r1",
+      "difficulty": "MOCK",
+      "prompt": "Which of the following best paraphrases the final sentence of paragraph 4: 'Far from being an outdated relic of pre-electric eras, slow fermentation proves that patient traditional craft still enriches modern urban dining'?",
+      "segments": [],
+      "options": [
+        "Slow fermentation belongs solely to rural villages without electric appliances.",
+        "Modern city kitchens have completely abandoned patient traditional food crafts.",
+        "Electric refrigeration has made traditional slow fermentation obsolete for city diners.",
+        "Rather than being an obsolete custom from the past, slow fermentation continues to add value to contemporary city food culture."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: trái ngược cụm 'Far from being an outdated relic' và thực tế các lớp học tại căn hộ thành thị.",
+        "Sai: ngược hẳn ý thế hệ đầu bếp trẻ và gia đình đô thị đang hồi sinh kỹ thuật lên men chậm.",
+        "Sai: bóp méo câu gốc theo chiều phủ định.",
+        "Đúng: diễn đạt lại trọn vẹn hai vế: không phải tập tục lỗi thời quá khứ mà vẫn làm phong phú ẩm thực đô thị hiện đại."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "Mock THPT 5 • Đọc 1 (27)"
+    },
+    {
+      "id": "tm5_r1_06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r1",
+      "difficulty": "MOCK",
+      "prompt": "According to the passage, which of the following is TRUE?",
+      "segments": [],
+      "options": [
+        "Lactic-acid bacteria flourish in salty, low-oxygen brine and turn natural sugars into gentle acids.",
+        "Industrial chemical hydrolysis always requires more than six months inside wooden barrels.",
+        "Pasteurized supermarket pickles contain far more live wild cultures than stoneware batches.",
+        "Apartment dwellers cannot ferment foods safely without large outdoor cellars."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: đoạn 2 nêu rõ vi khuẩn axit lactic phát triển mạnh trong nước muối thiếu oxy và chuyển đường tự nhiên thành axit nhẹ.",
+        "Sai: đoạn 3 nói thủy phân hóa học được dùng để thay thế việc ủ thùng gỗ sáu tháng nhằm rút ngắn còn vài ngày.",
+        "Sai: đoạn 3 và 4 chỉ ra thanh trùng làm dừng hoạt động vi sinh, còn thực phẩm chưa thanh trùng mới giàu lợi khuẩn sống.",
+        "Sai: đoạn 4 cho biết các lớp học cộng đồng hướng dẫn người ở căn hộ ủ hũ gốm an toàn ngay trên kệ bếp nhỏ."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Mock THPT 5 • Đọc 1 (28)"
+    },
+    {
+      "id": "tm5_r1_07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r1",
+      "difficulty": "MOCK",
+      "prompt": "In which paragraph does the writer contrast industrial shortcut methods with traditional slow aging?",
+      "segments": [],
+      "options": [
+        "Paragraph 1",
+        "Paragraph 2",
+        "Paragraph 3",
+        "Paragraph 4"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: đoạn 1 giới thiệu nguồn gốc lịch sử của lên men trước thời tủ lạnh.",
+        "Sai: đoạn 2 giải thích cơ chế sinh học của vi khuẩn lactic và vị umami.",
+        "Đúng: đoạn 3 đối chiếu quy trình công nghiệp rút ngắn bằng thủy phân hóa học/thanh trùng với cách ủ chậm tự nhiên.",
+        "Sai: đoạn 4 bàn trào lưu phục hồi lên men chậm ở đô thị hiện đại."
+      ],
+      "trapTag": "THPT_LOCATE_1",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "Mock THPT 5 • Đọc 1 (29)"
+    },
+    {
+      "id": "tm5_r1_08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r1",
+      "difficulty": "MOCK",
+      "prompt": "In which paragraph does the writer mention a potential digestive benefit of unpasteurized fermented foods?",
+      "segments": [],
+      "options": [
+        "Paragraph 1",
+        "Paragraph 2",
+        "Paragraph 3",
+        "Paragraph 4"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đoạn 1 tập trung bảo quản thực phẩm mùa mưa và bản sắc ẩm thực.",
+        "Sai: đoạn 2 bàn cơ chế tạo axit nhẹ và umami, chưa nhắc lợi ích đường ruột.",
+        "Sai: đoạn 3 bàn sản xuất công nghiệp và sự mai một đa dạng vùng miền.",
+        "Đúng: đoạn 4 nêu các nghiên cứu dinh dưỡng cho thấy thực phẩm lên men chưa thanh trùng hỗ trợ sức khỏe đường ruột ('supporting gut health')."
+      ],
+      "trapTag": "THPT_LOCATE_2",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "Mock THPT 5 • Đọc 1 (30)"
+    },
+    {
+      "id": "tm5_r2_01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r2",
+      "difficulty": "MOCK",
+      "prompt": "Where in paragraph 1 does the following sentence best fit? 'Faced with these artificial barriers, millions of households discard otherwise functional hardware early, accelerating a global surge in toxic electronic waste.'",
+      "segments": [],
+      "options": [
+        "[I]",
+        "[II]",
+        "[III]",
+        "[IV]"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: ở [I], cụm 'these artificial barriers' chưa có đối tượng tiền ngữ nào đứng trước.",
+        "Sai: ở [II], câu đầu mới nói đến chi phí sửa cao chứ chưa liệt kê các rào cản thiết kế (pin dán keo, ốc độc quyền, khóa phần mềm) ở câu thứ hai.",
+        "Đúng: đặt tại [III] giúp 'these artificial barriers' quy chiếu chính xác các rào cản vừa nêu, đồng thời tạo nguyên nhân rác thải điện tử cho vế 'In response... environmental lawmakers' ngay sau đó.",
+        "Sai: đặt tại [IV] làm đảo ngược nhân quả khi luật quyền sửa chữa đã được nêu trước hệ quả rác thải điện tử."
+      ],
+      "trapTag": "THPT_INSERT_SENT",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "Mock THPT 5 • Đọc 2 (31)"
+    },
+    {
+      "id": "tm5_r2_02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r2",
+      "difficulty": "MOCK",
+      "prompt": "The word 'daunting' in paragraph 1 could best be replaced by what?",
+      "segments": [],
+      "options": [
+        "discouraging",
+        "affordable",
+        "brief",
+        "customary"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'daunting bills' chỉ những hóa đơn sửa chữa cao đến mức khiến người dùng nản lòng, chùn bước.",
+        "Sai: 'affordable' (vừa túi tiền) trái nghĩa với bối cảnh sửa gần bằng mua mới.",
+        "Sai: 'brief' (ngắn gọn) không liên quan chi phí.",
+        "Sai: 'customary' (thông lệ) không mang sắc thái gây e ngại/nản lòng."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "Mock THPT 5 • Đọc 2 (32)"
+    },
+    {
+      "id": "tm5_r2_03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r2",
+      "difficulty": "MOCK",
+      "prompt": "The word 'they' in paragraph 3 refers to what?",
+      "segments": [],
+      "options": [
+        "durability ratings",
+        "shoppers",
+        "neighborhood technicians",
+        "retail price tags"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: xếp hạng độ bền là thứ được so sánh, không thể thực hiện hành động 'reward brands'.",
+        "Đúng: cấu trúc câu 'Once shoppers compare durability ratings openly, they reward brands...' cho thấy 'they' chỉ 'shoppers' (người mua hàng).",
+        "Sai: kỹ thuật viên khu phố nằm ở câu trên và không phải chủ ngữ của mệnh đề này.",
+        "Sai: nhãn giá bán lẻ không thể thưởng/ủng hộ thương hiệu."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "Mock THPT 5 • Đọc 2 (33)"
+    },
+    {
+      "id": "tm5_r2_04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r2",
+      "difficulty": "MOCK",
+      "prompt": "Which of the following concerns is NOT cited by electronics manufacturers in paragraph 2 as a reason against mandatory repairability?",
+      "segments": [],
+      "options": [
+        "Protecting waterproof seals",
+        "Preventing accidental battery punctures",
+        "Shielding intellectual property from counterfeits",
+        "Eliminating retail packaging fees"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đoạn 2 nêu rõ vỏ kín bảo vệ màng chống nước tinh vi ('waterproof membranes').",
+        "Sai: đoạn 2 nêu rõ tránh người thiếu kinh nghiệm làm thủng pin lithium.",
+        "Sai: đoạn 2 nêu rõ bảo vệ sở hữu trí tuệ trước các xưởng làm hàng nhái.",
+        "Đúng: chi phí bao bì bán lẻ không hề được các hãng viện dẫn trong đoạn 2."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Mock THPT 5 • Đọc 2 (34)"
+    },
+    {
+      "id": "tm5_r2_05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r2",
+      "difficulty": "MOCK",
+      "prompt": "Which of the following best summarizes paragraph 2?",
+      "segments": [],
+      "options": [
+        "Although manufacturers invoke waterproofing, safety, and intellectual-property risks, analysts note that limiting repairs also protects steady replacement revenues.",
+        "Authorized service centers routinely give away genuine batteries to boost quarterly sales.",
+        "Industry analysts agree that waterproofing completely prevents any safe battery replacement.",
+        "Independent workshops cause more hardware damage than counterfeit electronics factories."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: tóm gọn đầy đủ cả hai vế của đoạn 2: lập luận kỹ thuật/an toàn của hãng và động cơ tài chính duy trì doanh số thay máy mới theo quý.",
+        "Sai: trái ngược với việc các trung tâm ủy quyền kiểm soát chặt giá sửa chữa.",
+        "Sai: ngược quan điểm của các nhà phân tích và ví dụ thiết kế mô-đun ở đoạn 3.",
+        "Sai: bài không hề so sánh mức độ hư hại giữa xưởng độc lập và xưởng làm giả."
+      ],
+      "trapTag": "THPT_SUMMARY_P2",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Mock THPT 5 • Đọc 2 (35)"
+    },
+    {
+      "id": "tm5_r2_06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r2",
+      "difficulty": "MOCK",
+      "prompt": "The word 'obsolete' in paragraph 4 is OPPOSITE in meaning to what?",
+      "segments": [],
+      "options": [
+        "outdated",
+        "fragile",
+        "up-to-date",
+        "expensive"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'outdated' đồng nghĩa với 'obsolete'.",
+        "Sai: 'fragile' (dễ vỡ) không phải trái nghĩa của lỗi thời.",
+        "Đúng: 'obsolete' nghĩa là lỗi thời, không còn dùng được; trái nghĩa là 'up-to-date' (cập nhật, hợp thời).",
+        "Sai: 'expensive' chỉ giá cả, không trái nghĩa trực tiếp."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "Mock THPT 5 • Đọc 2 (36)"
+    },
+    {
+      "id": "tm5_r2_07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r2",
+      "difficulty": "MOCK",
+      "prompt": "According to the passage, which statement is TRUE?",
+      "segments": [],
+      "options": [
+        "Modular design proves repairable devices must be bulky and unattractive.",
+        "Pull-tab battery adhesives and standardized screws can allow fast servicing without sacrificing sleek design.",
+        "Right-to-repair statutes eliminate the need for prolonged software security updates.",
+        "Most two-year-old smartphones cost less to repair than to replace."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đoạn 3 khẳng định máy tính xách tay mô-đun và điện thoại thiết kế công bằng vẫn giữ dáng mỏng đẹp ('preserve sleek profiles').",
+        "Đúng: đoạn 3 xác nhận keo kéo pin, ốc tiêu chuẩn và sơ đồ QR giúp kỹ thuật viên thay linh kiện trong 20 phút mà vẫn giữ thiết kế gọn đẹp.",
+        "Sai: đoạn 4 nhấn mạnh luật pháp thôi là chưa đủ; vẫn rất cần cập nhật bảo mật phần mềm dài hạn.",
+        "Sai: đoạn 1 mở đầu bằng thực tế chi phí sửa gần ngang mua máy mới."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "Mock THPT 5 • Đọc 2 (37)"
+    },
+    {
+      "id": "tm5_r2_08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r2",
+      "difficulty": "MOCK",
+      "prompt": "Which sentence best paraphrases 'Without prolonged software support, a freshly restored phone with a new battery can still grow obsolete overnight'?",
+      "segments": [],
+      "options": [
+        "Replacing a worn battery guarantees that a smartphone will remain secure for decades.",
+        "Software developers refuse to release updates for devices with original batteries.",
+        "New hardware components automatically install their own security updates overnight.",
+        "Even after physical repairs, a phone quickly becomes unusable if long-term software updates stop."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: trái hoàn toàn cảnh báo rằng thay pin mới vẫn không cứu nổi máy nếu mất cập nhật phần mềm.",
+        "Sai: xuyên tạc nội dung gốc về thái độ nhà phát triển.",
+        "Sai: sai thực tế kỹ thuật và không có trong bài.",
+        "Đúng: giữ trọn nghĩa rằng dù đã sửa phần cứng/thay pin mới, điện thoại vẫn nhanh chóng thành lỗi thời nếu ngừng hỗ trợ phần mềm lâu dài."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "Mock THPT 5 • Đọc 2 (38)"
+    },
+    {
+      "id": "tm5_r2_09",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r2",
+      "difficulty": "MOCK",
+      "prompt": "What can be inferred about displaying repairability scores beside retail price tags?",
+      "segments": [],
+      "options": [
+        "It forces factories to abandon waterproof smartphones altogether.",
+        "It lowers repair costs only for luxury laptop models.",
+        "It uses consumer choice to nudge companies toward building more durable devices.",
+        "It prevents neighborhood technicians from reading QR-linked manuals."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: bài không hề suy diễn rằng công bố điểm sửa chữa khiến hãng phải bỏ tính năng chống nước.",
+        "Sai: không giới hạn riêng dòng laptop cao cấp.",
+        "Đúng: đoạn 3 nêu điểm sửa chữa minh bạch dịch chuyển cạnh tranh thị trường vì người mua sẽ ưu ái các thương hiệu làm máy bền lâu.",
+        "Sai: ngược lại, các sơ đồ QR giúp kỹ thuật viên sửa nhanh hơn."
+      ],
+      "trapTag": "THPT_INFERENCE",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "Mock THPT 5 • Đọc 2 (39)"
+    },
+    {
+      "id": "tm5_r2_10",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm5_r2",
+      "difficulty": "MOCK",
+      "prompt": "Which of the following best summarizes the entire passage?",
+      "segments": [],
+      "options": [
+        "Right-to-repair efforts face commercial resistance from manufacturers, yet combining repairable design, public scores, local skills, and longer software support can cut waste and save money.",
+        "Consumers should learn to solder complex circuit boards themselves instead of visiting trained repair shops.",
+        "Waterproof smartphones cannot legally be repaired under European and Asian trade regulations.",
+        "Lowering electronics prices is the only effective strategy for conserving scarce earth minerals."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: bao quát toàn bộ mạch lập luận 4 đoạn: rào cản sửa chữa, lập luận và động cơ thương mại của hãng, giải pháp thiết kế/điểm minh bạch và yêu cầu đồng bộ kỹ thuật viên–phần mềm để giảm rác điện tử và tiết kiệm chi phí.",
+        "Sai: bài nhấn mạnh vai trò của kỹ thuật viên địa phương có tay nghề, không khuyên người dùng tự hàn bo mạch phức tạp.",
+        "Sai: bịa chi tiết trái ngược mục tiêu luật quyền sửa chữa.",
+        "Sai: bài nhấn mạnh kéo dài vòng đời thiết bị chứ không phải giảm giá bán máy mới."
+      ],
+      "trapTag": "THPT_MAIN_IDEA",
+      "evidenceSentenceIdx": 15,
+      "sourceLabel": "Mock THPT 5 • Đọc 2 (40)"
+    },
+    {
+      "id": "tm6_ad_01",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (1) in the advertisement.",
+      "segments": [],
+      "options": [
+        "two-week creative audio workshop",
+        "audio creative two-week workshop",
+        "creative two-week audio workshop",
+        "workshop creative two-week audio"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: tính từ nhận xét 'creative' phải đứng trước cụm định lượng thời gian 'two-week'.",
+        "Sai: danh từ bổ nghĩa loại hình 'audio' phải đứng sát danh từ chính 'workshop'.",
+        "Đúng: trật tự chuẩn: nhận xét 'creative' + thời lượng 'two-week' + danh từ bổ nghĩa 'audio' + danh từ chính 'workshop'.",
+        "Sai: danh từ chính 'workshop' phải đứng cuối cụm danh từ."
+      ],
+      "trapTag": "THPT_AD_WORD_ORDER",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "Mock THPT 6 • Quảng cáo (1)"
+    },
+    {
+      "id": "tm6_ad_02",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (2) in the advertisement.",
+      "segments": [],
+      "options": [
+        "worked",
+        "working",
+        "are working",
+        "which work"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: quá khứ phân từ bị động 'worked' không hợp nghĩa chủ động của học viên thực hành trong phòng thu.",
+        "Đúng: hiện tại phân từ chủ động 'working' rút gọn mệnh đề quan hệ 'who work / who are working inside...'.",
+        "Sai: thừa động từ chia thì khi câu đã có động từ chính 'will learn'.",
+        "Sai: đại từ quan hệ 'which' không dùng thay cho danh từ chỉ người 'Participants'."
+      ],
+      "trapTag": "THPT_AD_REDUCED_REL",
+      "evidenceSentenceIdx": 3,
+      "sourceLabel": "Mock THPT 6 • Quảng cáo (2)"
+    },
+    {
+      "id": "tm6_ad_03",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (3) in the advertisement.",
+      "segments": [],
+      "options": [
+        "out",
+        "in",
+        "aside",
+        "back"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: cụm động từ 'set out to V' nghĩa là bắt đầu lên đường/bắt tay thực hiện hoạt động ghi âm thực địa.",
+        "Sai: 'set in' dùng cho thời tiết xấu hoặc dịch bệnh bắt đầu kéo dài.",
+        "Sai: 'set aside' nghĩa là để dành (thời gian/tiền bạc), cần tân ngữ đi kèm.",
+        "Sai: 'set back' nghĩa là làm trì hoãn hoặc tiêu tốn, sai nghĩa và cấu trúc."
+      ],
+      "trapTag": "THPT_AD_PHRASAL_VERB",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Mock THPT 6 • Quảng cáo (3)"
+    },
+    {
+      "id": "tm6_ad_04",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (4) in the advertisement.",
+      "segments": [],
+      "options": [
+        "to",
+        "at",
+        "for",
+        "with"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: cấu trúc 'be familiar to + người' ngược chủ thể; ở đây người làm quen với thiết bị phải dùng 'with'.",
+        "Sai: 'familiar at' sai giới từ.",
+        "Sai: 'familiar for' không tồn tại.",
+        "Đúng: cấu trúc chuẩn 'become familiar with something' (làm quen, thành thạo với thiết bị/phần mềm)."
+      ],
+      "trapTag": "THPT_AD_PREP",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Mock THPT 6 • Quảng cáo (4)"
+    },
+    {
+      "id": "tm6_ad_05",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (5) in the advertisement.",
+      "segments": [],
+      "options": [
+        "publishing",
+        "publish",
+        "to publish",
+        "published"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: sau danh từ 'the opportunity' không dùng V-ing trực tiếp (muốn dùng V-ing phải có giới từ 'of').",
+        "Sai: thiếu 'to' trước động từ nguyên thể.",
+        "Đúng: cấu trúc chuẩn 'have the opportunity to V' (có cơ hội đăng tải tập podcast).",
+        "Sai: phân từ 'published' sai cấu trúc ngữ pháp."
+      ],
+      "trapTag": "THPT_AD_VERB_PATTERN",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Mock THPT 6 • Quảng cáo (5)"
+    },
+    {
+      "id": "tm6_ad_06",
+      "type": "THPT_AD_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_ad",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (6) in the advertisement.",
+      "segments": [],
+      "options": [
+        "make",
+        "do",
+        "take",
+        "give"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: cụm cố định 'make your voice heard' (khiến tiếng nói của bạn được lắng nghe).",
+        "Sai: 'do your voice heard' sai kết hợp từ.",
+        "Sai: 'take your voice heard' sai ngữ pháp và nghĩa.",
+        "Sai: 'give your voice heard' sai cấu trúc."
+      ],
+      "trapTag": "THPT_AD_COLLOCATION",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Mock THPT 6 • Quảng cáo (6)"
+    },
+    {
+      "id": "tm6_lf_01",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (7) in the leaflet.",
+      "segments": [],
+      "options": [
+        "number",
+        "amount",
+        "couple",
+        "dozen"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'a number of' chỉ dùng với danh từ đếm được số nhiều.",
+        "Đúng: 'a steady amount of + danh từ không đếm được' ('cool electrolyte water' = nước điện giải mát).",
+        "Sai: 'a couple of' đi với danh từ đếm được số nhiều.",
+        "Sai: 'a dozen of' đi với danh từ đếm được số nhiều."
+      ],
+      "trapTag": "THPT_LEAF_QUANTIFIER",
+      "evidenceSentenceIdx": 3,
+      "sourceLabel": "Mock THPT 6 • Tờ rơi (7)"
+    },
+    {
+      "id": "tm6_lf_02",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (8) in the leaflet.",
+      "segments": [],
+      "options": [
+        "another",
+        "others",
+        "other",
+        "the other"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'another' chỉ một người bất kỳ thêm vào trong nhóm nhiều hơn hai người, không khớp cấu trúc cặp đôi 'Pair up'.",
+        "Sai: 'others' mang nghĩa số nhiều, không hòa hợp động từ số ít 'tracks'.",
+        "Sai: 'other' cần danh từ đi sau mới đứng làm chủ ngữ.",
+        "Đúng: cặp hai vận động viên ('Pair up with a teammate') dùng chuẩn cấu trúc 'one athlete ... the other' (người còn lại)."
+      ],
+      "trapTag": "THPT_LEAF_OTHER",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Mock THPT 6 • Tờ rơi (8)"
+    },
+    {
+      "id": "tm6_lf_03",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (9) in the leaflet.",
+      "segments": [],
+      "options": [
+        "call off",
+        "take after",
+        "go over",
+        "look up to"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: cụm động từ 'call off' nghĩa là hủy bỏ/dừng ngay các trận đấu tập cường độ cao khi chỉ số nhiệt nguy hiểm.",
+        "Sai: 'take after' nghĩa là giống ai đó trong gia đình.",
+        "Sai: 'go over' nghĩa là rà soát/ôn lại, sai ngữ cảnh thời tiết nguy hiểm.",
+        "Sai: 'look up to' nghĩa là kính trọng ai đó."
+      ],
+      "trapTag": "THPT_LEAF_PHRASAL",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Mock THPT 6 • Tờ rơi (9)"
+    },
+    {
+      "id": "tm6_lf_04",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (10) in the leaflet.",
+      "segments": [],
+      "options": [
+        "Because of",
+        "Despite",
+        "In case of",
+        "Thanks to"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'Because of' diễn tả nguyên nhân, trái logic câu ('dù thể lực tốt vẫn có thể kiệt sức vì nhiệt').",
+        "Đúng: 'Despite + cụm danh từ' diễn tả quan hệ nhượng bộ chuẩn xác.",
+        "Sai: 'In case of' (trong trường hợp) không hợp ngữ nghĩa.",
+        "Sai: 'Thanks to' (nhờ có) ngược hẳn kết quả bị kiệt sức."
+      ],
+      "trapTag": "THPT_LEAF_LINKING",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Mock THPT 6 • Tờ rơi (10)"
+    },
+    {
+      "id": "tm6_lf_05",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (11) in the leaflet.",
+      "segments": [],
+      "options": [
+        "adapt",
+        "adaptive",
+        "adaptation",
+        "adaptably"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'adapt' là động từ, không hoàn chỉnh cụm danh từ sau tính từ 'gradual'.",
+        "Sai: 'adaptive' là tính từ, thiếu danh từ chính sau cụm 'gradual heat'.",
+        "Đúng: cần danh từ 'adaptation' để tạo cụm danh từ 'gradual heat adaptation' (sự thích nghi nhiệt dần dần).",
+        "Sai: 'adaptably' là trạng từ, sai vị trí ngữ pháp."
+      ],
+      "trapTag": "THPT_LEAF_NOUN_FORM",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "Mock THPT 6 • Tờ rơi (11)"
+    },
+    {
+      "id": "tm6_lf_06",
+      "type": "THPT_LEAFLET_CLOZE",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_leaf",
+      "difficulty": "MOCK",
+      "prompt": "Choose the best option to fill blank (12) in the leaflet.",
+      "segments": [],
+      "options": [
+        "stamina",
+        "stadium",
+        "statue",
+        "stance"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'stamina' nghĩa là sức bền thể lực dài hạn của vận động viên.",
+        "Sai: 'stadium' (sân vận động) là từ bẫy gần âm cùng chủ đề thể thao.",
+        "Sai: 'statue' (bức tượng) sai nghĩa hoàn toàn.",
+        "Sai: 'stance' (thế đứng/lập trường) không khớp ý bảo vệ sức bền đường dài."
+      ],
+      "trapTag": "THPT_LEAF_VOCAB",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "Mock THPT 6 • Tờ rơi (12)"
+    },
+    {
+      "id": "tm6_or_01",
+      "type": "THPT_ORDERING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Mark the letter A, B, C, or D to indicate the best arrangement of utterances to make a meaningful exchange.",
+      "segments": [
+        "a. Duc: That works for me—I will bring my acoustic guitar right after chemistry.",
+        "b. Duc: Have you booked a quiet room for our duet rehearsal this afternoon?",
+        "c. Vy: Yes, the arts monitor just reserved Room 108 for us from four to five."
+      ],
+      "options": [
+        "b-a-c",
+        "c-b-a",
+        "a-c-b",
+        "b-c-a"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: Đức chưa nghe khung giờ từ Vy (c) thì không thể đáp 'That works for me' (a).",
+        "Sai: câu trả lời 'Yes' ở (c) không thể đứng trước câu hỏi (b).",
+        "Sai: (a) là câu chốt đồng ý khung giờ, không thể mở đầu.",
+        "Đúng: Đức hỏi đã đặt phòng tập chưa (b) -> Vy xác nhận phòng 108 lúc 4–5 giờ (c) -> Đức đồng ý và hẹn mang đàn guitar sau giờ Hóa (a)."
+      ],
+      "trapTag": "THPT_ORD_DIALOG3",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock THPT 6 • Sắp xếp (13)"
+    },
+    {
+      "id": "tm6_or_02",
+      "type": "THPT_ORDERING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Mark the letter A, B, C, or D to indicate the best arrangement of utterances to make a meaningful exchange.",
+      "segments": [
+        "a. Tuan: Good point—I can trim two bulky charts and focus on one clear timeline.",
+        "b. Hoa: How did our practice run go with the three-minute speaking timer?",
+        "c. Hoa: Awesome, let's do one final timed run during morning break tomorrow.",
+        "d. Hoa: In that case, we should tighten the middle section before adding extra quotes.",
+        "e. Tuan: Pretty smoothly at first, though I ran forty seconds over on the second slide."
+      ],
+      "options": [
+        "b-e-d-a-c",
+        "b-d-e-a-c",
+        "e-b-d-a-c",
+        "b-e-a-d-c"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: Hoa hỏi kết quả chạy thử bấm giờ 3 phút (b) -> Tuấn báo quá 40 giây ở slide hai (e) -> Hoa góp ý rút gọn phần giữa 'In that case' (d) -> Tuấn đồng tình 'Good point' và đề xuất cắt hai biểu đồ rườm rà (a) -> Hoa chốt buổi chạy thử cuối giờ ra chơi sáng mai (c).",
+        "Sai: 'In that case' (d) phải nối sau thông tin bị quá giờ ở (e).",
+        "Sai: câu trả lời (e) không thể đứng trước câu hỏi (b).",
+        "Sai: 'Good point' ở (a) phản hồi trực tiếp đề xuất của Hoa ở (d) nên không thể đảo trước (d)."
+      ],
+      "trapTag": "THPT_ORD_DIALOG5",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock THPT 6 • Sắp xếp (14)"
+    },
+    {
+      "id": "tm6_or_03",
+      "type": "THPT_ORDERING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful email.",
+      "segments": [
+        "a. Having studied biology for three years, I would love to help visiting children identify native orchids and medicinal herbs.",
+        "b. Dear Ms. Hanh, I am writing to apply for the weekend youth guide position advertised on the City Botanical Garden noticeboard.",
+        "c. Please let me know if I may drop by this Friday afternoon for a brief orientation chat.",
+        "d. Warm regards, Gia Bao.",
+        "e. Besides my classroom background, I have also led campus nature walks for sixth graders during our school's eco-week."
+      ],
+      "options": [
+        "b-e-a-c-d",
+        "b-a-e-c-d",
+        "a-b-e-c-d",
+        "b-a-c-e-d"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: cụm 'Besides my classroom background' (e) phải đứng sau câu nêu nền tảng học Sinh học ở (a).",
+        "Đúng: lời chào và vị trí ứng tuyển (b) -> nền tảng học tập môn Sinh (a) -> bổ sung kinh nghiệm thực tế 'Besides my classroom background' (e) -> đề nghị lịch trao đổi chiều thứ Sáu (c) -> lời kết thư (d).",
+        "Sai: không thể đặt nội dung (a) trước lời chào mở thư (b).",
+        "Sai: đặt câu kinh nghiệm (e) sau lời hẹn phỏng vấn (c) làm đứt mạch tự giới thiệu."
+      ],
+      "trapTag": "THPT_ORD_LETTER",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock THPT 6 • Sắp xếp (15)"
+    },
+    {
+      "id": "tm6_or_04",
+      "type": "THPT_ORDERING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a cohesive paragraph.",
+      "segments": [
+        "a. Beneath those shallow planters, hidden gutters channel storm runoff into underground tanks instead of flooding nearby sidewalks.",
+        "b. To make summer commuting more bearable, several cities have begun topping metal bus shelters with hardy drought-tolerant sedum plants.",
+        "c. As a result, although each shelter spans only a few square meters, dozens linked along an avenue turn bare transit lanes into cooler, pollinator-friendly corridors.",
+        "d. Unlike bare steel canopies that radiate trapped heat downward, these living roofs cool waiting passengers by several degrees.",
+        "e. Maintenance teams merely inspect the lightweight mats twice a year, keeping upkeep budgets surprisingly modest."
+      ],
+      "options": [
+        "b-a-d-e-c",
+        "d-b-a-e-c",
+        "b-d-a-e-c",
+        "b-d-e-a-c"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: đặt (d) 'these living roofs' sau hệ thống máng thoát nước (a) kém liền mạch hơn nối trực tiếp sau (b).",
+        "Sai: câu mở đoạn không thể dùng 'these living roofs' trước khi giới thiệu nhà chờ xe buýt mái xanh ở (b).",
+        "Đúng: giới thiệu mái xanh nhà chờ (b) -> hiệu quả làm mát so với mái thép trần (d) -> lợi ích thoát nước mưa bên dưới khay trồng (a) -> chi phí bảo trì thấp (e) -> câu tổng kết quy mô toàn tuyến 'As a result' (c).",
+        "Sai: tách chi tiết cấu tạo 'Beneath those shallow planters' (a) ra sau câu bảo trì (e) khiến mạch mô tả bị gián đoạn."
+      ],
+      "trapTag": "THPT_ORD_PARA1",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock THPT 6 • Sắp xếp (16)"
+    },
+    {
+      "id": "tm6_or_05",
+      "type": "THPT_ORDERING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": null,
+      "difficulty": "MOCK",
+      "prompt": "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a cohesive paragraph.",
+      "segments": [
+        "a. Whenever a student tries to explain photosynthesis or supply curves in plain everyday language, vague assumptions surface immediately.",
+        "b. Highlighting colorful textbook lines often feels productive, yet passive rereading frequently creates an illusion of mastery.",
+        "c. Consequently, reserving ten minutes at the end of each study session to teach a topic aloud turns fragile familiarity into durable understanding.",
+        "d. Returning briefly to the chapter to patch those specific blind spots then cements the logic far more firmly than another silent skim.",
+        "e. Cognitive psychologists therefore recommend a livelier test: explaining the main idea aloud to a classmate or even an empty chair."
+      ],
+      "options": [
+        "b-a-e-d-c",
+        "e-b-a-d-c",
+        "b-e-d-a-c",
+        "b-e-a-d-c"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đặt ví dụ diễn giải thành tiếng (a) trước câu khuyến nghị phương pháp đó ở (e).",
+        "Sai: từ nối 'therefore' ở (e) không thể đứng mở đầu đoạn văn.",
+        "Sai: cụm 'those specific blind spots' ở (d) chưa có 'vague assumptions' ở (a) đứng ngay trước.",
+        "Đúng: nêu ảo giác thông hiểu khi tô sáng/đọc lại thụ động (b) -> khuyến nghị giảng thành tiếng 'therefore' (e) -> tác dụng làm lộ lỗ hổng mơ hồ (a) -> quay lại vá 'those specific blind spots' (d) -> câu kết luận 'Consequently' (c)."
+      ],
+      "trapTag": "THPT_ORD_PARA2",
+      "evidenceSentenceIdx": null,
+      "sourceLabel": "Mock THPT 6 • Sắp xếp (17)"
+    },
+    {
+      "id": "tm6_cl_01",
+      "type": "THPT_CLAUSE_INSERT",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_clause",
+      "difficulty": "MOCK",
+      "prompt": "Choose the option that best completes blank (18) in the passage.",
+      "segments": [],
+      "options": [
+        "that rarely require rainfall records or elevation maps during monsoon storms",
+        "which often struggle to generate accurate warnings where physical river gauges remain sparse",
+        "whose engineers built concrete bridges across every dry mountain canyon",
+        "producing reliable seven-day alerts without collecting any weather information"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: không dùng 'that' sau dấu phẩy trong mệnh đề quan hệ không xác định và sai sự thật chuyên môn.",
+        "Đúng: mệnh đề quan hệ không xác định ', which often struggle...' nêu đúng điểm yếu của mô hình thủy văn truyền thống ở lưu vực thiếu trạm đo, dẫn sang câu tiếp theo 'To close that forecasting gap'.",
+        "Sai: lạc đề hoàn toàn khỏi mô hình tính dòng chảy lũ.",
+        "Sai: trái ngược với câu sau đang nói về khoảng trống dự báo cần lấp đầy."
+      ],
+      "trapTag": "THPT_CLS_REL",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "Mock THPT 6 • Chèn mệnh đề (18)"
+    },
+    {
+      "id": "tm6_cl_02",
+      "type": "THPT_CLAUSE_INSERT",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_clause",
+      "difficulty": "MOCK",
+      "prompt": "Choose the option that best completes blank (19) in the passage.",
+      "segments": [],
+      "options": [
+        "these AI systems can estimate flood peaks even for unmonitored rural tributaries",
+        "local rice farmers immediately stop checking weather radio announcements",
+        "wooden riverboats double their cargo capacity during severe cyclones",
+        "upstream rain clouds disappear before reaching coastal lowlands"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: chủ ngữ 'these AI systems' khớp hoàn toàn phân từ đầu câu 'Trained across thousands of diverse watersheds worldwide'.",
+        "Sai: lỗi chủ ngữ lơ lửng (nông dân không được huấn luyện trên hàng nghìn lưu vực) và sai logic an toàn.",
+        "Sai: không khớp chủ ngữ phân từ đầu câu và phi lý.",
+        "Sai: mây mưa không thể được huấn luyện như hệ thống AI."
+      ],
+      "trapTag": "THPT_CLS_MAIN",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Mock THPT 6 • Chèn mệnh đề (19)"
+    },
+    {
+      "id": "tm6_cl_03",
+      "type": "THPT_CLAUSE_INSERT",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_clause",
+      "difficulty": "MOCK",
+      "prompt": "Choose the option that best completes blank (20) in the passage.",
+      "segments": [],
+      "options": [
+        "although elderly relatives prefer ignoring rising riverbanks until midnight",
+        "because technical dashboards forbid translating water depths into plain speech",
+        "so families have practical time to move livestock, documents, and elders to higher ground",
+        "unless local loudspeakers remain switched off throughout the rainy season"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: phi lý và ngược mục đích cảnh báo sớm.",
+        "Sai: sai logic nhân quả.",
+        "Đúng: mệnh đề chỉ mục đích/kết quả 'so families have practical time...' giải thích vì sao cảnh báo phải tới loa làng và điện thoại bằng ngôn ngữ dễ hiểu.",
+        "Sai: trái ngược yêu cầu phát tin qua loa truyền thanh địa phương."
+      ],
+      "trapTag": "THPT_CLS_PURPOSE",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Mock THPT 6 • Chèn mệnh đề (20)"
+    },
+    {
+      "id": "tm6_cl_04",
+      "type": "THPT_CLAUSE_INSERT",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_clause",
+      "difficulty": "MOCK",
+      "prompt": "Choose the option that best completes blank (21) in the passage.",
+      "segments": [],
+      "options": [
+        "Historical streamflow archives already contain every possible future storm pattern",
+        "Physical river gauges have therefore been permanently dismantled across Asia",
+        "Forecasting agencies no longer employ trained hydrologists during typhoon months",
+        "Purely statistical models can misjudge unprecedented deluges unless paired with physical river knowledge and human oversight"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: mâu thuẫn trực tiếp câu trước đang nói lượng mưa cực đoan vượt ngoài dữ liệu lịch sử.",
+        "Sai: ngược câu cuối đang nhấn mạnh kết hợp cảm biến mặt đất.",
+        "Sai: trái tinh thần phối hợp chuyên gia con người và AI.",
+        "Đúng: liên kết mượt giữa hạn chế dữ liệu lịch sử (câu 9) và giải pháp lai kết hợp AI + cảm biến + cộng đồng (câu cuối)."
+      ],
+      "trapTag": "THPT_CLS_CONTRAST",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "Mock THPT 6 • Chèn mệnh đề (21)"
+    },
+    {
+      "id": "tm6_cl_05",
+      "type": "THPT_CLAUSE_INSERT",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_clause",
+      "difficulty": "MOCK",
+      "prompt": "Choose the option that best completes blank (22) in the passage.",
+      "segments": [],
+      "options": [
+        "who replace every village evacuation plan with automated robots",
+        "that give vulnerable river communities a fairer chance to weather extreme storms",
+        "which forcing hydrologists to abandon satellite rainfall monitoring",
+        "what eliminate tropical monsoons from coastal watersheds completely"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đại từ 'who' không dùng cho danh từ chỉ vật 'networks' và sai nội dung.",
+        "Đúng: mệnh đề quan hệ xác định 'that give...' bổ nghĩa cho 'resilient warning networks' và chốt trọn vẹn giá trị nhân văn của cảnh báo sớm.",
+        "Sai: thiếu động từ chia thì sau 'which' ('which forcing') và ngược ý bài.",
+        "Sai: 'what' không dùng làm đại từ quan hệ sau danh từ tiền ngữ, hơn nữa hệ thống cảnh báo không xóa bỏ được gió mùa."
+      ],
+      "trapTag": "THPT_CLS_REL_VAL",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "Mock THPT 6 • Chèn mệnh đề (22)"
+    },
+    {
+      "id": "tm6_r1_01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r1",
+      "difficulty": "MOCK",
+      "prompt": "Which of the following spaces is NOT mentioned in paragraph 1 as being converted into a pocket park?",
+      "segments": [],
+      "options": [
+        "Tiny vacant lots",
+        "Alley corners",
+        "Unused parking strips",
+        "Underground subway tunnels"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đoạn 1 nêu trực tiếp các khu đất trống nhỏ ('tiny vacant lots').",
+        "Sai: đoạn 1 nêu trực tiếp các góc hẻm ('alley corners').",
+        "Sai: đoạn 1 nêu trực tiếp dải đỗ xe bỏ trống ('unused parking strips').",
+        "Đúng: đường hầm tàu điện ngầm không hề được nhắc tới trong đoạn 1."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "Mock THPT 6 • Đọc 1 (23)"
+    },
+    {
+      "id": "tm6_r1_02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r1",
+      "difficulty": "MOCK",
+      "prompt": "The word 'feasible' in paragraph 1 is OPPOSITE in meaning to which of the following?",
+      "segments": [],
+      "options": [
+        "impractical",
+        "convenient",
+        "profitable",
+        "achievable"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'feasible' nghĩa là khả thi, thực hiện được; trái nghĩa trực tiếp là 'impractical' (không khả thi/phi thực tế).",
+        "Sai: 'convenient' (tiện lợi) không phải trái nghĩa.",
+        "Sai: 'profitable' (sinh lời) lệch trục nghĩa.",
+        "Sai: 'achievable' đồng nghĩa với 'feasible'."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "Mock THPT 6 • Đọc 1 (24)"
+    },
+    {
+      "id": "tm6_r1_03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r1",
+      "difficulty": "MOCK",
+      "prompt": "The word 'it' in paragraph 2 refers to what?",
+      "segments": [],
+      "options": [
+        "an adjacent asphalt avenue",
+        "a well-shaded pocket park",
+        "a midday errand",
+        "dry street air"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đại lộ nhựa đường liền kề nóng hơn 2–4 độ nên không thể là nơi trú nắng dễ chịu.",
+        "Đúng: câu gốc đối chiếu 'a well-shaded pocket park' mát hơn đại lộ nhựa đường nên người đi bộ nhận ra 'it' (công viên bỏ túi có bóng râm ấy) là chốn nghỉ mát lý tưởng.",
+        "Sai: việc vặt giữa trưa chỉ bối cảnh thời điểm.",
+        "Sai: không khí đường phố khô nóng không phải nơi trú chân."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "Mock THPT 6 • Đọc 1 (25)"
+    },
+    {
+      "id": "tm6_r1_04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r1",
+      "difficulty": "MOCK",
+      "prompt": "The word 'blistering' in paragraph 2 could best be replaced by what?",
+      "segments": [],
+      "options": [
+        "damp",
+        "cracked",
+        "scorching",
+        "shaded"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'damp' (ẩm ướt) ngược bối cảnh mặt đá nóng rát khiến mưa bốc hơi nhanh.",
+        "Sai: 'cracked' (nứt nẻ) chỉ trạng thái bề mặt, không chỉ nhiệt độ cực cao.",
+        "Đúng: 'blistering stone' nghĩa là mặt đá nóng rát bỏng, đồng nghĩa 'scorching'.",
+        "Sai: 'shaded' (râm mát) trái nghĩa."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "Mock THPT 6 • Đọc 1 (26)"
+    },
+    {
+      "id": "tm6_r1_05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r1",
+      "difficulty": "MOCK",
+      "prompt": "Which of the following best paraphrases the opening sentence of paragraph 4: 'tiny neighborhood gardens cannot neutralize citywide heatwaves on their own, nor can they substitute for larger ecological reserves or cleaner public transit'?",
+      "segments": [],
+      "options": [
+        "Pocket parks completely eliminate extreme citywide heatwaves without needing clean public transit.",
+        "Small neighborhood parks alone are not enough to stop citywide heatwaves or replace major green reserves and sustainable transit.",
+        "Municipalities are closing large ecological reserves to construct smaller apartment gardens.",
+        "Cleaner public transit has made neighborhood tree canopies unnecessary in modern cities."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: ngược nghĩa hoàn toàn với 'cannot neutralize... on their own'.",
+        "Đúng: truyền tải đầy đủ hai giới hạn: tự thân vườn nhỏ không triệt tiêu nổi đợt nắng nóng toàn thành phố và không thay thế được khu bảo tồn lớn hay giao thông công cộng sạch.",
+        "Sai: bịa chi tiết đóng cửa khu bảo tồn.",
+        "Sai: bài khẳng định công viên bỏ túi và giao thông sạch bổ trợ nhau, không loại trừ nhau."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "Mock THPT 6 • Đọc 1 (27)"
+    },
+    {
+      "id": "tm6_r1_06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r1",
+      "difficulty": "MOCK",
+      "prompt": "According to the passage, which of the following is TRUE?",
+      "segments": [],
+      "options": [
+        "Shallow-rooted ornamental grass cuts city water expenses during long dry spells.",
+        "Dense hedges blocking sightlines make pocket parks feel much safer after sunset.",
+        "Pocket parks cool nearby areas through tree shade, moisture release from leaves, and permeable ground surfaces.",
+        "Expanding huge central parks is usually cheap in crowded inner-city districts."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: đoạn 3 cảnh báo cỏ cảnh rễ nông cần tưới hàng ngày làm căng ngân sách đô thị.",
+        "Sai: đoạn 3 cho biết hàng rào rậm khuất tầm nhìn khiến người đi bộ ngại bước vào sau hoàng hôn.",
+        "Đúng: đoạn 2 nêu đầy đủ 3 cơ chế làm mát: tán cây che nắng, thoát hơi ẩm qua lá (evapotranspiration) và bề mặt thấm nước như sỏi/vườn mưa.",
+        "Sai: đoạn 1 khẳng định giá đất nội đô tăng vọt khiến việc mở công viên trung tâm lớn hiếm khi khả thi."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Mock THPT 6 • Đọc 1 (28)"
+    },
+    {
+      "id": "tm6_r1_07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r1",
+      "difficulty": "MOCK",
+      "prompt": "In which paragraph does the writer warn about design mistakes involving maintenance costs and evening safety?",
+      "segments": [],
+      "options": [
+        "Paragraph 1",
+        "Paragraph 2",
+        "Paragraph 3",
+        "Paragraph 4"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: đoạn 1 bàn hiệu ứng đảo nhiệt và sự ra đời của công viên bỏ túi.",
+        "Sai: đoạn 2 giải thích cơ chế vật lý và số liệu làm mát vi khí hậu.",
+        "Đúng: đoạn 3 cảnh báo cỏ tốn nước gây tốn ngân sách và bụi rậm che tầm nhìn gây ngại bước vào buổi tối.",
+        "Sai: đoạn 4 bàn giới hạn quy mô và ưu thế gần kề khu dân cư."
+      ],
+      "trapTag": "THPT_LOCATE_1",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "Mock THPT 6 • Đọc 1 (29)"
+    },
+    {
+      "id": "tm6_r1_08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r1",
+      "difficulty": "MOCK",
+      "prompt": "In which paragraph does the writer highlight the advantage of placing green shade within a short walk of apartment homes?",
+      "segments": [],
+      "options": [
+        "Paragraph 1",
+        "Paragraph 2",
+        "Paragraph 3",
+        "Paragraph 4"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đoạn 1 chỉ nêu vị trí tận dụng đất trống, chưa nhấn mạnh khoảng cách đi bộ ba phút từ chung cư.",
+        "Sai: đoạn 2 tập trung cơ chế hạ nhiệt và số đo cảm biến nhiệt.",
+        "Sai: đoạn 3 tập trung thiết kế cây bản địa và tầm nhìn an toàn.",
+        "Đúng: đoạn 4 nhấn mạnh ưu điểm lớn nhất là sự gần gũi ('proximity'), đặt bóng râm chỉ cách cầu thang chung cư ba phút đi bộ."
+      ],
+      "trapTag": "THPT_LOCATE_2",
+      "evidenceSentenceIdx": 12,
+      "sourceLabel": "Mock THPT 6 • Đọc 1 (30)"
+    },
+    {
+      "id": "tm6_r2_01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r2",
+      "difficulty": "MOCK",
+      "prompt": "Where in paragraph 1 does the following sentence best fit? 'Fuelled by strong iced coffee and glowing tablets, they assume that keeping their eyes open longer automatically yields higher exam scores.'",
+      "segments": [],
+      "options": [
+        "[I]",
+        "[II]",
+        "[III]",
+        "[IV]"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: ở [I], đại từ 'they' chưa có chủ thể học sinh trung học nào được giới thiệu.",
+        "Đúng: đặt tại [II] giúp 'they' nối trực tiếp về 'many high schoolers' ở câu đầu, làm rõ giả định thức lâu đạt điểm cao rồi chuyển mượt sang lời phản bác 'Yet neuroscientists...' ngay sau.",
+        "Sai: đặt tại [III] làm 'they' quy chiếu nhầm sang 'neuroscientists' và cắt đứt mạch giải thích cấu trúc giấc ngủ.",
+        "Sai: đặt tại [IV] vừa lệch quy chiếu đại từ vừa cắt mạch dẫn từ khái niệm 'sleep architecture' sang đoạn 2."
+      ],
+      "trapTag": "THPT_INSERT_SENT",
+      "evidenceSentenceIdx": 0,
+      "sourceLabel": "Mock THPT 6 • Đọc 2 (31)"
+    },
+    {
+      "id": "tm6_r2_02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r2",
+      "difficulty": "MOCK",
+      "prompt": "The word 'amputates' in paragraph 2 could best be replaced by what?",
+      "segments": [],
+      "options": [
+        "cuts off",
+        "extends",
+        "strengthens",
+        "records"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'disproportionately amputates' dùng ẩn dụ cắt cụt/cắt mất không cân xứng các chu kỳ REM cuối đêm, đồng nghĩa 'cuts off'.",
+        "Sai: 'extends' (kéo dài) trái nghĩa hoàn toàn.",
+        "Sai: 'strengthens' (củng cố) trái nghĩa.",
+        "Sai: 'records' (ghi chép) sai nghĩa ngữ cảnh."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Mock THPT 6 • Đọc 2 (32)"
+    },
+    {
+      "id": "tm6_r2_03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r2",
+      "difficulty": "MOCK",
+      "prompt": "The word 'it' in paragraph 2 refers to what?",
+      "segments": [],
+      "options": [
+        "creative insight",
+        "deep slow-wave sleep",
+        "cutting sleep from eight hours down to five",
+        "the hippocampus"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: tư duy sáng tạo là thứ bị mất đi chứ không phải tác nhân cắt giảm REM.",
+        "Sai: giấc ngủ sóng chậm sâu không phải chủ ngữ của câu 7.",
+        "Đúng: chủ ngữ vế trước là cụm danh động từ 'Cutting sleep from eight hours down to five', nên 'it' sau 'instead' quy chiếu chính hành động cắt giấc ngủ từ 8 xuống 5 tiếng.",
+        "Sai: hồi hải mã nằm ở câu 5, không khớp ngữ pháp câu 7."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "Mock THPT 6 • Đọc 2 (33)"
+    },
+    {
+      "id": "tm6_r2_04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r2",
+      "difficulty": "MOCK",
+      "prompt": "Which habit is NOT recommended in paragraph 4 to protect healthy sleep architecture?",
+      "segments": [],
+      "options": [
+        "Keeping a consistent wake-up time on weekdays and weekends",
+        "Stopping caffeinated drinks after mid-afternoon",
+        "Switching to dim paper revision thirty minutes before bed",
+        "Sleeping past noon every Sunday to recover lost hours"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: giữ giờ thức dậy ổn định cả ngày thường và cuối tuần được khuyên trực tiếp ở đoạn 4.",
+        "Sai: ngừng đồ uống chứa caffeine sau giữa chiều được khuyên trực tiếp.",
+        "Sai: chuyển sang ôn tập trên giấy dưới ánh sáng dịu 30 phút trước khi ngủ được khuyên trực tiếp.",
+        "Đúng: ngủ nướng quá trưa Chủ nhật trái ngược hoàn toàn với lời khuyên giữ giờ thức dậy đồng nhất cả cuối tuần."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "Mock THPT 6 • Đọc 2 (34)"
+    },
+    {
+      "id": "tm6_r2_05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r2",
+      "difficulty": "MOCK",
+      "prompt": "Which of the following best summarizes paragraph 2?",
+      "segments": [],
+      "options": [
+        "Deep sleep secures new facts early in the night while dawn REM sleep links ideas flexibly, so cutting sleep to five hours heavily sacrifices REM insight.",
+        "Waking rehearsal transfers daily facts into the cortex more reliably than slow-wave sleep.",
+        "Shortening sleep from eight hours to five reduces deep sleep and REM sleep in equal proportions.",
+        "The hippocampus stops receiving new classroom facts whenever students dream near dawn."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: gói đủ vai trò bổ trợ của ngủ sóng chậm đầu đêm, ngủ REM gần sáng và hệ quả mất cân xứng khi cắt giấc ngủ còn 5 tiếng.",
+        "Sai: câu đầu đoạn 2 khẳng định việc ôn khi thức không thể thay thế nhiệm vụ chuyên biệt của giấc ngủ.",
+        "Sai: câu cuối đoạn 2 nhấn mạnh việc cắt giấc ngủ KHÔNG giảm đều từng giai đoạn mà cắt mạnh phần REM cuối đêm.",
+        "Sai: bịa chi tiết sai hoàn toàn về hồi hải mã."
+      ],
+      "trapTag": "THPT_SUMMARY_P2",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "Mock THPT 6 • Đọc 2 (35)"
+    },
+    {
+      "id": "tm6_r2_06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r2",
+      "difficulty": "MOCK",
+      "prompt": "The word 'intact' in paragraph 4 is OPPOSITE in meaning to what?",
+      "segments": [],
+      "options": [
+        "unbroken",
+        "complete",
+        "steady",
+        "disrupted"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'unbroken' (không bị đứt quãng) đồng nghĩa với 'intact'.",
+        "Sai: 'complete' (trọn vẹn) đồng nghĩa.",
+        "Sai: 'steady' (ổn định) gần nghĩa tích cực.",
+        "Đúng: 'intact cycles' là các chu kỳ giấc ngủ nguyên vẹn; trái nghĩa là 'disrupted' (bị gián đoạn/đứt quãng)."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "Mock THPT 6 • Đọc 2 (36)"
+    },
+    {
+      "id": "tm6_r2_07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r2",
+      "difficulty": "MOCK",
+      "prompt": "According to the passage, which statement is TRUE?",
+      "segments": [],
+      "options": [
+        "Learners who fall asleep easily after evening coffee still lose sleep depth because caffeine remains in the bloodstream.",
+        "Scrolling bright blue screens before bedtime accelerates the arrival of deep slow-wave sleep.",
+        "Every ninety-minute sleep cycle contains identical amounts of deep sleep and REM dreaming.",
+        "Spending eight hours in bed always ensures clean memory consolidation regardless of nighttime phone alerts."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: đoạn 3 nêu rõ caffeine buổi tối lưu lại trong máu và làm giảm độ sâu giấc ngủ ngay cả với người tự hào dễ ngủ.",
+        "Sai: đoạn 3 khẳng định ánh sáng xanh ức chế melatonin và làm trễ giấc ngủ sâu gần một giờ.",
+        "Sai: đoạn 2 nêu ngủ sâu chiếm ưu thế nửa đầu đêm còn REM mở rộng về gần sáng.",
+        "Sai: đoạn 3 cảnh báo nằm 8 tiếng vẫn không phục hồi nếu thức dậy nhiều lần xem điện thoại rung."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "Mock THPT 6 • Đọc 2 (37)"
+    },
+    {
+      "id": "tm6_r2_08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r2",
+      "difficulty": "MOCK",
+      "prompt": "Which sentence best paraphrases 'Protecting healthy sleep architecture requires treating rest as an active phase of studying rather than its enemy'?",
+      "segments": [],
+      "options": [
+        "High schoolers should avoid studying altogether whenever they feel slightly drowsy.",
+        "Good sleep habits work best when learners recognize rest as a vital part of learning instead of an obstacle to it.",
+        "Studying actively in bed helps students remember complex formulas more accurately.",
+        "Rest is useful only after every exam season has officially ended."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: cực đoan hóa lời khuyên thành bỏ học hễ hơi buồn ngủ.",
+        "Đúng: diễn đạt trọn vẹn ý coi nghỉ ngơi là một phần tích cực, thiết yếu của quá trình học chứ không phải kẻ thù/trở ngại.",
+        "Sai: hiểu sai nghĩa cụm 'active phase of studying' thành mang sách lên giường học.",
+        "Sai: trái ngược với khuyến nghị bảo vệ giấc ngủ ngay trong mùa thi."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 12,
+      "sourceLabel": "Mock THPT 6 • Đọc 2 (38)"
+    },
+    {
+      "id": "tm6_r2_09",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r2",
+      "difficulty": "MOCK",
+      "prompt": "What can be inferred about students who boast they can fall asleep quickly despite drinking late-evening coffee?",
+      "segments": [],
+      "options": [
+        "Their bodies clear caffeine from the bloodstream twice as fast as average.",
+        "They automatically experience longer dawn-time REM stages than coffee-free peers.",
+        "Falling asleep rapidly can hide poorer sleep depth that quietly undermines memory retention.",
+        "They do not need a consistent wake-up schedule across weekends."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: bài không hề nói cơ thể nhóm học sinh này đào thải caffeine nhanh gấp đôi.",
+        "Sai: trái ngược với tác hại làm giảm chất lượng/độ sâu giấc ngủ của caffeine.",
+        "Đúng: đoạn 3 chỉ ra caffeine tồn lưu trong máu làm giảm độ sâu giấc ngủ kể cả khi người uống vẫn dễ chìm vào giấc ngủ, từ đó âm thầm ảnh hưởng củng cố trí nhớ.",
+        "Sai: đoạn 4 nhấn mạnh mọi học sinh đều cần giờ thức dậy đều đặn."
+      ],
+      "trapTag": "THPT_INFERENCE",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "Mock THPT 6 • Đọc 2 (39)"
+    },
+    {
+      "id": "tm6_r2_10",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tm6_r2",
+      "difficulty": "MOCK",
+      "prompt": "Which of the following best summarizes the entire passage?",
+      "segments": [],
+      "options": [
+        "Replacing textbooks with iced coffee helps students finish late-night study sessions faster.",
+        "Most teenagers require fewer than five hours of sleep once they master rapid-eye-movement exercises.",
+        "Sleep researchers recommend waking up repeatedly at night to check memory consolidation.",
+        "Because structured sleep cycles consolidate facts and fuel creative problem-solving, guarding uninterrupted rest boosts exam performance more than late-night cramming."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: trái ngược hoàn toàn quan điểm của bài viết.",
+        "Sai: bài cảnh báo ngủ 5 tiếng làm mất mạnh chu kỳ REM gần sáng.",
+        "Sai: thức dậy nhiều lần ban đêm phá vỡ sóng ngủ 90 phút.",
+        "Đúng: tóm gọn trọn vẹn luận điểm trung tâm về cấu trúc chu kỳ giấc ngủ (sóng chậm + REM), tác hại thức khuya/phân mảnh giấc ngủ và giải pháp bảo vệ giấc ngủ mùa thi."
+      ],
+      "trapTag": "THPT_MAIN_IDEA",
+      "evidenceSentenceIdx": 15,
+      "sourceLabel": "Mock THPT 6 • Đọc 2 (40)"
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "mock_thpt_05",
+      "title": "Đề thi thử THPTQG QĐ 764 #05 (40 câu • 50 phút)",
+      "phase": "THPTQG",
+      "durationMinutes": 50,
+      "questionIds": [
+        "tm5_ad_01",
+        "tm5_ad_02",
+        "tm5_ad_03",
+        "tm5_ad_04",
+        "tm5_ad_05",
+        "tm5_ad_06",
+        "tm5_lf_01",
+        "tm5_lf_02",
+        "tm5_lf_03",
+        "tm5_lf_04",
+        "tm5_lf_05",
+        "tm5_lf_06",
+        "tm5_or_01",
+        "tm5_or_02",
+        "tm5_or_03",
+        "tm5_or_04",
+        "tm5_or_05",
+        "tm5_cl_01",
+        "tm5_cl_02",
+        "tm5_cl_03",
+        "tm5_cl_04",
+        "tm5_cl_05",
+        "tm5_r1_01",
+        "tm5_r1_02",
+        "tm5_r1_03",
+        "tm5_r1_04",
+        "tm5_r1_05",
+        "tm5_r1_06",
+        "tm5_r1_07",
+        "tm5_r1_08",
+        "tm5_r2_01",
+        "tm5_r2_02",
+        "tm5_r2_03",
+        "tm5_r2_04",
+        "tm5_r2_05",
+        "tm5_r2_06",
+        "tm5_r2_07",
+        "tm5_r2_08",
+        "tm5_r2_09",
+        "tm5_r2_10"
+      ],
+      "description": "Đề chuẩn QĐ 764/QĐ-BGDĐT 2025–2027: 6 quảng cáo + 6 tờ rơi + 5 sắp xếp + 5 chèn mệnh đề + 2 bài đọc (8 + 10 câu)."
+    },
+    {
+      "id": "mock_thpt_06",
+      "title": "Đề thi thử THPTQG QĐ 764 #06 (40 câu • 50 phút)",
+      "phase": "THPTQG",
+      "durationMinutes": 50,
+      "questionIds": [
+        "tm6_ad_01",
+        "tm6_ad_02",
+        "tm6_ad_03",
+        "tm6_ad_04",
+        "tm6_ad_05",
+        "tm6_ad_06",
+        "tm6_lf_01",
+        "tm6_lf_02",
+        "tm6_lf_03",
+        "tm6_lf_04",
+        "tm6_lf_05",
+        "tm6_lf_06",
+        "tm6_or_01",
+        "tm6_or_02",
+        "tm6_or_03",
+        "tm6_or_04",
+        "tm6_or_05",
+        "tm6_cl_01",
+        "tm6_cl_02",
+        "tm6_cl_03",
+        "tm6_cl_04",
+        "tm6_cl_05",
+        "tm6_r1_01",
+        "tm6_r1_02",
+        "tm6_r1_03",
+        "tm6_r1_04",
+        "tm6_r1_05",
+        "tm6_r1_06",
+        "tm6_r1_07",
+        "tm6_r1_08",
+        "tm6_r2_01",
+        "tm6_r2_02",
+        "tm6_r2_03",
+        "tm6_r2_04",
+        "tm6_r2_05",
+        "tm6_r2_06",
+        "tm6_r2_07",
+        "tm6_r2_08",
+        "tm6_r2_09",
+        "tm6_r2_10"
+      ],
+      "description": "Đề chuẩn QĐ 764/QĐ-BGDĐT 2025–2027: 6 quảng cáo + 6 tờ rơi + 5 sắp xếp + 5 chèn mệnh đề + 2 bài đọc (8 + 10 câu)."
+    }
+  ]
+}

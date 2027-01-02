@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "seedVersion": 1,
+  "seedVersion": 2,
   "glossaryFile": "offline_glossary_v1.json",
   "packs": [
     {
@@ -74,6 +74,36 @@
       "fileName": "thptqg_starter_v1.json",
       "phase": "THPTQG",
       "sha256": "cd294aa9e9007a0ba733dcfebdc4d7ed534f97fa30294134416223b4b5d3fbd0"
+    },
+    {
+      "packId": "mocks_thptqg_01",
+      "fileName": "mocks_thptqg_01.json",
+      "phase": "THPTQG",
+      "sha256": "f3589532fb9156bbed33be1fe8618401ae6bbbc49205440b29471a8f63f0b20f"
+    },
+    {
+      "packId": "mocks_thptqg_02",
+      "fileName": "mocks_thptqg_02.json",
+      "phase": "THPTQG",
+      "sha256": "60b6bab1b822d4b232c6a4928d6f86f0ee9ea5aaf885009a6e3ff6ca9f4704d6"
+    },
+    {
+      "packId": "mocks_thptqg_03",
+      "fileName": "mocks_thptqg_03.json",
+      "phase": "THPTQG",
+      "sha256": "1affdc911edd8d52a15e63cb084fcca9d5285060ee6e64cd84630159170742cd"
+    },
+    {
+      "packId": "reading_thptqg_01",
+      "fileName": "reading_thptqg_01.json",
+      "phase": "THPTQG",
+      "sha256": "83501d6e1f6bc337d1aae28ad2f2c03cb4bd189f2ea272a72334a97ab2c76423"
+    },
+    {
+      "packId": "reading_thptqg_02",
+      "fileName": "reading_thptqg_02.json",
+      "phase": "THPTQG",
+      "sha256": "99a9f4b6660cd27fab48fdf38ca81db39868832fb768abd110e0e3d7aecf422a"
     }
   ]
 }

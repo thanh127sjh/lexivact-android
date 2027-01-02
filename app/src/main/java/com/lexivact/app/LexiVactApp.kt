@@ -48,7 +48,8 @@ class AppContainer(context: Context) {
 
     val geminiTutorClient: GeminiTutorClient by lazy {
         GeminiTutorClient(
-            modelNameProvider = { secureKeyStore.loadGeminiModel() }
+            modelNameProvider = { secureKeyStore.loadGeminiModel() },
+            apiModeProvider = { secureKeyStore.loadGeminiApiMode() }
         )
     }
 

@@ -20,9 +20,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         MockExamEntity::class,
         MockAttemptEntity::class,
         DailyStudyLogEntity::class,
-        DiagnosticSnapshotEntity::class
+        DiagnosticSnapshotEntity::class,
+        ReadingHighlightEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class LexiVactDatabase : RoomDatabase() {
@@ -38,6 +39,7 @@ abstract class LexiVactDatabase : RoomDatabase() {
     abstract fun mockAttemptDao(): MockAttemptDao
     abstract fun dailyStudyLogDao(): DailyStudyLogDao
     abstract fun diagnosticSnapshotDao(): DiagnosticSnapshotDao
+    abstract fun readingHighlightDao(): ReadingHighlightDao
 
     companion object {
         const val DATABASE_NAME = "lexivact.db"
@@ -68,13 +70,34 @@ abstract class LexiVactDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3: Migration = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE `user_profile` ADD COLUMN `lastBackupEpochMs` INTEGER NOT NULL DEFAULT 0"
+                )
+                db.execSQL(
+                    "ALTER TABLE `user_profile` ADD COLUMN `backupReminderDismissedUntilEpochDay` INTEGER NOT NULL DEFAULT 0"
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `reading_highlights` (
+                        `passageId` TEXT NOT NULL,
+                        `tokenKeysJson` TEXT NOT NULL,
+                        `updatedAtEpochMs` INTEGER NOT NULL,
+                        PRIMARY KEY(`passageId`)
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
         fun create(context: Context): LexiVactDatabase {
             return Room.databaseBuilder(
                 context.applicationContext,
                 LexiVactDatabase::class.java,
                 DATABASE_NAME
             )
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
         }
     }

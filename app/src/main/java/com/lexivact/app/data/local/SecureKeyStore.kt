@@ -4,10 +4,18 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import com.lexivact.app.data.remote.GeminiApiMode
 import com.lexivact.app.data.remote.GeminiTutorClient
-import java.security.GeneralSecurityException
+import java.security.InvalidAlgorithmParameterException
+import java.security.InvalidKeyException
 import java.security.KeyStore
+import java.security.KeyStoreException
+import java.security.ProviderException
+import java.security.UnrecoverableKeyException
+import javax.crypto.AEADBadTagException
+import javax.crypto.BadPaddingException
 import javax.crypto.Cipher
+import javax.crypto.IllegalBlockSizeException
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
@@ -53,11 +61,10 @@ class SecureKeyStore(context: Context) {
             cipher.init(Cipher.DECRYPT_MODE, secretKey, GCMParameterSpec(GCM_TAG_LENGTH_BITS, iv))
             val plainBytes = cipher.doFinal(ciphertext)
             String(plainBytes, Charsets.UTF_8).takeIf { it.isNotBlank() }
-        } catch (_: GeneralSecurityException) {
-            clearApiKey()
-            null
-        } catch (_: RuntimeException) {
-            clearApiKey()
+        } catch (e: Throwable) {
+            if (shouldClearOnDecryptError(e)) {
+                clearApiKey()
+            }
             null
         }
     }
@@ -91,6 +98,19 @@ class SecureKeyStore(context: Context) {
         return normalized
     }
 
+    fun loadGeminiApiMode(): GeminiApiMode {
+        val stored = prefs.getString(KEY_GEMINI_API_MODE, null)
+        return GeminiApiMode.entries.firstOrNull { it.name == stored }
+            ?: GeminiApiMode.GENERATE_CONTENT
+    }
+
+    fun saveGeminiApiMode(mode: GeminiApiMode): GeminiApiMode {
+        prefs.edit()
+            .putString(KEY_GEMINI_API_MODE, mode.name)
+            .apply()
+        return mode
+    }
+
     private fun getExistingSecretKey(): SecretKey? {
         val keyStore = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
         return (keyStore.getEntry(KEY_ALIAS, null) as? KeyStore.SecretKeyEntry)?.secretKey
@@ -115,14 +135,43 @@ class SecureKeyStore(context: Context) {
         return keyGenerator.generateKey()
     }
 
-    private companion object {
-        const val ANDROID_KEYSTORE = "AndroidKeyStore"
-        const val KEY_ALIAS = "lexivact_gemini_api_key_v1"
-        const val TRANSFORMATION = "AES/GCM/NoPadding"
-        const val GCM_TAG_LENGTH_BITS = 128
-        const val PREFS_NAME = "lexivact_secure_prefs"
-        const val KEY_IV = "gemini_api_key_iv"
-        const val KEY_CIPHERTEXT = "gemini_api_key_ct"
-        const val KEY_GEMINI_MODEL = "gemini_model_name"
+    companion object {
+        private const val ANDROID_KEYSTORE = "AndroidKeyStore"
+        private const val KEY_ALIAS = "lexivact_gemini_api_key_v1"
+        private const val TRANSFORMATION = "AES/GCM/NoPadding"
+        private const val GCM_TAG_LENGTH_BITS = 128
+        private const val PREFS_NAME = "lexivact_secure_prefs"
+        private const val KEY_IV = "gemini_api_key_iv"
+        private const val KEY_CIPHERTEXT = "gemini_api_key_ct"
+        private const val KEY_GEMINI_MODEL = "gemini_model_name"
+        private const val KEY_GEMINI_API_MODE = "gemini_api_mode"
+
+        /**
+         * Returns true only for permanent ciphertext/IV/key corruption so transient
+         * Keystore provider failures (such as [ProviderException] or [KeyStoreException])
+         * never wipe a user's valid saved API key.
+         */
+        internal fun shouldClearOnDecryptError(error: Throwable): Boolean {
+            var current: Throwable? = error
+            val visited = mutableSetOf<Throwable>()
+            while (current != null && visited.add(current)) {
+                if (current is ProviderException || current is KeyStoreException) {
+                    return false
+                }
+                if (
+                    current is AEADBadTagException ||
+                    current is BadPaddingException ||
+                    current is IllegalBlockSizeException ||
+                    current is InvalidKeyException ||
+                    current is InvalidAlgorithmParameterException ||
+                    current is UnrecoverableKeyException ||
+                    current is IllegalArgumentException
+                ) {
+                    return true
+                }
+                current = current.cause
+            }
+            return false
+        }
     }
 }

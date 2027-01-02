@@ -143,9 +143,9 @@ class SeedAssetsIntegrityTest {
 
         assertTrue("Expected vocab >= 1500, got ${result.vocabUpserted}", result.vocabUpserted >= 1500)
         assertEquals("Expected exactly 16 grammar modules", 16, result.grammarUpserted)
-        assertTrue("Expected passages >= 60, got ${result.passagesUpserted}", result.passagesUpserted >= 60)
-        assertTrue("Expected questions >= 900, got ${result.questionsUpserted}", result.questionsUpserted >= 900)
-        assertEquals("Expected exactly 10 mock exams", 10, result.mockExamsUpserted)
+        assertTrue("Expected passages >= 107, got ${result.passagesUpserted}", result.passagesUpserted >= 107)
+        assertTrue("Expected questions >= 1300, got ${result.questionsUpserted}", result.questionsUpserted >= 1300)
+        assertEquals("Expected exactly 16 mock exams (8 V-ACT + 8 THPTQG)", 16, result.mockExamsUpserted)
         assertTrue("Expected glossary >= 2500, got ${result.glossaryUpserted}", result.glossaryUpserted >= 2500)
 
         assertEquals(result.vocabUpserted, store.vocabItems.size)
@@ -191,24 +191,25 @@ class SeedAssetsIntegrityTest {
             .filter { it.id in mockQuestionIds || it.id in diagnosticQuestionIds }
             .mapNotNullTo(HashSet()) { it.passageId }
 
-        // 1. Standalone reading passages: exact 30 V-ACT + 1 THPTQG (thpt_drill_read_01), 0 mock/diagnostic overlap
+        // 1. Standalone reading passages: exact 30 V-ACT + 17 THPTQG (1 starter + 8×8Q + 8×10Q), 0 mock/diagnostic overlap
         val standaloneVact = repo.getStandaloneReadingPassages(ExamPhase.VACT)
         val standaloneThpt = repo.getStandaloneReadingPassages(ExamPhase.THPTQG)
         assertEquals(30, standaloneVact.size)
-        assertEquals(listOf("thpt_drill_read_01"), standaloneThpt.map { it.id })
+        assertEquals(17, standaloneThpt.size)
+        assertTrue("Expected thpt_drill_read_01 in standalone THPTQG passages", standaloneThpt.any { it.id == "thpt_drill_read_01" })
         val allStandaloneIds = (standaloneVact + standaloneThpt).mapTo(HashSet()) { it.id }
         assertTrue(
             "Standalone reading passages must not overlap mock/diagnostic passages",
             allStandaloneIds.intersect(excludedPassageIds).isEmpty()
         )
 
-        // 2. Phase 2 THPTQG starter drills: exact 6/6/5/5/10 = 32 items, 0 mock/diagnostic leaks
+        // 2. Phase 2 THPTQG standalone drills: exact 6/6/5/5/154, 0 mock/diagnostic leaks
         val typeCounts = repo.getStandaloneQuestionCountsByType()
         assertEquals(6, typeCounts[QuestionType.THPT_AD_CLOZE])
         assertEquals(6, typeCounts[QuestionType.THPT_LEAFLET_CLOZE])
         assertEquals(5, typeCounts[QuestionType.THPT_ORDERING])
         assertEquals(5, typeCounts[QuestionType.THPT_CLAUSE_INSERT])
-        assertEquals(10, typeCounts[QuestionType.THPT_READING])
+        assertEquals(154, typeCounts[QuestionType.THPT_READING])
 
         val thptDrillTypes = listOf(
             QuestionType.THPT_AD_CLOZE,
@@ -245,6 +246,52 @@ class SeedAssetsIntegrityTest {
         assertFalse("Consecutive days must serve rotated Mini-Mock sets", miniDay1.questionIds == miniDay2.questionIds)
     }
 
+    @Test
+    fun seedUpgradeFromV1ToV2_preservesUserEditsAndMasteredGrammarWhileAddingPhase2ThptPacks() = runTest {
+        val seedDir = resolveSeedDir()
+        val (manifestJson, manifest) = readManifest(seedDir)
+        assertEquals(2, manifest.seedVersion)
+
+        val store = InMemorySeedPersistencePort()
+        // Simulate an existing v1.0.2 user at seedVersion = 1 with mastered grammar & edited CUSTOM vocab
+        store.userProfile = UserProfileEntity(id = 1, onboardingCompleted = true, appliedSeedVersion = 1)
+        store.grammarModules["g_01"] = GrammarModuleEntity(
+            id = "g_01",
+            orderIndex = 1,
+            title = "Old Title",
+            coreIdeaVi = "Old",
+            masteryTier = "SOLID",
+            practiceCorrect = 18,
+            practiceTotal = 20,
+            mastered = true,
+            source = com.lexivact.app.data.local.ContentSources.SEED
+        )
+        store.vocabItems["v_custom_user"] = VocabItemEntity(
+            id = "v_custom_user",
+            word = "pragmatic",
+            pos = "adj",
+            meaningVi = "thực tế",
+            clozeSentence = "Take a ____ approach.",
+            clozeAnswer = "pragmatic",
+            source = com.lexivact.app.data.local.ContentSources.CUSTOM
+        )
+
+        val loader = SeedLoader(store)
+        val upgradeRes = loader.syncIfNeeded(manifestJson) { fileName ->
+            File(seedDir, fileName).readText(Charsets.UTF_8)
+        }
+
+        assertFalse(upgradeRes.skipped)
+        assertEquals(2, upgradeRes.appliedVersion)
+        assertEquals(16, store.mockExams.size)
+        assertTrue("Custom user vocab must be preserved", "v_custom_user" in store.vocabItems)
+        val preservedGrammar = store.grammarModules["g_01"]
+        assertNotNull(preservedGrammar)
+        assertTrue("Mastered grammar progress must survive seed v1->v2 upgrade", preservedGrammar!!.mastered)
+        assertEquals(18, preservedGrammar.practiceCorrect)
+        assertEquals(20, preservedGrammar.practiceTotal)
+    }
+
     private class InMemorySeedPersistencePort : SeedPersistencePort, StudyPersistencePort {
         var userProfile: UserProfileEntity? = null
         val vocabItems = linkedMapOf<String, VocabItemEntity>()
@@ -257,6 +304,7 @@ class SeedAssetsIntegrityTest {
         val mockAttempts = linkedMapOf<String, MockAttemptEntity>()
         val dailyStudyLogs = linkedMapOf<Long, DailyStudyLogEntity>()
         val diagnosticSnapshots = linkedMapOf<String, com.lexivact.app.data.local.DiagnosticSnapshotEntity>()
+        val readingHighlights = linkedMapOf<String, com.lexivact.app.data.local.ReadingHighlightEntity>()
         val glossary = linkedMapOf<Pair<String, String>, OfflineGlossaryEntity>()
         var transactionCount = 0
 
@@ -276,6 +324,10 @@ class SeedAssetsIntegrityTest {
 
         override suspend fun upsertVocab(items: List<VocabItemEntity>) {
             items.forEach { vocabItems[it.id] = it }
+        }
+
+        override suspend fun deleteVocabById(id: String) {
+            vocabItems.remove(id)
         }
 
         override suspend fun getGrammarModules(): Map<String, GrammarModuleEntity> =
@@ -350,6 +402,10 @@ class SeedAssetsIntegrityTest {
         override suspend fun getSrsByVocabId(vocabId: String): VocabSrsStateEntity? = srsStates[vocabId]
         override suspend fun upsertSrsStates(states: List<VocabSrsStateEntity>) {
             states.forEach { srsStates[it.vocabId] = it }
+        }
+
+        override suspend fun deleteSrsByVocabId(vocabId: String) {
+            srsStates.remove(vocabId)
         }
 
         override suspend fun lookupGlossaryByCandidates(candidates: List<String>): List<OfflineGlossaryEntity> =
@@ -429,6 +485,19 @@ class SeedAssetsIntegrityTest {
             diagnosticSnapshots.values.sortedByDescending { it.takenAtEpochMs }
         override suspend fun upsertDiagnosticSnapshots(snapshots: List<com.lexivact.app.data.local.DiagnosticSnapshotEntity>) {
             snapshots.forEach { diagnosticSnapshots[it.id] = it }
+        }
+
+        override fun observeReadingHighlight(passageId: String): Flow<com.lexivact.app.data.local.ReadingHighlightEntity?> =
+            MutableStateFlow(readingHighlights[passageId])
+        override suspend fun getReadingHighlight(passageId: String): com.lexivact.app.data.local.ReadingHighlightEntity? =
+            readingHighlights[passageId]
+        override suspend fun getAllReadingHighlights(): List<com.lexivact.app.data.local.ReadingHighlightEntity> =
+            readingHighlights.values.toList()
+        override suspend fun upsertReadingHighlights(highlights: List<com.lexivact.app.data.local.ReadingHighlightEntity>) {
+            highlights.forEach { readingHighlights[it.passageId] = it }
+        }
+        override suspend fun deleteReadingHighlightByPassageId(passageId: String) {
+            readingHighlights.remove(passageId)
         }
     }
 }

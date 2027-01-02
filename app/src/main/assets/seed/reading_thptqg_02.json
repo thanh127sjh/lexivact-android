@@ -1,0 +1,2341 @@
+{
+  "schemaVersion": 1,
+  "packId": "reading_thptqg_02",
+  "title": "THPTQG Pha 2 • 8 bài đọc hiểu nâng cao (dạng 10 câu)",
+  "phase": "THPTQG",
+  "vocab": [],
+  "grammarModules": [],
+  "passages": [
+    {
+      "id": "tr10_p01",
+      "title": "Space Debris Cleanup and Orbital Sustainability",
+      "phase": "THPTQG",
+      "cefrLevel": "B2+",
+      "textType": "ARTICLE",
+      "paragraphs": [
+        "[I] Over six decades of spaceflight, low Earth orbit has grown crowded with spent rocket stages, defunct satellites, and metal fragments hurtling around Earth above 25,000 kilometers per hour. [II] At such blistering velocities, even a millimeter-sized paint fleck carries enough kinetic energy to puncture pressurized modules or shatter delicate solar arrays, compounding the peril whenever a single impact spawns thousands of new shards. [III] Recognizing that passive radar tracking alone can no longer safeguard these crowded orbital highways, space agencies and private startups are now testing active debris-removal missions. [IV]",
+        "Engineers have proposed ingenious mechanisms to capture tumbling wrecks and steer them into Earth's upper atmosphere, where friction burns them to ash. Experimental demonstrators have already trialed harpoons, weighted capture nets, robotic grappling arms, and magnetic docking plates designed to latch onto spinning rocket bodies. Yet dedicated salvage missions remain extraordinarily costly, often demanding tens of millions of dollars to remove just one or two massive derelicts. Critics therefore caution that pulling down isolated hulks feels like a drop in the ocean unless operators simultaneously curb the steady stream of fresh junk.",
+        "Consequently, international regulators are shifting attention from heroic cleanups toward stricter preventative governance. Several licensing authorities now require commercial satellite constellations to reserve fuel so they can de-orbit within five years of retirement instead of drifting for decades. Meanwhile, aerospace designers are equipping newer spacecraft with standardized grappling fixtures and passive drag sails that accelerate atmospheric reentry once power systems fail. Legal scholars note, however, that orbital space lacks a single binding police force, leaving voluntary guidelines vulnerable whenever commercial rivals prioritize rapid deployment over costly end-of-life safeguards.",
+        "Lasting orbital sustainability demands a twin commitment to cleaner spacecraft design and enforceable traffic rules. Active removal missions still play a vital role by targeting a handful of multi-ton rocket casings whose accidental breakup would shower neighboring altitudes with lethal shrapnel. Still, just as coastal cities cannot rely solely on beach-cleaning vessels while factories keep dumping plastic offshore, humanity cannot sweep space faster than it litters. Only when responsible disposal becomes a routine cost of launching satellites will the night sky remain open to future science, telecommunications, and climate monitoring."
+      ],
+      "sentences": [
+        "[I] Over six decades of spaceflight, low Earth orbit has grown crowded with spent rocket stages, defunct satellites, and metal fragments hurtling around Earth above 25,000 kilometers per hour.",
+        "[II] At such blistering velocities, even a millimeter-sized paint fleck carries enough kinetic energy to puncture pressurized modules or shatter delicate solar arrays, compounding the peril whenever a single impact spawns thousands of new shards.",
+        "[III] Recognizing that passive radar tracking alone can no longer safeguard these crowded orbital highways, space agencies and private startups are now testing active debris-removal missions. [IV]",
+        "Engineers have proposed ingenious mechanisms to capture tumbling wrecks and steer them into Earth's upper atmosphere, where friction burns them to ash.",
+        "Experimental demonstrators have already trialed harpoons, weighted capture nets, robotic grappling arms, and magnetic docking plates designed to latch onto spinning rocket bodies.",
+        "Yet dedicated salvage missions remain extraordinarily costly, often demanding tens of millions of dollars to remove just one or two massive derelicts.",
+        "Critics therefore caution that pulling down isolated hulks feels like a drop in the ocean unless operators simultaneously curb the steady stream of fresh junk.",
+        "Consequently, international regulators are shifting attention from heroic cleanups toward stricter preventative governance.",
+        "Several licensing authorities now require commercial satellite constellations to reserve fuel so they can de-orbit within five years of retirement instead of drifting for decades.",
+        "Meanwhile, aerospace designers are equipping newer spacecraft with standardized grappling fixtures and passive drag sails that accelerate atmospheric reentry once power systems fail.",
+        "Legal scholars note, however, that orbital space lacks a single binding police force, leaving voluntary guidelines vulnerable whenever commercial rivals prioritize rapid deployment over costly end-of-life safeguards.",
+        "Lasting orbital sustainability demands a twin commitment to cleaner spacecraft design and enforceable traffic rules.",
+        "Active removal missions still play a vital role by targeting a handful of multi-ton rocket casings whose accidental breakup would shower neighboring altitudes with lethal shrapnel.",
+        "Still, just as coastal cities cannot rely solely on beach-cleaning vessels while factories keep dumping plastic offshore, humanity cannot sweep space faster than it litters.",
+        "Only when responsible disposal becomes a routine cost of launching satellites will the night sky remain open to future science, telecommunications, and climate monitoring."
+      ],
+      "wordCount": 357
+    },
+    {
+      "id": "tr10_p02",
+      "title": "Behavioral Nudges: Can Small Design Shifts Cut Household Food Waste?",
+      "phase": "THPTQG",
+      "cefrLevel": "B2+",
+      "textType": "ARTICLE",
+      "paragraphs": [
+        "[I] Although overflowing supermarket dumpsters and bruised farm harvests often dominate environmental headlines, domestic kitchens actually account for the single largest share of wasted food across wealthy and rapidly urbanizing societies. [II] Because these everyday missteps unfold almost automatically during rushed weeknights, stern public-awareness posters urging families to feel guilty rarely alter kitchen habits for long. [III] Instead, behavioral researchers increasingly promote subtle environmental adjustments—known as nudges—that steer consumers toward thriftier choices without imposing bans or lecturing them. [IV]",
+        "In university cafeterias and neighborhood trials, remarkably understated interventions have begun to gain traction. Simply removing plastic trays from all-you-can-eat dining halls prevented diners from stacking extra plates out of impulse, trimming uneaten scraps by nearly a quarter within weeks. Inside family homes, equipping refrigerators with bright transparent 'eat-me-first' bins at eye level prompted parents to cook wilting greens before opening newly bought packages. Similarly, supermarkets that replaced ambiguous 'best-before' stickers with clear storage guidance helped shoppers realize that slightly soft carrots or day-old bread remained completely wholesome.",
+        "Critics initially doubted whether such gentle tweaks would yield anything beyond negligible gains once novelty wore off. Yet longitudinal follow-ups in European municipalities revealed that visual cues embedded directly into kitchen layouts outperformed traditional leaflets months after distribution. Because the reminders sit right where people reach for ingredients, they demand almost no extra willpower after a tiring commute. Even modest per-household savings multiply dramatically across millions of apartments, slashing municipal landfill methane while freeing hundreds of dollars a year for budget-conscious families.",
+        "Behavioral economists are nevertheless quick to acknowledge that nudges cannot resolve every systemic driver of culinary waste on their own. Oversized packaging engineered to boost retail volume, erratic work schedules, and unreliable home refrigeration in warmer regions all require broader industrial and infrastructural reforms. Even so, redesigning shelves, menus, and date labels offers an immediate, low-cost foothold while slower regulatory changes take shape. When thoughtful choice architecture works hand in hand with fairer retail standards, cutting household food waste stops feeling like a burdensome chore and becomes the effortless default."
+      ],
+      "sentences": [
+        "[I] Although overflowing supermarket dumpsters and bruised farm harvests often dominate environmental headlines, domestic kitchens actually account for the single largest share of wasted food across wealthy and rapidly urbanizing societies.",
+        "[II] Because these everyday missteps unfold almost automatically during rushed weeknights, stern public-awareness posters urging families to feel guilty rarely alter kitchen habits for long.",
+        "[III] Instead, behavioral researchers increasingly promote subtle environmental adjustments—known as nudges—that steer consumers toward thriftier choices without imposing bans or lecturing them. [IV]",
+        "In university cafeterias and neighborhood trials, remarkably understated interventions have begun to gain traction.",
+        "Simply removing plastic trays from all-you-can-eat dining halls prevented diners from stacking extra plates out of impulse, trimming uneaten scraps by nearly a quarter within weeks.",
+        "Inside family homes, equipping refrigerators with bright transparent 'eat-me-first' bins at eye level prompted parents to cook wilting greens before opening newly bought packages.",
+        "Similarly, supermarkets that replaced ambiguous 'best-before' stickers with clear storage guidance helped shoppers realize that slightly soft carrots or day-old bread remained completely wholesome.",
+        "Critics initially doubted whether such gentle tweaks would yield anything beyond negligible gains once novelty wore off.",
+        "Yet longitudinal follow-ups in European municipalities revealed that visual cues embedded directly into kitchen layouts outperformed traditional leaflets months after distribution.",
+        "Because the reminders sit right where people reach for ingredients, they demand almost no extra willpower after a tiring commute.",
+        "Even modest per-household savings multiply dramatically across millions of apartments, slashing municipal landfill methane while freeing hundreds of dollars a year for budget-conscious families.",
+        "Behavioral economists are nevertheless quick to acknowledge that nudges cannot resolve every systemic driver of culinary waste on their own.",
+        "Oversized packaging engineered to boost retail volume, erratic work schedules, and unreliable home refrigeration in warmer regions all require broader industrial and infrastructural reforms.",
+        "Even so, redesigning shelves, menus, and date labels offers an immediate, low-cost foothold while slower regulatory changes take shape.",
+        "When thoughtful choice architecture works hand in hand with fairer retail standards, cutting household food waste stops feeling like a burdensome chore and becomes the effortless default."
+      ],
+      "wordCount": 335
+    },
+    {
+      "id": "tr10_p03",
+      "title": "The Hidden Ecological Role of Mycorrhizal Fungal Networks",
+      "phase": "THPTQG",
+      "cefrLevel": "C1",
+      "textType": "ARTICLE",
+      "paragraphs": [
+        "[I] Strolling beneath the quiet canopy of a mature temperate woodland, casual observers naturally picture towering oaks, maples, and pines as solitary competitors locked in a relentless race for sunlight and rain. [II] Merely centimeters beneath the damp leaf litter, however, their roots intertwine intimately with microscopic fungal threads known as mycorrhizae, weaving an astonishingly dense subterranean web. [III] Within this ancient biological partnership, leafy hosts channel photosynthesized sugars downward to the fungi, which in return forage through tiny soil pores for scarce phosphorus, nitrogen, and moisture. [IV]",
+        "Isotope-tracing studies demonstrate that these sprawling fungal highways underpin forest resilience in ways textbooks long overlooked. When shaded seedlings struggle to generate enough energy on dark forest floors, established canopy trees can transfer trace amounts of carbon through shared fungal strands that link their root tips. Equally remarkable, trees assaulted by bark beetles or leaf-chewing caterpillars release defensive biochemical signals into the fungal mesh, prompting neighboring plants to ramp up bitter protective compounds before pests even arrive. Far from acting as passive plumbing, the fungi actively regulate nutrient traffic, frequently steering extra minerals toward whichever host currently pays the highest carbon price.",
+        "Modern forestry practices have often disrupted this delicate underground infrastructure without recognizing the long-term ecological toll. Heavy clear-cutting, aggressive mechanical tilling, and excessive synthetic fertilizer applications sever fragile fungal filaments and strip away the diversity of native soil species. When commercial crews later replant barren slopes with uniform saplings drawn from sterile nurseries, young trees frequently experience stunted growth and heightened vulnerability to seasonal drought. By contrast, selective logging approaches that preserve scattered veteran 'hub trees' retain living fungal reservoirs capable of inoculating regenerating woodlands far more rapidly.",
+        "Popular nature writing has occasionally romanticized this underground web as an altruistic brotherhood in which wise elders selflessly nurture struggling offspring. Soil ecologists, however, urge healthy skepticism toward such human metaphors, emphasizing that fungal networks resemble competitive marketplaces shaped by evolutionary self-interest rather than conscious generosity. Some parasitic orchids even tap into surrounding filaments to siphon sugars without offering any minerals back. Recognizing mycorrhizal webs as intricate, unsentimental ecosystems—rather than fairy-tale charities—nonetheless strengthens the case for safeguarding intact woodland soils as irreplaceable carbon sinks."
+      ],
+      "sentences": [
+        "[I] Strolling beneath the quiet canopy of a mature temperate woodland, casual observers naturally picture towering oaks, maples, and pines as solitary competitors locked in a relentless race for sunlight and rain.",
+        "[II] Merely centimeters beneath the damp leaf litter, however, their roots intertwine intimately with microscopic fungal threads known as mycorrhizae, weaving an astonishingly dense subterranean web.",
+        "[III] Within this ancient biological partnership, leafy hosts channel photosynthesized sugars downward to the fungi, which in return forage through tiny soil pores for scarce phosphorus, nitrogen, and moisture. [IV]",
+        "Isotope-tracing studies demonstrate that these sprawling fungal highways underpin forest resilience in ways textbooks long overlooked.",
+        "When shaded seedlings struggle to generate enough energy on dark forest floors, established canopy trees can transfer trace amounts of carbon through shared fungal strands that link their root tips.",
+        "Equally remarkable, trees assaulted by bark beetles or leaf-chewing caterpillars release defensive biochemical signals into the fungal mesh, prompting neighboring plants to ramp up bitter protective compounds before pests even arrive.",
+        "Far from acting as passive plumbing, the fungi actively regulate nutrient traffic, frequently steering extra minerals toward whichever host currently pays the highest carbon price.",
+        "Modern forestry practices have often disrupted this delicate underground infrastructure without recognizing the long-term ecological toll.",
+        "Heavy clear-cutting, aggressive mechanical tilling, and excessive synthetic fertilizer applications sever fragile fungal filaments and strip away the diversity of native soil species.",
+        "When commercial crews later replant barren slopes with uniform saplings drawn from sterile nurseries, young trees frequently experience stunted growth and heightened vulnerability to seasonal drought.",
+        "By contrast, selective logging approaches that preserve scattered veteran 'hub trees' retain living fungal reservoirs capable of inoculating regenerating woodlands far more rapidly.",
+        "Popular nature writing has occasionally romanticized this underground web as an altruistic brotherhood in which wise elders selflessly nurture struggling offspring.",
+        "Soil ecologists, however, urge healthy skepticism toward such human metaphors, emphasizing that fungal networks resemble competitive marketplaces shaped by evolutionary self-interest rather than conscious generosity.",
+        "Some parasitic orchids even tap into surrounding filaments to siphon sugars without offering any minerals back.",
+        "Recognizing mycorrhizal webs as intricate, unsentimental ecosystems—rather than fairy-tale charities—nonetheless strengthens the case for safeguarding intact woodland soils as irreplaceable carbon sinks."
+      ],
+      "wordCount": 358
+    },
+    {
+      "id": "tr10_p04",
+      "title": "Digital Twin Cities: Simulating Traffic and Climate Before Construction",
+      "phase": "THPTQG",
+      "cefrLevel": "B2+",
+      "textType": "ESSAY",
+      "paragraphs": [
+        "[I] Even when twentieth-century blueprints eventually migrated onto computer screens, those early visualizations remained stubbornly static, capturing rigid geometry while ignoring how traffic bottlenecks, urban heat islands, and monsoon downpours shift hour by hour. [II] Today, however, metropolitan authorities from Singapore to Helsinki are embracing 'digital twins'—living virtual replicas continuously refreshed by satellite telemetry, street-level sensors, and transit smart-card logs. [III] By executing thousands of rapid simulations inside these responsive models, urban planners can test policy trade-offs long before a single bulldozer breaks ground. [IV]",
+        "In practical municipal governance, the payoff is clearest where transportation and climate resilience intersect. Before approving a cluster of waterfront office towers, engineers can drop the proposed skyline into the virtual city and observe how it redirects coastal breezes or traps afternoon heat across adjacent bus stops. Traffic agencies similarly model how converting a four-lane avenue into dedicated cycling and tram lanes alters commuter travel times during heavy storms. Rather than arguing over abstract charts at tense public hearings, residents can inspect intuitive three-dimensional projections that show exactly which intersections would flood or cool down under competing designs.",
+        "Yet the persuasive polish of a digital twin can easily mask fragile assumptions beneath the glowing interface. The reliability of any urban simulation continues to hinge on the breadth and accuracy of the incoming data streams feeding the model. In cities where wealthy commercial corridors boast dense sensor arrays while informal peripheral districts remain barely monitored, virtual replicas risk reproducing historical blind spots with scientific authority. Equally pressing are privacy concerns, since granular pedestrian and vehicle tracking can expose daily citizen movements unless strict anonymization standards govern every database.",
+        "Digital twins therefore work best when treated as collaborative decision aids rather than infallible crystal balls. No software engine, however sophisticated, can resolve fundamental value disagreements—such as whether a neighborhood prizes shaded pocket parks over additional parking garages. Those choices belong squarely to elected councils and informed citizens deliberating in the open. When paired with equitable sensor coverage, transparent governance, and genuine community consultation, virtual city modeling can spare taxpayers costly concrete mistakes while guiding greener, cooler urban growth."
+      ],
+      "sentences": [
+        "[I] Even when twentieth-century blueprints eventually migrated onto computer screens, those early visualizations remained stubbornly static, capturing rigid geometry while ignoring how traffic bottlenecks, urban heat islands, and monsoon downpours shift hour by hour.",
+        "[II] Today, however, metropolitan authorities from Singapore to Helsinki are embracing 'digital twins'—living virtual replicas continuously refreshed by satellite telemetry, street-level sensors, and transit smart-card logs.",
+        "[III] By executing thousands of rapid simulations inside these responsive models, urban planners can test policy trade-offs long before a single bulldozer breaks ground. [IV]",
+        "In practical municipal governance, the payoff is clearest where transportation and climate resilience intersect.",
+        "Before approving a cluster of waterfront office towers, engineers can drop the proposed skyline into the virtual city and observe how it redirects coastal breezes or traps afternoon heat across adjacent bus stops.",
+        "Traffic agencies similarly model how converting a four-lane avenue into dedicated cycling and tram lanes alters commuter travel times during heavy storms.",
+        "Rather than arguing over abstract charts at tense public hearings, residents can inspect intuitive three-dimensional projections that show exactly which intersections would flood or cool down under competing designs.",
+        "Yet the persuasive polish of a digital twin can easily mask fragile assumptions beneath the glowing interface.",
+        "The reliability of any urban simulation continues to hinge on the breadth and accuracy of the incoming data streams feeding the model.",
+        "In cities where wealthy commercial corridors boast dense sensor arrays while informal peripheral districts remain barely monitored, virtual replicas risk reproducing historical blind spots with scientific authority.",
+        "Equally pressing are privacy concerns, since granular pedestrian and vehicle tracking can expose daily citizen movements unless strict anonymization standards govern every database.",
+        "Digital twins therefore work best when treated as collaborative decision aids rather than infallible crystal balls.",
+        "No software engine, however sophisticated, can resolve fundamental value disagreements—such as whether a neighborhood prizes shaded pocket parks over additional parking garages.",
+        "Those choices belong squarely to elected councils and informed citizens deliberating in the open.",
+        "When paired with equitable sensor coverage, transparent governance, and genuine community consultation, virtual city modeling can spare taxpayers costly concrete mistakes while guiding greener, cooler urban growth."
+      ],
+      "wordCount": 347
+    },
+    {
+      "id": "tr10_p05",
+      "title": "Cognitive Offloading: How Search Engines Reshape Human Memory",
+      "phase": "THPTQG",
+      "cefrLevel": "C1",
+      "textType": "ESSAY",
+      "paragraphs": [
+        "[I] Within a single generation, pocket smartphones have transformed how ordinary people answer everyday factual questions, replacing dusty household encyclopedias and tentative dinner-table guesswork with instantaneous online queries. [II] Psychologists describe this reliance on external aids—from handwritten grocery lists and wall calendars to cloud databases—as cognitive offloading, a timeless strategy for conserving scarce mental effort. [III] Controlled laboratory experiments now demonstrate that whenever people expect facts to stay effortlessly retrievable online, they instinctively memorize the digital pathway to an answer rather than the underlying detail itself. [IV]",
+        "Researchers refer to this pattern as transactive memory, a phenomenon once confined to close-knit human partnerships. Long before Wi-Fi existed, married couples and laboratory teams routinely divided mental labor so that one partner remembered birthdates while another tracked utility bills. What distinguishes modern search engines is not the principle of sharing recall, but the sheer breadth and speed of an always-on partner that seems to know everything. Yet delegating routine recall can quietly occur at the expense of deeper conceptual links, since effortlessly retrieved snippets rarely receive the active rehearsal required to anchor knowledge in long-term memory.",
+        "More subtly, seamless digital lookup frequently inflates people's confidence in their own unaided intellect. In widely cited trials, volunteers who used search engines to answer trivia questions later rated their general knowledge significantly higher than peers who solved identical prompts without internet access—even on unrelated topics. Psychologists warn that this stems from mistaking instant access to online archives for genuine personal comprehension. When students confuse recognizing a familiar headline with mastering an intricate scientific argument, hurried judgments and shallow synthesis can easily follow.",
+        "Alarmist headlines claiming that smartphones inevitably erode human intelligence nevertheless oversimplify the cognitive picture. Freeing working memory from memorizing phone numbers or historical dates can liberate mental bandwidth for creative problem-solving, nuanced comparison, and cross-disciplinary insight—provided learners still build a solid internal foundation first. Experts cannot evaluate whether an online claim is trustworthy without enough background knowledge stored inside their own heads to spot contradictions. Thriving in an era of ubiquitous search therefore requires deliberate balance: using digital tools to extend thought while preserving the habit of wrestling with demanding ideas offline."
+      ],
+      "sentences": [
+        "[I] Within a single generation, pocket smartphones have transformed how ordinary people answer everyday factual questions, replacing dusty household encyclopedias and tentative dinner-table guesswork with instantaneous online queries.",
+        "[II] Psychologists describe this reliance on external aids—from handwritten grocery lists and wall calendars to cloud databases—as cognitive offloading, a timeless strategy for conserving scarce mental effort.",
+        "[III] Controlled laboratory experiments now demonstrate that whenever people expect facts to stay effortlessly retrievable online, they instinctively memorize the digital pathway to an answer rather than the underlying detail itself. [IV]",
+        "Researchers refer to this pattern as transactive memory, a phenomenon once confined to close-knit human partnerships.",
+        "Long before Wi-Fi existed, married couples and laboratory teams routinely divided mental labor so that one partner remembered birthdates while another tracked utility bills.",
+        "What distinguishes modern search engines is not the principle of sharing recall, but the sheer breadth and speed of an always-on partner that seems to know everything.",
+        "Yet delegating routine recall can quietly occur at the expense of deeper conceptual links, since effortlessly retrieved snippets rarely receive the active rehearsal required to anchor knowledge in long-term memory.",
+        "More subtly, seamless digital lookup frequently inflates people's confidence in their own unaided intellect.",
+        "In widely cited trials, volunteers who used search engines to answer trivia questions later rated their general knowledge significantly higher than peers who solved identical prompts without internet access—even on unrelated topics.",
+        "Psychologists warn that this stems from mistaking instant access to online archives for genuine personal comprehension.",
+        "When students confuse recognizing a familiar headline with mastering an intricate scientific argument, hurried judgments and shallow synthesis can easily follow.",
+        "Alarmist headlines claiming that smartphones inevitably erode human intelligence nevertheless oversimplify the cognitive picture.",
+        "Freeing working memory from memorizing phone numbers or historical dates can liberate mental bandwidth for creative problem-solving, nuanced comparison, and cross-disciplinary insight—provided learners still build a solid internal foundation first.",
+        "Experts cannot evaluate whether an online claim is trustworthy without enough background knowledge stored inside their own heads to spot contradictions.",
+        "Thriving in an era of ubiquitous search therefore requires deliberate balance: using digital tools to extend thought while preserving the habit of wrestling with demanding ideas offline."
+      ],
+      "wordCount": 355
+    },
+    {
+      "id": "tr10_p06",
+      "title": "Circular Textiles: Turning Discarded Garments Into New Fibers",
+      "phase": "THPTQG",
+      "cefrLevel": "B2+",
+      "textType": "ARTICLE",
+      "paragraphs": [
+        "[I] Modern apparel supply chains churn out tens of billions of garments each year, yet fast-shifting trends mean the average shirt or jacket is worn far fewer times than a generation ago. [II] Once cast aside, the overwhelming majority of unwanted clothing is either incinerated or buried in municipal landfills, while less than one percent is recycled back into comparable new fabric. [III] Spurred by mounting waste and stricter European rules, materials engineers and fashion brands are now racing to build a circular loop where discarded clothes become feedstock for new wardrobes. [IV]",
+        "Current recycling methods fall broadly into mechanical shredding and chemical regeneration, each carrying distinct strengths and drawbacks. Mechanical plants tear collected cotton garments into loose fluff and respin them into fresh yarn, a low-energy process that unfortunately shortens fibers and weakens durability. Chemical facilities, by contrast, dissolve cellulose or polyester down to the molecular level, rebuilding virgin-quality threads capable of withstanding repeated washing without fraying. However, pure single-material garments remain surprisingly rare, because most everyday clothing blends cotton with stretchy elastane, metallic zippers, and stubborn synthetic dyes that jam industrial chemistry.",
+        "Consequently, the sharpest bottleneck in circular textiles is often not chemical ingenuity, but sorting billions of mixed garments accurately at industrial speed. Manual sorting by hand is far too slow and imprecise for factories that need strict fiber purity to operate profitably. Near-infrared optical scanners mounted over conveyor belts can now identify fabric compositions in milliseconds, yet commercial recycling plants remain expensive to construct and struggle to compete with dirt-cheap virgin polyester derived from crude oil. Until recycled yarn becomes economically viable at mass scale, many pioneering mills depend on policy incentives and long-term purchase commitments from major retailers.",
+        "Industry analysts therefore caution against treating textile recycling as a license for guilt-free overconsumption. Even the cleanest chemical plant consumes substantial water, solvents, and electricity to break down and rebuild worn garments. Designing simpler mono-material clothes, standardizing digital fiber passports sewn into labels, and extending garment life through repair and resale remain just as vital as high-tech mills. True circularity begins not at the shredding machine, but on the designer's sketchpad—where durability and eventual disassembly are planned from the very first stitch."
+      ],
+      "sentences": [
+        "[I] Modern apparel supply chains churn out tens of billions of garments each year, yet fast-shifting trends mean the average shirt or jacket is worn far fewer times than a generation ago.",
+        "[II] Once cast aside, the overwhelming majority of unwanted clothing is either incinerated or buried in municipal landfills, while less than one percent is recycled back into comparable new fabric.",
+        "[III] Spurred by mounting waste and stricter European rules, materials engineers and fashion brands are now racing to build a circular loop where discarded clothes become feedstock for new wardrobes. [IV]",
+        "Current recycling methods fall broadly into mechanical shredding and chemical regeneration, each carrying distinct strengths and drawbacks.",
+        "Mechanical plants tear collected cotton garments into loose fluff and respin them into fresh yarn, a low-energy process that unfortunately shortens fibers and weakens durability.",
+        "Chemical facilities, by contrast, dissolve cellulose or polyester down to the molecular level, rebuilding virgin-quality threads capable of withstanding repeated washing without fraying.",
+        "However, pure single-material garments remain surprisingly rare, because most everyday clothing blends cotton with stretchy elastane, metallic zippers, and stubborn synthetic dyes that jam industrial chemistry.",
+        "Consequently, the sharpest bottleneck in circular textiles is often not chemical ingenuity, but sorting billions of mixed garments accurately at industrial speed.",
+        "Manual sorting by hand is far too slow and imprecise for factories that need strict fiber purity to operate profitably.",
+        "Near-infrared optical scanners mounted over conveyor belts can now identify fabric compositions in milliseconds, yet commercial recycling plants remain expensive to construct and struggle to compete with dirt-cheap virgin polyester derived from crude oil.",
+        "Until recycled yarn becomes economically viable at mass scale, many pioneering mills depend on policy incentives and long-term purchase commitments from major retailers.",
+        "Industry analysts therefore caution against treating textile recycling as a license for guilt-free overconsumption.",
+        "Even the cleanest chemical plant consumes substantial water, solvents, and electricity to break down and rebuild worn garments.",
+        "Designing simpler mono-material clothes, standardizing digital fiber passports sewn into labels, and extending garment life through repair and resale remain just as vital as high-tech mills.",
+        "True circularity begins not at the shredding machine, but on the designer's sketchpad—where durability and eventual disassembly are planned from the very first stitch."
+      ],
+      "wordCount": 361
+    },
+    {
+      "id": "tr10_p07",
+      "title": "Acoustic Archaeology: Reconstructing the Soundscapes of Ancient Temples",
+      "phase": "THPTQG",
+      "cefrLevel": "C1",
+      "textType": "ESSAY",
+      "paragraphs": [
+        "[I] Visitors wandering through weathered stone sanctuaries, stepped amphitheaters, and subterranean burial chambers naturally interpret antiquity through visual clues—carved lintels, eroded frescoes, and grand architectural symmetry. [II] To recover that vanished sensory dimension, a specialized interdisciplinary field called acoustic archaeology investigates how vaulted ceilings, terraced courtyards, and resonant limestone galleries shaped ancient chants, speeches, and ritual percussion. [III] Equipped with omnidirectional microphones, calibrated speakers, and acoustic simulation software, researchers can now map reverberation patterns inside centuries-old ruins with remarkable precision. [IV]",
+        "Field measurements across diverse continents have begun to shed light on extraordinary acoustic effects hidden in plain sight. At the Mayan pyramid of Kukulkan in Chichen Itza, clapping sharply at the base of the steep stone staircase triggers an uncanny chirping echo resembling the call of the sacred quetzal bird. In Neolithic underground chambers such as Malta's Hypogeum, low male vocal frequencies resonate so strongly inside carved oval alcoves that sound appears to vibrate physically through listeners' chests. Meanwhile, classical Greek amphitheaters like Epidaurus use rows of corrugated limestone benches to suppress low-frequency wind murmur while carrying an actor's whisper clearly to the uppermost tier.",
+        "Separating deliberate engineering from happy architectural coincidence nonetheless remains the discipline's thorniest methodological debate. Because ancient builders rarely left written acoustic treatises behind, skeptics point out that curving walls or steep stone steps built primarily for structural stability can generate striking echoes by sheer chance. To strengthen their interpretations, modern archaeoacousticians cross-check sound measurements against artistic murals, excavated bone flutes, and surviving liturgical texts describing how ceremonies unfolded. When unusual resonance clusters consistently around altars, oracle chambers, or speaker platforms—rather than storage rooms—intentional design becomes far harder to dismiss.",
+        "Beyond solving historical riddles, reconstructing past soundscapes enriches how contemporary audiences connect with fragile heritage sites. Digital impulse recordings allow museum visitors thousands of kilometers away to hear how a Bronze Age hymn or medieval choir would have echoed inside a now-roofless abbey before centuries of erosion altered its stones. Crucially, these virtual archives preserve acoustic signatures threatened by rising humidity, urban traffic noise, and mass tourism. By listening intently to silent masonry, scholars remind us that ancient monuments were never mute backdrops, but vibrant instruments tuned to amplify human awe."
+      ],
+      "sentences": [
+        "[I] Visitors wandering through weathered stone sanctuaries, stepped amphitheaters, and subterranean burial chambers naturally interpret antiquity through visual clues—carved lintels, eroded frescoes, and grand architectural symmetry.",
+        "[II] To recover that vanished sensory dimension, a specialized interdisciplinary field called acoustic archaeology investigates how vaulted ceilings, terraced courtyards, and resonant limestone galleries shaped ancient chants, speeches, and ritual percussion.",
+        "[III] Equipped with omnidirectional microphones, calibrated speakers, and acoustic simulation software, researchers can now map reverberation patterns inside centuries-old ruins with remarkable precision. [IV]",
+        "Field measurements across diverse continents have begun to shed light on extraordinary acoustic effects hidden in plain sight.",
+        "At the Mayan pyramid of Kukulkan in Chichen Itza, clapping sharply at the base of the steep stone staircase triggers an uncanny chirping echo resembling the call of the sacred quetzal bird.",
+        "In Neolithic underground chambers such as Malta's Hypogeum, low male vocal frequencies resonate so strongly inside carved oval alcoves that sound appears to vibrate physically through listeners' chests.",
+        "Meanwhile, classical Greek amphitheaters like Epidaurus use rows of corrugated limestone benches to suppress low-frequency wind murmur while carrying an actor's whisper clearly to the uppermost tier.",
+        "Separating deliberate engineering from happy architectural coincidence nonetheless remains the discipline's thorniest methodological debate.",
+        "Because ancient builders rarely left written acoustic treatises behind, skeptics point out that curving walls or steep stone steps built primarily for structural stability can generate striking echoes by sheer chance.",
+        "To strengthen their interpretations, modern archaeoacousticians cross-check sound measurements against artistic murals, excavated bone flutes, and surviving liturgical texts describing how ceremonies unfolded.",
+        "When unusual resonance clusters consistently around altars, oracle chambers, or speaker platforms—rather than storage rooms—intentional design becomes far harder to dismiss.",
+        "Beyond solving historical riddles, reconstructing past soundscapes enriches how contemporary audiences connect with fragile heritage sites.",
+        "Digital impulse recordings allow museum visitors thousands of kilometers away to hear how a Bronze Age hymn or medieval choir would have echoed inside a now-roofless abbey before centuries of erosion altered its stones.",
+        "Crucially, these virtual archives preserve acoustic signatures threatened by rising humidity, urban traffic noise, and mass tourism.",
+        "By listening intently to silent masonry, scholars remind us that ancient monuments were never mute backdrops, but vibrant instruments tuned to amplify human awe."
+      ],
+      "wordCount": 362
+    },
+    {
+      "id": "tr10_p08",
+      "title": "Algorithmic Hiring Tools and the Quest for Fairer Recruitment",
+      "phase": "THPTQG",
+      "cefrLevel": "C1",
+      "textType": "ESSAY",
+      "paragraphs": [
+        "[I] Faced with this overwhelming volume, human-resources departments across banking, software, and retail have eagerly deployed algorithmic screening systems to rank candidates within seconds. [II] Vendors routinely promote automated recruitment software not merely as a productivity booster, but as an impartial filter capable of eliminating the snap judgments and social biases that distort human interviews. [III] Independent technical audits, however, demonstrate that handing initial gatekeeping to predictive software rarely guarantees objective fairness. [IV]",
+        "The core vulnerability lies in how machine-learning models acquire their decision rules. Because screening algorithms train on historical hiring records, they inevitably absorb past patterns—including quiet inequities embedded in who was promoted or overlooked over previous decades. Even when engineers strip explicit gender or ethnicity labels from training datasets, models can still perpetuate discrimination through seemingly neutral proxies such as postal codes, employment gaps, or extracurricular keywords. In one widely publicized internal review, a prototype resume ranker penalized applicants whose files mentioned women's colleges simply because past engineering cohorts had been overwhelmingly male.",
+        "Equally contentious are automated video-interview platforms that claim to score personality traits from vocal cadence, eye contact, and micro-expressions. Labor psychologists question whether brief facial cues reliably predict workplace competence across diverse cultural norms or neurodivergent communication styles. When an automated system downgrades a thoughtful candidate solely for speaking with an unfamiliar accent or pausing slightly longer before answering, its apparent precision masks serious validity flaws. Unsurprisingly, several jurisdictions now require employers to notify applicants whenever automated scoring tools evaluate job submissions and to commission regular third-party bias audits.",
+        "Dismissing recruitment technology altogether would nevertheless ignore the documented flaws of unstructured human hiring, where rushed reviewers often favor alumni from familiar universities. The decisive distinction is not between flawless machines and flawed people, but between opaque black-box scoring and accountable, transparent evaluation. Responsible employers increasingly restrict algorithms to standardized skill checks, keep qualified human reviewers in final decision loops, and verify whether screening criteria genuinely mirror on-the-job tasks. Only when fairness is engineered deliberately—and audited publicly—can digital recruitment widen opportunity instead of automating old barriers."
+      ],
+      "sentences": [
+        "[I] Faced with this overwhelming volume, human-resources departments across banking, software, and retail have eagerly deployed algorithmic screening systems to rank candidates within seconds.",
+        "[II] Vendors routinely promote automated recruitment software not merely as a productivity booster, but as an impartial filter capable of eliminating the snap judgments and social biases that distort human interviews.",
+        "[III] Independent technical audits, however, demonstrate that handing initial gatekeeping to predictive software rarely guarantees objective fairness. [IV]",
+        "The core vulnerability lies in how machine-learning models acquire their decision rules.",
+        "Because screening algorithms train on historical hiring records, they inevitably absorb past patterns—including quiet inequities embedded in who was promoted or overlooked over previous decades.",
+        "Even when engineers strip explicit gender or ethnicity labels from training datasets, models can still perpetuate discrimination through seemingly neutral proxies such as postal codes, employment gaps, or extracurricular keywords.",
+        "In one widely publicized internal review, a prototype resume ranker penalized applicants whose files mentioned women's colleges simply because past engineering cohorts had been overwhelmingly male.",
+        "Equally contentious are automated video-interview platforms that claim to score personality traits from vocal cadence, eye contact, and micro-expressions.",
+        "Labor psychologists question whether brief facial cues reliably predict workplace competence across diverse cultural norms or neurodivergent communication styles.",
+        "When an automated system downgrades a thoughtful candidate solely for speaking with an unfamiliar accent or pausing slightly longer before answering, its apparent precision masks serious validity flaws.",
+        "Unsurprisingly, several jurisdictions now require employers to notify applicants whenever automated scoring tools evaluate job submissions and to commission regular third-party bias audits.",
+        "Dismissing recruitment technology altogether would nevertheless ignore the documented flaws of unstructured human hiring, where rushed reviewers often favor alumni from familiar universities.",
+        "The decisive distinction is not between flawless machines and flawed people, but between opaque black-box scoring and accountable, transparent evaluation.",
+        "Responsible employers increasingly restrict algorithms to standardized skill checks, keep qualified human reviewers in final decision loops, and verify whether screening criteria genuinely mirror on-the-job tasks.",
+        "Only when fairness is engineered deliberately—and audited publicly—can digital recruitment widen opportunity instead of automating old barriers."
+      ],
+      "wordCount": 337
+    }
+  ],
+  "questions": [
+    {
+      "id": "tr10_p01_q01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p01",
+      "difficulty": "ADVANCED",
+      "prompt": "Where in paragraph 1 does the following sentence best fit? 'Left unchecked, this chain reaction—known to astrophysicists as the Kessler syndrome—could eventually render vital orbital lanes unusable for navigation and global communications.'",
+      "segments": [],
+      "options": [
+        "[I]",
+        "[II]",
+        "[III]",
+        "[IV]"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: tại [I] đoạn văn chưa hề nhắc tới va chạm hay mảnh vỡ sinh thêm nên cụm 'this chain reaction' không có đối tượng quy chiếu.",
+        "Sai: tại [II] mới chỉ nêu quỹ đạo chật chội, chưa giải thích hiện tượng một vụ va chạm tạo ra hàng nghìn mảnh vỡ mới.",
+        "Đúng: đặt tại [III] nối trực tiếp 'this chain reaction' với ý 'a single impact spawns thousands of new shards' ở câu trước, rồi chuyển mạch hợp lý sang câu đề cập sứ mệnh dọn rác chủ động.",
+        "Sai: đặt tại [IV] sẽ làm đứt mạch sau khi đoạn 1 đã chuyển sang giải pháp 'active debris-removal missions'."
+      ],
+      "trapTag": "THPT_INSERT_SENT",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 1 (Câu 1)"
+    },
+    {
+      "id": "tr10_p01_q02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p01",
+      "difficulty": "ADVANCED",
+      "prompt": "The phrase 'a drop in the ocean' in paragraph 2 could be best replaced by ____.",
+      "segments": [],
+      "options": [
+        "a negligible contribution",
+        "a reckless experiment",
+        "a decisive breakthrough",
+        "an avoidable expense"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: thành ngữ 'a drop in the ocean' (như muối bỏ biển) chỉ một đóng góp quá nhỏ bé so với quy mô vấn đề rác vũ trụ đang tiếp tục tăng.",
+        "Sai: câu không phê phán thử nghiệm liều lĩnh mà nhấn mạnh quy mô quá khiêm tốn.",
+        "Sai: 'a decisive breakthrough' (bước đột phá quyết định) mang nghĩa trái ngược hoàn toàn.",
+        "Sai: dù sứ mệnh tốn kém, thành ngữ này nói về mức độ nhỏ bé của kết quả chứ không đồng nghĩa với chi phí có thể tránh."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 1 (Câu 2)"
+    },
+    {
+      "id": "tr10_p01_q03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p01",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'they' in paragraph 3 refers to ____.",
+      "segments": [],
+      "options": [
+        "international regulators",
+        "aerospace designers",
+        "licensing authorities",
+        "commercial satellite constellations"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'international regulators' xuất hiện ở câu trước và không phải đối tượng tự hạ quỹ đạo ('de-orbit').",
+        "Sai: 'aerospace designers' xuất hiện ở câu kế tiếp sau đó.",
+        "Sai: cơ quan cấp phép là bên đặt ra yêu cầu, không phải vật thể giữ nhiên liệu trên tàu để tự hạ quỹ đạo.",
+        "Đúng: chủ ngữ của mệnh đề mục đích 'so they can de-orbit within five years of retirement' quy chiếu trực tiếp tới 'commercial satellite constellations'."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 1 (Câu 3)"
+    },
+    {
+      "id": "tr10_p01_q04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p01",
+      "difficulty": "ADVANCED",
+      "prompt": "According to paragraph 2, which of the following debris-capture tools is NOT mentioned as having been trialed?",
+      "segments": [],
+      "options": [
+        "weighted capture nets",
+        "high-powered laser beams",
+        "magnetic docking plates",
+        "robotic grappling arms"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'weighted capture nets' được liệt kê trực tiếp trong câu 2 đoạn 2.",
+        "Đúng: tia laser công suất cao không hề được nhắc tới trong danh sách thử nghiệm của đoạn 2.",
+        "Sai: 'magnetic docking plates' có mặt rõ ràng trong danh sách công cụ đã thử nghiệm.",
+        "Sai: 'robotic grappling arms' được nêu trực tiếp trong đoạn 2."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 1 (Câu 4)"
+    },
+    {
+      "id": "tr10_p01_q05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p01",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes paragraph 3?",
+      "segments": [],
+      "options": [
+        "Voluntary industry pledges have eliminated the need for satellite de-orbiting hardware.",
+        "A new global space police force now fines aerospace firms that fail to install drag sails.",
+        "Preventative rules and self-disposal designs are gaining momentum, though weak global enforcement still threatens compliance.",
+        "Commercial operators have abandoned rapid satellite launches to comply with five-year retirement caps."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: bài nêu ngược lại — các hãng vẫn phải tích hợp móc gắp chuẩn hóa và cánh buồm cản khí động học, còn cam kết tự nguyện thì dễ bị phớt lờ.",
+        "Sai: câu cuối đoạn 3 khẳng định không gian quỹ đạo hiện thiếu một lực lượng thực thi mang tính ràng buộc duy nhất.",
+        "Đúng: thâu tóm đầy đủ cả hai vế của đoạn 3: quy định phòng ngừa cùng thiết kế tự tiêu hủy đang được đẩy mạnh, nhưng thiếu cơ chế cưỡng chế toàn cầu khiến hướng dẫn tự nguyện dễ bị lung lay.",
+        "Sai: đoạn 3 cảnh báo các đối thủ thương mại vẫn có nguy cơ ưu tiên phóng nhanh hơn biện pháp an toàn cuối vòng đời."
+      ],
+      "trapTag": "THPT_SUMMARY_P3",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 1 (Câu 5)"
+    },
+    {
+      "id": "tr10_p01_q06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p01",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'compounding' in paragraph 1 is OPPOSITE in meaning to ____.",
+      "segments": [],
+      "options": [
+        "alleviating",
+        "magnifying",
+        "escalating",
+        "intensifying"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'compounding the peril' nghĩa là làm trầm trọng thêm mối nguy hiểm; trái nghĩa chính xác là 'alleviating' (làm giảm nhẹ).",
+        "Sai: 'magnifying' (phóng đại) gần nghĩa với 'compounding'.",
+        "Sai: 'escalating' (làm leo thang) đồng nghĩa với 'compounding'.",
+        "Sai: 'intensifying' (làm gia tăng cường độ) cùng trường nghĩa với 'compounding'."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 1 (Câu 6)"
+    },
+    {
+      "id": "tr10_p01_q07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p01",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following is TRUE according to the passage?",
+      "segments": [],
+      "options": [
+        "Passive radar tracking has proved sufficient to prevent collisions in low Earth orbit.",
+        "Current salvage missions remove dozens of large derelict rockets at minimal expense.",
+        "Passive drag sails require continuous onboard electrical power to initiate atmospheric reentry.",
+        "Removing selected massive rocket bodies remains valuable because their breakup could endanger nearby orbits."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đoạn 1 khẳng định theo dõi radar thụ động đơn thuần không còn đủ để bảo vệ các tuyến quỹ đạo đông đúc.",
+        "Sai: đoạn 2 nêu mỗi sứ mệnh thu gom tốn hàng chục triệu USD chỉ để hạ một hoặc hai xác tàu lớn.",
+        "Sai: đoạn 3 nói cánh buồm cản thụ động giúp đẩy nhanh quá trình hồi quyển ngay cả khi hệ thống điện hỏng ('once power systems fail').",
+        "Đúng: đoạn 4 xác nhận sứ mệnh dọn dẹp chủ động vẫn rất thiết yếu khi nhắm vào các vỏ tên lửa nặng nhiều tấn có nguy cơ vỡ tung tạo mảnh văng sang quỹ đạo lân cận."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 12,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 1 (Câu 7)"
+    },
+    {
+      "id": "tr10_p01_q08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p01",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best paraphrases the underlined sentence in paragraph 4: 'Still, just as coastal cities cannot rely solely on beach-cleaning vessels while factories keep dumping plastic offshore, humanity cannot sweep space faster than it litters.'?",
+      "segments": [],
+      "options": [
+        "Marine cleanup ships provide the exact mechanical blueprint needed to clear plastic waste from Earth's orbit.",
+        "Merely retrieving existing debris will fail to solve orbital congestion if new junk continues to be generated unchecked.",
+        "Coastal municipalities have already proved that cleanup vessels outperform industrial waste regulations.",
+        "Humanity should suspend all orbital science missions until coastal factories halt plastic discharge."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: bẫy diễn giải nghĩa đen phép so sánh — bài dùng tàu dọn biển để ví von logic phòng ngừa chứ không lấy làm bản thiết kế cơ khí cho vũ trụ.",
+        "Đúng: truyền tải trọn vẹn ý cốt lõi của phép so sánh: chỉ tập trung dọn rác hiện hữu sẽ thất bại nếu con người tiếp tục xả thêm rác nhanh hơn tốc độ dọn.",
+        "Sai: đảo ngược hoàn toàn lập luận của phép ví von trong câu gốc.",
+        "Sai: suy diễn cực đoan và đánh đồng hai vấn đề riêng biệt; bài không kêu gọi dừng mọi sứ mệnh khoa học."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 1 (Câu 8)"
+    },
+    {
+      "id": "tr10_p01_q09",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p01",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following can be inferred from the passage?",
+      "segments": [],
+      "options": [
+        "Without binding international rules, competitive market pressure could undermine voluntary orbital safety pledges.",
+        "Small paint flecks pose virtually no threat to spacecraft once rocket boosters are fitted with grappling plates.",
+        "Active debris-removal startups will soon become obsolete because all satellites now de-orbit automatically.",
+        "Burning captured satellites in Earth's upper atmosphere creates more orbital fragments than leaving them in space."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: đoạn 3 nêu rõ không gian thiếu cơ chế cưỡng chế chung nên hướng dẫn tự nguyện dễ bị phá vỡ khi đối thủ thương mại ưu tiên phóng nhanh thay vì tốn chi phí xử lý cuối vòng đời.",
+        "Sai: đoạn 1 khẳng định hạt sơn cỡ milimet ở vận tốc trên 25.000 km/h vẫn đủ sức đục thủng khoang áp suất và tấm pin mặt trời.",
+        "Sai: đoạn 4 nhấn mạnh sứ mệnh thu gom chủ động vẫn đóng vai trò sống còn đối với các vỏ tên lửa cũ nặng nhiều tấn.",
+        "Sai: đoạn 2 nêu ma sát mạnh ở tầng khí quyển trên thiêu rụi xác tàu thành tro một cách an toàn."
+      ],
+      "trapTag": "THPT_INFERENCE",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 1 (Câu 9)"
+    },
+    {
+      "id": "tr10_p01_q10",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p01",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes the passage?",
+      "segments": [],
+      "options": [
+        "Private aerospace startups have already perfected affordable harpoon and net systems capable of clearing low Earth orbit within five years.",
+        "Because radar tracking eliminates collision hazards, international space agencies now focus solely on designing faster commercial satellites.",
+        "While targeted cleanup technologies help remove dangerous space wrecks, long-term orbital sustainability depends equally on preventative spacecraft design and enforceable global rules.",
+        "Legal disputes over coastal plastic pollution have delayed the launch of next-generation climate-monitoring satellites."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: đoạn 2 khẳng định các sứ mệnh thu gom hiện vẫn cực kỳ tốn kém và mới ở giai đoạn trình diễn thử nghiệm.",
+        "Sai: trái ngược với đoạn 1 khi bài nói theo dõi radar thụ động không còn đủ sức bảo vệ quỹ đạo.",
+        "Đúng: bao quát đầy đủ cả bốn đoạn: thực trạng rác vũ trụ, vai trò lẫn giới hạn chi phí của công nghệ thu gom, thiết kế phòng ngừa và yêu cầu luật lệ mang tính ràng buộc để giữ bền vững quỹ đạo.",
+        "Sai: bẫy lấy chi tiết ví von ở đoạn 4 (nhựa ven biển) biến thành ý chính sai lệch."
+      ],
+      "trapTag": "THPT_MAIN_IDEA",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 1 (Câu 10)"
+    },
+    {
+      "id": "tr10_p02_q01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p02",
+      "difficulty": "ADVANCED",
+      "prompt": "Where in paragraph 1 does the following sentence best fit? 'Most of this spoilage stems not from deliberate negligence, however, but from mundane habits such as overbuying bulk discounts, misreading confusing date labels, and forgetting leftovers at the back of cluttered shelves.'",
+      "segments": [],
+      "options": [
+        "[I]",
+        "[II]",
+        "[III]",
+        "[IV]"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: tại [I] chưa hề đề cập tới thực phẩm bị lãng phí trong gia đình nên 'this spoilage' thiếu tiền đề.",
+        "Đúng: tại [II], 'this spoilage' nối trực tiếp với 'wasted food' trong căn bếp gia đình ở câu 1, đồng thời liệt kê những thói quen đời thường làm nền cho cụm 'these everyday missteps' ở câu ngay sau.",
+        "Sai: tại [III] thì cụm 'these everyday missteps' ở câu trước đã xuất hiện mà chưa được giải thích là những sai sót nào.",
+        "Sai: tại [IV] đoạn 1 đã chuyển sang giải pháp 'nudges', chèn câu giải thích nguyên nhân lãng phí vào cuối sẽ lạc mạch."
+      ],
+      "trapTag": "THPT_INSERT_SENT",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 2 (Câu 1)"
+    },
+    {
+      "id": "tr10_p02_q02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p02",
+      "difficulty": "ADVANCED",
+      "prompt": "The phrase 'gain traction' in paragraph 2 is closest in meaning to ____.",
+      "segments": [],
+      "options": [
+        "face fierce opposition",
+        "lose financial backing",
+        "spark legal disputes",
+        "achieve growing adoption"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: mang nghĩa ngược lại hoàn toàn với sắc thái tích cực của các ví dụ thành công theo sau.",
+        "Sai: không đề cập việc mất tài trợ.",
+        "Sai: không liên quan đến tranh chấp pháp lý.",
+        "Đúng: 'gain traction' nghĩa là bắt đầu tạo được đà, được đón nhận và áp dụng ngày càng rộng rãi."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 3,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 2 (Câu 2)"
+    },
+    {
+      "id": "tr10_p02_q03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p02",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'they' in paragraph 3 refers to ____.",
+      "segments": [],
+      "options": [
+        "the reminders",
+        "traditional leaflets",
+        "tiring commutes",
+        "European municipalities"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: câu viết 'Because the reminders sit right where people reach for ingredients, they demand almost no extra willpower...', nên 'they' quy chiếu trực tiếp về 'the reminders' (các dấu hiệu nhắc trực quan).",
+        "Sai: tờ rơi truyền thống xuất hiện ở câu trước với vai trò đối tượng bị vượt mặt.",
+        "Sai: 'a tiring commute' là danh từ số ít và là bối cảnh sau giờ làm.",
+        "Sai: các đô thị châu Âu là nơi tiến hành theo dõi dài hạn, không phải thứ đòi hỏi ý chí."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 2 (Câu 3)"
+    },
+    {
+      "id": "tr10_p02_q04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p02",
+      "difficulty": "ADVANCED",
+      "prompt": "According to paragraph 2, which of the following interventions is NOT mentioned as a way to reduce food waste?",
+      "segments": [],
+      "options": [
+        "Removing plastic trays from dining halls",
+        "Placing bright 'eat-me-first' bins at eye level in fridges",
+        "Imposing fines on diners who leave food on their plates",
+        "Replacing vague date labels with clear storage advice"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: bỏ khay nhựa ở nhà ăn tự chọn được nêu ở câu 2 đoạn 2.",
+        "Sai: hộp trong suốt nổi bật đặt ngang tầm mắt trong tủ lạnh được nêu ở câu 3 đoạn 2.",
+        "Đúng: bài nhấn mạnh cú hích hành vi không áp đặt lệnh cấm hay phạt tiền, và đoạn 2 hoàn toàn không nhắc việc phạt thực khách để thừa đồ ăn.",
+        "Sai: thay nhãn 'best-before' mơ hồ bằng hướng dẫn bảo quản rõ ràng được nêu ở câu 4 đoạn 2."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 2 (Câu 4)"
+    },
+    {
+      "id": "tr10_p02_q05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p02",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes paragraph 2?",
+      "segments": [],
+      "options": [
+        "University dining halls waste more fresh vegetables than supermarkets and private households combined.",
+        "Simple design tweaks in cafeterias, home fridges, and retail labeling have demonstrably curbed everyday food waste.",
+        "Consumers refuse to eat slightly soft carrots or day-old bread unless supermarkets discount them heavily.",
+        "Plastic trays should be banned nationwide because they encourage families to buy oversized food packages."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đoạn 2 không so sánh tỷ lệ lãng phí giữa căng-tin đại học với siêu thị và hộ gia đình.",
+        "Đúng: khái quát chính xác ba ví dụ thực tế của đoạn 2 (bỏ khay ở căng-tin, hộp ngang tầm mắt ở tủ lạnh gia đình, nhãn bảo quản rõ ràng ở siêu thị) cùng hiệu quả giảm lãng phí.",
+        "Sai: đoạn 2 nói hướng dẫn bảo quản rõ ràng giúp người mua nhận ra thực phẩm vẫn an toàn, không nhắc đến giảm giá.",
+        "Sai: khay nhựa chỉ là ví dụ tại căng-tin tự chọn, không liên quan lệnh cấm toàn quốc hay bao bì ngoại cỡ."
+      ],
+      "trapTag": "THPT_SUMMARY_P2",
+      "evidenceSentenceIdx": 3,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 2 (Câu 5)"
+    },
+    {
+      "id": "tr10_p02_q06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p02",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'negligible' in paragraph 3 is OPPOSITE in meaning to ____.",
+      "segments": [],
+      "options": [
+        "trivial",
+        "minimal",
+        "marginal",
+        "substantial"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'trivial' (tầm thường, nhỏ nhặt) đồng nghĩa với 'negligible'.",
+        "Sai: 'minimal' (tối thiểu) gần nghĩa với 'negligible'.",
+        "Sai: 'marginal' (không đáng kể, bên lề) đồng nghĩa với 'negligible'.",
+        "Đúng: 'negligible gains' nghĩa là lợi ích quá nhỏ không đáng kể; trái nghĩa chuẩn là 'substantial' (đáng kể, lớn lao)."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 2 (Câu 6)"
+    },
+    {
+      "id": "tr10_p02_q07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p02",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following is TRUE according to the passage?",
+      "segments": [],
+      "options": [
+        "Visual reminders built into kitchen spaces proved more enduring than printed leaflets in European studies.",
+        "Guilt-based awareness posters consistently reshape household cooking habits over several years.",
+        "Retail dumpsters generate far more edible waste than private homes in wealthy cities.",
+        "Behavioral economists insist that kitchen nudges make broader retail reforms unnecessary."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: đoạn 3 xác nhận các nghiên cứu theo dõi dài hạn tại đô thị châu Âu cho thấy dấu hiệu trực quan gắn trong không gian bếp hiệu quả bền vững hơn tờ rơi truyền thống nhiều tháng sau đó.",
+        "Sai: đoạn 1 khẳng định áp phích đánh vào cảm giác tội lỗi hiếm khi thay đổi thói quen bếp núc được lâu.",
+        "Sai: đoạn 1 nói ngược lại — bếp gia đình mới chiếm tỷ trọng lớn nhất, dù siêu thị và nông trại thường lên mặt báo.",
+        "Sai: đoạn 4 nhấn mạnh các nhà kinh tế hành vi thừa nhận cú hích không thể tự mình giải quyết các nguyên nhân hệ thống như bao bì ngoại cỡ hay hạ tầng lạnh."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 2 (Câu 7)"
+    },
+    {
+      "id": "tr10_p02_q08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p02",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best paraphrases the underlined sentence in paragraph 4: 'Even so, redesigning shelves, menus, and date labels offers an immediate, low-cost foothold while slower regulatory changes take shape.'?",
+      "segments": [],
+      "options": [
+        "Because government regulations always fail, altering menus and labels is the sole solution to food spoilage.",
+        "Redesigning supermarket shelves requires years of slow legislation before households see any savings.",
+        "Despite their limits, affordable adjustments to displays, menus, and labels provide quick initial progress as broader policies develop.",
+        "Low-cost shelf designs automatically accelerate the passage of industrial refrigeration laws."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: bẫy tuyệt đối hóa ('always fail', 'sole solution'); câu gốc vẫn khẳng định vai trò song hành của cải cách quy định.",
+        "Sai: đảo ngược quan hệ thời gian — chính thay đổi kệ/nhãn mới là bước đi tức thì còn cải cách luật diễn ra chậm hơn.",
+        "Đúng: diễn đạt trọn vẹn cả sắc thái nhượng bộ ('Even so'), lợi ích nhanh và rẻ ('immediate, low-cost foothold') trong lúc chờ chính sách dài hơi hình thành.",
+        "Sai: bài không hề nói thiết kế kệ hàng làm luật về tủ lạnh thông qua nhanh hơn."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 2 (Câu 8)"
+    },
+    {
+      "id": "tr10_p02_q09",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p02",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following can be inferred from the passage?",
+      "segments": [],
+      "options": [
+        "Diners at all-you-can-eat cafeterias deliberately waste food to protest high meal prices.",
+        "Traditional educational leaflets eliminate methane emissions faster than refrigerator redesigns.",
+        "Households in warm climates waste food exclusively because they misread 'best-before' stickers.",
+        "Interventions that reduce mental effort are more likely to survive busy daily routines than approaches relying on self-discipline."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đoạn 2 nói thực khách xếp thêm đĩa do bốc đồng ('out of impulse'), không phải để phản đối giá ăn.",
+        "Sai: trái ngược với kết quả theo dõi ở đoạn 3.",
+        "Sai: đoạn 4 nêu thêm nguyên nhân hạ tầng tủ lạnh kém ổn định ở vùng nóng, không phải duy nhất nhãn hạn dùng.",
+        "Đúng: kết hợp đoạn 1 (sai sót diễn ra tự động trong buổi tối vội vã) và đoạn 3 (dấu hiệu trực quan hầu như không đòi hỏi thêm ý chí sau giờ tan làm mệt mỏi), suy ra giải pháp giảm gánh nặng tinh thần bền vững hơn cách dựa vào tự giác/ý chí."
+      ],
+      "trapTag": "THPT_INFERENCE",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 2 (Câu 9)"
+    },
+    {
+      "id": "tr10_p02_q10",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p02",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes the passage?",
+      "segments": [],
+      "options": [
+        "Supermarket marketing campaigns have shifted blame for agricultural waste onto households without reducing retail packaging sizes.",
+        "Subtle design nudges offer a practical, lasting way to curb household food waste, though maximizing impact still requires complementary structural reforms.",
+        "Removing cafeteria trays and rewriting food labels have already eliminated landfill methane emissions across major European cities.",
+        "Behavioral scientists argue that strict legal penalties are far more effective than kitchen layout changes at cutting domestic waste."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: bài khẳng định thực tế hộ gia đình chiếm tỷ trọng lãng phí lớn nhất chứ không phải chiêu đổ lỗi của siêu thị.",
+        "Đúng: bao trọn toàn bài — từ nguyên nhân lãng phí tại nhà, các cú hích thiết kế hiệu quả và bền bỉ, cho đến cái nhìn cân bằng cần kết hợp cải cách công nghiệp và hạ tầng.",
+        "Sai: phóng đại quá mức ('eliminated landfill methane emissions'); đoạn 3 chỉ nói cắt giảm đáng kể ('slashing').",
+        "Sai: trái ngược hoàn toàn với lập trường của bài về nudges không cấm đoán hay giáo điều."
+      ],
+      "trapTag": "THPT_MAIN_IDEA",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 2 (Câu 10)"
+    },
+    {
+      "id": "tr10_p03_q01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p03",
+      "difficulty": "ADVANCED",
+      "prompt": "Where in paragraph 1 does the following sentence best fit? 'Recent ecological research suggests that this underground exchange extends far beyond isolated pairs, linking dozens of neighboring trees into dynamic resource-sharing networks.'",
+      "segments": [],
+      "options": [
+        "[I]",
+        "[II]",
+        "[III]",
+        "[IV]"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: tại [I] đoạn văn mới miêu tả khung cảnh rừng trên mặt đất, chưa đề cập đến trao đổi dưới lòng đất ('this underground exchange').",
+        "Sai: tại [II] chưa giới thiệu nấm rễ cộng sinh hay hoạt động trao đổi đường – khoáng chất.",
+        "Sai: tại [III] mới nhắc rễ cây đan xen với sợi nấm, chưa trình bày nội dung trao đổi chất giữa hai bên.",
+        "Đúng: đặt tại [IV] nối trực tiếp 'this underground exchange' với quá trình cây cấp đường – nấm cấp khoáng chất ở câu 3, đồng thời mở cầu nối hoàn hảo sang đoạn 2 nói về mạng lưới nhiều cây."
+      ],
+      "trapTag": "THPT_INSERT_SENT",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 3 (Câu 1)"
+    },
+    {
+      "id": "tr10_p03_q02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p03",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'underpin' in paragraph 2 could be best replaced by ____.",
+      "segments": [],
+      "options": [
+        "undermine",
+        "sustain",
+        "outgrow",
+        "conceal"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'undermine' (làm suy yếu) trái nghĩa với 'underpin'.",
+        "Đúng: 'underpin forest resilience' nghĩa là nâng đỡ, làm nền tảng duy trì sức chống chịu của khu rừng — đồng nghĩa sát nhất là 'sustain'.",
+        "Sai: 'outgrow' (lớn vượt quá) không phù hợp ngữ cảnh.",
+        "Sai: 'conceal' (che giấu) nhầm với bối cảnh nằm dưới lòng đất của sợi nấm."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 3,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 3 (Câu 2)"
+    },
+    {
+      "id": "tr10_p03_q03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p03",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'their' in paragraph 2 refers to ____.",
+      "segments": [],
+      "options": [
+        "textbooks",
+        "dark forest floors",
+        "shaded seedlings and established canopy trees",
+        "defensive biochemical signals"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'textbooks' nằm ở câu 1 và không có đầu rễ ('root tips').",
+        "Sai: 'dark forest floors' là địa điểm, không có rễ cây.",
+        "Đúng: các sợi nấm chung kết nối đầu rễ của cả cây con dưới bóng râm lẫn cây tầng tán trưởng thành để truyền một lượng nhỏ carbon giữa chúng.",
+        "Sai: tín hiệu hóa sinh phòng vệ xuất hiện ở câu sau đó."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 3 (Câu 3)"
+    },
+    {
+      "id": "tr10_p03_q04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p03",
+      "difficulty": "ADVANCED",
+      "prompt": "According to paragraph 3, which of the following is NOT mentioned as a forestry practice that damages mycorrhizal networks?",
+      "segments": [],
+      "options": [
+        "Controlled seasonal burning",
+        "Heavy clear-cutting",
+        "Excessive synthetic fertilizer use",
+        "Aggressive mechanical tilling"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: đốt thực bì có kiểm soát theo mùa không hề được nhắc tới trong đoạn 3.",
+        "Sai: 'Heavy clear-cutting' (khai thác trắng ồ ạt) được nêu trực tiếp ở câu 2 đoạn 3.",
+        "Sai: 'excessive synthetic fertilizer applications' được liệt kê trực tiếp trong đoạn 3.",
+        "Sai: 'aggressive mechanical tilling' (cày xới cơ giới mạnh) được nêu rõ trong đoạn 3."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 3 (Câu 4)"
+    },
+    {
+      "id": "tr10_p03_q05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p03",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes paragraph 3?",
+      "segments": [],
+      "options": [
+        "Sterile nursery saplings consistently outgrow wild forest seedlings during seasonal droughts.",
+        "Synthetic fertilizers help severed fungal filaments reconnect quickly after heavy logging.",
+        "Commercial logging should be replaced entirely by planting non-native ornamental orchards.",
+        "Intensive forestry harms soil fungi and weakens replanted trees, whereas selective logging that keeps veteran trees speeds ecological recovery."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: trái ngược với bài — cây con từ vườn ươm vô trùng thường còi cọc và dễ tổn thương trước hạn hán.",
+        "Sai: phân bón hóa học dư thừa thực tế lại làm tổn hại mạng lưới nấm đất.",
+        "Sai: bài không hề đề cập vườn cây cảnh ngoại lai.",
+        "Đúng: thâu tóm đầy đủ cả tác hại của lâm nghiệp thâm canh lẫn lợi thế phục hồi nhanh nhờ khai thác chọn lọc giữ lại 'cây trung tâm' lâu năm."
+      ],
+      "trapTag": "THPT_SUMMARY_P3",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 3 (Câu 5)"
+    },
+    {
+      "id": "tr10_p03_q06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p03",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'altruistic' in paragraph 4 is OPPOSITE in meaning to ____.",
+      "segments": [],
+      "options": [
+        "charitable",
+        "self-serving",
+        "cooperative",
+        "benevolent"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'charitable' (hào phóng, từ thiện) đồng nghĩa với 'altruistic'.",
+        "Đúng: 'altruistic' (vị tha, không vụ lợi) đối lập trực tiếp với 'self-serving' (vị kỷ, đặt lợi ích bản thân lên trước — tương ứng cụm 'evolutionary self-interest' ở câu tiếp theo).",
+        "Sai: 'cooperative' (hợp tác) gần trường nghĩa tích cực với 'altruistic'.",
+        "Sai: 'benevolent' (nhân từ, thiện chí) đồng nghĩa với 'altruistic'."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 3 (Câu 6)"
+    },
+    {
+      "id": "tr10_p03_q07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p03",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following is TRUE according to the passage?",
+      "segments": [],
+      "options": [
+        "Mycorrhizal fungi serve strictly as neutral pipes that distribute minerals equally to every tree.",
+        "Parasitic orchids supply abundant phosphorus to nearby oaks in exchange for extra shade.",
+        "Trees under insect attack can transmit chemical warnings through fungal networks so neighbors prepare defenses.",
+        "All soil ecologists agree that veteran trees consciously care for younger saplings out of generosity."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: câu cuối đoạn 2 bác bỏ quan điểm 'passive plumbing' — nấm chủ động điều phối khoáng chất về phía vật chủ trả nhiều carbon nhất.",
+        "Sai: đoạn 4 nói một số loài lan ký sinh hút đường mà không cung cấp bất kỳ khoáng chất nào trả lại.",
+        "Đúng: đoạn 2 xác nhận cây bị bọ cánh cứng hay sâu ăn lá tấn công phát tín hiệu hóa sinh qua mạng nấm giúp cây lân cận tăng hợp chất đắng tự vệ trước khi sâu bệnh tới.",
+        "Sai: đoạn 4 nói các nhà sinh thái học đất tỏ ra hoài nghi với phép nhân hóa lãng mạn kiểu đó."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 3 (Câu 7)"
+    },
+    {
+      "id": "tr10_p03_q08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p03",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best paraphrases the underlined sentence in paragraph 2: 'Far from acting as passive plumbing, the fungi actively regulate nutrient traffic, frequently steering extra minerals toward whichever host currently pays the highest carbon price.'?",
+      "segments": [],
+      "options": [
+        "Rather than merely serving as inert conduits, mycorrhizal fungi strategically direct additional minerals to host trees supplying the most carbon.",
+        "Because fungi function like mechanical pipes, minerals automatically flow toward whichever tree grows nearest to rainwater.",
+        "Mycorrhizal fungi refuse to exchange nutrients with mature trees unless host plants pay identical amounts of nitrogen.",
+        "Passive fungal threads gradually lose the ability to transport minerals once host trees increase their carbon output."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: diễn đạt chuẩn xác cả ý phủ định vai trò ống dẫn thụ động ('Rather than merely serving as inert conduits') lẫn cơ chế điều hướng chiến lược theo lượng carbon vật chủ cung cấp.",
+        "Sai: đảo ngược hoàn toàn cụm 'Far from acting as passive plumbing'.",
+        "Sai: sai chất trao đổi (cây trả carbon/đường chứ không trả nitơ) và sai logic 'identical amounts'.",
+        "Sai: xuyên tạc mối quan hệ — lượng carbon cao khiến cây được nấm ưu tiên cấp thêm khoáng chất."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 3 (Câu 8)"
+    },
+    {
+      "id": "tr10_p03_q09",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p03",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following can be inferred from the passage?",
+      "segments": [],
+      "options": [
+        "Removing every older tree before replanting ensures uniform saplings receive maximum fungal support.",
+        "Conservation arguments for protecting forest soils do not depend on viewing trees as consciously compassionate beings.",
+        "Woodland ecosystems with high biodiversity are immune to parasitic plant species.",
+        "Photosynthesis can occur inside mycorrhizal fungi even when forest canopies block all sunlight."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: trái ngược với đoạn 3 — giữ lại 'hub trees' lâu năm mới giúp duy trì kho nấm sống cho rừng tái sinh.",
+        "Đúng: câu cuối đoạn 4 chỉ rõ ngay cả khi nhìn nhận mạng nấm là hệ sinh thái phức tạp, không cảm tính thay vì 'hội từ thiện cổ tích', lập luận bảo vệ đất rừng nguyên vẹn vẫn càng thêm vững chắc.",
+        "Sai: đoạn 4 nhắc các loài lan ký sinh vẫn tồn tại và khai thác mạng nấm tự nhiên.",
+        "Sai: chính cây xanh mới quang hợp tạo đường rồi chuyển xuống cho nấm, không phải nấm tự quang hợp."
+      ],
+      "trapTag": "THPT_INFERENCE",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 3 (Câu 9)"
+    },
+    {
+      "id": "tr10_p03_q10",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p03",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes the passage?",
+      "segments": [],
+      "options": [
+        "Popular nature writers have proved that temperate trees behave like selfless human families whenever bark beetles invade a woodland.",
+        "Synthetic fertilizers and sterile tree nurseries have successfully replaced natural soil fungi in modern commercial plantations.",
+        "Parasitic orchids threaten to collapse global forest carbon sinks by stealing phosphorus from oaks and pines.",
+        "Mycorrhizal fungal networks play a crucial yet self-interested role in forest resilience and signaling, underscoring why less destructive forestry and intact soils matter."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: bài phản biện lối ví von nhân hóa quá đà của sách báo phổ thông.",
+        "Sai: trái ngược với đoạn 3 — cả hai yếu tố này đều gắn với sự suy yếu của hệ nấm đất và cây trồng lại.",
+        "Sai: lan ký sinh chỉ là một ví dụ phụ ở đoạn 4 nhằm chứng minh mạng nấm không thuần túy vị tha.",
+        "Đúng: bao quát đầy đủ toàn bài: cơ chế cộng sinh và truyền tín hiệu của nấm rễ, tác hại của lâm nghiệp thâm canh, bản chất tiến hóa không lãng mạn và tầm quan trọng của bảo vệ đất rừng."
+      ],
+      "trapTag": "THPT_MAIN_IDEA",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 3 (Câu 10)"
+    },
+    {
+      "id": "tr10_p04_q01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p04",
+      "difficulty": "ADVANCED",
+      "prompt": "Where in paragraph 1 does the following sentence best fit? 'For centuries, urban planners had to test bold transit corridors, flood barriers, and zoning rules directly on living neighborhoods, discovering costly design flaws only after concrete had dried.'",
+      "segments": [],
+      "options": [
+        "[I]",
+        "[II]",
+        "[III]",
+        "[IV]"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: đặt tại [I] thiết lập bối cảnh lịch sử thử nghiệm trực tiếp trên khu dân cư thật, làm tiền đề hoàn hảo cho cấu trúc chuyển tiếp 'Even when twentieth-century blueprints eventually migrated onto computer screens...' ngay sau đó.",
+        "Sai: tại [II] đoạn văn đã đi tới thời kỳ bản vẽ máy tính thế kỷ XX rồi chuyển sang 'Today, however...', chèn câu 'For centuries' sẽ đảo lộn trình tự thời gian.",
+        "Sai: tại [III] đoạn văn đang nói về bản sao số hiện đại ở Singapore và Helsinki, chen câu lịch sử sẽ phá vỡ mạch văn.",
+        "Sai: tại [IV] đoạn văn đã kết lại bằng lợi ích mô phỏng trước khi khởi công."
+      ],
+      "trapTag": "THPT_INSERT_SENT",
+      "evidenceSentenceIdx": 0,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 4 (Câu 1)"
+    },
+    {
+      "id": "tr10_p04_q02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p04",
+      "difficulty": "ADVANCED",
+      "prompt": "The phrase 'hinge on' in paragraph 3 could be best replaced by ____.",
+      "segments": [],
+      "options": [
+        "depart from",
+        "guard against",
+        "depend critically on",
+        "compensate for"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'depart from' (rời xa, đi chệch khỏi) ngược nghĩa.",
+        "Sai: 'guard against' (đề phòng) không phù hợp ngữ cảnh.",
+        "Đúng: 'hinge on' nghĩa là phụ thuộc sống còn vào yếu tố quyết định nào đó (độ rộng và độ chính xác của luồng dữ liệu đầu vào).",
+        "Sai: 'compensate for' (bù đắp cho) sai logic câu văn."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 8,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 4 (Câu 2)"
+    },
+    {
+      "id": "tr10_p04_q03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p04",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'it' in paragraph 2 refers to ____.",
+      "segments": [],
+      "options": [
+        "the virtual city",
+        "the proposed skyline",
+        "a coastal breeze",
+        "an adjacent bus stop"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'the virtual city' là môi trường nơi các kỹ sư đặt cụm tòa nhà vào để quan sát.",
+        "Đúng: trong câu 'engineers can drop the proposed skyline into the virtual city and observe how it redirects coastal breezes...', đại từ 'it' chỉ đường chân trời / cụm cao ốc dự kiến xây dựng tác động lên luồng gió biển.",
+        "Sai: gió biển là tân ngữ chịu tác động đổi hướng ('redirects coastal breezes').",
+        "Sai: các trạm xe buýt kề bên là danh từ số nhiều ('adjacent bus stops')."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 4 (Câu 3)"
+    },
+    {
+      "id": "tr10_p04_q04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p04",
+      "difficulty": "ADVANCED",
+      "prompt": "According to paragraph 1, which of the following data sources is NOT mentioned as feeding modern digital twins?",
+      "segments": [],
+      "options": [
+        "satellite telemetry",
+        "street-level sensors",
+        "transit smart-card logs",
+        "household tax records"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: dữ liệu đo xa vệ tinh ('satellite telemetry') được nêu trực tiếp ở câu 2 đoạn 1.",
+        "Sai: cảm biến cấp đường phố ('street-level sensors') có trong danh sách nguồn dữ liệu.",
+        "Sai: nhật ký thẻ thông minh giao thông công cộng ('transit smart-card logs') được nêu rõ trong đoạn 1.",
+        "Đúng: hồ sơ thuế hộ gia đình hoàn toàn không xuất hiện trong bài."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 4 (Câu 4)"
+    },
+    {
+      "id": "tr10_p04_q05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p04",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes paragraph 2?",
+      "segments": [],
+      "options": [
+        "Digital twins help cities test microclimate and transit scenarios while making trade-offs visually clear to the public.",
+        "Waterfront skyscrapers always cool nearby bus stops by blocking intense afternoon monsoon storms.",
+        "Residents prefer debating abstract statistical tables rather than viewing three-dimensional city simulations.",
+        "Converting four-lane avenues into cycling routes eliminates commuter delays during severe weather."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: tóm gọn đầy đủ hai ứng dụng cốt lõi của đoạn 2 (mô phỏng vi khí hậu/giao thông trước khi xây) và lợi ích minh họa 3D trực quan giúp cư dân dễ đối chiếu phương án.",
+        "Sai: xuyên tạc — tòa nhà ven biển có thể giữ nhiệt buổi chiều chứ không tự động làm mát.",
+        "Sai: ngược hoàn toàn với câu cuối đoạn 2 ('Rather than arguing over abstract charts...').",
+        "Sai: bài chỉ nói cơ quan giao thông mô phỏng tác động lên thời gian đi lại, không khẳng định xóa sạch trễ giờ."
+      ],
+      "trapTag": "THPT_SUMMARY_P2",
+      "evidenceSentenceIdx": 3,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 4 (Câu 5)"
+    },
+    {
+      "id": "tr10_p04_q06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p04",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'static' in paragraph 1 is OPPOSITE in meaning to ____.",
+      "segments": [],
+      "options": [
+        "rigid",
+        "motionless",
+        "dynamic",
+        "stationary"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'rigid' (cứng nhắc) gần nghĩa với 'static' trong chính câu văn.",
+        "Sai: 'motionless' (bất động) đồng nghĩa với 'static'.",
+        "Đúng: 'static' (tĩnh, cố định không đổi) trái nghĩa trực tiếp với 'dynamic' (năng động, biến đổi liên tục theo thời gian thực — tương ứng 'living/responsive').",
+        "Sai: 'stationary' (đứng yên) đồng nghĩa với 'static'."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 0,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 4 (Câu 6)"
+    },
+    {
+      "id": "tr10_p04_q07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p04",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following is TRUE according to the passage?",
+      "segments": [],
+      "options": [
+        "Uneven sensor placement guarantees that peripheral neighborhoods receive extra municipal funding.",
+        "Detailed movement data used in digital twins can threaten privacy without rigorous anonymization.",
+        "Advanced urban software can settle public disagreements over whether to build parks or parking garages.",
+        "Twentieth-century computer blueprints accurately tracked hour-by-hour storm surges."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đoạn 3 cảnh báo mật độ cảm biến lệch về khu giàu khiến mô hình lặp lại các điểm mù lịch sử ở khu ngoại vi.",
+        "Đúng: câu cuối đoạn 3 nêu rõ việc theo dõi chi tiết người đi bộ và phương tiện có thể làm lộ hành trình hằng ngày nếu thiếu chuẩn ẩn danh nghiêm ngặt.",
+        "Sai: đoạn 4 khẳng định không phần mềm nào giải quyết được bất đồng giá trị giữa công viên nhỏ và nhà để xe.",
+        "Sai: đoạn 1 nói bản vẽ máy tính thế kỷ XX mang tính tĩnh và bỏ qua biến động theo giờ của giao thông, đảo nhiệt và mưa bão."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 4 (Câu 7)"
+    },
+    {
+      "id": "tr10_p04_q08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p04",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best paraphrases the underlined sentence in paragraph 4: 'No software engine, however sophisticated, can resolve fundamental value disagreements—such as whether a neighborhood prizes shaded pocket parks over additional parking garages.'?",
+      "segments": [],
+      "options": [
+        "More powerful simulation engines will eventually prove whether pocket parks outperform parking garages in every district.",
+        "Neighborhood residents rarely care about green spaces once traffic simulations reveal parking shortages.",
+        "Only basic software tools struggle to weigh competing municipal priorities like parks and garages.",
+        "Even the most advanced modeling technology cannot settle core civic choices about which community priorities matter most."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: trái ngược với câu gốc khi cho rằng phần mềm mạnh hơn sẽ phân định được lựa chọn giá trị.",
+        "Sai: không có cơ sở trong câu gốc hay toàn bài.",
+        "Sai: câu gốc nhấn mạnh 'No software engine, however sophisticated' (dù tinh vi đến mấy cũng không thể).",
+        "Đúng: giữ nguyên vẹn cấu trúc nhượng bộ ('Even the most advanced...') và ý cốt lõi rằng công nghệ không thay con người quyết định ưu tiên giá trị cộng đồng."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 12,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 4 (Câu 8)"
+    },
+    {
+      "id": "tr10_p04_q09",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p04",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following can be inferred from the passage?",
+      "segments": [],
+      "options": [
+        "Cities such as Singapore and Helsinki have replaced elected councils with automated simulation dashboards.",
+        "Three-dimensional visualizations automatically eliminate the risk of flawed data assumptions.",
+        "A visually impressive digital twin may lend false credibility to inequitable urban planning if disadvantaged districts lack sensors.",
+        "Installing traffic sensors in wealthy districts prevents monsoon flooding across peripheral neighborhoods."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: đoạn 4 nhấn mạnh các lựa chọn giá trị vẫn thuộc về hội đồng dân cử và công dân.",
+        "Sai: câu mở đầu đoạn 3 cảnh báo vẻ bóng bẩy thuyết phục của bản sao số rất dễ che lấp các giả định mong manh bên dưới.",
+        "Đúng: đoạn 3 chỉ rõ khi khu thương mại giàu dày đặc cảm biến còn vùng ngoại vi phi chính thức hầu như không được đo đạc, mô hình đẹp mắt có nguy cơ tái diễn điểm mù lịch sử dưới lớp vỏ 'uy tín khoa học'.",
+        "Sai: thiếu cảm biến ở khu ngoại vi khiến khu đó bị bỏ sót chứ không ngăn được ngập lụt."
+      ],
+      "trapTag": "THPT_INFERENCE",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 4 (Câu 9)"
+    },
+    {
+      "id": "tr10_p04_q10",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p04",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes the passage?",
+      "segments": [],
+      "options": [
+        "Digital twin cities allow planners to simulate traffic and climate impacts before building, provided data equity, privacy protections, and democratic oversight keep them accountable.",
+        "Because sensor tracking inevitably violates citizen privacy, metropolitan governments are abandoning virtual city modeling in favor of paper blueprints.",
+        "Three-dimensional transit models in Singapore and Helsinki have ended all public disputes over urban parking and coastal skyscrapers.",
+        "Twentieth-century urban engineering outperformed modern virtual replicas because traditional planners gathered feedback directly from residents."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: bao quát toàn bộ bốn đoạn: bước tiến từ bản vẽ tĩnh sang bản sao số, ứng dụng giao thông – khí hậu, rủi ro dữ liệu thiên lệch và quyền riêng tư, cùng điều kiện quản trị minh bạch và tham vấn dân chủ.",
+        "Sai: bài không nói các đô thị từ bỏ bản sao số mà nêu giải pháp ẩn danh hóa và quản trị minh bạch.",
+        "Sai: phóng đại và trái với đoạn 4 về các bất đồng giá trị cộng đồng.",
+        "Sai: ngược với đoạn 1 về những sai lầm tốn kém khi chỉ phát hiện lỗi sau khi đã đổ bê tông."
+      ],
+      "trapTag": "THPT_MAIN_IDEA",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 4 (Câu 10)"
+    },
+    {
+      "id": "tr10_p05_q01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p05",
+      "difficulty": "ADVANCED",
+      "prompt": "Where in paragraph 1 does the following sentence best fit? 'Although humans have practiced this habit since the invention of writing, the unprecedented speed and ubiquity of online search have altered not merely how much we remember, but what kind of information our brains prioritize.'",
+      "segments": [],
+      "options": [
+        "[I]",
+        "[II]",
+        "[III]",
+        "[IV]"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: tại [I] đoạn văn chưa giới thiệu khái niệm 'cognitive offloading' nên cụm 'this habit' không có tiền đề quy chiếu.",
+        "Sai: tại [II] chưa xuất hiện khái niệm thói quen gửi gắm trí nhớ sang công cụ ngoài ('cognitive offloading').",
+        "Đúng: đặt tại [III] nối trực tiếp 'this habit' với 'cognitive offloading' ở câu 2, đồng thời mở ra sự đối lập 'what kind of information our brains prioritize' dẫn thẳng vào kết quả thí nghiệm ở câu 3 (nhớ đường dẫn thay vì chi tiết gốc).",
+        "Sai: đặt tại [IV] nằm sau khi thí nghiệm ở câu 3 đã nêu cụ thể loại thông tin não ưu tiên ghi nhớ."
+      ],
+      "trapTag": "THPT_INSERT_SENT",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 5 (Câu 1)"
+    },
+    {
+      "id": "tr10_p05_q02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p05",
+      "difficulty": "ADVANCED",
+      "prompt": "The phrase 'at the expense of' in paragraph 2 is closest in meaning to ____.",
+      "segments": [],
+      "options": [
+        "in celebration of",
+        "to the detriment of",
+        "in preparation for",
+        "with the support of"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'in celebration of' (để tôn vinh) sai sắc thái hoàn toàn.",
+        "Đúng: 'at the expense of deeper conceptual links' nghĩa là phải trả giá bằng / gây tổn hại cho các liên kết khái niệm sâu sắc — đồng nghĩa chuẩn là 'to the detriment of'.",
+        "Sai: 'in preparation for' (để chuẩn bị cho) sai nghĩa.",
+        "Sai: 'with the support of' (với sự hỗ trợ của) trái ngược hoàn toàn logic câu văn."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 5 (Câu 2)"
+    },
+    {
+      "id": "tr10_p05_q03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p05",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'this' in paragraph 3 refers to ____.",
+      "segments": [],
+      "options": [
+        "solving trivia questions without internet access",
+        "mastering an intricate scientific argument",
+        "creating reliable online reference archives",
+        "search-engine users' inflated confidence in their own general knowledge"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: nhóm làm bài không có internet là nhóm đối chứng, không gặp hiệu ứng tự tin quá mức.",
+        "Sai: 'mastering an intricate scientific argument' xuất hiện ở câu sau và là thứ sinh viên dễ nhầm lẫn với việc chỉ nhận mặt tiêu đề.",
+        "Sai: bài không bàn về việc xây dựng kho lưu trữ trực tuyến.",
+        "Đúng: câu trước nêu tình nguyện viên dùng công cụ tìm kiếm đánh giá kiến thức tổng quát của bản thân cao vượt trội ngay cả ở chủ đề không liên quan; 'this' quy chiếu trực tiếp về sự tự tin bị thổi phồng đó."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 5 (Câu 3)"
+    },
+    {
+      "id": "tr10_p05_q04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p05",
+      "difficulty": "ADVANCED",
+      "prompt": "According to paragraph 4, which of the following benefits is NOT mentioned as being freed up when working memory is relieved of memorizing dates or phone numbers?",
+      "segments": [],
+      "options": [
+        "faster physical reflexes",
+        "creative problem-solving",
+        "nuanced comparison",
+        "cross-disciplinary insight"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: phản xạ thể chất nhanh hơn không hề được nhắc tới trong đoạn 4.",
+        "Sai: 'creative problem-solving' được nêu trực tiếp ở câu 2 đoạn 4.",
+        "Sai: 'nuanced comparison' (so sánh tinh tế) có trong danh sách lợi ích.",
+        "Sai: 'cross-disciplinary insight' (nhận thức liên ngành) được liệt kê rõ ràng trong đoạn 4."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 12,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 5 (Câu 4)"
+    },
+    {
+      "id": "tr10_p05_q05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p05",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes paragraph 3?",
+      "segments": [],
+      "options": [
+        "Students who read online headlines consistently outperform peers on complex scientific essays.",
+        "Instant web search can create an illusion of personal expertise, risking superficial judgment when access is mistaken for understanding.",
+        "Laboratory trivia tests prove that internet access permanently erases volunteers' memory of unrelated subjects.",
+        "Psychologists recommend banning online archives in universities to eliminate overconfidence among researchers."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: đoạn 3 cảnh báo nhầm nhận diện tiêu đề với nắm vững lập luận dễ dẫn đến tổng hợp hời hợt.",
+        "Đúng: tóm gọn chính xác trọng tâm đoạn 3: tra cứu tức thì thổi phồng sự tự tin ảo vào trí tuệ cá nhân, gây rủi ro đánh giá vội vàng khi nhầm khả năng tiếp cận thông tin với hiểu biết thực sự.",
+        "Sai: thí nghiệm không chứng minh internet xóa vĩnh viễn trí nhớ về chủ đề khác mà chỉ cho thấy đánh giá bản thân bị thổi phồng.",
+        "Sai: bài không hề đề xuất cấm kho lưu trữ trực tuyến ở đại học."
+      ],
+      "trapTag": "THPT_SUMMARY_P3",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 5 (Câu 5)"
+    },
+    {
+      "id": "tr10_p05_q06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p05",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'erode' in paragraph 4 is OPPOSITE in meaning to ____.",
+      "segments": [],
+      "options": [
+        "diminish",
+        "weaken",
+        "corrode",
+        "bolster"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'diminish' (làm suy giảm) đồng nghĩa với 'erode'.",
+        "Sai: 'weaken' (làm yếu đi) đồng nghĩa với 'erode'.",
+        "Sai: 'corrode' (ăn mòn) gần nghĩa trực tiếp với 'erode'.",
+        "Đúng: 'erode human intelligence' nghĩa là bào mòn, làm suy yếu trí tuệ con người; trái nghĩa chuẩn là 'bolster' (củng cố, tăng cường)."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 5 (Câu 6)"
+    },
+    {
+      "id": "tr10_p05_q07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p05",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following is TRUE according to the passage?",
+      "segments": [],
+      "options": [
+        "Shared memory systems existed among couples and work teams well before wireless internet emerged.",
+        "Cognitive offloading is a brand-new mental habit invented alongside modern smartphones.",
+        "Snippets retrieved instantly from search engines automatically produce deep long-term retention.",
+        "Background knowledge stored in memory is unnecessary once experts master online search queries."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: đoạn 2 nêu rõ từ rất lâu trước khi có Wi-Fi, các cặp vợ chồng và nhóm phòng thí nghiệm đã phân công ghi nhớ (trí nhớ giao dịch — transactive memory).",
+        "Sai: đoạn 1 gọi 'cognitive offloading' là chiến lược vượt thời gian, bao gồm cả danh sách đi chợ viết tay và lịch treo tường.",
+        "Sai: câu cuối đoạn 2 nói các mẩu thông tin tìm thấy quá dễ hiếm khi được ôn luyện chủ động nên khó neo vào trí nhớ dài hạn.",
+        "Sai: đoạn 4 khẳng định chuyên gia không thể đánh giá độ tin cậy của thông tin mạng nếu thiếu kiến thức nền lưu sẵn trong đầu để phát hiện mâu thuẫn."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 5 (Câu 7)"
+    },
+    {
+      "id": "tr10_p05_q08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p05",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best paraphrases the underlined sentence in paragraph 4: 'Experts cannot evaluate whether an online claim is trustworthy without enough background knowledge stored inside their own heads to spot contradictions.'?",
+      "segments": [],
+      "options": [
+        "Online claims become automatically trustworthy once specialists store contradictory articles in cloud databases.",
+        "Only professionals with photographic memories are qualified to search for evidence on the internet.",
+        "Judging the credibility of digital information requires sufficient internalized knowledge to recognize inconsistencies.",
+        "Detecting contradictions online depends exclusively on how quickly a search engine retrieves footnotes."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: sai nghĩa hoàn toàn về độ tin cậy và nơi lưu trữ kiến thức.",
+        "Sai: bẫy cực đoan hóa ('photographic memories', 'Only professionals').",
+        "Đúng: truyền tải chuẩn xác mối quan hệ điều kiện cần — muốn thẩm định độ đáng tin của thông tin số ('Judging the credibility') phải có đủ kiến thức đã nội hóa ('internalized knowledge') để nhận ra mâu thuẫn ('recognize inconsistencies').",
+        "Sai: đảo ngược ý câu gốc khi gán năng lực phát hiện mâu thuẫn cho tốc độ máy tìm kiếm."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 5 (Câu 8)"
+    },
+    {
+      "id": "tr10_p05_q09",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p05",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following can be inferred from the passage?",
+      "segments": [],
+      "options": [
+        "Married couples who divide household reminders suffer the same inflated overconfidence as heavy smartphone users.",
+        "Memorizing printed encyclopedias completely prevents learners from forming creative cross-disciplinary insights.",
+        "Search engines have made all forms of offline reading and study obsolete in higher education.",
+        "Relying heavily on online search before building core domain knowledge can leave learners vulnerable to misinformation."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: bài chỉ nói sự tự tin bị thổi phồng gắn với tra cứu trực tuyến liền mạch và kho dữ liệu tưởng như biết tuốt, không gán cho việc vợ chồng chia nhau nhớ ngày sinh nhật.",
+        "Sai: bài không hề nói ghi nhớ kiến thức cản trở sáng tạo; trái lại còn cần nền tảng nội tại vững chắc.",
+        "Sai: câu cuối đoạn 4 khẳng định vẫn cần giữ thói quen vật lộn với các ý tưởng khó khi ngoại tuyến.",
+        "Đúng: kết hợp đoạn 2 (thiếu liên kết khái niệm sâu) và đoạn 4 (cần kiến thức nền trong đầu để phát hiện mâu thuẫn khi thẩm định tin trực tuyến), suy ra phụ thuộc tìm kiếm trước khi xây nền kiến thức khiến người học dễ bị đánh lừa bởi thông tin sai lệch."
+      ],
+      "trapTag": "THPT_INFERENCE",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 5 (Câu 9)"
+    },
+    {
+      "id": "tr10_p05_q10",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p05",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes the passage?",
+      "segments": [],
+      "options": [
+        "Search engines reshape memory by encouraging users to store retrieval pathways and sometimes inflating self-confidence, making a balanced blend of digital offloading and internal knowledge essential.",
+        "Cognitive offloading via smartphones has irreversibly damaged human intelligence, proving that handwritten lists and encyclopedias must replace digital databases.",
+        "Laboratory studies show that transactive memory works only when married couples avoid using wireless internet for everyday tasks.",
+        "Because working memory has unlimited capacity, memorizing historical dates and telephone numbers yields greater creativity than using online tools."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: bao quát đầy đủ cả bốn đoạn: cách công cụ tìm kiếm định hình lại trí nhớ (nhớ đường dẫn thay chi tiết), rủi ro yếu liên kết sâu và ảo giác hiểu biết, cùng kết luận cân bằng giữa công cụ số và kiến thức nội tại.",
+        "Sai: trái ngược với đoạn 4 vốn bác bỏ những tiêu đề bi quan cực đoan ('Alarmist headlines... oversimplify').",
+        "Sai: bóp méo hoàn toàn phạm vi và ý nghĩa của thí nghiệm trong bài.",
+        "Sai: đoạn 1 gọi nỗ lực tinh thần là nguồn lực khan hiếm ('scarce mental effort') và đoạn 4 công nhận giải phóng trí nhớ làm việc có lợi cho sáng tạo."
+      ],
+      "trapTag": "THPT_MAIN_IDEA",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 5 (Câu 10)"
+    },
+    {
+      "id": "tr10_p06_q01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p06",
+      "difficulty": "ADVANCED",
+      "prompt": "Where in paragraph 1 does the following sentence best fit? 'Yet transforming discarded garments back into high-grade yarn has proved far more complex than melting aluminum cans or pulping scrap paper.'",
+      "segments": [],
+      "options": [
+        "[I]",
+        "[II]",
+        "[III]",
+        "[IV]"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: tại [I] đoạn văn chưa giới thiệu ngành may mặc hay mục tiêu tái chế quần áo bỏ đi.",
+        "Sai: tại [II] chưa nhắc đến ý tưởng biến quần áo cũ thành sợi mới.",
+        "Sai: tại [III] đoạn văn chưa nêu nỗ lực xây dựng vòng tuần hoàn biến quần áo thải thành nguyên liệu cho tủ đồ tương lai.",
+        "Đúng: đặt tại [IV] tạo bước chuyển tương phản ('Yet...') ngay sau tham vọng biến quần áo bỏ đi thành nguyên liệu mới ở câu 3, mở thẳng sang đoạn 2 phân tích sự phức tạp của tái chế cơ học và hóa học."
+      ],
+      "trapTag": "THPT_INSERT_SENT",
+      "evidenceSentenceIdx": 2,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 6 (Câu 1)"
+    },
+    {
+      "id": "tr10_p06_q02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p06",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'bottleneck' in paragraph 3 is closest in meaning to ____.",
+      "segments": [],
+      "options": [
+        "major impediment",
+        "chemical catalyst",
+        "profit margin",
+        "retail discount"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'bottleneck' (nút thắt cổ chai) chỉ trở ngại lớn nhất kìm hãm toàn bộ quy trình (khâu phân loại hàng tỷ trang phục pha trộn ở tốc độ công nghiệp).",
+        "Sai: 'chemical catalyst' (chất xúc tác hóa học) trái ngược bản chất cản trở của 'bottleneck'.",
+        "Sai: 'profit margin' (biên lợi nhuận) không đúng nghĩa của từ.",
+        "Sai: 'retail discount' (giảm giá bán lẻ) không liên quan ngữ cảnh."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 6 (Câu 2)"
+    },
+    {
+      "id": "tr10_p06_q03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p06",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'them' in paragraph 2 refers to ____.",
+      "segments": [],
+      "options": [
+        "mechanical plants",
+        "collected cotton garments",
+        "metallic zippers",
+        "chemical facilities"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'mechanical plants' là chủ ngữ thực hiện hành động xé và kéo sợi lại.",
+        "Đúng: trong câu 'Mechanical plants tear collected cotton garments into loose fluff and respin them into fresh yarn', 'them' quy chiếu trực tiếp tới 'collected cotton garments' (quần áo cotton thu gom được).",
+        "Sai: khóa kéo kim loại xuất hiện ở câu cuối đoạn 2.",
+        "Sai: các nhà máy hóa học được đề cập ở câu kế tiếp."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 4,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 6 (Câu 3)"
+    },
+    {
+      "id": "tr10_p06_q04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p06",
+      "difficulty": "ADVANCED",
+      "prompt": "According to paragraph 2, which of the following is NOT mentioned as a component blended into everyday garments that complicates industrial recycling?",
+      "segments": [],
+      "options": [
+        "stretchy elastane",
+        "metallic zippers",
+        "waterproof rubber soles",
+        "stubborn synthetic dyes"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: sợi co giãn elastane ('stretchy elastane') được nêu trực tiếp ở câu cuối đoạn 2.",
+        "Sai: khóa kéo kim loại ('metallic zippers') có mặt trong danh sách.",
+        "Đúng: đế cao su chống thấm nước thuộc về giày dép và hoàn toàn không được nhắc tới trong đoạn 2.",
+        "Sai: thuốc nhuộm tổng hợp bền màu ('stubborn synthetic dyes') được liệt kê rõ ràng trong đoạn 2."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 6 (Câu 4)"
+    },
+    {
+      "id": "tr10_p06_q05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p06",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes paragraph 2?",
+      "segments": [],
+      "options": [
+        "Mechanical recycling weakens fibers whereas chemical regeneration preserves quality, yet both struggle with widespread blended-material clothing.",
+        "Chemical textile plants require less energy than mechanical shredding and easily process garments packed with zippers and dyes.",
+        "Pure cotton clothing dominates modern retail shelves, allowing mechanical plants to produce infinitely durable yarn.",
+        "Fashion brands have banned synthetic dyes so that elastane can be melted into virgin-quality cellulose."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: bao quát trọn vẹn ba ý của đoạn 2: ưu/nhược điểm của tái chế cơ học (ít năng lượng nhưng ngắn sợi, giảm bền), tái chế hóa học (chất lượng như sợi nguyên sinh) và rào cản chung từ quần áo pha trộn chất liệu.",
+        "Sai: đảo ngược năng lượng (cơ học mới là quy trình ít năng lượng) và sai ở chỗ khóa kéo/thuốc nhuộm gây tắc nghẽn quy trình hóa học.",
+        "Sai: câu cuối đoạn 2 khẳng định quần áo thuần một chất liệu thực ra rất hiếm.",
+        "Sai: thông tin bịa đặt không có trong đoạn 2."
+      ],
+      "trapTag": "THPT_SUMMARY_P2",
+      "evidenceSentenceIdx": 3,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 6 (Câu 5)"
+    },
+    {
+      "id": "tr10_p06_q06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p06",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'viable' in paragraph 3 is OPPOSITE in meaning to ____.",
+      "segments": [],
+      "options": [
+        "feasible",
+        "workable",
+        "unfeasible",
+        "profitable"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'feasible' (khả thi) đồng nghĩa với 'viable'.",
+        "Sai: 'workable' (có thể vận hành hiệu quả) gần nghĩa với 'viable'.",
+        "Đúng: 'economically viable' nghĩa là khả thi về mặt kinh tế; trái nghĩa chính xác là 'unfeasible' (bất khả thi).",
+        "Sai: 'profitable' (có lãi) cùng hướng tích cực với khả thi kinh tế."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 6 (Câu 6)"
+    },
+    {
+      "id": "tr10_p06_q07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p06",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following is TRUE according to the passage?",
+      "segments": [],
+      "options": [
+        "Over half of discarded garments globally are currently converted back into comparable new fabric.",
+        "Manual sorting satisfies the strict fiber-purity speeds demanded by commercial recycling mills.",
+        "Chemical regeneration plants operate without using water, electricity, or chemical solvents.",
+        "Near-infrared scanners can detect textile composition rapidly, yet recycled yarn still faces stiff price competition from oil-based polyester."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đoạn 1 nêu thực tế chưa tới một phần trăm ('less than one percent') quần áo bỏ đi được tái chế thành vải tương đương.",
+        "Sai: đoạn 3 khẳng định phân loại thủ công quá chậm và thiếu chính xác cho nhà máy thương mại.",
+        "Sai: đoạn 4 nói ngay cả nhà máy hóa học sạch nhất vẫn tiêu tốn đáng kể nước, dung môi và điện năng.",
+        "Đúng: đoạn 3 xác nhận máy quét quang học cận hồng ngoại nhận diện thành phần vải trong vài mili giây, nhưng nhà máy vẫn tốn kém và chật vật cạnh tranh với polyester nguyên sinh giá siêu rẻ từ dầu thô."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 6 (Câu 7)"
+    },
+    {
+      "id": "tr10_p06_q08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p06",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best paraphrases the underlined sentence in paragraph 4: 'True circularity begins not at the shredding machine, but on the designer's sketchpad—where durability and eventual disassembly are planned from the very first stitch.'?",
+      "segments": [],
+      "options": [
+        "Industrial shredding machines must be banned so that clothing designers can hand-stitch every garment.",
+        "Genuine textile circularity starts during initial garment design, by engineering clothes to last longer and be taken apart easily later.",
+        "Fashion sketches rarely influence whether a finished garment can be disassembled at recycling plants.",
+        "The first stitch of any factory garment determines how rapidly consumers will discard it."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: xuyên tạc — bài không kêu gọi cấm máy xé sợi hay bắt nhà thiết kế may tay.",
+        "Đúng: diễn đạt trọn vẹn cấu trúc tương phản 'not at A, but at B': tính tuần hoàn đích thực bắt nguồn từ khâu thiết kế ban đầu sao cho trang phục bền lâu và dễ tháo tách khi hết vòng đời.",
+        "Sai: trái ngược hoàn toàn thông điệp của câu gốc.",
+        "Sai: bẫy đọc hời hợt cụm 'the very first stitch' và gán nghĩa sai."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 6 (Câu 8)"
+    },
+    {
+      "id": "tr10_p06_q09",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p06",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following can be inferred from the passage?",
+      "segments": [],
+      "options": [
+        "Market forces alone are currently insufficient to scale up recycled textiles without supportive policies and retail buyers' commitments.",
+        "European sustainability rules have already made virgin polyester more expensive than recycled cotton yarn.",
+        "Expanding chemical recycling capacity will allow shoppers to buy disposable clothing without any environmental impact.",
+        "Digital fiber passports automatically repair torn seams before garments reach sorting conveyors."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: đoạn 3 nêu các nhà máy tiên phong khó cạnh tranh với polyester nguyên sinh giá rẻ và phải trông cậy vào ưu đãi chính sách lẫn cam kết thu mua dài hạn từ các nhà bán lẻ lớn — suy ra cơ chế thị trường tự phát hiện chưa đủ để mở rộng quy mô.",
+        "Sai: đoạn 3 vẫn mô tả polyester từ dầu thô là 'dirt-cheap', rẻ hơn sợi tái chế.",
+        "Sai: đoạn 4 bác bỏ trực tiếp suy nghĩ dùng tái chế làm giấy phép cho tiêu dùng quá đà vô lo.",
+        "Sai: hộ chiếu sợi số gắn trên nhãn nhằm hỗ trợ nhận diện chất liệu khi phân loại, không tự sửa quần áo rách."
+      ],
+      "trapTag": "THPT_INFERENCE",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 6 (Câu 9)"
+    },
+    {
+      "id": "tr10_p06_q10",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p06",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes the passage?",
+      "segments": [],
+      "options": [
+        "Near-infrared conveyor scanners have resolved every technical and financial barrier facing the global apparel recycling industry.",
+        "Because mechanical shredding weakens cotton fibers, European regulators now require all garments to be made solely from crude-oil polyester.",
+        "Building a circular textile industry requires overcoming blended-fabric sorting and cost hurdles while pairing recycling technology with smarter garment design and longer product life.",
+        "Incinerating discarded garments generates fewer environmental costs than constructing water-intensive chemical recycling mills."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: đoạn 3 nói rõ dù đã có máy quét cận hồng ngoại, chi phí xây nhà máy và áp lực cạnh tranh giá vẫn là thách thức lớn.",
+        "Sai: thông tin bịa đặt; quy định châu Âu thúc đẩy bền vững chứ không ép dùng polyester từ dầu thô.",
+        "Đúng: bao quát đầy đủ toàn bài: thực trạng rác dệt may, giới hạn của tái chế cơ/hóa học, nút thắt phân loại và chi phí, cùng giải pháp tổng thể từ thiết kế đơn chất liệu, sửa chữa và tái sử dụng.",
+        "Sai: bài không hề khuyến nghị đốt rác quần áo thay cho tái chế."
+      ],
+      "trapTag": "THPT_MAIN_IDEA",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 6 (Câu 10)"
+    },
+    {
+      "id": "tr10_p07_q01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p07",
+      "difficulty": "ADVANCED",
+      "prompt": "Where in paragraph 1 does the following sentence best fit? 'Yet sight tells only half the story of how past societies actually experienced sacred rituals, public speeches, and communal gatherings inside these monuments.'",
+      "segments": [],
+      "options": [
+        "[I]",
+        "[II]",
+        "[III]",
+        "[IV]"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: tại [I] đoạn văn chưa hề nhắc tới 'visual clues' hay 'these monuments', nên từ nối tương phản 'Yet sight...' bị lơ lửng.",
+        "Đúng: đặt tại [II] phản biện trực tiếp cách tiếp cận nặng về thị giác ('visual clues') ở câu 1, đồng thời làm tiền đề rõ ràng cho cụm 'that vanished sensory dimension' (chiều giác quan đã mất đó — thính giác) ở câu kế tiếp.",
+        "Sai: tại [III] thì cụm 'that vanished sensory dimension' ở câu 2 đã xuất hiện trước khi có câu giải thích thị giác chỉ là một nửa câu chuyện.",
+        "Sai: tại [IV] đoạn văn đã đi sâu vào micro đa hướng và phần mềm mô phỏng âm học."
+      ],
+      "trapTag": "THPT_INSERT_SENT",
+      "evidenceSentenceIdx": 1,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 7 (Câu 1)"
+    },
+    {
+      "id": "tr10_p07_q02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p07",
+      "difficulty": "ADVANCED",
+      "prompt": "The phrase 'shed light on' in paragraph 2 is closest in meaning to ____.",
+      "segments": [],
+      "options": [
+        "cast doubt upon",
+        "distract visitors from",
+        "physically illuminate",
+        "help clarify and reveal"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: 'cast doubt upon' (gieo nghi ngờ) ngược nghĩa.",
+        "Sai: 'distract visitors from' (làm khách tham quan sao nhãng) sai hoàn toàn.",
+        "Sai: bẫy dịch nghĩa đen 'ánh sáng vật lý'; trong văn học thuật 'shed light on' mang nghĩa ẩn dụ.",
+        "Đúng: 'shed light on extraordinary acoustic effects' nghĩa là làm sáng tỏ, hé lộ những hiệu ứng âm học kỳ lạ vốn ẩn giấu ngay trước mắt."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 3,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 7 (Câu 2)"
+    },
+    {
+      "id": "tr10_p07_q03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p07",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'their' in paragraph 3 refers to ____.",
+      "segments": [],
+      "options": [
+        "ancient builders",
+        "skeptics",
+        "modern archaeoacousticians",
+        "surviving liturgical texts"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'ancient builders' thuộc câu trước và hiếm khi để lại luận thuyết âm học bằng văn bản.",
+        "Sai: những người hoài nghi là nhóm đặt câu hỏi về khả năng trùng hợp ngẫu nhiên.",
+        "Đúng: trong câu 'To strengthen their interpretations, modern archaeoacousticians cross-check sound measurements...', tính từ sở hữu 'their' quy chiếu tới chủ ngữ mệnh đề chính là 'modern archaeoacousticians'.",
+        "Sai: văn bản nghi lễ còn sót lại là bằng chứng dùng để đối chiếu, không phải chủ thể đưa ra diễn giải."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 7 (Câu 3)"
+    },
+    {
+      "id": "tr10_p07_q04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p07",
+      "difficulty": "ADVANCED",
+      "prompt": "According to paragraph 3, which of the following sources is NOT mentioned as being cross-checked by modern archaeoacousticians?",
+      "segments": [],
+      "options": [
+        "artistic murals",
+        "modern satellite weather maps",
+        "excavated bone flutes",
+        "surviving liturgical texts"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: bích họa nghệ thuật ('artistic murals') được nêu trực tiếp ở câu 3 đoạn 3.",
+        "Đúng: bản đồ thời tiết vệ tinh hiện đại hoàn toàn không được nhắc tới trong bài.",
+        "Sai: sáo xương khai quật được ('excavated bone flutes') nằm trong danh sách đối chiếu.",
+        "Sai: văn bản nghi lễ còn lưu giữ ('surviving liturgical texts') được liệt kê rõ ràng ở đoạn 3."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 7 (Câu 4)"
+    },
+    {
+      "id": "tr10_p07_q05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p07",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes paragraph 4?",
+      "segments": [],
+      "options": [
+        "Mass tourism and rising humidity have already destroyed every acoustic signature inside European abbeys.",
+        "Only musicians trained in Bronze Age choirs can interpret impulse recordings inside museums.",
+        "Rebuilding collapsed stone roofs is the sole reliable way to let modern visitors hear ancient echoes.",
+        "Virtual soundscape reconstructions broaden public engagement with heritage sites while safeguarding vulnerable acoustic signatures for the future."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: phóng đại ('already destroyed every'); bài chỉ nói các dấu ấn âm học đang bị đe dọa ('threatened by').",
+        "Sai: đoạn 4 nói khách tham quan bảo tàng ở cách xa hàng nghìn km cũng có thể nghe được.",
+        "Sai: công nghệ ghi xung số cho phép tái hiện âm vang ngay cả khi tu viện hiện đã mất mái ('now-roofless abbey') mà không cần xây lại mái thật.",
+        "Đúng: khái quát đầy đủ hai giá trị chính của đoạn 4: kết nối công chúng từ xa với di sản và bảo tồn lưu trữ ảo các đặc trưng âm học trước nguy cơ xuống cấp."
+      ],
+      "trapTag": "THPT_SUMMARY_P4",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 7 (Câu 5)"
+    },
+    {
+      "id": "tr10_p07_q06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p07",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'deliberate' in paragraph 3 is OPPOSITE in meaning to ____.",
+      "segments": [],
+      "options": [
+        "accidental",
+        "intentional",
+        "calculated",
+        "purposeful"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: 'deliberate engineering' (kỹ thuật cố ý, có chủ đích) đặt đối lập ngay trong câu với 'happy architectural coincidence' — trái nghĩa chuẩn là 'accidental' (ngẫu nhiên, tình cờ).",
+        "Sai: 'intentional' (có chủ ý) đồng nghĩa trực tiếp với 'deliberate'.",
+        "Sai: 'calculated' (có tính toán trước) đồng nghĩa với 'deliberate'.",
+        "Sai: 'purposeful' (có mục đích rõ ràng) đồng nghĩa với 'deliberate'."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 7,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 7 (Câu 6)"
+    },
+    {
+      "id": "tr10_p07_q07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p07",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following is TRUE according to the passage?",
+      "segments": [],
+      "options": [
+        "Ancient Mayan and Neolithic architects left extensive written manuals explaining their acoustic formulas.",
+        "Clapping beside the Greek benches at Epidaurus produces an echo mimicking the quetzal bird.",
+        "Corrugated limestone seating at Epidaurus dampens low-frequency wind noise while transmitting quiet speech upward.",
+        "Malta's Hypogeum was specifically designed to block low male vocal frequencies from echoing inside."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: đoạn 3 nêu rõ thợ xây cổ đại hiếm khi để lại luận thuyết âm học bằng văn bản.",
+        "Sai: bẫy tráo địa điểm — tiếng vọng như chim quetzal xảy ra ở kim tự tháp Kukulkan (Chichen Itza), không phải Epidaurus.",
+        "Đúng: câu cuối đoạn 2 xác nhận các dãy ghế đá vôi có gờ ở Epidaurus triệt tiêu tiếng gió tần số thấp đồng thời truyền rõ tiếng thì thầm của diễn viên lên hàng ghế cao nhất.",
+        "Sai: ngược hoàn toàn — các hốc hình bầu dục ở Hypogeum khuếch đại/cộng hưởng mạnh giọng nam trầm đến mức dội vào lồng ngực người nghe."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 6,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 7 (Câu 7)"
+    },
+    {
+      "id": "tr10_p07_q08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p07",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best paraphrases the underlined sentence in paragraph 3: 'When unusual resonance clusters consistently around altars, oracle chambers, or speaker platforms—rather than storage rooms—intentional design becomes far harder to dismiss.'?",
+      "segments": [],
+      "options": [
+        "Because ancient storage rooms frequently resonate louder than altars, researchers dismiss most acoustic claims as coincidence.",
+        "Unusual echoes around oracle chambers prove beyond any doubt that builders wrote secret acoustic blueprints.",
+        "Archaeologists should ignore speaker platforms and focus exclusively on measuring reverberation in storage rooms.",
+        "Repeatedly finding distinctive acoustic effects concentrated in ceremonial and speaking zones, rather than utilitarian spaces, strengthens the case for purposeful design."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đảo ngược hoàn toàn sự đối lập giữa khu nghi lễ/diễn thuyết và phòng kho.",
+        "Sai: bẫy tuyệt đối hóa ('prove beyond any doubt') và bịa thêm chi tiết 'secret acoustic blueprints'.",
+        "Sai: xuyên tạc phương pháp đối chứng khoa học được nêu trong câu.",
+        "Đúng: giữ nguyên logic quy nạp khoa học — khi hiện tượng cộng hưởng tập trung nhất quán tại khu vực nghi lễ và diễn thuyết thay vì phòng kho thuần công năng thì giả thuyết thiết kế có chủ đích càng thuyết phục hơn."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 7 (Câu 8)"
+    },
+    {
+      "id": "tr10_p07_q09",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p07",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following can be inferred from the passage?",
+      "segments": [],
+      "options": [
+        "Acoustic measurements alone, without historical or cultural context, are sufficient to confirm an ancient builder's intentions.",
+        "Environmental wear and modern human activity can gradually alter or erase the original acoustics of ancient ruins.",
+        "Visual analysis of frescoes and stone carvings no longer contributes anything meaningful to archaeology.",
+        "Ancient temples in Europe possessed far superior acoustics compared with monuments in the Americas."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: trái với đoạn 3 — các nhà khảo cổ âm học phải đối chiếu thêm bích họa, nhạc cụ và văn bản nghi lễ.",
+        "Đúng: đoạn 4 nhắc các tu viện đã mất mái do nhiều thế kỷ xói mòn làm biến đổi khối đá, và các dấu ấn âm học đang bị đe dọa bởi độ ẩm tăng, tiếng ồn giao thông đô thị và du lịch đại trà.",
+        "Sai: bài chỉ nói thị giác kể một nửa câu chuyện, không phủ nhận giá trị của khảo cổ thị giác.",
+        "Sai: bài không hề so sánh hơn kém giữa châu Âu và châu Mỹ."
+      ],
+      "trapTag": "THPT_INFERENCE",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 7 (Câu 9)"
+    },
+    {
+      "id": "tr10_p07_q10",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p07",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes the passage?",
+      "segments": [],
+      "options": [
+        "Acoustic archaeology uncovers striking sound effects inside ancient monuments, weighs whether they reflect deliberate craft or chance, and digitally preserves endangered auditory heritage.",
+        "Skeptical historians have disproved claims that ancient Greek amphitheaters and Mayan pyramids generated unusual acoustic echoes.",
+        "Museum visitors prefer silent architectural photographs over digital choir recordings taken from ruined medieval abbeys.",
+        "Written treatises left by Neolithic builders explain why subterranean burial chambers were tuned to match bird calls."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: bao quát đủ cả bốn đoạn: giới thiệu khảo cổ học âm thanh, các phát hiện ấn tượng ở nhiều nền văn minh, tranh luận khoa học về chủ ý so với ngẫu nhiên, và giá trị bảo tồn/trải nghiệm số.",
+        "Sai: người hoài nghi chỉ đặt vấn đề về tính chủ đích hay ngẫu nhiên, chứ không phủ nhận sự tồn tại của hiệu ứng âm thanh đo được.",
+        "Sai: trái ngược với đoạn 4 về sức hút và giá trị của tái hiện âm thanh di sản.",
+        "Sai: ghép sai chi tiết (thợ xây cổ hiếm khi để lại văn bản; tiếng chim thuộc về kim tự tháp Maya, không phải hầm mộ thời kỳ Đồ Đá Mới)."
+      ],
+      "trapTag": "THPT_MAIN_IDEA",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 7 (Câu 10)"
+    },
+    {
+      "id": "tr10_p08_q01",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p08",
+      "difficulty": "ADVANCED",
+      "prompt": "Where in paragraph 1 does the following sentence best fit? 'When large corporations post a single entry-level vacancy online, hiring managers are frequently flooded with thousands of resumes within forty-eight hours.'",
+      "segments": [],
+      "options": [
+        "[I]",
+        "[II]",
+        "[III]",
+        "[IV]"
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: đặt tại [I] nêu tình trạng ngập lụt hàng nghìn hồ sơ trong 48 giờ, làm tiền đề trực tiếp cho cụm 'Faced with this overwhelming volume' mở đầu câu 1.",
+        "Sai: nếu đặt tại [II] thì cụm 'this overwhelming volume' ở câu đứng trước sẽ không có đối tượng quy chiếu.",
+        "Sai: tại [III] đoạn văn đang nói về lời quảng bá của nhà cung cấp phần mềm, chèn số lượng hồ sơ vào sẽ lạc mạch.",
+        "Sai: tại [IV] đoạn văn đã kết lại bằng phát hiện kiểm toán cho thấy phần mềm dự đoán hiếm khi đảm bảo công bằng tuyệt đối."
+      ],
+      "trapTag": "THPT_INSERT_SENT",
+      "evidenceSentenceIdx": 0,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 8 (Câu 1)"
+    },
+    {
+      "id": "tr10_p08_q02",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p08",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'perpetuate' in paragraph 2 could be best replaced by ____.",
+      "segments": [],
+      "options": [
+        "eradicate",
+        "uncover",
+        "prolong",
+        "penalize"
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: 'eradicate' (xóa bỏ tận gốc) trái nghĩa hoàn toàn với 'perpetuate'.",
+        "Sai: 'uncover' (phát hiện, phơi bày) không đúng nghĩa.",
+        "Đúng: 'perpetuate discrimination' nghĩa là duy trì kéo dài, tái diễn sự phân biệt đối xử — đồng nghĩa sát nhất là 'prolong'.",
+        "Sai: 'penalize' (trừng phạt, trừ điểm) xuất hiện ở câu sau với ngữ cảnh khác."
+      ],
+      "trapTag": "THPT_CLOSEST",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 8 (Câu 2)"
+    },
+    {
+      "id": "tr10_p08_q03",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p08",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'its' in paragraph 3 refers to ____.",
+      "segments": [],
+      "options": [
+        "an unfamiliar accent's",
+        "an automated system's",
+        "a thoughtful candidate's",
+        "a workplace's"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'an unfamiliar accent' không có 'sự chính xác bề ngoài' ('apparent precision').",
+        "Đúng: trong câu 'When an automated system downgrades a thoughtful candidate..., its apparent precision masks serious validity flaws', tính từ sở hữu 'its' quy chiếu trực tiếp tới chủ ngữ 'an automated system'.",
+        "Sai: ứng viên chu đáo là đối tượng bị hệ thống đánh tụt hạng.",
+        "Sai: 'workplace' xuất hiện ở câu trước trong cụm 'workplace competence'."
+      ],
+      "trapTag": "THPT_REF",
+      "evidenceSentenceIdx": 9,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 8 (Câu 3)"
+    },
+    {
+      "id": "tr10_p08_q04",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p08",
+      "difficulty": "ADVANCED",
+      "prompt": "According to paragraph 2, which of the following is NOT mentioned as a seemingly neutral proxy through which algorithms can reproduce bias?",
+      "segments": [],
+      "options": [
+        "postal codes",
+        "employment gaps",
+        "extracurricular keywords",
+        "handwriting styles"
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: mã bưu chính ('postal codes') được nêu trực tiếp ở câu 3 đoạn 2.",
+        "Sai: khoảng trống việc làm ('employment gaps') có trong danh sách biến đại diện.",
+        "Sai: từ khóa hoạt động ngoại khóa ('extracurricular keywords') được liệt kê rõ ràng trong đoạn 2.",
+        "Đúng: nét chữ viết tay không hề được nhắc tới trong đoạn 2 (bài đang nói về hồ sơ điện tử và dữ liệu văn bản)."
+      ],
+      "trapTag": "THPT_NOT_MENTIONED",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 8 (Câu 4)"
+    },
+    {
+      "id": "tr10_p08_q05",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p08",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes paragraph 3?",
+      "segments": [],
+      "options": [
+        "Automated video platforms reliably measure job competence by ignoring accents and cultural norms.",
+        "Labor psychologists endorse micro-expression analysis as the fairest screening tool for neurodivergent applicants.",
+        "Doubts about the scientific validity of video-interview scoring—especially across diverse communication styles—have prompted disclosure and bias-audit rules.",
+        "Most jurisdictions have outlawed digital job applications in order to protect candidates who speak with regional accents."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: trái ngược với đoạn 3 — các hệ thống này có nguy cơ đánh tụt điểm ứng viên chỉ vì giọng nói lạ hay dừng lâu hơn chút trước khi trả lời.",
+        "Sai: các nhà tâm lý học lao động thực tế lại đặt dấu hỏi lớn về độ tin cậy của biểu cảm khuôn mặt với người giao tiếp đa dạng thần kinh.",
+        "Đúng: tóm gọn trọn vẹn đoạn 3: tranh cãi về độ giá trị khoa học của nền tảng chấm điểm phỏng vấn video trước sự đa dạng văn hóa/giao tiếp và hệ quả là quy định bắt buộc thông báo cùng kiểm toán thiên kiến độc lập.",
+        "Sai: phóng đại sai sự thật — các địa phương yêu cầu minh bạch thông báo và kiểm toán định kỳ chứ không cấm nộp hồ sơ số."
+      ],
+      "trapTag": "THPT_SUMMARY_P3",
+      "evidenceSentenceIdx": 10,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 8 (Câu 5)"
+    },
+    {
+      "id": "tr10_p08_q06",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p08",
+      "difficulty": "ADVANCED",
+      "prompt": "The word 'opaque' in paragraph 4 is OPPOSITE in meaning to ____.",
+      "segments": [],
+      "options": [
+        "obscure",
+        "transparent",
+        "secretive",
+        "murky"
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: 'obscure' (mơ hồ, khó hiểu) gần nghĩa với 'opaque'.",
+        "Đúng: trong chính câu văn đặt đối lập trực tiếp 'opaque black-box scoring' (chấm điểm hộp đen mờ ám) >< 'accountable, transparent evaluation' (đánh giá minh bạch, có trách nhiệm giải trình).",
+        "Sai: 'secretive' (giấu giếm, bí mật) cùng trường nghĩa với 'opaque'.",
+        "Sai: 'murky' (mờ đục, không rõ ràng) đồng nghĩa với 'opaque'."
+      ],
+      "trapTag": "THPT_OPPOSITE",
+      "evidenceSentenceIdx": 12,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 8 (Câu 6)"
+    },
+    {
+      "id": "tr10_p08_q07",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p08",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following is TRUE according to the passage?",
+      "segments": [],
+      "options": [
+        "Deleting gender and ethnicity columns from historical datasets permanently eliminates algorithmic bias.",
+        "Unstructured human interviews are universally free from alumni favoritism and hasty judgments.",
+        "A prototype resume ranker rewarded applicants from women's colleges to correct past male dominance.",
+        "Some employers limit algorithmic screening to standardized skill tests while retaining human reviewers for final hiring decisions."
+      ],
+      "correctIndex": 3,
+      "optionExplanations": [
+        "Sai: đoạn 2 nêu rõ ngay cả khi xóa nhãn giới tính và sắc tộc, mô hình vẫn tái diễn phân biệt qua các biến đại diện tưởng như trung lập.",
+        "Sai: đoạn 4 chỉ rõ tuyển dụng thủ công thiếu cấu trúc cũng đầy thiên kiến như ưu ái cựu sinh viên từ trường đại học quen thuộc.",
+        "Sai: ngược hoàn toàn — nguyên mẫu xếp hạng CV đó đã trừ điểm ('penalized') hồ sơ có nhắc đến trường đại học nữ.",
+        "Đúng: đoạn 4 xác nhận các nhà tuyển dụng có trách nhiệm giới hạn thuật toán vào bài kiểm tra kỹ năng chuẩn hóa và giữ chuyên viên con người trong vòng quyết định cuối."
+      ],
+      "trapTag": "THPT_TRUE",
+      "evidenceSentenceIdx": 13,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 8 (Câu 7)"
+    },
+    {
+      "id": "tr10_p08_q08",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p08",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best paraphrases the underlined sentence in paragraph 4: 'Dismissing recruitment technology altogether would nevertheless ignore the documented flaws of unstructured human hiring, where rushed reviewers often favor alumni from familiar universities.'?",
+      "segments": [],
+      "options": [
+        "Completely rejecting hiring software overlooks well-established biases in informal human recruitment, such as hurried recruiters preferring graduates from well-known alma maters.",
+        "Because rushed human reviewers always choose familiar university graduates, companies should automate every hiring decision immediately.",
+        "Informal human hiring has fewer documented flaws than recruitment algorithms whenever managers review resumes quickly.",
+        "Recruitment software eliminates alumni favoritism entirely by hiding university names from every job application."
+      ],
+      "correctIndex": 0,
+      "optionExplanations": [
+        "Đúng: diễn đạt sát từng thành phần của câu gốc: bác bỏ hoàn toàn công nghệ tuyển dụng sẽ làm ngơ trước các khiếm khuyết đã được ghi nhận của tuyển dụng thủ công thiếu cấu trúc (như ưu ái sinh viên cùng trường quen).",
+        "Sai: đẩy sang thái cực tự động hóa toàn bộ, trái với quan điểm cân bằng của đoạn 4.",
+        "Sai: xuyên tạc quan hệ so sánh — câu gốc nhấn mạnh tuyển dụng thủ công cũng có lỗi rõ rệt chứ không ít lỗi hơn.",
+        "Sai: suy diễn thông tin không có trong câu gốc."
+      ],
+      "trapTag": "THPT_PARAPHRASE",
+      "evidenceSentenceIdx": 11,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 8 (Câu 8)"
+    },
+    {
+      "id": "tr10_p08_q09",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p08",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following can be inferred from the passage?",
+      "segments": [],
+      "options": [
+        "Companies that rely on decades-old promotion records will automatically build the most diverse future workforces.",
+        "Candidates who pause briefly to think before answering interview questions are typically less competent at technical jobs.",
+        "Merely removing demographic labels from training files is inadequate to prevent historical workplace inequalities from shaping AI rankings.",
+        "Third-party bias audits are unnecessary once vendors guarantee that their software screens thousands of resumes per minute."
+      ],
+      "correctIndex": 2,
+      "optionExplanations": [
+        "Sai: ngược logic đoạn 2 — dữ liệu lịch sử mang bất công cũ sẽ khiến mô hình học và tái diễn chính bất công đó.",
+        "Sai: đoạn 3 coi việc trừ điểm ứng viên dừng lại suy nghĩ là lỗi về độ giá trị của hệ thống, không phản ánh năng lực thực tế.",
+        "Đúng: đoạn 2 chứng minh dù kỹ sư gỡ nhãn giới tính và sắc tộc, thuật toán vẫn học lại bất công lịch sử thông qua mã bưu chính, khoảng trống việc làm hay từ khóa ngoại khóa.",
+        "Sai: tốc độ sàng lọc không hề bảo đảm công bằng; đoạn 3 và 4 đều nhấn mạnh vai trò bắt buộc của kiểm toán độc lập."
+      ],
+      "trapTag": "THPT_INFERENCE",
+      "evidenceSentenceIdx": 5,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 8 (Câu 9)"
+    },
+    {
+      "id": "tr10_p08_q10",
+      "type": "THPT_READING",
+      "phase": "THPTQG",
+      "moduleId": null,
+      "passageId": "tr10_p08",
+      "difficulty": "ADVANCED",
+      "prompt": "Which of the following best summarizes the passage?",
+      "segments": [],
+      "options": [
+        "Because automated video interviews accurately predict employee personality, corporations are phasing out human-resources staff across banking and retail.",
+        "Although algorithmic hiring tools promise speed and objectivity, they often replicate historical bias and flawed scoring unless constrained by transparency, human oversight, and independent audits.",
+        "Replacing computer screening with unstructured human interviews is the only proven strategy for eliminating discrimination against women's college graduates.",
+        "Machine-learning resume rankers fail solely when hiring managers forget to delete postal codes and employment dates from applicant spreadsheets."
+      ],
+      "correctIndex": 1,
+      "optionExplanations": [
+        "Sai: ngược hoàn toàn với phê phán ở đoạn 3 về tính thiếu độ giá trị của nền tảng phỏng vấn video.",
+        "Đúng: bao quát trọn vẹn toàn bài: động lực và lời hứa của tuyển dụng thuật toán, nguy cơ kế thừa thiên kiến lịch sử lẫn lỗ hổng chấm điểm video, so sánh khách quan với thiên kiến con người và điều kiện minh bạch – kiểm toán – giám sát người.",
+        "Sai: trái ngược với đoạn 4 khi bài chỉ rõ phỏng vấn thủ công thiếu cấu trúc cũng tồn tại nhiều thiên kiến.",
+        "Sai: thu hẹp quá mức ('solely') và bỏ sót vấn đề chấm điểm phỏng vấn video lẫn yêu cầu quản trị minh bạch."
+      ],
+      "trapTag": "THPT_MAIN_IDEA",
+      "evidenceSentenceIdx": 14,
+      "sourceLabel": "THPT Đọc 10 câu • Bài 8 (Câu 10)"
+    }
+  ],
+  "mockExams": []
+}

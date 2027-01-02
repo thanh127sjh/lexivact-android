@@ -112,6 +112,8 @@ fun HomeDashboardScreen(
     onOpenAnalytics: () -> Unit = {},
     onOpenPomodoro: () -> Unit = {},
     onOpenDiagnosticRetake: () -> Unit = {},
+    onOpenCustomMixer: () -> Unit = {},
+    onOpenBackupTab: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val scope = rememberCoroutineScope()
@@ -367,6 +369,57 @@ fun HomeDashboardScreen(
                 }
             }
 
+            if (state.showWeeklyBackupReminder) {
+                item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.large,
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.extendedColors.warningContainer
+                        )
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = if (state.daysSinceLastBackup != null) {
+                                    "Nhắc sao lưu định kỳ — Đã ${state.daysSinceLastBackup} ngày chưa xuất bản sao lưu"
+                                } else {
+                                    "Nhắc sao lưu định kỳ — Bạn chưa từng xuất bản sao lưu tiến độ"
+                                },
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = MaterialTheme.extendedColors.onWarningContainer
+                            )
+                            Text(
+                                text = "Xuất tệp FullBackupV1 JSON ra Download để bảo vệ toàn bộ lịch SRS và Sổ lỗi nếu đổi máy hoặc gỡ nhầm app.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.extendedColors.onWarningContainer
+                            )
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Button(onClick = onOpenBackupTab) {
+                                    Text("Sao lưu ngay")
+                                }
+                                TextButton(
+                                    onClick = {
+                                        scope.launch {
+                                            repository.dismissBackupReminderForDays(7)
+                                        }
+                                    }
+                                ) {
+                                    Text("Nhắc sau 7 ngày")
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             item {
                 DailyChecklistHeader(
                     completedBlocks = state.checklist.completedBlocks,
@@ -436,6 +489,44 @@ fun HomeDashboardScreen(
                     secondaryActionLabel = if (nextReading != null) "Sổ lỗi (${state.dueErrorCount})" else null,
                     onSecondaryClick = if (nextReading != null) onOpenErrorNotebook else null
                 )
+            }
+
+            item {
+                Card(
+                    onClick = onOpenCustomMixer,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                text = "Luyện trộn theo dạng câu hỏi (Custom Mixer)",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = "Bấm nhanh 10 câu Error ID, Closest Meaning hoặc trộn nhiều dạng V-ACT & THPTQG.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        OutlinedButton(onClick = onOpenCustomMixer) {
+                            Text("Mở")
+                        }
+                    }
+                }
             }
 
             item {

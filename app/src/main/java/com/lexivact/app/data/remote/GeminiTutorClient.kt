@@ -115,6 +115,17 @@ class OkHttpGeminiHttpTransport(
     }
 }
 
+enum class GeminiApiMode {
+    GENERATE_CONTENT,
+    INTERACTIONS
+}
+
+data class GeminiModelPreset(
+    val id: String,
+    val labelVi: String,
+    val descriptionVi: String
+)
+
 @Serializable
 data class SentenceBreakdownDto(
     val sentence: String,
@@ -129,6 +140,14 @@ data class ExternalTextAnalysis(
     val extractedVocab: List<VocabSeedDto> = emptyList()
 )
 
+@Serializable
+data class ExamImageAnalysis(
+    val transcribedExcerpt: String = "",
+    val explanationVi: String,
+    val keyTakeawayVi: String = "",
+    val extractedVocab: List<VocabSeedDto> = emptyList()
+)
+
 /**
  * Optional BYOK Gemini REST client. Never executes background or unsolicited
  * requests: every call requires an explicit user-supplied API key and runs
@@ -137,7 +156,8 @@ data class ExternalTextAnalysis(
 class GeminiTutorClient(
     private val httpTransport: GeminiHttpTransport = OkHttpGeminiHttpTransport(),
     private val modelName: String = DEFAULT_MODEL,
-    private val modelNameProvider: (() -> String)? = null
+    private val modelNameProvider: (() -> String)? = null,
+    private val apiModeProvider: (() -> GeminiApiMode)? = null
 ) {
     private val normalizedFallbackModel: String = normalizeModelName(modelName)
         ?: throw IllegalArgumentException("Tên model Gemini không hợp lệ: '$modelName'.")
@@ -275,6 +295,100 @@ class GeminiTutorClient(
         }
     }
 
+    suspend fun analyzeExamImage(
+        apiKey: String,
+        imageBase64: String,
+        mimeType: String = "image/jpeg",
+        userNote: String = ""
+    ): Result<ExamImageAnalysis> {
+        val cleanKey = apiKey.trim()
+        if (cleanKey.isEmpty()) {
+            return Result.failure(IllegalArgumentException(MISSING_API_KEY_ERROR))
+        }
+        val cleanBase64 = imageBase64.trim()
+        if (cleanBase64.isEmpty()) {
+            return Result.failure(IllegalArgumentException("Dữ liệu ảnh đề trống."))
+        }
+        val normalizedMime = mimeType.trim().lowercase()
+        if (normalizedMime !in SUPPORTED_IMAGE_MIME_TYPES) {
+            return Result.failure(
+                IllegalArgumentException("Định dạng ảnh chưa hỗ trợ ($mimeType). Hãy dùng JPEG, PNG hoặc WEBP.")
+            )
+        }
+
+        val noteLine = userNote.trim().takeIf { it.isNotEmpty() }
+            ?.let { "Yêu cầu thêm từ học sinh: $it" }
+            ?: "Yêu cầu thêm từ học sinh: Đọc câu hỏi/bài đọc chính trong ảnh, giải thích đáp án đúng và các bẫy hay nhầm."
+
+        val prompt = """
+            Bạn là gia sư tiếng Anh ôn thi V-ACT và THPTQG 2027 tại Việt Nam.
+            Hãy đọc nội dung tiếng Anh trong ảnh đề giấy đính kèm và trả về DUY NHẤT một đối tượng JSON hợp lệ (không thêm văn bản ngoài JSON).
+
+            $noteLine
+
+            Cấu trúc JSON bắt buộc:
+            {
+              "transcribedExcerpt": "Trích ngắn nội dung câu hỏi hoặc đoạn chính đọc được từ ảnh (tối đa 350 ký tự)",
+              "explanationVi": "Giải thích chi tiết bằng tiếng Việt: đáp án đúng, phân tích loại trừ phương án nhiễu và bẫy ngữ pháp/từ vựng",
+              "keyTakeawayVi": "Một quy tắc cốt lõi hoặc mẹo nhớ nhanh bằng tiếng Việt",
+              "extractedVocab": [
+                {
+                  "id": "ai_scan_<lemma>_<pos>",
+                  "word": "lemma",
+                  "pos": "n/v/adj/adv",
+                  "ipa": "/.../",
+                  "meaningVi": "nghĩa tiếng Việt ngắn gọn",
+                  "theme": "Đề giấy",
+                  "cefrLevel": "B2",
+                  "wordFamily": [],
+                  "collocations": [],
+                  "synonyms": [],
+                  "antonyms": [],
+                  "clozeSentence": "Câu ví dụ có đúng chỗ trống ____",
+                  "clozeAnswer": "lemma",
+                  "exampleVi": "Bản dịch tiếng Việt",
+                  "spellingTrapNote": ""
+                }
+              ]
+            }
+
+            Quy tắc: Chọn 2-8 từ vựng B1-C1 quan trọng nhất xuất hiện trong ảnh (có thể để [] nếu ảnh chỉ là câu ngữ pháp ngắn không có từ mới). Mọi mục trong extractedVocab phải có clozeSentence chứa '${PackValidator.CLOZE_PLACEHOLDER}', clozeAnswer không rỗng và id không trùng nhau.
+        """.trimIndent()
+
+        val rawText = invokeGenerateContent(
+            apiKey = cleanKey,
+            prompt = prompt,
+            responseMimeType = JSON_MIME_TYPE,
+            temperature = 0.2,
+            imageBase64 = cleanBase64,
+            imageMimeType = normalizedMime
+        ).getOrElse { return Result.failure(it) }
+
+        val cleaned = PackValidator.stripMarkdownFences(rawText)
+        if (cleaned.isBlank()) {
+            return Result.failure(IllegalArgumentException("Gemini trả về kết quả quét ảnh trống."))
+        }
+
+        val analysis = try {
+            envelopeJson.decodeFromString<ExamImageAnalysis>(cleaned)
+        } catch (e: SerializationException) {
+            return Result.failure(
+                IllegalArgumentException("JSON kết quả quét ảnh từ Gemini không hợp lệ: ${e.message}")
+            )
+        } catch (e: IllegalArgumentException) {
+            return Result.failure(
+                IllegalArgumentException("JSON kết quả quét ảnh từ Gemini không hợp lệ: ${e.message}")
+            )
+        }
+
+        val validationError = validateExamImageAnalysis(analysis)
+        return if (validationError != null) {
+            Result.failure(IllegalArgumentException(validationError))
+        } else {
+            Result.success(analysis)
+        }
+    }
+
     suspend fun generateMistakeDrill(
         apiKey: String,
         topTrapTags: List<String>,
@@ -347,47 +461,49 @@ class GeminiTutorClient(
             ?: throw IllegalArgumentException("Tên model Gemini không hợp lệ: '$raw'.")
     }
 
-    internal fun buildEndpointUrl(resolvedModel: String = resolveModelName()): String =
-        "$BASE_URL/$resolvedModel:generateContent"
+    internal fun resolveApiMode(): GeminiApiMode =
+        apiModeProvider?.invoke() ?: GeminiApiMode.GENERATE_CONTENT
+
+    internal fun buildEndpointUrl(
+        resolvedModel: String = resolveModelName(),
+        apiMode: GeminiApiMode = resolveApiMode()
+    ): String = when (apiMode) {
+        GeminiApiMode.GENERATE_CONTENT -> "$BASE_URL/$resolvedModel:generateContent"
+        GeminiApiMode.INTERACTIONS -> INTERACTIONS_URL
+    }
 
     private suspend fun invokeGenerateContent(
         apiKey: String,
         prompt: String,
         responseMimeType: String?,
-        temperature: Double
+        temperature: Double,
+        imageBase64: String? = null,
+        imageMimeType: String = "image/jpeg"
     ): Result<String> {
-        val endpointUrl = try {
-            buildEndpointUrl()
+        val apiMode = resolveApiMode()
+        val resolvedModel = try {
+            resolveModelName()
         } catch (e: IllegalArgumentException) {
             return Result.failure(e)
         }
+        val endpointUrl = buildEndpointUrl(resolvedModel, apiMode)
 
-        val bodyJson = buildJsonObject {
-            put(
-                "contents",
-                buildJsonArray {
-                    add(
-                        buildJsonObject {
-                            put(
-                                "parts",
-                                buildJsonArray {
-                                    add(buildJsonObject { put("text", prompt) })
-                                }
-                            )
-                        }
-                    )
-                }
+        val bodyJson = when (apiMode) {
+            GeminiApiMode.GENERATE_CONTENT -> buildGenerateContentBody(
+                prompt = prompt,
+                responseMimeType = responseMimeType,
+                temperature = temperature,
+                imageBase64 = imageBase64,
+                imageMimeType = imageMimeType
             )
-            put(
-                "generationConfig",
-                buildJsonObject {
-                    put("temperature", temperature)
-                    if (responseMimeType != null) {
-                        put("responseMimeType", responseMimeType)
-                    }
-                }
+            GeminiApiMode.INTERACTIONS -> buildInteractionsBody(
+                resolvedModel = resolvedModel,
+                prompt = prompt,
+                temperature = temperature,
+                imageBase64 = imageBase64,
+                imageMimeType = imageMimeType
             )
-        }.toString()
+        }
 
         val headers = mapOf(API_KEY_HEADER to apiKey)
         val rawResponse = httpTransport.postJson(
@@ -399,7 +515,183 @@ class GeminiTutorClient(
             return Result.failure(sanitizeKeyFromError(error, apiKey))
         }
 
-        return extractCandidateText(rawResponse, apiKey)
+        return when (apiMode) {
+            GeminiApiMode.GENERATE_CONTENT -> extractCandidateText(rawResponse, apiKey)
+            GeminiApiMode.INTERACTIONS -> extractInteractionText(rawResponse, apiKey)
+        }
+    }
+
+    private fun buildGenerateContentBody(
+        prompt: String,
+        responseMimeType: String?,
+        temperature: Double,
+        imageBase64: String?,
+        imageMimeType: String
+    ): String = buildJsonObject {
+        put(
+            "contents",
+            buildJsonArray {
+                add(
+                    buildJsonObject {
+                        put(
+                            "parts",
+                            buildJsonArray {
+                                add(buildJsonObject { put("text", prompt) })
+                                if (!imageBase64.isNullOrBlank()) {
+                                    add(
+                                        buildJsonObject {
+                                            put(
+                                                "inline_data",
+                                                buildJsonObject {
+                                                    put("mime_type", imageMimeType)
+                                                    put("data", imageBase64)
+                                                }
+                                            )
+                                        }
+                                    )
+                                }
+                            }
+                        )
+                    }
+                )
+            }
+        )
+        put(
+            "generationConfig",
+            buildJsonObject {
+                put("temperature", temperature)
+                if (responseMimeType != null) {
+                    put("responseMimeType", responseMimeType)
+                }
+            }
+        )
+    }.toString()
+
+    private fun buildInteractionsBody(
+        resolvedModel: String,
+        prompt: String,
+        temperature: Double,
+        imageBase64: String?,
+        imageMimeType: String
+    ): String = buildJsonObject {
+        put("model", resolvedModel)
+        if (imageBase64.isNullOrBlank()) {
+            put("input", prompt)
+        } else {
+            put(
+                "input",
+                buildJsonArray {
+                    add(
+                        buildJsonObject {
+                            put("type", "text")
+                            put("text", prompt)
+                        }
+                    )
+                    add(
+                        buildJsonObject {
+                            put("type", "image")
+                            put("mime_type", imageMimeType)
+                            put("data", imageBase64)
+                        }
+                    )
+                }
+            )
+        }
+        put(
+            "generation_config",
+            buildJsonObject {
+                put("temperature", temperature)
+            }
+        )
+    }.toString()
+
+    private fun extractInteractionText(rawResponse: String, apiKey: String): Result<String> {
+        if (rawResponse.isBlank()) {
+            return Result.failure(IllegalArgumentException("Phản hồi từ Gemini Interactions API trống."))
+        }
+        return runCatching {
+            val root = envelopeJson.parseToJsonElement(rawResponse) as? JsonObject
+                ?: return@runCatching Result.failure(
+                    IllegalArgumentException("Phản hồi từ Gemini Interactions API phải là đối tượng JSON.")
+                )
+
+            extractRootApiError(root)?.let { apiError ->
+                return@runCatching Result.failure(
+                    sanitizeKeyFromError(IOException("Lỗi từ Gemini API: $apiError"), apiKey)
+                )
+            }
+
+            // 1. Standard Interactions API steps[].content[]
+            val texts = mutableListOf<String>()
+            val steps = root["steps"] as? JsonArray
+            if (!steps.isNullOrEmpty()) {
+                for (stepEl in steps) {
+                    val stepObj = stepEl as? JsonObject ?: continue
+                    val content = stepObj["content"] as? JsonArray ?: continue
+                    collectTextBlocks(content, texts)
+                }
+            }
+
+            // 2. Fallback outputs[] array format
+            if (texts.isEmpty()) {
+                val outputs = root["outputs"] as? JsonArray
+                if (!outputs.isNullOrEmpty()) {
+                    collectTextBlocks(outputs, texts)
+                }
+            }
+
+            // 3. Fallback generateContent candidates[] envelope
+            if (texts.isEmpty() && root["candidates"] is JsonArray) {
+                return@runCatching extractCandidateText(rawResponse, apiKey)
+            }
+
+            val joined = texts.joinToString("\n").trim()
+            if (joined.isEmpty()) {
+                return@runCatching Result.failure(
+                    IllegalArgumentException("Gemini Interactions API không trả về văn bản.")
+                )
+            }
+            Result.success(joined)
+        }.getOrElse { error ->
+            Result.failure(
+                sanitizeKeyFromError(
+                    IllegalArgumentException(
+                        "Phản hồi từ Gemini Interactions API không đúng định dạng JSON: ${error.message ?: "lỗi phân tích"}"
+                    ),
+                    apiKey
+                )
+            )
+        }
+    }
+
+    private fun collectTextBlocks(array: JsonArray, out: MutableList<String>) {
+        for (el in array) {
+            val obj = el as? JsonObject ?: continue
+            val isThoughtFlag = (obj["thought"] as? JsonPrimitive)?.booleanOrNull == true
+            val blockType = (obj["type"] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull
+            if (isThoughtFlag || blockType.equals("thought", ignoreCase = true)) continue
+            val directText = (obj["text"] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull
+            if (!directText.isNullOrBlank()) {
+                out += directText
+            } else {
+                val nested = obj["content"] as? JsonArray
+                if (nested != null) {
+                    collectTextBlocks(nested, out)
+                }
+            }
+        }
+    }
+
+    private fun extractRootApiError(root: JsonObject): String? {
+        val errorElement = root["error"]
+        return when (errorElement) {
+            is JsonObject -> (errorElement["message"] as? JsonPrimitive)
+                ?.takeIf { it.isString }
+                ?.contentOrNull
+                ?: errorElement.toString()
+            is JsonPrimitive -> errorElement.takeIf { it.isString }?.contentOrNull
+            else -> null
+        }?.trim()?.takeIf { it.isNotEmpty() }
     }
 
     private fun extractCandidateText(rawResponse: String, apiKey: String): Result<String> {
@@ -488,8 +780,19 @@ class GeminiTutorClient(
         if (analysis.summaryVi.isBlank()) {
             return "Kết quả phân tích thiếu trường summaryVi."
         }
+        return validateExtractedVocabList(analysis.extractedVocab)
+    }
+
+    private fun validateExamImageAnalysis(analysis: ExamImageAnalysis): String? {
+        if (analysis.explanationVi.isBlank()) {
+            return "Kết quả quét ảnh thiếu nội dung giải thích (explanationVi)."
+        }
+        return validateExtractedVocabList(analysis.extractedVocab)
+    }
+
+    private fun validateExtractedVocabList(vocabList: List<VocabSeedDto>): String? {
         val seenIds = mutableSetOf<String>()
-        for (vocab in analysis.extractedVocab) {
+        for (vocab in vocabList) {
             if (vocab.id.isBlank()) {
                 return "Từ vựng trích xuất từ AI bị trống id."
             }
@@ -523,10 +826,30 @@ class GeminiTutorClient(
     companion object {
         const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
         const val BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+        const val INTERACTIONS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
         const val MISSING_API_KEY_ERROR = "Chưa nhập Gemini API key"
         private const val API_KEY_HEADER = "x-goog-api-key"
         private const val JSON_MIME_TYPE = "application/json"
+        private val SUPPORTED_IMAGE_MIME_TYPES = setOf("image/jpeg", "image/jpg", "image/png", "image/webp")
         private val MODEL_NAME_REGEX = Regex("^[a-zA-Z0-9._-]+$")
+
+        val SUGGESTED_MODELS: List<GeminiModelPreset> = listOf(
+            GeminiModelPreset(
+                id = DEFAULT_MODEL,
+                labelVi = "3.5 Flash Lite",
+                descriptionVi = "Mặc định • Nhanh & tiết kiệm"
+            ),
+            GeminiModelPreset(
+                id = "gemini-2.5-flash-lite",
+                labelVi = "2.5 Flash Lite",
+                descriptionVi = "Dự phòng nhẹ"
+            ),
+            GeminiModelPreset(
+                id = "gemini-2.5-pro",
+                labelVi = "2.5 Pro",
+                descriptionVi = "Phân tích đề & ảnh sâu"
+            )
+        )
 
         fun normalizeModelName(raw: String): String? {
             val cleaned = raw.trim().removePrefix("models/").trim()

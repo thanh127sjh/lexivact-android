@@ -1,5 +1,6 @@
 package com.lexivact.app.ui.reading
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -35,9 +36,11 @@ import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.BookmarkAdded
+import androidx.compose.material.icons.outlined.BorderColor
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.FindInPage
 import androidx.compose.material.icons.outlined.SlowMotionVideo
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -102,6 +105,7 @@ import com.lexivact.app.ui.theme.extendedColors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
@@ -125,6 +129,41 @@ internal enum class ReadingSplitMode(
     PASSAGE_FOCUS("Đề", 0.66f, 0.34f),
     BALANCED("Cân bằng", 0.48f, 0.52f),
     QUESTION_FOCUS("Câu", 0.25f, 0.75f)
+}
+
+internal enum class ReadingTimerAlertLevel {
+    NORMAL,
+    WARNING,
+    OVERRUN
+}
+
+internal fun computeReadingTimerAlert(
+    elapsedSeconds: Int,
+    targetMinutes: Int
+): ReadingTimerAlertLevel {
+    val targetSeconds = targetMinutes.coerceAtLeast(1) * 60
+    return when {
+        elapsedSeconds > targetSeconds -> ReadingTimerAlertLevel.OVERRUN
+        targetSeconds - elapsedSeconds <= 120 -> ReadingTimerAlertLevel.WARNING
+        else -> ReadingTimerAlertLevel.NORMAL
+    }
+}
+
+internal fun formatReadingTimerLabel(
+    elapsedSeconds: Int,
+    targetMinutes: Int
+): String {
+    val safeElapsed = elapsedSeconds.coerceAtLeast(0)
+    val mins = safeElapsed / 60
+    val secs = safeElapsed % 60
+    val base = String.format(Locale.ROOT, "%02d:%02d", mins, secs)
+    val targetSeconds = targetMinutes.coerceAtLeast(1) * 60
+    return if (safeElapsed > targetSeconds) {
+        val over = safeElapsed - targetSeconds
+        String.format(Locale.ROOT, "%s (+%02d:%02d)", base, over / 60, over % 60)
+    } else {
+        "$base / ${targetMinutes}p"
+    }
 }
 
 internal data class ReadingWordToken(
@@ -380,6 +419,15 @@ fun ReadingStudioScreen(
     var splitModeName by rememberSaveable { mutableStateOf(ReadingSplitMode.BALANCED.name) }
     val splitMode = ReadingSplitMode.entries.firstOrNull { it.name == splitModeName }
         ?: ReadingSplitMode.BALANCED
+    var isHighlightMode by rememberSaveable { mutableStateOf(false) }
+    var targetTimerMinutes by rememberSaveable(activePassageId) { mutableIntStateOf(8) }
+    var timerPresetInitialized by rememberSaveable(activePassageId) { mutableStateOf(false) }
+    var elapsedReadingSeconds by rememberSaveable(activePassageId) { mutableIntStateOf(0) }
+
+    val passageHighlightsFlow = remember(repository, activePassageId) {
+        repository.observePassageHighlights(activePassageId)
+    }
+    val userHighlightedTokens by passageHighlightsFlow.collectAsState(initial = emptySet())
 
     // Question session state (persisted across Dark Mode toggle & rotation)
     var currentQuestionIdx by rememberSaveable(activePassageId) { mutableIntStateOf(0) }
@@ -451,6 +499,28 @@ fun ReadingStudioScreen(
     val passage = detail?.passage
     val questions = detail?.questions.orEmpty()
     val currentQuestion = questions.getOrNull(currentQuestionIdx)
+
+    LaunchedEffect(passage?.id, questions.size) {
+        if (passage != null && !timerPresetInitialized) {
+            targetTimerMinutes = when {
+                questions.size >= 10 -> 12
+                questions.size >= 8 -> 10
+                else -> 8
+            }
+            timerPresetInitialized = true
+        }
+    }
+
+    LaunchedEffect(activePassageId, isLoading, showPassagePicker, showSummary, passage != null) {
+        while (!isLoading && !showPassagePicker && !showSummary && passage != null) {
+            delay(1000L)
+            elapsedReadingSeconds += 1
+        }
+    }
+
+    BackHandler(enabled = showPassagePicker && passage != null) {
+        showPassagePicker = false
+    }
     val paragraphs = remember(passage?.paragraphsJson) {
         passage?.let { decodeReadingStringList(it.paragraphsJson) }.orEmpty()
     }
@@ -645,7 +715,11 @@ fun ReadingStudioScreen(
                             )
                         } else if (passage != null) {
                             Text(
-                                text = "${passage.cefrLevel} • ${passage.textType} • ${passage.wordCount} từ • Chạm từ để tra",
+                                text = if (isHighlightMode) {
+                                    "${passage.cefrLevel} • Chạm từ để tô sáng / bỏ tô"
+                                } else {
+                                    "${passage.cefrLevel} • ${passage.textType} • ${passage.wordCount} từ • Chạm từ để tra"
+                                },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -880,46 +954,136 @@ fun ReadingStudioScreen(
                         )
                     }
 
-                    // Compact split/font toolbar
+                    // Compact split/highlight/timer toolbar
+                    val timerAlert = computeReadingTimerAlert(elapsedReadingSeconds, targetTimerMinutes)
+                    val timerBg = when (timerAlert) {
+                        ReadingTimerAlertLevel.NORMAL -> MaterialTheme.colorScheme.surfaceVariant
+                        ReadingTimerAlertLevel.WARNING -> ext.warningContainer
+                        ReadingTimerAlertLevel.OVERRUN -> ext.errorContainer
+                    }
+                    val timerFg = when (timerAlert) {
+                        ReadingTimerAlertLevel.NORMAL -> MaterialTheme.colorScheme.onSurfaceVariant
+                        ReadingTimerAlertLevel.WARNING -> ext.onWarningContainer
+                        ReadingTimerAlertLevel.OVERRUN -> ext.onErrorContainer
+                    }
+
                     Surface(
                         color = MaterialTheme.colorScheme.surface,
                         tonalElevation = 1.dp,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Row(
+                        Column(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 12.dp, vertical = 6.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Row(
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                ReadingSplitMode.entries.forEach { mode ->
-                                    val selected = splitMode == mode
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    ReadingSplitMode.entries.forEach { mode ->
+                                        val selected = splitMode == mode
+                                        FilterChip(
+                                            selected = selected,
+                                            onClick = { splitModeName = mode.name },
+                                            label = {
+                                                Text(
+                                                    text = mode.label,
+                                                    style = MaterialTheme.typography.labelMedium
+                                                )
+                                            }
+                                        )
+                                    }
+                                }
+                                Surface(
+                                    onClick = {
+                                        targetTimerMinutes = when (targetTimerMinutes) {
+                                            8 -> 10
+                                            10 -> 12
+                                            else -> 8
+                                        }
+                                    },
+                                    shape = MaterialTheme.shapes.small,
+                                    color = timerBg
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.Timer,
+                                            contentDescription = "Đổi mốc thời gian đọc hiểu",
+                                            tint = timerFg,
+                                            modifier = Modifier.size(14.dp)
+                                        )
+                                        Text(
+                                            text = formatReadingTimerLabel(elapsedReadingSeconds, targetTimerMinutes),
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                            color = timerFg
+                                        )
+                                    }
+                                }
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
                                     FilterChip(
-                                        selected = selected,
-                                        onClick = { splitModeName = mode.name },
+                                        selected = isHighlightMode,
+                                        onClick = { isHighlightMode = !isHighlightMode },
+                                        leadingIcon = {
+                                            Icon(
+                                                imageVector = Icons.Outlined.BorderColor,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(15.dp)
+                                            )
+                                        },
                                         label = {
                                             Text(
-                                                text = mode.label,
-                                                style = MaterialTheme.typography.labelMedium
+                                                text = if (isHighlightMode) "Đang tô sáng" else "Tô sáng từ khóa",
+                                                style = MaterialTheme.typography.labelSmall
                                             )
                                         }
                                     )
+                                    if (userHighlightedTokens.isNotEmpty()) {
+                                        TextButton(
+                                            onClick = {
+                                                coroutineScope.launch {
+                                                    repository.clearPassageHighlights(passage.id)
+                                                }
+                                            },
+                                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)
+                                        ) {
+                                            Text(
+                                                text = "Xóa tô (${userHighlightedTokens.size})",
+                                                style = MaterialTheme.typography.labelSmall
+                                            )
+                                        }
+                                    }
                                 }
+                                Text(
+                                    text = "${fontSizeSp}sp • 1.6x",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
-                            Text(
-                                text = "${fontSizeSp}sp • 1.6x",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
                         }
                     }
 
-                    // Top Panel: Interactive Passage with Tap-to-Save & Evidence Highlighting
+                    // Top Panel: Interactive Passage with Tap-to-Save, User Highlights & Evidence Highlighting
                     Surface(
                         color = MaterialTheme.colorScheme.surface,
                         modifier = Modifier
@@ -941,8 +1105,15 @@ fun ReadingStudioScreen(
                                     fontSizeSp = fontSizeSp,
                                     highlightedSentenceIdx = highlightedEvidenceIdx.takeIf { it >= 0 },
                                     activeTappedToken = tappedToken.takeIf { showLookupSheet },
-                                    onWordTapped = { token, sentence ->
-                                        triggerWordLookup(token, sentence)
+                                    userHighlightedTokenKeys = userHighlightedTokens,
+                                    onWordTapped = { token, sentence, tokenKey ->
+                                        if (isHighlightMode) {
+                                            coroutineScope.launch {
+                                                repository.togglePassageHighlight(passage.id, tokenKey)
+                                            }
+                                        } else {
+                                            triggerWordLookup(token, sentence)
+                                        }
                                     }
                                 )
                             }
@@ -1282,12 +1453,16 @@ private fun InteractiveParagraphCard(
     fontSizeSp: Int,
     highlightedSentenceIdx: Int?,
     activeTappedToken: String?,
-    onWordTapped: (token: String, enclosingSentence: String) -> Unit
+    userHighlightedTokenKeys: Set<String>,
+    onWordTapped: (token: String, enclosingSentence: String, tokenKey: String) -> Unit
 ) {
     val ext = MaterialTheme.extendedColors
     val normalTextColor = MaterialTheme.colorScheme.onSurface
     val highlightBg = ext.warningContainer
     val highlightFg = ext.onWarningContainer
+    val isDarkSurface = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val userHighlightBg = if (isDarkSurface) Color(0xFF665300) else Color(0xFFFFF176)
+    val userHighlightFg = if (isDarkSurface) Color(0xFFFFF8E1) else Color(0xFF1F1A00)
     val activeWordBg = MaterialTheme.colorScheme.primaryContainer
     val activeWordFg = MaterialTheme.colorScheme.onPrimaryContainer
     val hasHighlightedSentence = highlightedSentenceIdx != null &&
@@ -1325,9 +1500,12 @@ private fun InteractiveParagraphCard(
             block,
             highlightedSentenceIdx,
             activeTappedToken,
+            userHighlightedTokenKeys,
             normalTextColor,
             highlightBg,
             highlightFg,
+            userHighlightBg,
+            userHighlightFg,
             activeWordBg,
             activeWordFg
         ) {
@@ -1335,9 +1513,12 @@ private fun InteractiveParagraphCard(
                 block = block,
                 highlightedSentenceIdx = highlightedSentenceIdx,
                 activeTappedToken = activeTappedToken,
+                userHighlightedTokenKeys = userHighlightedTokenKeys,
                 normalColor = normalTextColor,
                 highlightBg = highlightBg,
                 highlightFg = highlightFg,
+                userHighlightBg = userHighlightBg,
+                userHighlightFg = userHighlightFg,
                 activeWordBg = activeWordBg,
                 activeWordFg = activeWordFg,
                 onWordTapped = onWordTapped
@@ -1360,12 +1541,15 @@ private fun buildInteractiveParagraphText(
     block: ReadingParagraphBlock,
     highlightedSentenceIdx: Int?,
     activeTappedToken: String?,
+    userHighlightedTokenKeys: Set<String>,
     normalColor: Color,
     highlightBg: Color,
     highlightFg: Color,
+    userHighlightBg: Color,
+    userHighlightFg: Color,
     activeWordBg: Color,
     activeWordFg: Color,
-    onWordTapped: (token: String, enclosingSentence: String) -> Unit
+    onWordTapped: (token: String, enclosingSentence: String, tokenKey: String) -> Unit
 ): AnnotatedString = buildAnnotatedString {
     val raw = block.rawText
     val spans = block.sentences
@@ -1383,9 +1567,12 @@ private fun buildInteractiveParagraphText(
                 enclosingSentence = sent,
                 isEvidence = false,
                 activeTappedToken = activeTappedToken,
+                userHighlightedTokenKeys = userHighlightedTokenKeys,
                 normalColor = normalColor,
                 highlightBg = highlightBg,
                 highlightFg = highlightFg,
+                userHighlightBg = userHighlightBg,
+                userHighlightFg = userHighlightFg,
                 activeWordBg = activeWordBg,
                 activeWordFg = activeWordFg,
                 tagPrefix = "p${block.paragraphIndex}_f$idx",
@@ -1408,9 +1595,12 @@ private fun buildInteractiveParagraphText(
                 enclosingSentence = gap.trim().ifEmpty { span.text },
                 isEvidence = false,
                 activeTappedToken = activeTappedToken,
+                userHighlightedTokenKeys = userHighlightedTokenKeys,
                 normalColor = normalColor,
                 highlightBg = highlightBg,
                 highlightFg = highlightFg,
+                userHighlightBg = userHighlightBg,
+                userHighlightFg = userHighlightFg,
                 activeWordBg = activeWordBg,
                 activeWordFg = activeWordFg,
                 tagPrefix = "p${block.paragraphIndex}_gap${span.globalIndex}",
@@ -1424,9 +1614,12 @@ private fun buildInteractiveParagraphText(
             enclosingSentence = span.text,
             isEvidence = isEvidence,
             activeTappedToken = activeTappedToken,
+            userHighlightedTokenKeys = userHighlightedTokenKeys,
             normalColor = normalColor,
             highlightBg = highlightBg,
             highlightFg = highlightFg,
+            userHighlightBg = userHighlightBg,
+            userHighlightFg = userHighlightFg,
             activeWordBg = activeWordBg,
             activeWordFg = activeWordFg,
             tagPrefix = "p${block.paragraphIndex}_s${span.globalIndex}",
@@ -1441,9 +1634,12 @@ private fun buildInteractiveParagraphText(
             enclosingSentence = tail.trim(),
             isEvidence = false,
             activeTappedToken = activeTappedToken,
+            userHighlightedTokenKeys = userHighlightedTokenKeys,
             normalColor = normalColor,
             highlightBg = highlightBg,
             highlightFg = highlightFg,
+            userHighlightBg = userHighlightBg,
+            userHighlightFg = userHighlightFg,
             activeWordBg = activeWordBg,
             activeWordFg = activeWordFg,
             tagPrefix = "p${block.paragraphIndex}_tail",
@@ -1457,13 +1653,16 @@ private fun AnnotatedString.Builder.appendClickableWords(
     enclosingSentence: String,
     isEvidence: Boolean,
     activeTappedToken: String?,
+    userHighlightedTokenKeys: Set<String>,
     normalColor: Color,
     highlightBg: Color,
     highlightFg: Color,
+    userHighlightBg: Color,
+    userHighlightFg: Color,
     activeWordBg: Color,
     activeWordFg: Color,
     tagPrefix: String,
-    onWordTapped: (token: String, enclosingSentence: String) -> Unit
+    onWordTapped: (token: String, enclosingSentence: String, tokenKey: String) -> Unit
 ) {
     val tokens = tokenizeSentenceForTap(sliceText)
     tokens.forEachIndexed { idx, token ->
@@ -1486,22 +1685,29 @@ private fun AnnotatedString.Builder.appendClickableWords(
             append(token.text)
             pop()
         } else {
+            val tokenKey = "${tagPrefix}_w$idx"
             val isTapped = activeTappedToken != null && activeTappedToken.equals(token.text, ignoreCase = true)
-            val wordStyle = if (isTapped) {
-                SpanStyle(
+            val isUserHighlighted = tokenKey in userHighlightedTokenKeys
+            val wordStyle = when {
+                isTapped -> SpanStyle(
                     background = activeWordBg,
                     color = activeWordFg,
                     fontWeight = FontWeight.SemiBold,
                     textDecoration = TextDecoration.Underline
                 )
-            } else {
-                baseStyle
+                isUserHighlighted -> SpanStyle(
+                    background = userHighlightBg,
+                    color = userHighlightFg,
+                    fontWeight = FontWeight.SemiBold,
+                    textDecoration = TextDecoration.None
+                )
+                else -> baseStyle
             }
             val link = LinkAnnotation.Clickable(
-                tag = "${tagPrefix}_w$idx",
+                tag = tokenKey,
                 styles = TextLinkStyles(style = wordStyle),
                 linkInteractionListener = {
-                    onWordTapped(token.text, enclosingSentence)
+                    onWordTapped(token.text, enclosingSentence, tokenKey)
                 }
             )
             pushLink(link)

@@ -208,4 +208,15 @@ class ReadingStudioHelpersTest {
         val afterThptDone = passages.map { if (it.id == "thpt_drill_read_01") it.copy(completed = true) else it }
         assertNull(pickNextReadingPassage(afterThptDone, ExamPhase.THPTQG, ReadingStartTier.STANDARD_VACT_B2.name))
     }
+
+    @Test
+    fun readingTimerHelpers_classifyNormalWarningOverrunAndFormatLabel() {
+        assertEquals(ReadingTimerAlertLevel.NORMAL, computeReadingTimerAlert(elapsedSeconds = 120, targetMinutes = 8))
+        assertEquals(ReadingTimerAlertLevel.WARNING, computeReadingTimerAlert(elapsedSeconds = 360, targetMinutes = 8))
+        assertEquals(ReadingTimerAlertLevel.WARNING, computeReadingTimerAlert(elapsedSeconds = 480, targetMinutes = 8))
+        assertEquals(ReadingTimerAlertLevel.OVERRUN, computeReadingTimerAlert(elapsedSeconds = 481, targetMinutes = 8))
+
+        assertEquals("05:30 / 8p", formatReadingTimerLabel(elapsedSeconds = 330, targetMinutes = 8))
+        assertEquals("09:15 (+01:15)", formatReadingTimerLabel(elapsedSeconds = 555, targetMinutes = 8))
+    }
 }

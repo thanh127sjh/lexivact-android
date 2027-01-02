@@ -166,6 +166,7 @@ fun GrammarRoadmapScreen(
     onOpenThptDrill: (questionType: String) -> Unit,
     onOpenReadingStudio: (passageId: String) -> Unit = {},
     onOpenDiagnosticRetake: () -> Unit = {},
+    onOpenCustomMixer: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val repository = container.studyRepository
@@ -260,11 +261,22 @@ fun GrammarRoadmapScreen(
                             label = { Text("Pha 2: THPTQG QĐ 764") }
                         )
                     }
-                    OutlinedButton(
-                        onClick = onOpenDiagnosticRetake,
-                        modifier = Modifier.fillMaxWidth()
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text("Thi lại Chẩn đoán định kỳ (28 câu)")
+                        Button(
+                            onClick = onOpenCustomMixer,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Luyện trộn theo dạng")
+                        }
+                        OutlinedButton(
+                            onClick = onOpenDiagnosticRetake,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Chẩn đoán 28 câu")
+                        }
                     }
                 }
             }
@@ -1111,7 +1123,10 @@ fun QuestionDrillScreen(
     moduleId: String,
     difficulty: String,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    customTypesCsv: String? = null,
+    customCount: Int = 10,
+    customFilterName: String = com.lexivact.app.data.repository.CustomDrillFilter.ALL.name
 ) {
     val scope = rememberCoroutineScope()
     val studyTimeTracker = remember { StudyTimeTracker() }
@@ -1119,6 +1134,19 @@ fun QuestionDrillScreen(
     val matchedTypeDrill = remember(moduleId) {
         QuestionType.entries.firstOrNull { it.name == moduleId }
     }
+    val customTypes = remember(customTypesCsv) {
+        customTypesCsv
+            ?.split(',')
+            ?.mapNotNull { token -> QuestionType.entries.firstOrNull { it.name == token.trim() } }
+            ?.toSet()
+            .orEmpty()
+    }
+    val customFilter = remember(customFilterName) {
+        com.lexivact.app.data.repository.CustomDrillFilter.entries
+            .firstOrNull { it.name == customFilterName }
+            ?: com.lexivact.app.data.repository.CustomDrillFilter.ALL
+    }
+    val isCustomMixerMode = customTypes.isNotEmpty()
 
     LaunchedEffect(Unit) {
         hasApiKey = try {
@@ -1132,12 +1160,16 @@ fun QuestionDrillScreen(
         }
     }
 
-    var isLoading by remember(moduleId, difficulty) { mutableStateOf(true) }
-    var screenTitle by remember(moduleId) { mutableStateOf("Luyện tập") }
-    var questions by remember(moduleId, difficulty) { mutableStateOf<List<QuestionEntity>>(emptyList()) }
-    var passagesById by remember(moduleId, difficulty) { mutableStateOf<Map<String, ReadingPassageEntity>>(emptyMap()) }
+    var isLoading by remember(moduleId, difficulty, customTypesCsv, customCount, customFilterName) { mutableStateOf(true) }
+    var screenTitle by remember(moduleId, customTypesCsv) { mutableStateOf("Luyện tập") }
+    var questions by remember(moduleId, difficulty, customTypesCsv, customCount, customFilterName) { mutableStateOf<List<QuestionEntity>>(emptyList()) }
+    var passagesById by remember(moduleId, difficulty, customTypesCsv, customCount, customFilterName) { mutableStateOf<Map<String, ReadingPassageEntity>>(emptyMap()) }
 
-    val drillKey = "$moduleId|$difficulty"
+    val drillKey = if (isCustomMixerMode) {
+        "MIX|$customTypesCsv|$customCount|$customFilterName"
+    } else {
+        "$moduleId|$difficulty"
+    }
     var lastLoadedKey by rememberSaveable { mutableStateOf("") }
     var currentIndex by rememberSaveable { mutableIntStateOf(0) }
     var selectedOption by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -1152,10 +1184,22 @@ fun QuestionDrillScreen(
     val aiErrors = remember { mutableStateMapOf<String, String>() }
     var aiLoadingQuestionId by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(moduleId, difficulty) {
+    LaunchedEffect(moduleId, difficulty, customTypesCsv, customCount, customFilterName) {
         isLoading = true
         try {
-            val loadedQuestions = if (matchedTypeDrill != null) {
+            val loadedQuestions = if (isCustomMixerMode) {
+                screenTitle = if (customTypes.size == 1) {
+                    val onlyType = customTypes.single()
+                    "Luyện riêng: ${onlyType.name.replace('_', ' ')}"
+                } else {
+                    "Luyện trộn (${customTypes.size} dạng • $customCount câu)"
+                }
+                container.studyRepository.buildCustomMixedDrill(
+                    types = customTypes,
+                    count = customCount,
+                    filter = customFilter
+                )
+            } else if (matchedTypeDrill != null) {
                 screenTitle = ThptDrillCards.firstOrNull { it.type == matchedTypeDrill }?.title
                     ?: matchedTypeDrill.name
                 container.studyRepository.getStandaloneQuestionsByType(matchedTypeDrill)
