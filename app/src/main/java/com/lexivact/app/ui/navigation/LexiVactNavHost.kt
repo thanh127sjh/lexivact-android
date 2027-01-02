@@ -84,7 +84,7 @@ object LexiVactRoutes {
     const val ANALYTICS = "analytics"
     const val DIAGNOSTIC_RETAKE = "diagnostic_retake"
     const val CUSTOM_DRILL_MIXER = "custom_drill_mixer"
-    const val CUSTOM_DRILL_RUNNER = "custom_drill_runner/{typesCsv}/{count}/{filter}"
+    const val CUSTOM_DRILL_RUNNER = "custom_drill_runner/{typesCsv}/{count}/{filter}?seed={seed}"
 
     const val ARG_MODULE_ID = "moduleId"
     const val ARG_DIFFICULTY = "difficulty"
@@ -94,9 +94,14 @@ object LexiVactRoutes {
     const val ARG_TYPES_CSV = "typesCsv"
     const val ARG_COUNT = "count"
     const val ARG_FILTER = "filter"
+    const val ARG_MIX_SEED = "seed"
 
-    fun customDrillRunner(typesCsv: String, count: Int, filter: String): String =
-        "custom_drill_runner/${Uri.encode(typesCsv)}/$count/${Uri.encode(filter)}"
+    fun customDrillRunner(
+        typesCsv: String,
+        count: Int,
+        filter: String,
+        seed: Long = System.currentTimeMillis()
+    ): String = "custom_drill_runner/${Uri.encode(typesCsv)}/$count/${Uri.encode(filter)}?seed=$seed"
 
     fun grammarLesson(moduleId: String): String =
         "grammar_lesson/${Uri.encode(moduleId)}"
@@ -523,12 +528,17 @@ fun LexiVactNavHost(
                 arguments = listOf(
                     navArgument(LexiVactRoutes.ARG_TYPES_CSV) { type = NavType.StringType },
                     navArgument(LexiVactRoutes.ARG_COUNT) { type = NavType.IntType },
-                    navArgument(LexiVactRoutes.ARG_FILTER) { type = NavType.StringType }
+                    navArgument(LexiVactRoutes.ARG_FILTER) { type = NavType.StringType },
+                    navArgument(LexiVactRoutes.ARG_MIX_SEED) {
+                        type = NavType.LongType
+                        defaultValue = 0L
+                    }
                 )
             ) { entry ->
                 val typesCsv = entry.arguments?.getString(LexiVactRoutes.ARG_TYPES_CSV).orEmpty()
                 val count = entry.arguments?.getInt(LexiVactRoutes.ARG_COUNT) ?: 10
                 val filter = entry.arguments?.getString(LexiVactRoutes.ARG_FILTER).orEmpty()
+                val seed = entry.arguments?.getLong(LexiVactRoutes.ARG_MIX_SEED) ?: 0L
                 QuestionDrillScreen(
                     container = container,
                     moduleId = "CUSTOM_MIX",
@@ -536,7 +546,8 @@ fun LexiVactNavHost(
                     onBack = { navController.popBackStack() },
                     customTypesCsv = typesCsv,
                     customCount = count,
-                    customFilterName = filter
+                    customFilterName = filter,
+                    customSeed = seed
                 )
             }
         }

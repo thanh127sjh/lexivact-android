@@ -67,6 +67,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -1126,7 +1127,8 @@ fun QuestionDrillScreen(
     modifier: Modifier = Modifier,
     customTypesCsv: String? = null,
     customCount: Int = 10,
-    customFilterName: String = com.lexivact.app.data.repository.CustomDrillFilter.ALL.name
+    customFilterName: String = com.lexivact.app.data.repository.CustomDrillFilter.ALL.name,
+    customSeed: Long = 0L
 ) {
     val scope = rememberCoroutineScope()
     val studyTimeTracker = remember { StudyTimeTracker() }
@@ -1160,13 +1162,17 @@ fun QuestionDrillScreen(
         }
     }
 
-    var isLoading by remember(moduleId, difficulty, customTypesCsv, customCount, customFilterName) { mutableStateOf(true) }
+    var mixSessionSeed by rememberSaveable(customTypesCsv, customCount, customFilterName, customSeed) {
+        mutableLongStateOf(if (customSeed != 0L) customSeed else System.currentTimeMillis())
+    }
+
+    var isLoading by remember(moduleId, difficulty, customTypesCsv, customCount, customFilterName, mixSessionSeed) { mutableStateOf(true) }
     var screenTitle by remember(moduleId, customTypesCsv) { mutableStateOf("Luyện tập") }
-    var questions by remember(moduleId, difficulty, customTypesCsv, customCount, customFilterName) { mutableStateOf<List<QuestionEntity>>(emptyList()) }
-    var passagesById by remember(moduleId, difficulty, customTypesCsv, customCount, customFilterName) { mutableStateOf<Map<String, ReadingPassageEntity>>(emptyMap()) }
+    var questions by remember(moduleId, difficulty, customTypesCsv, customCount, customFilterName, mixSessionSeed) { mutableStateOf<List<QuestionEntity>>(emptyList()) }
+    var passagesById by remember(moduleId, difficulty, customTypesCsv, customCount, customFilterName, mixSessionSeed) { mutableStateOf<Map<String, ReadingPassageEntity>>(emptyMap()) }
 
     val drillKey = if (isCustomMixerMode) {
-        "MIX|$customTypesCsv|$customCount|$customFilterName"
+        "MIX|$customTypesCsv|$customCount|$customFilterName|$mixSessionSeed"
     } else {
         "$moduleId|$difficulty"
     }
@@ -1184,20 +1190,21 @@ fun QuestionDrillScreen(
     val aiErrors = remember { mutableStateMapOf<String, String>() }
     var aiLoadingQuestionId by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(moduleId, difficulty, customTypesCsv, customCount, customFilterName) {
+    LaunchedEffect(moduleId, difficulty, customTypesCsv, customCount, customFilterName, mixSessionSeed) {
         isLoading = true
         try {
             val loadedQuestions = if (isCustomMixerMode) {
                 screenTitle = if (customTypes.size == 1) {
                     val onlyType = customTypes.single()
-                    "Luyện riêng: ${onlyType.name.replace('_', ' ')}"
+                    "Luyện riêng: ${questionTypeLabel(onlyType)}"
                 } else {
                     "Luyện trộn (${customTypes.size} dạng • $customCount câu)"
                 }
                 container.studyRepository.buildCustomMixedDrill(
                     types = customTypes,
                     count = customCount,
-                    filter = customFilter
+                    filter = customFilter,
+                    seed = mixSessionSeed
                 )
             } else if (matchedTypeDrill != null) {
                 screenTitle = ThptDrillCards.firstOrNull { it.type == matchedTypeDrill }?.title
@@ -1336,8 +1343,17 @@ fun QuestionDrillScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                         if (questions.isNotEmpty() && !sessionFinished) {
+                            val modeSubtitle = if (isCustomMixerMode) {
+                                when (customFilter) {
+                                    com.lexivact.app.data.repository.CustomDrillFilter.ALL -> "Trộn ngẫu nhiên"
+                                    com.lexivact.app.data.repository.CustomDrillFilter.UNSEEN_FIRST -> "Ưu tiên chưa sai"
+                                    com.lexivact.app.data.repository.CustomDrillFilter.MISTAKES_ONLY -> "Chỉ câu từng sai"
+                                }
+                            } else {
+                                difficultyDisplayLabel(difficulty)
+                            }
                             Text(
-                                text = "Câu ${currentIndex + 1}/${questions.size} • ${difficultyDisplayLabel(difficulty)}",
+                                text = "Câu ${currentIndex + 1}/${questions.size} • $modeSubtitle",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1461,6 +1477,9 @@ fun QuestionDrillScreen(
                         totalCount = questions.size,
                         wrongLoggedCount = wrongLoggedCount,
                         onRetry = {
+                            if (isCustomMixerMode) {
+                                mixSessionSeed += 1L
+                            }
                             currentIndex = 0
                             selectedOption = null
                             isSubmitted = false

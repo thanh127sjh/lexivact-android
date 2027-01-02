@@ -39,7 +39,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -126,11 +125,18 @@ fun CustomDrillMixerScreen(
     var activeErrorCount by remember { mutableIntStateOf(0) }
     var selectedCount by rememberSaveable { mutableIntStateOf(10) }
     var selectedFilterName by rememberSaveable { mutableStateOf(CustomDrillFilter.ALL.name) }
-    val selectedTypes = remember {
-        mutableStateListOf(
-            QuestionType.VACT_ERROR_ID,
-            QuestionType.VACT_CLOSEST_MEANING
-        )
+    var selectedTypesCsv by rememberSaveable {
+        mutableStateOf("${QuestionType.VACT_ERROR_ID.name},${QuestionType.VACT_CLOSEST_MEANING.name}")
+    }
+    val selectedTypes = remember(selectedTypesCsv) {
+        selectedTypesCsv
+            .split(',')
+            .mapNotNull { token -> QuestionType.entries.firstOrNull { it.name == token.trim() } }
+            .distinct()
+    }
+
+    fun setSelectedTypes(types: List<QuestionType>) {
+        selectedTypesCsv = types.distinct().joinToString(",") { it.name }
     }
 
     val selectedFilter = CustomDrillFilter.entries.firstOrNull { it.name == selectedFilterName }
@@ -141,7 +147,7 @@ fun CustomDrillMixerScreen(
         activeErrorCount = container.studyRepository.getUnresolvedErrorsForExport().size
     }
 
-    val availableInSelection = remember(countsByType, selectedTypes.toList()) {
+    val availableInSelection = remember(countsByType, selectedTypes) {
         selectedTypes.sumOf { countsByType[it] ?: 0 }
     }
 
@@ -318,9 +324,9 @@ fun CustomDrillMixerScreen(
                                         enabled = count > 0,
                                         onClick = {
                                             if (isSelected) {
-                                                selectedTypes.remove(opt.type)
+                                                setSelectedTypes(selectedTypes.filter { it != opt.type })
                                             } else {
-                                                selectedTypes.add(opt.type)
+                                                setSelectedTypes(selectedTypes + opt.type)
                                             }
                                         },
                                         leadingIcon = if (isSelected) {
@@ -341,8 +347,7 @@ fun CustomDrillMixerScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(
                                 onClick = {
-                                    selectedTypes.clear()
-                                    selectedTypes.addAll(
+                                    setSelectedTypes(
                                         listOf(
                                             QuestionType.VACT_WORD_CHOICE,
                                             QuestionType.VACT_ERROR_ID,
@@ -355,8 +360,7 @@ fun CustomDrillMixerScreen(
                             }
                             OutlinedButton(
                                 onClick = {
-                                    selectedTypes.clear()
-                                    selectedTypes.addAll(
+                                    setSelectedTypes(
                                         listOf(
                                             QuestionType.THPT_AD_CLOZE,
                                             QuestionType.THPT_LEAFLET_CLOZE,

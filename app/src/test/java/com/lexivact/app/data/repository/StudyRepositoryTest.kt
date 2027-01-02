@@ -1409,4 +1409,31 @@ class StudyRepositoryTest {
         assertFalse(created.id in store.vocab)
         assertFalse(created.id in store.srs)
     }
+
+    @Test
+    fun customMixedDrill_differentSeedsProduceFreshQuestionSelectionAndOrder() = runTest {
+        val store = InMemoryStudyStore()
+        val questions = (1..12).map { idx ->
+            makeQuestion("err_${idx.toString().padStart(2, '0')}", QuestionType.VACT_ERROR_ID)
+        }
+        store.upsertQuestions(questions)
+        val repo = StudyRepository(store = store, todayEpochDayProvider = { 500L })
+
+        val run1 = repo.buildCustomMixedDrill(
+            types = setOf(QuestionType.VACT_ERROR_ID),
+            count = 6,
+            filter = com.lexivact.app.data.repository.CustomDrillFilter.ALL,
+            seed = 1001L
+        ).map { it.id }
+        val run2 = repo.buildCustomMixedDrill(
+            types = setOf(QuestionType.VACT_ERROR_ID),
+            count = 6,
+            filter = com.lexivact.app.data.repository.CustomDrillFilter.ALL,
+            seed = 1002L
+        ).map { it.id }
+
+        assertEquals(6, run1.size)
+        assertEquals(6, run2.size)
+        assertFalse("Different session seeds should yield fresh drill order/selection", run1 == run2)
+    }
 }

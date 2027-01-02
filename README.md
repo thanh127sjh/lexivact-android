@@ -67,8 +67,8 @@ Release builds enable `isMinifyEnabled = true` and `isShrinkResources = true` wi
 The verified signed APK is exported to:
 
 ```text
-/storage/emulated/0/Download/LexiVACT-v1.1.0.apk
+/storage/emulated/0/Download/LexiVACT-v1.1.1.apk
 ```
 
-- **On-device:** Open the Android **Files / Downloads** app, tap `LexiVACT-v1.1.0.apk`, allow installs from unknown sources if prompted, and tap **Install**.
-- **Via ADB:** `adb install -r /storage/emulated/0/Download/LexiVACT-v1.1.0.apk`
+- **On-device:** Open the Android **Files / Downloads** app, tap `LexiVACT-v1.1.1.apk`, allow installs from unknown sources if prompted, and tap **Install**.
+- **Via ADB:** `adb install -r /storage/emulated/0/Download/LexiVACT-v1.1.1.apk`

@@ -134,6 +134,7 @@ import com.lexivact.app.service.CompressedExamImage
 import com.lexivact.app.service.ImageCompressionHelper
 import com.lexivact.app.service.PdfExportGenerator
 import com.lexivact.app.service.ReminderScheduler
+import com.lexivact.app.service.TtsAccentPreference
 import com.lexivact.app.service.TtsStatus
 import com.lexivact.app.ui.errorlog.computeTopTrapTags
 import com.lexivact.app.ui.grammar.QuestionCardView
@@ -430,6 +431,7 @@ fun LibraryAndAiScreen(
 // Tab 1: Cài đặt
 // =====================================================================
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SettingsTabContent(
     container: AppContainer,
@@ -746,19 +748,112 @@ private fun SettingsTabContent(
             }
         }
 
-        // Offline TTS
-        SettingsSectionCard(title = "Phát âm Offline (TTS)", icon = Icons.AutoMirrored.Outlined.VolumeUp) {
+        // Offline TTS & Built-in Ready Voice Selector
+        SettingsSectionCard(title = "Phát âm & Giọng đọc sẵn (TTS)", icon = Icons.AutoMirrored.Outlined.VolumeUp) {
+            val availableVoices by container.ttsManager.availableVoices.collectAsState()
+            val accentPreference by container.ttsManager.accentPreference.collectAsState()
+            val selectedVoiceName by container.ttsManager.selectedVoiceName.collectAsState()
+            val defaultSpeechRate by container.ttsManager.defaultSpeechRate.collectAsState()
+            val activeVoiceLabel by container.ttsManager.activeVoiceLabel.collectAsState()
+            val viAvailable by container.ttsManager.vietnameseAvailable.collectAsState()
+
             val statusLabel = when (ttsStatus) {
-                TtsStatus.READY -> "Sẵn sàng phát âm tiếng Anh ngoại tuyến."
+                TtsStatus.READY -> "Sẵn sàng: $activeVoiceLabel"
                 TtsStatus.INITIALIZING -> "Đang khởi tạo bộ đọc TTS..."
-                TtsStatus.MISSING_VOICE -> "Thiếu gói giọng đọc tiếng Anh trên máy."
+                TtsStatus.MISSING_VOICE -> "Thiếu gói giọng đọc tiếng Anh trên máy. Bấm \"Tải giọng offline\" bên dưới để cài đặt."
                 TtsStatus.ERROR -> "Không khởi tạo được bộ đọc TTS của thiết bị."
             }
             Text(
                 text = statusLabel,
                 style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = if (viAvailable) {
+                    "Giọng tiếng Việt (chế độ Nghe thụ động): Đã sẵn sàng trên máy."
+                } else {
+                    "Giọng tiếng Việt: Chưa cài (chế độ Nghe thụ động vẫn hiện nghĩa trên màn hình)."
+                },
+                style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+
+            Text(
+                text = "Chuẩn giọng vùng (US / UK):",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                TtsAccentPreference.entries.forEach { accent ->
+                    FilterChip(
+                        selected = accentPreference == accent,
+                        onClick = {
+                            container.ttsManager.selectAccent(accent)
+                            onShowMessage("Đã chuyển ưu tiên giọng sang ${accent.labelVi}.")
+                        },
+                        label = { Text(accent.labelVi) }
+                    )
+                }
+            }
+
+            if (availableVoices.isNotEmpty()) {
+                Text(
+                    text = "Giọng đọc có sẵn trên máy (${availableVoices.size} giọng):",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    availableVoices.take(8).forEach { voice ->
+                        FilterChip(
+                            selected = selectedVoiceName == voice.name,
+                            onClick = {
+                                container.ttsManager.selectVoice(voice.name)
+                                if (ttsStatus == TtsStatus.READY) {
+                                    container.ttsManager.speak("Ready to practice.")
+                                }
+                            },
+                            label = {
+                                Text(
+                                    text = voice.displayLabel,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        )
+                    }
+                }
+            }
+
+            Text(
+                text = "Tốc độ đọc mặc định:",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                listOf(
+                    0.75f to "0.75x",
+                    0.9f to "0.9x",
+                    1.0f to "1.0x",
+                    1.15f to "1.15x"
+                ).forEach { (rate, label) ->
+                    FilterChip(
+                        selected = kotlin.math.abs(defaultSpeechRate - rate) < 0.03f,
+                        onClick = { container.ttsManager.setDefaultSpeechRate(rate) },
+                        label = { Text(label) }
+                    )
+                }
+            }
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -771,10 +866,32 @@ private fun SettingsTabContent(
                     Text("Nghe thử")
                 }
                 OutlinedButton(
+                    onClick = { container.ttsManager.requestInstallVoiceData(context) },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Tải giọng offline")
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        container.ttsManager.reinitialize()
+                        onShowMessage("Đã quét lại danh sách giọng đọc trên máy.")
+                    },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(Icons.Outlined.Replay, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Quét lại giọng")
+                }
+                TextButton(
                     onClick = { container.ttsManager.openTtsSettings(context) },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text("Cài đặt giọng")
+                    Text("Cài đặt TTS máy")
                 }
             }
         }
